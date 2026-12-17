@@ -61,7 +61,7 @@ const SEO: React.FC<SEOProps> = ({
   const metaDescription = description || defaultDescription;
   const baseUrl = 'https://resenlegal.com';
   const pageUrl = canonical ? `${baseUrl}${canonical}` : baseUrl;
-  const metaImage = image || 'https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png';
+  const metaImage = image || 'https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png';
   const socialThumbnailImage = getSocialThumbnailUrl(metaImage);
   const defaultKeywords = dynamicSettings?.keywords || 'legal consultancy, immigration lawyer, corporate law Turkey, GDPR compliance, Resen Legal';
   const metaKeywords = keywords ? `${keywords}, ${defaultKeywords}` : defaultKeywords;
@@ -85,8 +85,8 @@ const SEO: React.FC<SEOProps> = ({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={metaDescription} />
       <meta property="og:image" content={socialThumbnailImage} />
-      <meta property="og:image:width" content="600" />
-      <meta property="og:image:height" content="600" />
+      <meta property="og:image:width" content="256" />
+      <meta property="og:image:height" content="256" />
       <meta property="og:image:type" content="image/png" />
       <meta property="og:image:alt" content={title || siteName} />
       <meta property="og:locale" content={i18n.language === 'tr' ? 'tr_TR' : 'en_US'} />

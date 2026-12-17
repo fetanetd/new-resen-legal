@@ -113,7 +113,7 @@ function isPostPublishedPrerender(post: any): boolean {
 }
 
 function getSocialThumbnailUrl(imageUrl?: string): string {
-  const defaultOgImage = "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png";
+  const defaultOgImage = "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png";
   if (!imageUrl || typeof imageUrl !== "string") {
     return defaultOgImage;
   }
@@ -370,7 +370,7 @@ async function main() {
     const postCategory = getPrerenderCategory(post.category, postLang);
     const postDate = post.date || "2026-06-16";
     const postKeywords = post.seoKeywords ? `${postTitle}, ${postCategory}, ${post.seoKeywords}` : `${postTitle}, ${postCategory}, legal insights, blog`;
-    const postImage = post.image || "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png";
+    const postImage = post.image || "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png";
     const postCanonical = `https://resenlegal.com/blog/${slug}/`;
     
     // Create Article Schema
@@ -1052,7 +1052,7 @@ async function main() {
           "@type": "ImageObject",
           "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1778684376/favicon_yatsiz.png"
         },
-        "image": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",
+        "image": "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",
         "description": "Resen Legal & Consultancy is a premier boutique international law firm based in Istanbul and London, specializing in Turkish citizenship by investment, residency, corporate law, real estate, and cross-border commercial transactions.",
         "email": "info@resenlegal.com",
         "telephone": "+905467962854",
@@ -1130,7 +1130,7 @@ async function main() {
       description: "Secure administrator access panel for Resen Legal & Consultancy CMS.",
       keywords: "admin, cms, login",
       canonical: "https://resenlegal.com/resen-gate/",
-      image: "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",
+      image: "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",
       robots: "noindex, nofollow",
     }
   ];
