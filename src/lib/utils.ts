@@ -289,8 +289,13 @@ export function isPostScheduledFuture(post: any): boolean {
  * WhatsApp renders compact thumbnails instead of oversized banners when the image is 256x256 square and below 300px.
  */
 export function getSocialThumbnailUrl(imageUrl?: string): string {
+  const defaultOgImage = 'https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png';
   if (!imageUrl || typeof imageUrl !== 'string') {
-    return 'https://res.cloudinary.com/dlrsifk2y/image/upload/c_fill,w_256,h_256,g_auto,q_auto,f_jpg/v1783084549/og_xi5mco.jpg';
+    return defaultOgImage;
+  }
+
+  if (imageUrl.includes('resen-legal-og-square-cream-600x600_udjzoh.png')) {
+    return imageUrl;
   }
 
   if (imageUrl.includes('res.cloudinary.com') && imageUrl.includes('/upload/')) {

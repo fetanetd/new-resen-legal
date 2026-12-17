@@ -100,7 +100,7 @@ export default function Home() {
         disableSuffix={true}
         description={`${t('hero.subtext')} Explore our specialized legal services in immigration, corporate law, and GDPR compliance.`}
         keywords="legal services, immigration law, corporate legal counsel, GDPR compliance, Turkish law, international legal consultancy"
-        image="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&q=80"
+        image="https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png"
         canonical="/"
         structuredData={homeStructuredData}
       />

@@ -113,8 +113,13 @@ function isPostPublishedPrerender(post: any): boolean {
 }
 
 function getSocialThumbnailUrl(imageUrl?: string): string {
+  const defaultOgImage = "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png";
   if (!imageUrl || typeof imageUrl !== "string") {
-    return "https://res.cloudinary.com/dlrsifk2y/image/upload/c_fill,w_256,h_256,g_auto,q_auto,f_jpg/v1783084549/og_xi5mco.jpg";
+    return defaultOgImage;
+  }
+
+  if (imageUrl.includes("resen-legal-og-square-cream-600x600_udjzoh.png")) {
+    return imageUrl;
   }
 
   if (imageUrl.includes("res.cloudinary.com") && imageUrl.includes("/upload/")) {
@@ -365,7 +370,7 @@ async function main() {
     const postCategory = getPrerenderCategory(post.category, postLang);
     const postDate = post.date || "2026-06-16";
     const postKeywords = post.seoKeywords ? `${postTitle}, ${postCategory}, ${post.seoKeywords}` : `${postTitle}, ${postCategory}, legal insights, blog`;
-    const postImage = post.image || "https://res.cloudinary.com/dlrsifk2y/image/upload/v1783084549/og_xi5mco.jpg";
+    const postImage = post.image || "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png";
     const postCanonical = `https://resenlegal.com/blog/${slug}/`;
     
     // Create Article Schema
@@ -414,13 +419,13 @@ async function main() {
     html = html.replace(/<meta data-static="true" property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${postExcerpt.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${postCanonical}" />`);
     const postSocialThumbnail = getSocialThumbnailUrl(postImage);
-    html = html.replace(/<meta data-static="true" property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${postSocialThumbnail}" />\n    <meta property="og:image:width" content="256" />\n    <meta property="og:image:height" content="256" />`);
+    html = html.replace(/<meta data-static="true" property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${postSocialThumbnail}" />`);
     
-    html = html.replace(/<meta data-static="true" property="twitter:card" content="[^"]*"\s*\/?>/, `<meta property="twitter:card" content="summary" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:card" content="[^"]*"\s*\/?>/, `<meta name="twitter:card" content="summary" />`);
     html = html.replace(/<meta data-static="true" property="twitter:title" content="[^"]*"\s*\/?>/, `<meta property="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" property="twitter:description" content="[^"]*"\s*\/?>/, `<meta property="twitter:description" content="${postExcerpt.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" property="twitter:url" content="[^"]*"\s*\/?>/, `<meta property="twitter:url" content="${postCanonical}" />`);
-    html = html.replace(/<meta data-static="true" property="twitter:image" content="[^"]*"\s*\/?>/, `<meta property="twitter:image" content="${postSocialThumbnail}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${postSocialThumbnail}" />`);
     
     // Replace the default canonical tag
     if (html.includes('<link rel="canonical" href="https://resenlegal.com/" />')) {
@@ -607,7 +612,7 @@ async function main() {
     html = html.replace(/<meta data-static="true" property="twitter:title" content="[^"]*"\s*\/?>/, `<meta property="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" property="twitter:description" content="[^"]*"\s*\/?>/, `<meta property="twitter:description" content="${serviceDescription.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" property="twitter:url" content="[^"]*"\s*\/?>/, `<meta property="twitter:url" content="${serviceCanonical}" />`);
-    html = html.replace(/<meta data-static="true" property="twitter:image" content="[^"]*"\s*\/?>/, `<meta property="twitter:image" content="${serviceImage}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${serviceImage}" />`);
     
     // Replace the default canonical tag
     if (html.includes('<link rel="canonical" href="https://resenlegal.com/" />')) {
@@ -1047,7 +1052,7 @@ async function main() {
           "@type": "ImageObject",
           "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1778684376/favicon_yatsiz.png"
         },
-        "image": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1783084549/og_xi5mco.jpg",
+        "image": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",
         "description": "Resen Legal & Consultancy is a premier boutique international law firm based in Istanbul and London, specializing in Turkish citizenship by investment, residency, corporate law, real estate, and cross-border commercial transactions.",
         "email": "info@resenlegal.com",
         "telephone": "+905467962854",
@@ -1125,7 +1130,7 @@ async function main() {
       description: "Secure administrator access panel for Resen Legal & Consultancy CMS.",
       keywords: "admin, cms, login",
       canonical: "https://resenlegal.com/resen-gate/",
-      image: "https://res.cloudinary.com/dlrsifk2y/image/upload/v1783084549/og_xi5mco.jpg",
+      image: "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",
       robots: "noindex, nofollow",
     }
   ];
@@ -1150,7 +1155,7 @@ async function main() {
     html = html.replace(/<meta data-static="true" property="twitter:title" content="[^"]*"\s*\/?>/, `<meta property="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" property="twitter:description" content="[^"]*"\s*\/?>/, `<meta property="twitter:description" content="${page.description.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" property="twitter:url" content="[^"]*"\s*\/?>/, `<meta property="twitter:url" content="${page.canonical}" />`);
-    html = html.replace(/<meta data-static="true" property="twitter:image" content="[^"]*"\s*\/?>/, `<meta property="twitter:image" content="${page.image}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${page.image}" />`);
     
     // Replace the default canonical tag
     if (html.includes('<link rel="canonical" href="https://resenlegal.com/" />')) {
