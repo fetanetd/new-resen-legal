@@ -251,6 +251,68 @@ export default function AdminPortal() {
   const [sitemapLogsLoading, setSitemapLogsLoading] = useState(false);
   const [isExportingBackup, setIsExportingBackup] = useState(false);
   const [backupStatus, setBackupStatus] = useState<string | null>(null);
+  const [isTriggeringDeploy, setIsTriggeringDeploy] = useState(false);
+  const [deployStatus, setDeployStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+
+  const triggerCloudflareDeploy = async (): Promise<{ ok: boolean; message: string }> => {
+    if (!auth.currentUser) {
+      return { ok: false, message: 'Aktif yönetici oturumu bulunamadı.' };
+    }
+    try {
+      const token = await auth.currentUser.getIdToken();
+      const res = await fetch('/api/deploy', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      const rawText = await res.text();
+      let data: any = null;
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          data = null;
+        }
+      }
+
+      if (res.ok) {
+        return {
+          ok: true,
+          message: 'Cloudflare otomatik yayını tetiklendi (~1–2 dk içinde canlıda)',
+        };
+      }
+
+      const errorParts = [data?.error, data?.details].filter(Boolean);
+      const fallbackText =
+        rawText && !rawText.trim().startsWith('<')
+          ? rawText.trim().slice(0, 200)
+          : `HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ''}`;
+      return {
+        ok: false,
+        message: errorParts.length > 0 ? errorParts.join(' — ') : fallbackText,
+      };
+    } catch (deployErr: any) {
+      console.error('Deploy trigger error:', deployErr);
+      return {
+        ok: false,
+        message: deployErr?.message || 'Ağ hatası nedeniyle deploy isteği gönderilemedi.',
+      };
+    }
+  };
+
+  const handleManualDeployTrigger = async () => {
+    setIsTriggeringDeploy(true);
+    setDeployStatus(null);
+    try {
+      const result = await triggerCloudflareDeploy();
+      setDeployStatus({
+        type: result.ok ? 'success' : 'error',
+        message: result.ok ? result.message : `Hata: ${result.message}`,
+      });
+    } finally {
+      setIsTriggeringDeploy(false);
+    }
+  };
 
   const serializeFirestoreValue = (value: any): any => {
     if (value === null || value === undefined) return value;
@@ -1769,27 +1831,28 @@ export default function AdminPortal() {
       const docRef = await addDoc(collection(db, 'blog'), dbData);
       await logActivity('CREATE', 'blog', docRef.id);
 
-      if (status === 'published' && auth.currentUser) {
-        auth.currentUser
-          .getIdToken()
-          .then((token) =>
-            fetch('/api/deploy', {
-              method: 'POST',
-              headers: { Authorization: `Bearer ${token}` },
-            })
-          )
-          .catch((deployErr) => console.error('Deploy trigger error from Studio:', deployErr));
-      }
-
       setStudioSlug(cleanedSlug);
       setStudioImage(DEFAULT_BLOG_COVER);
-      setStudioFeedback({
-        type: 'success',
-        message:
-          status === 'published'
-            ? `Makale yayına alındı ve Blog listesine eklendi (/blog/${cleanedSlug}/).`
-            : `Makale taslak olarak kaydedildi ve Blog listesine eklendi (/blog/${cleanedSlug}/).`,
-      });
+
+      if (status === 'published') {
+        const deployResult = await triggerCloudflareDeploy();
+        if (deployResult.ok) {
+          setStudioFeedback({
+            type: 'success',
+            message: `Makale yayına alındı ve Blog listesine eklendi (/blog/${cleanedSlug}/). ${deployResult.message}.`,
+          });
+        } else {
+          setStudioFeedback({
+            type: 'error',
+            message: `Makale veritabanına kaydedildi (/blog/${cleanedSlug}/), ancak Cloudflare otomatik yayını tetiklenemedi: ${deployResult.message}`,
+          });
+        }
+      } else {
+        setStudioFeedback({
+          type: 'success',
+          message: `Makale taslak olarak kaydedildi ve Blog listesine eklendi (/blog/${cleanedSlug}/).`,
+        });
+      }
     } catch (err: any) {
       console.error('Article Studio save error:', err);
       try {
@@ -1922,28 +1985,29 @@ export default function AdminPortal() {
         logActivity('CREATE', 'blog', enDocRef.id),
       ]);
 
-      if (status === 'published' && auth.currentUser) {
-        auth.currentUser
-          .getIdToken()
-          .then((token) =>
-            fetch('/api/deploy', {
-              method: 'POST',
-              headers: { Authorization: `Bearer ${token}` },
-            })
-          )
-          .catch((deployErr) => console.error('Deploy trigger error from Bilingual Studio:', deployErr));
-      }
-
       updateBilingualPane('tr', { slug: trSlug });
       updateBilingualPane('en', { slug: enSlug });
       setStudioImage(DEFAULT_BLOG_COVER);
-      setStudioFeedback({
-        type: 'success',
-        message:
-          status === 'published'
-            ? `Çift dilli makale çifti bağlantılı olarak yayına alındı: TR (/blog/${trSlug}/) ↔ EN (/blog/${enSlug}/).`
-            : `Çift dilli makale çifti bağlantılı taslak olarak kaydedildi: TR (/blog/${trSlug}/) ↔ EN (/blog/${enSlug}/).`,
-      });
+
+      if (status === 'published') {
+        const deployResult = await triggerCloudflareDeploy();
+        if (deployResult.ok) {
+          setStudioFeedback({
+            type: 'success',
+            message: `Çift dilli makale çifti bağlantılı olarak yayına alındı: TR (/blog/${trSlug}/) ↔ EN (/blog/${enSlug}/). ${deployResult.message}.`,
+          });
+        } else {
+          setStudioFeedback({
+            type: 'error',
+            message: `Çift dilli makale çifti veritabanına kaydedildi (TR /blog/${trSlug}/ ↔ EN /blog/${enSlug}/), ancak Cloudflare otomatik yayını tetiklenemedi: ${deployResult.message}`,
+          });
+        }
+      } else {
+        setStudioFeedback({
+          type: 'success',
+          message: `Çift dilli makale çifti bağlantılı taslak olarak kaydedildi: TR (/blog/${trSlug}/) ↔ EN (/blog/${enSlug}/).`,
+        });
+      }
     } catch (err: any) {
       console.error('Bilingual Article Studio save error:', err);
       try {
@@ -2359,6 +2423,52 @@ export default function AdminPortal() {
                 )}
               >
                 {backupStatus}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Cloudflare Auto-Deploy Card */}
+        <div className="bg-white p-12 border border-brand-navy/5 rounded-sm shadow-sm space-y-6">
+          <div className="flex items-center gap-4">
+            <Globe className="w-6 h-6 text-brand-gold" />
+            <h3 className="text-sm uppercase tracking-[0.3em] font-black text-brand-navy">
+              Otomatik Yayınlama (Cloudflare Deploy)
+            </h3>
+          </div>
+
+          <p className="text-xs text-brand-navy/70 leading-relaxed">
+            Canlı sitedeki statik sayfaları, blog yazılarını ve SEO/sitemap çıktılarını güncellemek için Cloudflare Workers derleme tetikleyicisini manuel olarak çalıştırabilirsiniz.
+          </p>
+
+          <div className="space-y-4">
+            <button
+              type="button"
+              onClick={handleManualDeployTrigger}
+              disabled={isTriggeringDeploy}
+              className="bg-brand-navy text-white px-10 py-5 text-[10px] uppercase tracking-[0.2em] font-black inline-flex items-center gap-3 hover:bg-brand-gold transition-all disabled:opacity-50 shadow-xl"
+            >
+              <RefreshCw className={cn('w-4 h-4', isTriggeringDeploy && 'animate-spin')} />
+              {isTriggeringDeploy
+                ? 'Deploy Tetikleniyor...'
+                : 'Siteyi Şimdi Yeniden Derle (Deploy Tetikle)'}
+            </button>
+
+            {deployStatus && (
+              <div
+                className={cn(
+                  'p-4 rounded-sm text-xs leading-relaxed border flex items-start gap-2.5',
+                  deployStatus.type === 'error'
+                    ? 'bg-red-50 border-red-200 text-red-700'
+                    : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                )}
+              >
+                {deployStatus.type === 'error' ? (
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                ) : (
+                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                )}
+                <span>{deployStatus.message}</span>
               </div>
             )}
           </div>
