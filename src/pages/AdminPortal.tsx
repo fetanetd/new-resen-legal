@@ -42,7 +42,13 @@ import {
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import { Link, useNavigate } from 'react-router-dom';
-import { cn, getCategoryTranslation, getPostSlug, findTeamMember, getTranslation, isPostPublished, isPostScheduledFuture } from '../lib/utils';
+import { cn, generateSlug, getCategoryTranslation, getPostSlug, findTeamMember, getTranslation, isPostPublished, isPostScheduledFuture } from '../lib/utils';
+import {
+  DEFAULT_BLOG_COVER,
+  formatPlainTextToResenArticle,
+  buildResenPreviewHtml,
+  FormattedResenArticle,
+} from '../lib/articleFormatter';
 import { auth, db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut, User as FirebaseUser } from 'firebase/auth';
 import { isAdminEmail } from '../constants/auth';
@@ -93,7 +99,7 @@ const formatDateDMY = (dateStr: string): string => {
   return dateStr;
 };
 
-type Tab = 'overview' | 'messages' | 'blog' | 'team' | 'services' | 'logs' | 'settings' | 'ai' | 'seo';
+type Tab = 'overview' | 'messages' | 'blog' | 'studio' | 'team' | 'services' | 'logs' | 'settings' | 'ai' | 'seo';
 
 const AIAssistant = ({ isSubmitting: parentSubmitting, logActivity }: { isSubmitting: boolean, logActivity: any }) => {
   const [aiText, setAiText] = useState('');
@@ -1132,6 +1138,191 @@ export default function AdminPortal() {
     return Array.from(new Set(mergedPosts.map(p => p.category))).filter(Boolean).sort();
   }, [firestoreBlog]);
 
+  // Article Studio (100% client-side formatter) state & helpers
+  const studioServicesList = useMemo(() => {
+    const merged = [...firestoreServices];
+    MOCK_SERVICES.forEach((mockSvc) => {
+      if (!merged.find((s) => s.id === mockSvc.id || s.title?.en === mockSvc.title.en)) {
+        merged.push(mockSvc);
+      }
+    });
+    return merged;
+  }, [firestoreServices]);
+
+  const studioCategories = useMemo(() => {
+    const set = new Set<string>();
+    studioServicesList.forEach((svc) => {
+      const catName = typeof svc.title === 'string' ? svc.title : svc.title?.en;
+      if (catName) set.add(catName);
+    });
+    blogCategories.forEach((c) => {
+      if (c) set.add(c);
+    });
+    return Array.from(set).sort();
+  }, [studioServicesList, blogCategories]);
+
+  const [studioLang, setStudioLang] = useState<'tr' | 'en'>('tr');
+  const [studioCategory, setStudioCategory] = useState<string>(
+    MOCK_SERVICES[0]?.title?.en || 'Immigration Law'
+  );
+  const [studioAuthorId, setStudioAuthorId] = useState<string>('1');
+  const [studioRawText, setStudioRawText] = useState<string>('');
+  const [studioIncludeDisclaimer, setStudioIncludeDisclaimer] = useState<boolean>(true);
+  const [studioFormatted, setStudioFormatted] = useState<FormattedResenArticle | null>(null);
+  const [studioTitle, setStudioTitle] = useState<string>('');
+  const [studioSlug, setStudioSlug] = useState<string>('');
+  const [studioExcerpt, setStudioExcerpt] = useState<string>('');
+  const [studioMetaTitle, setStudioMetaTitle] = useState<string>('');
+  const [studioSeoMeta, setStudioSeoMeta] = useState<string>('');
+  const [studioSeoKeywords, setStudioSeoKeywords] = useState<string>('');
+  const [studioImageAlt, setStudioImageAlt] = useState<string>('');
+  const [studioHtmlContent, setStudioHtmlContent] = useState<string>('');
+  const [studioSavingMode, setStudioSavingMode] = useState<'draft' | 'published' | null>(null);
+  const [studioFeedback, setStudioFeedback] = useState<{
+    type: 'success' | 'error';
+    message: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (studioCategories.length > 0 && !studioCategories.includes(studioCategory)) {
+      setStudioCategory(studioCategories[0]);
+    }
+  }, [studioCategories, studioCategory]);
+
+  useEffect(() => {
+    if (teamMembers.length > 0 && !teamMembers.some((m) => m.id === studioAuthorId)) {
+      setStudioAuthorId(teamMembers[0].id);
+    }
+  }, [teamMembers, studioAuthorId]);
+
+  const handleFormatStudioArticle = () => {
+    setStudioFeedback(null);
+    if (!studioRawText.trim()) {
+      setStudioFeedback({
+        type: 'error',
+        message: 'Lütfen önce ham makale metnini sol alana yapıştırın.',
+      });
+      return;
+    }
+
+    const result = formatPlainTextToResenArticle(
+      studioRawText,
+      studioLang,
+      studioCategory,
+      studioIncludeDisclaimer
+    );
+
+    setStudioFormatted(result);
+    setStudioTitle(result.title);
+    setStudioSlug(result.slug);
+    setStudioExcerpt(result.excerpt);
+    setStudioMetaTitle(result.metaTitle);
+    setStudioSeoMeta(result.seoMeta);
+    setStudioSeoKeywords(result.seoKeywords);
+    setStudioImageAlt(result.imageAlt);
+    setStudioHtmlContent(result.htmlContent);
+  };
+
+  const handleStudioSave = async (status: 'draft' | 'published') => {
+    setStudioFeedback(null);
+
+    const trimmedTitle = studioTitle.trim();
+    const cleanedSlug = generateSlug(studioSlug.trim() || trimmedTitle);
+
+    if (!trimmedTitle) {
+      setStudioFeedback({
+        type: 'error',
+        message: 'Başlık boş olamaz. Önce metni dönüştürün veya bir başlık girin.',
+      });
+      return;
+    }
+    if (!studioHtmlContent.trim()) {
+      setStudioFeedback({
+        type: 'error',
+        message: 'İçerik boş olamaz. Lütfen önce "Resen Formatına Çevir & SEO Hazırla" butonuna basın.',
+      });
+      return;
+    }
+    if (!cleanedSlug || /^\d+$/.test(cleanedSlug)) {
+      setStudioFeedback({
+        type: 'error',
+        message: 'Geçerli bir URL slug girin (yalnızca rakamlardan oluşamaz).',
+      });
+      return;
+    }
+    if (!studioCategory.trim()) {
+      setStudioFeedback({
+        type: 'error',
+        message: 'Lütfen bir kategori seçin.',
+      });
+      return;
+    }
+
+    setStudioSavingMode(status);
+    try {
+      const lang = studioLang;
+      const trimmedExcerpt = studioExcerpt.trim();
+      const finalTitle = { tr: trimmedTitle, en: trimmedTitle, [lang]: trimmedTitle };
+      const finalExcerpt = { tr: trimmedExcerpt, en: trimmedExcerpt, [lang]: trimmedExcerpt };
+      const finalContent = { tr: studioHtmlContent, en: studioHtmlContent, [lang]: studioHtmlContent };
+
+      const dbData = {
+        title: finalTitle,
+        excerpt: finalExcerpt,
+        content: finalContent,
+        image: DEFAULT_BLOG_COVER,
+        category: studioCategory,
+        authorId: studioAuthorId || teamMembers[0]?.id || '1',
+        date: new Date().toISOString().split('T')[0],
+        seoMeta: studioSeoMeta.trim(),
+        seoKeywords: studioSeoKeywords.trim(),
+        status,
+        publishAt: '',
+        language: lang,
+        slug: cleanedSlug,
+        imageAlt: studioImageAlt.trim() || trimmedTitle,
+        metaTitle: studioMetaTitle.trim(),
+      };
+
+      const docRef = await addDoc(collection(db, 'blog'), dbData);
+      await logActivity('CREATE', 'blog', docRef.id);
+
+      if (status === 'published' && auth.currentUser) {
+        auth.currentUser
+          .getIdToken()
+          .then((token) =>
+            fetch('/api/deploy', {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${token}` },
+            })
+          )
+          .catch((deployErr) => console.error('Deploy trigger error from Studio:', deployErr));
+      }
+
+      setStudioSlug(cleanedSlug);
+      setStudioFeedback({
+        type: 'success',
+        message:
+          status === 'published'
+            ? `Makale yayına alındı ve Blog listesine eklendi (/blog/${cleanedSlug}/).`
+            : `Makale taslak olarak kaydedildi ve Blog listesine eklendi (/blog/${cleanedSlug}/).`,
+      });
+    } catch (err: any) {
+      console.error('Article Studio save error:', err);
+      try {
+        handleFirestoreError(err, OperationType.CREATE, 'blog');
+      } catch {
+        // Logged without crashing UI
+      }
+      setStudioFeedback({
+        type: 'error',
+        message: `Kayıt sırasında hata oluştu: ${err?.message || 'Bilinmeyen hata'}`,
+      });
+    } finally {
+      setStudioSavingMode(null);
+    }
+  };
+
   const totalViews = useMemo(() => {
     return firestoreBlog.reduce((acc, current) => acc + (current.views || 0), 0);
   }, [firestoreBlog]);
@@ -1770,6 +1961,434 @@ export default function AdminPortal() {
                 </div>
               </div>
             )}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const renderStudio = () => {
+    const previewHtml = buildResenPreviewHtml(studioHtmlContent);
+    const metaTitleLen = studioMetaTitle.length;
+    const seoMetaLen = studioSeoMeta.length;
+
+    return (
+      <div className="space-y-8">
+        {/* Top Intro Banner */}
+        <div className="bg-white p-8 border border-brand-navy/5 rounded-sm shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-3">
+              <Sparkles className="w-5 h-5 text-brand-gold" />
+              <h3 className="text-sm uppercase tracking-[0.28em] font-black text-brand-navy">
+                Makale Stüdyosu
+              </h3>
+            </div>
+            <p className="text-xs text-brand-navy/60 leading-relaxed">
+              Düz metin, Word/Docs çıktısı veya Markdown yapıştırın; kelimeleri değiştirmeden tek tıkla Resen Legal formatına ve SEO alanlarına dönüştürün.
+            </p>
+          </div>
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#f6f8f6] border border-emerald-600/20 rounded-sm text-[10px] uppercase tracking-widest font-bold text-brand-navy shrink-0">
+            <span className="w-2 h-2 rounded-full bg-emerald-600" />
+            100% İstemci Taraflı · Sıfır API
+          </div>
+        </div>
+
+        {/* 2-Column Workspace */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+          {/* LEFT COLUMN: Input */}
+          <div className="xl:col-span-5 bg-white p-8 border border-brand-navy/5 rounded-sm shadow-sm space-y-6">
+            {/* Selectors row */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                  Dil
+                </label>
+                <select
+                  value={studioLang}
+                  onChange={(e) => setStudioLang(e.target.value as 'tr' | 'en')}
+                  className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
+                >
+                  <option value="tr">TR (Türkçe)</option>
+                  <option value="en">EN (English)</option>
+                </select>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                  Kategori
+                </label>
+                <select
+                  value={studioCategory}
+                  onChange={(e) => setStudioCategory(e.target.value)}
+                  className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
+                >
+                  {studioCategories.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {getCategoryTranslation(cat, studioLang, studioServicesList)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                  Yazar
+                </label>
+                <select
+                  value={studioAuthorId}
+                  onChange={(e) => setStudioAuthorId(e.target.value)}
+                  className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
+                >
+                  {teamMembers.map((member) => (
+                    <option key={member.id} value={member.id}>
+                      {member.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Raw Textarea */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label
+                  htmlFor="studio-raw-text"
+                  className="text-[10px] uppercase tracking-widest font-black text-brand-navy/60"
+                >
+                  Ham Metni Buraya Yapıştırın
+                </label>
+                {studioRawText && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStudioRawText('');
+                      setStudioFeedback(null);
+                    }}
+                    className="text-[10px] uppercase tracking-wider font-bold text-brand-navy/40 hover:text-red-600 transition-colors"
+                  >
+                    Temizle
+                  </button>
+                )}
+              </div>
+              <textarea
+                id="studio-raw-text"
+                rows={16}
+                value={studioRawText}
+                onChange={(e) => setStudioRawText(e.target.value)}
+                placeholder={`İlk satır makale başlığı olarak alınır.\n\nÖrnek:\nMavi Kart Nedir? Başvuru Süreci ve Haklar\n\nGiriş paragrafınızı doğrudan buraya yapıştırabilirsiniz.\n\n## Mavi Kart Kimlere Verilir?\n- Doğumla Türk vatandaşı olup çıkma izniyle vatandaşlıktan ayrılanlar\n- Altsoyları (3. dereceye kadar)\n\nKritik Uyarı: Eksik belgeyle yapılan başvurular iade edilir.\nPratik Tavsiye: Başvuru öncesi konsolosluk randevusunu erkenden alın.`}
+                className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm p-4 text-xs leading-relaxed text-brand-navy placeholder:text-brand-navy/35 focus:border-brand-gold outline-none resize-y font-sans"
+              />
+            </div>
+
+            {/* Default Legal Disclaimer Checkbox */}
+            <label className="flex items-start gap-3 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={studioIncludeDisclaimer}
+                onChange={(e) => setStudioIncludeDisclaimer(e.target.checked)}
+                className="mt-0.5 w-4 h-4 accent-brand-navy rounded-sm cursor-pointer shrink-0"
+              />
+              <span className="text-xs text-brand-navy/75 leading-relaxed">
+                Sonunda yoksa standart yasal Uyarı bölümünü ekle
+              </span>
+            </label>
+
+            {/* Primary Format Button */}
+            <button
+              type="button"
+              onClick={handleFormatStudioArticle}
+              className="w-full bg-brand-navy hover:bg-brand-gold text-white py-4 px-6 text-[10px] uppercase tracking-[0.22em] font-black flex items-center justify-center gap-2.5 transition-all shadow-lg rounded-sm"
+            >
+              <Wand2 className="w-4 h-4" />
+              Resen Formatına Çevir &amp; SEO Hazırla
+            </button>
+
+            {/* Static Default Cover Info Pill */}
+            <div className="p-3 bg-brand-offwhite border border-brand-navy/10 rounded-sm flex items-center gap-3">
+              <img
+                src={DEFAULT_BLOG_COVER}
+                alt="Varsayılan kapak görseli"
+                className="w-12 h-9 object-cover rounded-sm shrink-0 border border-brand-navy/10"
+              />
+              <div className="min-w-0">
+                <div className="text-[9px] uppercase tracking-widest font-black text-brand-navy/50">
+                  Sabit Varsayılan Kapak Görseli
+                </div>
+                <div className="text-[10px] font-mono text-brand-navy/70 truncate">
+                  {DEFAULT_BLOG_COVER}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT COLUMN: Result & Live Preview */}
+          <div className="xl:col-span-7 space-y-6">
+            {/* Format Stats Counters */}
+            <div className="bg-white p-5 border border-brand-navy/5 rounded-sm shadow-sm flex flex-wrap items-center gap-2.5">
+              <span className="text-[10px] uppercase tracking-widest font-black text-brand-navy/40 mr-2">
+                Format Özeti:
+              </span>
+              {[
+                { label: 'H2', value: studioFormatted?.stats.h2Count ?? 0 },
+                { label: 'H3', value: studioFormatted?.stats.h3Count ?? 0 },
+                { label: 'Liste', value: studioFormatted?.stats.listCount ?? 0 },
+                { label: 'Kutu', value: studioFormatted?.stats.boxCount ?? 0 },
+                { label: 'Tablo', value: studioFormatted?.stats.tableCount ?? 0 },
+                { label: 'Kelime', value: studioFormatted?.stats.wordCount ?? 0 },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="px-3 py-1.5 bg-brand-offwhite border border-brand-navy/10 rounded-sm flex items-center gap-1.5"
+                >
+                  <span className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/50">
+                    {stat.label}
+                  </span>
+                  <span className="text-xs font-serif font-bold text-brand-navy">{stat.value}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Editable Auto-Filled SEO Card */}
+            <div className="bg-white p-8 border border-brand-navy/5 rounded-sm shadow-sm space-y-5">
+              <div className="flex items-center justify-between border-b border-brand-navy/5 pb-4">
+                <div className="flex items-center gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-brand-gold" />
+                  <h4 className="text-xs uppercase tracking-[0.25em] font-black text-brand-navy">
+                    Otomatik SEO &amp; Meta Alanları
+                  </h4>
+                </div>
+                <span className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40">
+                  Düzenlenebilir
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-1.5 md:col-span-2">
+                  <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                    Başlık
+                  </label>
+                  <input
+                    type="text"
+                    value={studioTitle}
+                    onChange={(e) => setStudioTitle(e.target.value)}
+                    placeholder="Makale başlığı..."
+                    className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                    Slug
+                  </label>
+                  <input
+                    type="text"
+                    value={studioSlug}
+                    onChange={(e) => setStudioSlug(e.target.value)}
+                    placeholder="url-slug-ornegi"
+                    className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs font-mono text-brand-navy focus:border-brand-gold outline-none"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                    Görsel Alt Metni
+                  </label>
+                  <input
+                    type="text"
+                    value={studioImageAlt}
+                    onChange={(e) => setStudioImageAlt(e.target.value)}
+                    placeholder="Görsel açıklaması..."
+                    className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs text-brand-navy focus:border-brand-gold outline-none"
+                  />
+                </div>
+
+                <div className="space-y-1.5 md:col-span-2">
+                  <div className="flex items-center justify-between">
+                    <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                      Meta Başlık
+                    </label>
+                    <span
+                      className={cn(
+                        'text-[10px] font-mono font-bold',
+                        metaTitleLen > 60 ? 'text-red-600' : 'text-emerald-700'
+                      )}
+                    >
+                      {metaTitleLen}/60
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    value={studioMetaTitle}
+                    onChange={(e) => setStudioMetaTitle(e.target.value)}
+                    placeholder="Arama sonuçları için kısa başlık (<= 60 karakter)"
+                    className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs font-medium text-brand-navy focus:border-brand-gold outline-none"
+                  />
+                </div>
+
+                <div className="space-y-1.5 md:col-span-2">
+                  <div className="flex items-center justify-between">
+                    <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                      Meta Açıklama
+                    </label>
+                    <span
+                      className={cn(
+                        'text-[10px] font-mono font-bold',
+                        seoMetaLen > 155 ? 'text-red-600' : 'text-emerald-700'
+                      )}
+                    >
+                      {seoMetaLen}/155
+                    </span>
+                  </div>
+                  <textarea
+                    rows={2}
+                    value={studioSeoMeta}
+                    onChange={(e) => setStudioSeoMeta(e.target.value)}
+                    placeholder="Google arama özeti (145-155 karakter)..."
+                    className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs text-brand-navy focus:border-brand-gold outline-none resize-none"
+                  />
+                </div>
+
+                <div className="space-y-1.5 md:col-span-2">
+                  <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                    Özet
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={studioExcerpt}
+                    onChange={(e) => setStudioExcerpt(e.target.value)}
+                    placeholder="Makale kartı özeti..."
+                    className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs text-brand-navy focus:border-brand-gold outline-none resize-none"
+                  />
+                </div>
+
+                <div className="space-y-1.5 md:col-span-2">
+                  <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                    Anahtar Kelimeler
+                  </label>
+                  <input
+                    type="text"
+                    value={studioSeoKeywords}
+                    onChange={(e) => setStudioSeoKeywords(e.target.value)}
+                    placeholder="virgülle ayrılmış anahtar kelimeler..."
+                    className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs text-brand-navy focus:border-brand-gold outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Live Resen Legal Article Preview */}
+            <div className="bg-[#FDFCFB] border border-brand-navy/10 rounded-sm shadow-sm overflow-hidden">
+              <div className="bg-white px-6 py-4 border-b border-brand-navy/10 flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <Eye className="w-4 h-4 text-brand-gold" />
+                  <h4 className="text-xs uppercase tracking-[0.25em] font-black text-brand-navy">
+                    Canlı Resen Legal Önizleme
+                  </h4>
+                </div>
+                <span className="text-[10px] uppercase tracking-widest font-bold text-brand-gold">
+                  {getCategoryTranslation(studioCategory, studioLang, studioServicesList)}
+                </span>
+              </div>
+
+              <div className="p-8 max-h-[540px] overflow-y-auto">
+                {studioTitle || previewHtml ? (
+                  <article className="max-w-none">
+                    {studioTitle && (
+                      <div className="mb-6 pb-5 border-b border-brand-navy/10">
+                        <div className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-gold mb-2">
+                          {getCategoryTranslation(studioCategory, studioLang, studioServicesList)}
+                        </div>
+                        <h1 className="text-2xl sm:text-3xl font-serif text-brand-navy leading-snug">
+                          {studioTitle}
+                        </h1>
+                      </div>
+                    )}
+                    <div
+                      className={cn(
+                        'text-brand-navy/85',
+                        '[&_h2]:font-serif [&_h2]:text-[22px] [&_h2]:text-brand-navy [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:pb-2 [&_h2]:border-b [&_h2]:border-brand-gold/30',
+                        '[&_h3]:font-serif [&_h3]:text-[18px] [&_h3]:text-brand-navy [&_h3]:mt-6 [&_h3]:mb-2',
+                        '[&_p]:text-[15px] [&_p]:leading-[1.8] [&_p]:text-brand-navy/85 [&_p]:font-light [&_p]:mb-4',
+                        '[&_strong]:font-semibold [&_strong]:text-brand-navy',
+                        '[&_ul]:space-y-2.5 [&_ul]:my-5 [&_ul]:pl-5 [&_ul]:list-disc [&_ul]:marker:text-brand-gold [&_ul_li]:text-[15px] [&_ul_li]:leading-[1.7] [&_ul_li]:font-light',
+                        '[&_ol]:space-y-2.5 [&_ol]:my-5 [&_ol]:pl-5 [&_ol]:list-decimal [&_ol]:marker:text-brand-gold [&_ol]:marker:font-semibold [&_ol_li]:text-[15px] [&_ol_li]:leading-[1.7] [&_ol_li]:font-light',
+                        '[&_blockquote]:my-6 [&_blockquote]:pl-5 [&_blockquote]:border-l-2 [&_blockquote]:border-brand-gold [&_blockquote]:italic [&_blockquote]:text-brand-navy/75',
+                        '[&_table]:w-full [&_table]:my-6 [&_table]:border-collapse [&_table]:text-left [&_th]:bg-brand-navy [&_th]:text-white [&_th]:text-[11px] [&_th]:uppercase [&_th]:tracking-wider [&_th]:px-3.5 [&_th]:py-2.5 [&_td]:border-b [&_td]:border-brand-navy/10 [&_td]:px-3.5 [&_td]:py-2.5 [&_td]:text-xs [&_td]:text-brand-navy/80'
+                      )}
+                      dangerouslySetInnerHTML={{ __html: previewHtml }}
+                    />
+                  </article>
+                ) : (
+                  <div className="py-16 text-center space-y-2">
+                    <Sparkles className="w-6 h-6 text-brand-gold/50 mx-auto" />
+                    <p className="text-xs text-brand-navy/45 italic">
+                      Sol taraftan ham metni yapıştırıp &ldquo;Resen Formatına Çevir &amp; SEO Hazırla&rdquo; butonuna bastığınızda önizleme burada anında görünecektir.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Feedback Banner */}
+            {studioFeedback && (
+              <div
+                className={cn(
+                  'p-4 rounded-sm border text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3',
+                  studioFeedback.type === 'success'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                    : 'bg-red-50 border-red-200 text-red-700'
+                )}
+              >
+                <div className="flex items-center gap-2.5">
+                  {studioFeedback.type === 'success' ? (
+                    <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" />
+                  ) : (
+                    <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+                  )}
+                  <span>{studioFeedback.message}</span>
+                </div>
+                {studioFeedback.type === 'success' && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('blog')}
+                    className="text-[10px] uppercase tracking-widest font-black text-brand-navy hover:text-brand-gold underline underline-offset-4 shrink-0"
+                  >
+                    Blog Listesine Git
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* Bottom Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-4">
+              <button
+                type="button"
+                disabled={studioSavingMode !== null || !studioHtmlContent.trim()}
+                onClick={() => handleStudioSave('draft')}
+                className="px-8 py-4 bg-white border border-brand-navy/20 hover:border-brand-navy text-brand-navy text-[10px] uppercase tracking-[0.2em] font-black flex items-center justify-center gap-2.5 transition-all disabled:opacity-40 rounded-sm"
+              >
+                {studioSavingMode === 'draft' ? (
+                  <RefreshCw className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Save className="w-4 h-4" />
+                )}
+                {studioSavingMode === 'draft' ? 'Kaydediliyor...' : 'Taslak Olarak Kaydet'}
+              </button>
+
+              <button
+                type="button"
+                disabled={studioSavingMode !== null || !studioHtmlContent.trim()}
+                onClick={() => handleStudioSave('published')}
+                className="px-8 py-4 bg-brand-gold hover:bg-brand-navy text-white text-[10px] uppercase tracking-[0.2em] font-black flex items-center justify-center gap-2.5 transition-all disabled:opacity-40 shadow-xl rounded-sm"
+              >
+                {studioSavingMode === 'published' ? (
+                  <RefreshCw className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Check className="w-4 h-4" />
+                )}
+                {studioSavingMode === 'published' ? 'Yayınlanıyor...' : 'Hemen Yayınla'}
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -4215,6 +4834,7 @@ export default function AdminPortal() {
             { id: 'overview', icon: LayoutDashboard, label: 'Overview' },
             { id: 'messages', icon: MessageSquare, label: 'Inquiries', badge: inquiries.length },
             { id: 'blog', icon: FileText, label: 'Blog Articles' },
+            { id: 'studio', icon: Sparkles, label: 'Makale Stüdyosu' },
             { id: 'seo', icon: ShieldCheck, label: 'SEO Health' },
             { id: 'ai', icon: Sparkles, label: 'Legal AI Hub' },
             { id: 'team', icon: Users, label: 'Team Profile' },
@@ -4286,8 +4906,8 @@ export default function AdminPortal() {
         <header className="bg-white/80 backdrop-blur-md border-b border-brand-navy/5 p-8 md:px-16 flex flex-col md:flex-row md:items-center justify-between gap-6 sticky top-0 z-30">
           <div>
             <h2 className="text-3xl font-serif text-brand-navy capitalize tracking-tight flex items-center gap-4">
-              {activeTab}
-              {activeTab === 'ai' && <Sparkles className="w-6 h-6 text-brand-gold" />}
+              {activeTab === 'studio' ? 'Makale Stüdyosu' : activeTab}
+              {(activeTab === 'ai' || activeTab === 'studio') && <Sparkles className="w-6 h-6 text-brand-gold" />}
             </h2>
             <div className="flex items-center gap-3 mt-1.5 ">
               <div className="h-[1px] w-8 bg-brand-gold/30" />
@@ -4342,6 +4962,7 @@ export default function AdminPortal() {
               {activeTab === 'logs' && renderLogs()}
               {activeTab === 'settings' && renderSettings()}
               {activeTab === 'blog' && renderBlogDashboard()}
+              {activeTab === 'studio' && renderStudio()}
               {activeTab === 'seo' && renderSEOHealth()}
             </motion.div>
           </AnimatePresence>
