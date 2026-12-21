@@ -39,4 +39,6 @@ export interface BlogPost {
   metaTitle?: string;
   status?: "published" | "draft" | "scheduled";
   publishAt?: string;
+  linkedPostSlug?: string;
+  linkedPostLang?: 'tr' | 'en';
 }

@@ -1,0 +1,8290 @@
+[
+  {
+    "tr": "Tahdit Kodu",
+    "en": "Restriction Code"
+  },
+  {
+    "tr": "İzale-i Şuyu",
+    "en": "Dissolution of Joint Ownership (Partition Lawsuit)"
+  },
+  {
+    "tr": "Mavi Kart",
+    "en": "Blue Card (Law No. 5901)"
+  },
+  {
+    "tr": "KVKK",
+    "en": "Turkish Personal Data Protection Law (KVKK)"
+  },
+  {
+    "tr": "Tapu İncelemesi",
+    "en": "Title Deed Due Diligence"
+  },
+  {
+    "tr": "AB Müktesebatı",
+    "en": "acquis communautaire"
+  },
+  {
+    "tr": "abluka",
+    "en": "blockade"
+  },
+  {
+    "tr": "açık arttırma",
+    "en": "public sale"
+  },
+  {
+    "tr": "açık deniz devriyesi",
+    "en": "high seas patrol"
+  },
+  {
+    "tr": "açık denizler",
+    "en": "high seas"
+  },
+  {
+    "tr": "açık denizlerde kesintisiz takip",
+    "en": "hot pursuit at the high seas"
+  },
+  {
+    "tr": "açık duruşma",
+    "en": "public hearing"
+  },
+  {
+    "tr": "açık izin",
+    "en": "express permission"
+  },
+  {
+    "tr": "açık tanıma",
+    "en": "express recognition"
+  },
+  {
+    "tr": "açık ve yakın tehlike",
+    "en": "clear and imminent danger"
+  },
+  {
+    "tr": "açıkça dayanaktan yoksun",
+    "en": "manifestly ill-founded"
+  },
+  {
+    "tr": "açıklık ve öngörülebilirlik",
+    "en": "clarity and predictability"
+  },
+  {
+    "tr": "adalet",
+    "en": "justice"
+  },
+  {
+    "tr": "adaletin tecellisi",
+    "en": "in the interest of justice"
+  },
+  {
+    "tr": "adam kaçırma",
+    "en": "kidnapping"
+  },
+  {
+    "tr": "adam öldürme",
+    "en": "homicide"
+  },
+  {
+    "tr": "aday gösterme",
+    "en": "nomination"
+  },
+  {
+    "tr": "adi suç",
+    "en": "ordinary offense"
+  },
+  {
+    "tr": "adi şirket",
+    "en": "ordinary partnership"
+  },
+  {
+    "tr": "adil tatmin",
+    "en": "just satisfaction"
+  },
+  {
+    "tr": "adil tazmin",
+    "en": "just satisfaction"
+  },
+  {
+    "tr": "adil yargılama",
+    "en": "fair trial"
+  },
+  {
+    "tr": "adil yargılanma hakkı",
+    "en": "right to fair trial"
+  },
+  {
+    "tr": "adli",
+    "en": "judicial"
+  },
+  {
+    "tr": "adli belgeler",
+    "en": "judicial documents"
+  },
+  {
+    "tr": "adli hata",
+    "en": "judicial error"
+  },
+  {
+    "tr": "adli kolluk",
+    "en": "judicial police"
+  },
+  {
+    "tr": "adli para cezası",
+    "en": "judicial fine"
+  },
+  {
+    "tr": "adli sicil",
+    "en": "criminal record"
+  },
+  {
+    "tr": "adli tatil",
+    "en": "judicial recess"
+  },
+  {
+    "tr": "adli tıp",
+    "en": "forensic medicine"
+  },
+  {
+    "tr": "adli yardım",
+    "en": "legal aid"
+  },
+  {
+    "tr": "adli yardım talebi",
+    "en": "request for legal assistance"
+  },
+  {
+    "tr": "adli yardımlaşma",
+    "en": "judicial assistance"
+  },
+  {
+    "tr": "af",
+    "en": "amnesty"
+  },
+  {
+    "tr": "af",
+    "en": "pardon"
+  },
+  {
+    "tr": "Ağır Ceza Mahkemesi",
+    "en": "Assize Court"
+  },
+  {
+    "tr": "ağır hapis cezası",
+    "en": "heavy imprisonment"
+  },
+  {
+    "tr": "ağır ihlal",
+    "en": "grave violation"
+  },
+  {
+    "tr": "ağırlaştırıcı sebep",
+    "en": "matter of aggravation"
+  },
+  {
+    "tr": "ağırlaştırılmış ömür boyu hapis",
+    "en": "aggravated life imprisonment"
+  },
+  {
+    "tr": "aile birleşimi",
+    "en": "family reunification"
+  },
+  {
+    "tr": "aile birleşimi hakkı",
+    "en": "right to family reunification"
+  },
+  {
+    "tr": "aile yaşamına saygı hakkı",
+    "en": "right to respect for family life"
+  },
+  {
+    "tr": "akit",
+    "en": "contract"
+  },
+  {
+    "tr": "âkit taraflar",
+    "en": "contracting parties"
+  },
+  {
+    "tr": "alacak",
+    "en": "credit"
+  },
+  {
+    "tr": "alacak hakkı",
+    "en": "right to claim"
+  },
+  {
+    "tr": "alacaklı",
+    "en": "creditor"
+  },
+  {
+    "tr": "aldatma",
+    "en": "fraud"
+  },
+  {
+    "tr": "aleniyet",
+    "en": "publicity"
+  },
+  {
+    "tr": "alıkoyma",
+    "en": "retention"
+  },
+  {
+    "tr": "alt bölüm",
+    "en": "subdivision"
+  },
+  {
+    "tr": "alt derece mahkemeye geri göndermek",
+    "en": "to remit"
+  },
+  {
+    "tr": "altsoy",
+    "en": "descendant"
+  },
+  {
+    "tr": "anahtar teslim",
+    "en": "turn-key"
+  },
+  {
+    "tr": "anayasa",
+    "en": "constitution"
+  },
+  {
+    "tr": "Anayasa Mahkemesi",
+    "en": "Constitutional Court"
+  },
+  {
+    "tr": "anayasa yargısı",
+    "en": "constitutional jurisdiction"
+  },
+  {
+    "tr": "anayasaya aykırılık",
+    "en": "unconstitutionality"
+  },
+  {
+    "tr": "anlaşma",
+    "en": "agreement"
+  },
+  {
+    "tr": "anonim şirket",
+    "en": "joint stock company"
+  },
+  {
+    "tr": "antlaşma",
+    "en": "treaty"
+  },
+  {
+    "tr": "antlaşmadan ayrılma hakkı",
+    "en": "right to withdraw from treaty"
+  },
+  {
+    "tr": "antlaşmalar hukuku",
+    "en": "law of treaties"
+  },
+  {
+    "tr": "antlaşmaların çatışması",
+    "en": "conflict of treaties"
+  },
+  {
+    "tr": "antlaşmanın kabul edilmesi",
+    "en": "acceptance of a treaty"
+  },
+  {
+    "tr": "antlaşmanın onaylanması",
+    "en": "ratification of a treaty"
+  },
+  {
+    "tr": "antlaşmanın uygun bulunması",
+    "en": "approval of a treaty"
+  },
+  {
+    "tr": "antlaşmaya katılma",
+    "en": "accession to a treaty"
+  },
+  {
+    "tr": "antlaşmaya taraf olma",
+    "en": "to be party to a treaty"
+  },
+  {
+    "tr": "antlaşmaya taraf olunan tarih",
+    "en": "date of ratification"
+  },
+  {
+    "tr": "ara karar",
+    "en": "interlocutory decision"
+  },
+  {
+    "tr": "arabuluculuk",
+    "en": "mediation"
+  },
+  {
+    "tr": "arazi vergisi",
+    "en": "land tax"
+  },
+  {
+    "tr": "asi",
+    "en": "rebel"
+  },
+  {
+    "tr": "asker kaçağı",
+    "en": "deserter"
+  },
+  {
+    "tr": "askeri yargı",
+    "en": "military justice"
+  },
+  {
+    "tr": "askıya alma",
+    "en": "suspension"
+  },
+  {
+    "tr": "asli fail",
+    "en": "principal offender"
+  },
+  {
+    "tr": "asliye ceza mahkemesi",
+    "en": "criminal court of first instance"
+  },
+  {
+    "tr": "asliye hâkimi",
+    "en": "judge of first instance courts"
+  },
+  {
+    "tr": "asliye hukuk mahkemesi",
+    "en": "civil court of first instance"
+  },
+  {
+    "tr": "aşağılayıcı muamele",
+    "en": "degrading treatment"
+  },
+  {
+    "tr": "atama",
+    "en": "appointment"
+  },
+  {
+    "tr": "ateşkes anlaşması",
+    "en": "ceasefire agreement"
+  },
+  {
+    "tr": "atılı suç",
+    "en": "imputed offense"
+  },
+  {
+    "tr": "atmosfer dışı uzay",
+    "en": "extra-atmospheric space"
+  },
+  {
+    "tr": "Avrupa Birliği Adalet Divanı",
+    "en": "Court of Justice of the European Union"
+  },
+  {
+    "tr": "Avrupa Birliği Hukuku",
+    "en": "European Union Law"
+  },
+  {
+    "tr": "Avrupa Birliği vatandaşı",
+    "en": "European Union citizen"
+  },
+  {
+    "tr": "Avrupa İnsan Hakları Mahkemesi",
+    "en": "European Court of Human Rights"
+  },
+  {
+    "tr": "Avrupa İnsan Hakları Sözleşmesi Avrupa Kamu Hizmeti Mahkemesi",
+    "en": "European Convention on Human Rights European Civil Service Tribunal"
+  },
+  {
+    "tr": "avukat",
+    "en": "attorney-at-law"
+  },
+  {
+    "tr": "ayıp",
+    "en": "defect"
+  },
+  {
+    "tr": "ayni haklar",
+    "en": "real rights"
+  },
+  {
+    "tr": "ayrıcalık",
+    "en": "privilege"
+  },
+  {
+    "tr": "ayrımcılık",
+    "en": "discrimination"
+  },
+  {
+    "tr": "ayrımcılık yapmama",
+    "en": "nondiscrimination"
+  },
+  {
+    "tr": "azınlık azil",
+    "en": "minority dismissal"
+  },
+  {
+    "tr": "bağımsız ve tarafsız mahkeme",
+    "en": "independent and impartial court/tribunal"
+  },
+  {
+    "tr": "bağımsızlık",
+    "en": "independence"
+  },
+  {
+    "tr": "bağımsızlık ilanı",
+    "en": "declaration of independence"
+  },
+  {
+    "tr": "bağışıklık",
+    "en": "immunity"
+  },
+  {
+    "tr": "bağlama",
+    "en": "impoundment"
+  },
+  {
+    "tr": "bağlama limanı",
+    "en": "home port"
+  },
+  {
+    "tr": "bağlı toprak",
+    "en": "dependent territory"
+  },
+  {
+    "tr": "bakmakla yükümlü olunan kişiler",
+    "en": "dependants"
+  },
+  {
+    "tr": "banka kredisi",
+    "en": "bank loan"
+  },
+  {
+    "tr": "bankacılık işlemleri",
+    "en": "banking transactions"
+  },
+  {
+    "tr": "bankacılık sırları",
+    "en": "banking secrecy"
+  },
+  {
+    "tr": "barınak",
+    "en": "place of refuge"
+  },
+  {
+    "tr": "barınak",
+    "en": "shelter"
+  },
+  {
+    "tr": "barınma limanı",
+    "en": "port of emergency"
+  },
+  {
+    "tr": "basit çoğunluk",
+    "en": "simple majority"
+  },
+  {
+    "tr": "baskı altında",
+    "en": "under duress"
+  },
+  {
+    "tr": "başlangıç",
+    "en": "preamble"
+  },
+  {
+    "tr": "başlık",
+    "en": "title"
+  },
+  {
+    "tr": "bekletici mesele",
+    "en": "preliminary issue"
+  },
+  {
+    "tr": "belediye",
+    "en": "municipality"
+  },
+  {
+    "tr": "belediye başkanı",
+    "en": "mayor"
+  },
+  {
+    "tr": "belediye meclisi",
+    "en": "municipal council"
+  },
+  {
+    "tr": "belge",
+    "en": "document"
+  },
+  {
+    "tr": "bent",
+    "en": "subparagraph"
+  },
+  {
+    "tr": "beraat etmek",
+    "en": "to be acquitted"
+  },
+  {
+    "tr": "beraat kararı",
+    "en": "acquittal"
+  },
+  {
+    "tr": "beyanname",
+    "en": "declaration"
+  },
+  {
+    "tr": "bildirim",
+    "en": "notification"
+  },
+  {
+    "tr": "bilgilendirme yükümlülüğü",
+    "en": "obligation to inform"
+  },
+  {
+    "tr": "bilimsel içtihat",
+    "en": "jurisprudence"
+  },
+  {
+    "tr": "bilirkişi",
+    "en": "expert"
+  },
+  {
+    "tr": "bilirkişi tanık",
+    "en": "expert-witness"
+  },
+  {
+    "tr": "bilirkişinin dinlenmesi",
+    "en": "hearing of expert"
+  },
+  {
+    "tr": "bireysel başvuru",
+    "en": "individual application"
+  },
+  {
+    "tr": "bireysel göç",
+    "en": "individual migration"
+  },
+  {
+    "tr": "birincil kaynak",
+    "en": "primary source"
+  },
+  {
+    "tr": "birlik",
+    "en": "league"
+  },
+  {
+    "tr": "bitişik bölge",
+    "en": "contigious zone"
+  },
+  {
+    "tr": "boğaz",
+    "en": "strait"
+  },
+  {
+    "tr": "borcun nakli",
+    "en": "assumption of obligation"
+  },
+  {
+    "tr": "borç",
+    "en": "obligation"
+  },
+  {
+    "tr": "borçlar hukuku",
+    "en": "law of obligations"
+  },
+  {
+    "tr": "borçlarını ödeyememe durumu",
+    "en": "insolvency"
+  },
+  {
+    "tr": "borçlu",
+    "en": "debtor"
+  },
+  {
+    "tr": "boşaltma limanı",
+    "en": "port of delivery"
+  },
+  {
+    "tr": "bozma kararı",
+    "en": "decision of reversal"
+  },
+  {
+    "tr": "bölgesel uluslararası hukuk",
+    "en": "regional international law"
+  },
+  {
+    "tr": "bölüm",
+    "en": "chapter"
+  },
+  {
+    "tr": "bölüm",
+    "en": "division"
+  },
+  {
+    "tr": "bölüm",
+    "en": "section"
+  },
+  {
+    "tr": "buyrultu",
+    "en": "exequatur"
+  },
+  {
+    "tr": "bütünleyici parça",
+    "en": "fixture"
+  },
+  {
+    "tr": "Büyük Daire",
+    "en": "Grand Chamber"
+  },
+  {
+    "tr": "Büyük Daire lehine yargı yetkisinden feragat",
+    "en": "relinquishment in favour of the Grand Chamber"
+  },
+  {
+    "tr": "Büyük Daire'ye gönderme",
+    "en": "referral to the Grand Chamber"
+  },
+  {
+    "tr": "cebir",
+    "en": "coercion"
+  },
+  {
+    "tr": "cevap dilekçesi",
+    "en": "reply petition"
+  },
+  {
+    "tr": "ceza",
+    "en": "penalty"
+  },
+  {
+    "tr": "ceza davası",
+    "en": "criminal proceedings"
+  },
+  {
+    "tr": "ceza hukuku",
+    "en": "criminal law"
+  },
+  {
+    "tr": "ceza hükmü",
+    "en": "sentence"
+  },
+  {
+    "tr": "ceza hükmünün infazı",
+    "en": "execution of sentence"
+  },
+  {
+    "tr": "ceza indirimi",
+    "en": "remission"
+  },
+  {
+    "tr": "ceza kanunu",
+    "en": "criminal code"
+  },
+  {
+    "tr": "ceza koşulu",
+    "en": "penalty clause"
+  },
+  {
+    "tr": "ceza yargılamaları",
+    "en": "criminal proceedings"
+  },
+  {
+    "tr": "cezai konularda karşılıklı adli yardımlaşma",
+    "en": "mutual assistance in criminal matters"
+  },
+  {
+    "tr": "cezai yaptırım",
+    "en": "criminal sanction"
+  },
+  {
+    "tr": "cezai yargılama usulü",
+    "en": "criminal procedure"
+  },
+  {
+    "tr": "cezalandırma",
+    "en": "imposition of penalty"
+  },
+  {
+    "tr": "cezaların birleştirilmesi",
+    "en": "consolidation of penalties"
+  },
+  {
+    "tr": "cezanın belirlenmesi",
+    "en": "sentencing"
+  },
+  {
+    "tr": "cezanın çevrilmesi",
+    "en": "to convert a sentence"
+  },
+  {
+    "tr": "cezanın ertelenmesi",
+    "en": "suspension of the penalty"
+  },
+  {
+    "tr": "cezanın hafifletilmesi",
+    "en": "to commute a sentence"
+  },
+  {
+    "tr": "cezanın infazının ertelenmesi",
+    "en": "suspension of execution of a penalty"
+  },
+  {
+    "tr": "cezasız bırakma cismani zarar cürüm",
+    "en": "impunity bodily harm felony"
+  },
+  {
+    "tr": "çağrı kağıdı",
+    "en": "subpoena"
+  },
+  {
+    "tr": "çağrı kağıdı",
+    "en": "summons"
+  },
+  {
+    "tr": "çalışan",
+    "en": "employee"
+  },
+  {
+    "tr": "çalışma izni",
+    "en": "work permit"
+  },
+  {
+    "tr": "çekimser oy",
+    "en": "abstention"
+  },
+  {
+    "tr": "çekince",
+    "en": "reservation"
+  },
+  {
+    "tr": "çekince koymak",
+    "en": "to make a reservation"
+  },
+  {
+    "tr": "çekince mektubu",
+    "en": "letter of reservation"
+  },
+  {
+    "tr": "çekince yasağı",
+    "en": "impermissible reservation"
+  },
+  {
+    "tr": "çekişmeli yargılama",
+    "en": "adversarial proceedings"
+  },
+  {
+    "tr": "çekişmeli yargılama usulü",
+    "en": "adversarial procedure"
+  },
+  {
+    "tr": "çıkış limanı",
+    "en": "port of departure"
+  },
+  {
+    "tr": "çifte vatandaşlık",
+    "en": "dual citizenship"
+  },
+  {
+    "tr": "çifte vergilendirme",
+    "en": "double taxation"
+  },
+  {
+    "tr": "çocuğun iadesi",
+    "en": "return of child"
+  },
+  {
+    "tr": "çocuk hakları",
+    "en": "rights of the child"
+  },
+  {
+    "tr": "çocuk istismarı çocuk işçiliği",
+    "en": "child abuse child labour"
+  },
+  {
+    "tr": "çocuk kaçırma çocuk mahkemesi",
+    "en": "child abduction juvenile court"
+  },
+  {
+    "tr": "çocuk suçluluğu",
+    "en": "juvenile delinquency"
+  },
+  {
+    "tr": "çocuk yargıcı",
+    "en": "juvenile judge"
+  },
+  {
+    "tr": "çoğunluk",
+    "en": "majority"
+  },
+  {
+    "tr": "çok taraflı antlaşma",
+    "en": "multilateral treaty"
+  },
+  {
+    "tr": "çok uluslu şirket",
+    "en": "multinational corporation"
+  },
+  {
+    "tr": "çok uyrukluluk",
+    "en": "multiple nationality"
+  },
+  {
+    "tr": "daimi ikamet",
+    "en": "permanent domicile"
+  },
+  {
+    "tr": "daimi sadakat",
+    "en": "permanent allegiance"
+  },
+  {
+    "tr": "daire",
+    "en": "chamber"
+  },
+  {
+    "tr": "Danıştay",
+    "en": "Council of State"
+  },
+  {
+    "tr": "Danıştay Başsavcısı",
+    "en": "Advocate General of the Council of State"
+  },
+  {
+    "tr": "dava",
+    "en": "action"
+  },
+  {
+    "tr": "dava açmak",
+    "en": "to commence an action"
+  },
+  {
+    "tr": "dava ehliyeti",
+    "en": "capacity to sue"
+  },
+  {
+    "tr": "dava hakkı",
+    "en": "right to action"
+  },
+  {
+    "tr": "davacı",
+    "en": "claimant"
+  },
+  {
+    "tr": "davadan feragat",
+    "en": "waiver of claim"
+  },
+  {
+    "tr": "davaların birleştirilmesi",
+    "en": "consolidation of cases"
+  },
+  {
+    "tr": "davalı",
+    "en": "defendant"
+  },
+  {
+    "tr": "davanın düşmesi",
+    "en": "abatement of action"
+  },
+  {
+    "tr": "davanın esası davanın genişletilmesi",
+    "en": "merits of the case expansion of claims"
+  },
+  {
+    "tr": "davanın ıslahı",
+    "en": "rectification"
+  },
+  {
+    "tr": "davanın kabulü",
+    "en": "acceptance of an action"
+  },
+  {
+    "tr": "davanın nakli",
+    "en": "transfer of an action"
+  },
+  {
+    "tr": "davanın reddi",
+    "en": "dismissal of an action"
+  },
+  {
+    "tr": "davanın sevk edilmesi",
+    "en": "request for referral of the judgement"
+  },
+  {
+    "tr": "davaya katılma",
+    "en": "intervention"
+  },
+  {
+    "tr": "davaya taraf olma ehliyeti",
+    "en": "standing to sue"
+  },
+  {
+    "tr": "def'i değişiklik önergesi",
+    "en": "exceptio motion for amendment"
+  },
+  {
+    "tr": "delil",
+    "en": "evidence"
+  },
+  {
+    "tr": "delil niteliğinde",
+    "en": "evidentiary"
+  },
+  {
+    "tr": "denetim süresi",
+    "en": "supervision"
+  },
+  {
+    "tr": "denetimli serbestlik",
+    "en": "probation"
+  },
+  {
+    "tr": "deniz bölgesi",
+    "en": "maritime zone"
+  },
+  {
+    "tr": "deniz haydutluğu",
+    "en": "piracy"
+  },
+  {
+    "tr": "deniz ticaret hukuku",
+    "en": "maritime law"
+  },
+  {
+    "tr": "denizlerin serbestisi",
+    "en": "freedom of the seas"
+  },
+  {
+    "tr": "denizlerin serbestliği ilkesi",
+    "en": "principle of the freedom of the seas"
+  },
+  {
+    "tr": "dernek",
+    "en": "association"
+  },
+  {
+    "tr": "dernek kurma özgürlüğü derogasyon",
+    "en": "freedom of association derogation"
+  },
+  {
+    "tr": "devlet görevlisi",
+    "en": "State official"
+  },
+  {
+    "tr": "devlet halefiyeti",
+    "en": "State succession"
+  },
+  {
+    "tr": "devlet malı",
+    "en": "State property"
+  },
+  {
+    "tr": "devlet memuru",
+    "en": "civil servant"
+  },
+  {
+    "tr": "devlet sırrı",
+    "en": "State secret"
+  },
+  {
+    "tr": "devlet temsilcisi",
+    "en": "State agent"
+  },
+  {
+    "tr": "devlet tüzel kişiliği",
+    "en": "legal personality of the State"
+  },
+  {
+    "tr": "devlet uygulaması",
+    "en": "State practice"
+  },
+  {
+    "tr": "devlete karşı suç",
+    "en": "crime against the State"
+  },
+  {
+    "tr": "devletin mirasçılığı",
+    "en": "State inheritance"
+  },
+  {
+    "tr": "devletin tanınması",
+    "en": "recognition of a State"
+  },
+  {
+    "tr": "devletler genel hukuku",
+    "en": "public international law"
+  },
+  {
+    "tr": "devletler özel hukuku",
+    "en": "private international law"
+  },
+  {
+    "tr": "devletleştirme",
+    "en": "nationalization"
+  },
+  {
+    "tr": "devralan",
+    "en": "transferee"
+  },
+  {
+    "tr": "devralmak",
+    "en": "to take over"
+  },
+  {
+    "tr": "devreden",
+    "en": "transferor"
+  },
+  {
+    "tr": "dış uzayın barışçıl kullanımı",
+    "en": "peaceful use of outer space"
+  },
+  {
+    "tr": "dilekçe hakkı",
+    "en": "right to petition"
+  },
+  {
+    "tr": "din ve vicdan özgürlüğü",
+    "en": "freedom of religion and conscience"
+  },
+  {
+    "tr": "direnme kararı",
+    "en": "decision of persistence"
+  },
+  {
+    "tr": "doğum belgesi",
+    "en": "birth certificate"
+  },
+  {
+    "tr": "dokunulmazlık",
+    "en": "immunity"
+  },
+  {
+    "tr": "dokunulmazlık",
+    "en": "inviolability"
+  },
+  {
+    "tr": "dokunulmazlıktan vazgeçme",
+    "en": "waiver of immunity"
+  },
+  {
+    "tr": "dolaşım serbestisi",
+    "en": "freedom of movement"
+  },
+  {
+    "tr": "dolaylı sorumluluk",
+    "en": "indirect responsibility"
+  },
+  {
+    "tr": "dolaylı yatırım",
+    "en": "indirect investment"
+  },
+  {
+    "tr": "dostane çözüm",
+    "en": "friendly settlement"
+  },
+  {
+    "tr": "dostane girişim",
+    "en": "good offices"
+  },
+  {
+    "tr": "duruşma",
+    "en": "hearing"
+  },
+  {
+    "tr": "duruşma hâkimi",
+    "en": "trial judge"
+  },
+  {
+    "tr": "duruşma tutanağı",
+    "en": "minutes of the hearing"
+  },
+  {
+    "tr": "düzenleyici ve denetleyici kurumlar",
+    "en": "regulatory and supervisory authorities"
+  },
+  {
+    "tr": "düzensiz göçmen",
+    "en": "irregular migrant"
+  },
+  {
+    "tr": "edinim",
+    "en": "acquisition"
+  },
+  {
+    "tr": "ehliyet",
+    "en": "qualification"
+  },
+  {
+    "tr": "ehliyet",
+    "en": "capacity"
+  },
+  {
+    "tr": "eklenti",
+    "en": "accessory"
+  },
+  {
+    "tr": "elbirliği mülkiyeti",
+    "en": "joint ownership"
+  },
+  {
+    "tr": "elektronik imza",
+    "en": "electronic signature"
+  },
+  {
+    "tr": "elkoyma emirname",
+    "en": "seizure ordinance"
+  },
+  {
+    "tr": "emlak vergisi",
+    "en": "property tax"
+  },
+  {
+    "tr": "emsal karar",
+    "en": "precedent"
+  },
+  {
+    "tr": "erginlik",
+    "en": "majority"
+  },
+  {
+    "tr": "erken tanıma",
+    "en": "premature recognition"
+  },
+  {
+    "tr": "ertelenmiş teslim",
+    "en": "postponed surrender"
+  },
+  {
+    "tr": "esaslı hata",
+    "en": "fundamental error"
+  },
+  {
+    "tr": "esaslı ihlal",
+    "en": "material breach"
+  },
+  {
+    "tr": "eski hale getirme",
+    "en": "restitution in kind"
+  },
+  {
+    "tr": "eşya",
+    "en": "property"
+  },
+  {
+    "tr": "etkili kontrol",
+    "en": "effective control"
+  },
+  {
+    "tr": "etkililik ilkesi",
+    "en": "principle of effectiveness"
+  },
+  {
+    "tr": "ev sahibi ülke",
+    "en": "host country"
+  },
+  {
+    "tr": "evlat edinme",
+    "en": "adoption"
+  },
+  {
+    "tr": "evlenme",
+    "en": "marriage"
+  },
+  {
+    "tr": "fail",
+    "en": "perpetrator"
+  },
+  {
+    "tr": "fasıl",
+    "en": "chapter"
+  },
+  {
+    "tr": "feragat",
+    "en": "waiver"
+  },
+  {
+    "tr": "feri haklar",
+    "en": "accessory rights"
+  },
+  {
+    "tr": "feshetme",
+    "en": "renunciation"
+  },
+  {
+    "tr": "fesih",
+    "en": "renouncement"
+  },
+  {
+    "tr": "fesih",
+    "en": "withdrawal"
+  },
+  {
+    "tr": "fesih ihbarı",
+    "en": "denouncement"
+  },
+  {
+    "tr": "fezleke",
+    "en": "summary of proceedings"
+  },
+  {
+    "tr": "fıkra",
+    "en": "paragraph"
+  },
+  {
+    "tr": "fiil",
+    "en": "action"
+  },
+  {
+    "tr": "fiil ehliyeti",
+    "en": "capacity to act"
+  },
+  {
+    "tr": "fiili hizmet süresi",
+    "en": "actual service period"
+  },
+  {
+    "tr": "fiili hükümet",
+    "en": "de facto government"
+  },
+  {
+    "tr": "fikri haklar",
+    "en": "intellectual property rights"
+  },
+  {
+    "tr": "firar",
+    "en": "desertion"
+  },
+  {
+    "tr": "firari",
+    "en": "fugitive"
+  },
+  {
+    "tr": "gayri maddi mal",
+    "en": "incorporeal property"
+  },
+  {
+    "tr": "gecikme faizi",
+    "en": "interest of default"
+  },
+  {
+    "tr": "geçersizlik",
+    "en": "invalidity"
+  },
+  {
+    "tr": "geçici karar",
+    "en": "interim decision"
+  },
+  {
+    "tr": "geçici madde",
+    "en": "provisional article"
+  },
+  {
+    "tr": "geçici olarak yürürlüğe girme",
+    "en": "provisional entry into force"
+  },
+  {
+    "tr": "geçici sadakat",
+    "en": "temporary allegiance"
+  },
+  {
+    "tr": "geçici tutuklama talebi",
+    "en": "request for provisional arrest"
+  },
+  {
+    "tr": "geçmişe yürürlük",
+    "en": "retroactivity"
+  },
+  {
+    "tr": "gelir beyannamesi",
+    "en": "statement of income"
+  },
+  {
+    "tr": "gelir vergisi",
+    "en": "income tax"
+  },
+  {
+    "tr": "gemi sicili",
+    "en": "register of ship"
+  },
+  {
+    "tr": "genel ahlak",
+    "en": "public morality"
+  },
+  {
+    "tr": "genel görüşme",
+    "en": "general debate"
+  },
+  {
+    "tr": "Genel Mahkeme",
+    "en": "General Court"
+  },
+  {
+    "tr": "genel oy hakkı",
+    "en": "universal suffrage"
+  },
+  {
+    "tr": "genel sağlık",
+    "en": "public health"
+  },
+  {
+    "tr": "genel senet",
+    "en": "general act"
+  },
+  {
+    "tr": "genelge",
+    "en": "circular"
+  },
+  {
+    "tr": "gensoru önergesi",
+    "en": "motion of censure"
+  },
+  {
+    "tr": "gerçek bağ",
+    "en": "genuine link"
+  },
+  {
+    "tr": "gerekçe",
+    "en": "reasoning"
+  },
+  {
+    "tr": "gerekçelendirme",
+    "en": "justification"
+  },
+  {
+    "tr": "gerekçeli hüküm",
+    "en": "reasoned judgement"
+  },
+  {
+    "tr": "gerekli dikkat",
+    "en": "due care"
+  },
+  {
+    "tr": "gerekli özen",
+    "en": "due diligence"
+  },
+  {
+    "tr": "gerekli şekle uygun",
+    "en": "in due form"
+  },
+  {
+    "tr": "geri alma",
+    "en": "revocation"
+  },
+  {
+    "tr": "geri göndermeme ilkesi",
+    "en": "non-refoulement principle"
+  },
+  {
+    "tr": "geri kabul anlaşması",
+    "en": "readmission agreement"
+  },
+  {
+    "tr": "geriye yürümezlik",
+    "en": "non-retroactivity"
+  },
+  {
+    "tr": "giriş",
+    "en": "introduction"
+  },
+  {
+    "tr": "gizli duruşma",
+    "en": "closed hearing"
+  },
+  {
+    "tr": "gizli hasar",
+    "en": "latent damage"
+  },
+  {
+    "tr": "gizlilik",
+    "en": "confidentiality"
+  },
+  {
+    "tr": "göç",
+    "en": "migration"
+  },
+  {
+    "tr": "göçmen",
+    "en": "emigrant"
+  },
+  {
+    "tr": "göçmen",
+    "en": "immigrant"
+  },
+  {
+    "tr": "göçmen belgesi",
+    "en": "immigrant certificate"
+  },
+  {
+    "tr": "göçmen işçi",
+    "en": "migrant worker"
+  },
+  {
+    "tr": "göçmen kaçakçılığı",
+    "en": "smuggling of migrants"
+  },
+  {
+    "tr": "göklerin serbestliği",
+    "en": "open skies"
+  },
+  {
+    "tr": "gönderen devlet",
+    "en": "sending State"
+  },
+  {
+    "tr": "görevlendirme",
+    "en": "assignment"
+  },
+  {
+    "tr": "görevli mahkeme",
+    "en": "competent court"
+  },
+  {
+    "tr": "görülmekte olan dava",
+    "en": "pending case"
+  },
+  {
+    "tr": "görüşme",
+    "en": "deliberation"
+  },
+  {
+    "tr": "götürü",
+    "en": "lump-sum"
+  },
+  {
+    "tr": "gözaltı",
+    "en": "custody"
+  },
+  {
+    "tr": "gözetim",
+    "en": "monitoring"
+  },
+  {
+    "tr": "güvenoyu",
+    "en": "vote of confidence"
+  },
+  {
+    "tr": "haberleşme özgürlüğü",
+    "en": "freedom of communication"
+  },
+  {
+    "tr": "haciz",
+    "en": "seizure"
+  },
+  {
+    "tr": "hafifletici sebep",
+    "en": "matter of mitigation"
+  },
+  {
+    "tr": "hafifletici sebep",
+    "en": "matter of extenuation"
+  },
+  {
+    "tr": "hak",
+    "en": "right"
+  },
+  {
+    "tr": "hak dağıtmaktan kaçınma",
+    "en": "denial of justice"
+  },
+  {
+    "tr": "hak düşürücü süre",
+    "en": "period of prescription"
+  },
+  {
+    "tr": "hak ederek tahliye",
+    "en": "release ipso jure (iure )"
+  },
+  {
+    "tr": "hak ehliyeti",
+    "en": "capacity to have rights and obligations"
+  },
+  {
+    "tr": "hak kaybı",
+    "en": "forfeiture"
+  },
+  {
+    "tr": "hak sahipliği",
+    "en": "entitlement"
+  },
+  {
+    "tr": "hakaret",
+    "en": "defamation"
+  },
+  {
+    "tr": "hakem",
+    "en": "arbitrator"
+  },
+  {
+    "tr": "hakem kararı",
+    "en": "arbitral award"
+  },
+  {
+    "tr": "hakemlik sözleşmesi",
+    "en": "arbitration agreement"
+  },
+  {
+    "tr": "hakkaniyet",
+    "en": "equity"
+  },
+  {
+    "tr": "hakkaniyet ilkeleri",
+    "en": "equitable principles"
+  },
+  {
+    "tr": "hakkaniyete uygun tazminat hakkın kötüye kullanılması",
+    "en": "equitable compensation abuse of right"
+  },
+  {
+    "tr": "haksız fiil",
+    "en": "tort"
+  },
+  {
+    "tr": "haksız rekabet",
+    "en": "unfair competition"
+  },
+  {
+    "tr": "halefiyet",
+    "en": "succession"
+  },
+  {
+    "tr": "halefiyet",
+    "en": "subrogation"
+  },
+  {
+    "tr": "halel getirmeksizin",
+    "en": "without prejudice to"
+  },
+  {
+    "tr": "hapis",
+    "en": "confinement"
+  },
+  {
+    "tr": "hapis cezası",
+    "en": "imprisonment"
+  },
+  {
+    "tr": "hapis cezasını para cezasına çevirmek",
+    "en": "to convert the prison sentence to a fine"
+  },
+  {
+    "tr": "harç",
+    "en": "fee"
+  },
+  {
+    "tr": "hava hukuku",
+    "en": "air law"
+  },
+  {
+    "tr": "hava sahası",
+    "en": "air space"
+  },
+  {
+    "tr": "havacılık hukuku",
+    "en": "aviation law"
+  },
+  {
+    "tr": "hazırlık soruşturması",
+    "en": "preliminary investigation"
+  },
+  {
+    "tr": "heyet hısımlık",
+    "en": "panel kinship"
+  },
+  {
+    "tr": "hizmet kusuru",
+    "en": "service fault"
+  },
+  {
+    "tr": "hizmet sürelerinin birleştirilmesi",
+    "en": "aggregation of services"
+  },
+  {
+    "tr": "hizmetlerin serbest dolaşımı",
+    "en": "free movement of services"
+  },
+  {
+    "tr": "hukuk davası",
+    "en": "lawsuit"
+  },
+  {
+    "tr": "hukuk devleti",
+    "en": "rule of law"
+  },
+  {
+    "tr": "hukuk mahkemesi",
+    "en": "civil court"
+  },
+  {
+    "tr": "hukuka aykırı fiil",
+    "en": "wrongful act"
+  },
+  {
+    "tr": "hukuka aykırılık",
+    "en": "unlawfulness"
+  },
+  {
+    "tr": "hukuki hata",
+    "en": "error"
+  },
+  {
+    "tr": "hukuki işlem",
+    "en": "legal transaction"
+  },
+  {
+    "tr": "hukuki konularda karşılıklı adli yardımlaşma",
+    "en": "mutual assistance in civil matters"
+  },
+  {
+    "tr": "hukuki mütalaa",
+    "en": "legal opinion"
+  },
+  {
+    "tr": "hukuki sonuç doğurmak",
+    "en": "to bear legal consequences"
+  },
+  {
+    "tr": "hukuki sorumluluk",
+    "en": "civil liability"
+  },
+  {
+    "tr": "hukuki süreçten bağışıklık",
+    "en": "immunity from legal process"
+  },
+  {
+    "tr": "hukuki tanıma",
+    "en": "de jure recognition"
+  },
+  {
+    "tr": "hukuki tasarruf",
+    "en": "legal act"
+  },
+  {
+    "tr": "hukukun genel ilkeleri",
+    "en": "general principles of law"
+  },
+  {
+    "tr": "hukukun süjesi",
+    "en": "subject of law"
+  },
+  {
+    "tr": "husumet",
+    "en": "right to be sued"
+  },
+  {
+    "tr": "hükmün açıklanmasının geriye bırakılması",
+    "en": "suspension of the pronouncement of the judgement"
+  },
+  {
+    "tr": "hükmün tefhim edilmesi",
+    "en": "delivery of the judgment"
+  },
+  {
+    "tr": "hüküm",
+    "en": "provision"
+  },
+  {
+    "tr": "hüküm",
+    "en": "judgement"
+  },
+  {
+    "tr": "hüküm devleti",
+    "en": "sentencing State"
+  },
+  {
+    "tr": "hüküm fıkraları hüküm ifade etmek",
+    "en": "operative provisions to take effect"
+  },
+  {
+    "tr": "hüküm verme",
+    "en": "adjudication"
+  },
+  {
+    "tr": "hükümet tasarrufu",
+    "en": "act of government"
+  },
+  {
+    "tr": "hükümeti ortadan kaldırmaya teşebbüs etme",
+    "en": "attempt to overthrow the Government"
+  },
+  {
+    "tr": "hükümlü",
+    "en": "sentenced person"
+  },
+  {
+    "tr": "hükümlülerin nakli",
+    "en": "transfer of the sentenced persons"
+  },
+  {
+    "tr": "hükümsüz",
+    "en": "null and void"
+  },
+  {
+    "tr": "hürriyeti bağlayıcı ceza",
+    "en": "imprisonment"
+  },
+  {
+    "tr": "hürriyeti bağlayıcı ceza",
+    "en": "custodial sentence"
+  },
+  {
+    "tr": "hürriyeti kısıtlama",
+    "en": "restriction of freedom"
+  },
+  {
+    "tr": "hürriyetten yoksun kılma",
+    "en": "deprivation of liberty"
+  },
+  {
+    "tr": "ıslak imza",
+    "en": "wet-ink signature"
+  },
+  {
+    "tr": "icazet",
+    "en": "ratification"
+  },
+  {
+    "tr": "icra",
+    "en": "enforcement"
+  },
+  {
+    "tr": "icra memuru",
+    "en": "enforcement officer"
+  },
+  {
+    "tr": "iç hukuk",
+    "en": "domestic law"
+  },
+  {
+    "tr": "iç hukuk yollarının tüketilmesi",
+    "en": "exhaustion of domestic remedies"
+  },
+  {
+    "tr": "iç liman",
+    "en": "inland port"
+  },
+  {
+    "tr": "iç sular",
+    "en": "internal waters"
+  },
+  {
+    "tr": "içtihat",
+    "en": "precedent"
+  },
+  {
+    "tr": "içtihat hukuku",
+    "en": "case law"
+  },
+  {
+    "tr": "idam cezası",
+    "en": "capital punishment"
+  },
+  {
+    "tr": "İdare Hukuku",
+    "en": "Administrative Law"
+  },
+  {
+    "tr": "idari işlem",
+    "en": "administrative act"
+  },
+  {
+    "tr": "idari soruşturma",
+    "en": "administrative investigation"
+  },
+  {
+    "tr": "idari yargı",
+    "en": "administrative justice"
+  },
+  {
+    "tr": "idari yargı yetkisi",
+    "en": "administrative jurisdiction"
+  },
+  {
+    "tr": "iddianame",
+    "en": "indictment"
+  },
+  {
+    "tr": "iddianame hazırlamak/sunmak",
+    "en": "to file an indictment"
+  },
+  {
+    "tr": "iddianamenin kabulü",
+    "en": "admission of indictment"
+  },
+  {
+    "tr": "ifade",
+    "en": "statement"
+  },
+  {
+    "tr": "ifade almak",
+    "en": "to take statement"
+  },
+  {
+    "tr": "ifade özgürlüğü",
+    "en": "freedom of expression"
+  },
+  {
+    "tr": "ifade vermek",
+    "en": "to give statement"
+  },
+  {
+    "tr": "ifşa",
+    "en": "disclosure"
+  },
+  {
+    "tr": "ihale",
+    "en": "tender"
+  },
+  {
+    "tr": "ihale çağrısı",
+    "en": "call for tender"
+  },
+  {
+    "tr": "ihalenin feshi",
+    "en": "annulment of tender"
+  },
+  {
+    "tr": "ihbar",
+    "en": "notification"
+  },
+  {
+    "tr": "ihlal",
+    "en": "violation"
+  },
+  {
+    "tr": "ihlal edilmezlik ihmal",
+    "en": "inviolability negligence"
+  },
+  {
+    "tr": "ihmal",
+    "en": "omission"
+  },
+  {
+    "tr": "ihracat vergisi",
+    "en": "export duty"
+  },
+  {
+    "tr": "ihtar",
+    "en": "warning"
+  },
+  {
+    "tr": "ihtilaflı …",
+    "en": "disputed…"
+  },
+  {
+    "tr": "ihtilaflı konu",
+    "en": "matter in dispute"
+  },
+  {
+    "tr": "ihtilaflı yargı yetkisi",
+    "en": "contentious jurisdiction"
+  },
+  {
+    "tr": "ihtilas",
+    "en": "embezzlement"
+  },
+  {
+    "tr": "İhtisas Mahkemeleri ihtiyari beyan ihtiyari tahkim şartı",
+    "en": "Specialized Courts optional declaration voluntary submission"
+  },
+  {
+    "tr": "ihtiyari yargı yetkisi",
+    "en": "optional jurisdiction"
+  },
+  {
+    "tr": "ihtiyati tedbir",
+    "en": "interim injunction"
+  },
+  {
+    "tr": "ikamet etmek",
+    "en": "to reside"
+  },
+  {
+    "tr": "ikametgah",
+    "en": "domicile"
+  },
+  {
+    "tr": "iki taraflı antlaşma",
+    "en": "bilateral treaty"
+  },
+  {
+    "tr": "ikincil kaynak",
+    "en": "subsidiary source"
+  },
+  {
+    "tr": "ikrar",
+    "en": "confession"
+  },
+  {
+    "tr": "ikrar",
+    "en": "admission"
+  },
+  {
+    "tr": "il",
+    "en": "province"
+  },
+  {
+    "tr": "ilâm",
+    "en": "certified copy of the judgement"
+  },
+  {
+    "tr": "ilam harcı",
+    "en": "judgment fee"
+  },
+  {
+    "tr": "ilan",
+    "en": "announcement"
+  },
+  {
+    "tr": "ilçe",
+    "en": "district"
+  },
+  {
+    "tr": "iletişimin dinlenmesi",
+    "en": "interception of communications"
+  },
+  {
+    "tr": "ilga",
+    "en": "abolition"
+  },
+  {
+    "tr": "ilk itiraz",
+    "en": "preliminary objection"
+  },
+  {
+    "tr": "iltica",
+    "en": "asylum"
+  },
+  {
+    "tr": "imar planı",
+    "en": "zoning"
+  },
+  {
+    "tr": "imtiyaz",
+    "en": "privilege"
+  },
+  {
+    "tr": "imtiyaz sözleşmesi",
+    "en": "concession agreement"
+  },
+  {
+    "tr": "imza örneği",
+    "en": "sample signature"
+  },
+  {
+    "tr": "imza yetkisi",
+    "en": "authority to sign"
+  },
+  {
+    "tr": "imzacı devlet",
+    "en": "signatory State"
+  },
+  {
+    "tr": "infaz",
+    "en": "execution"
+  },
+  {
+    "tr": "infaz devleti",
+    "en": "administering State"
+  },
+  {
+    "tr": "infaz hâkimi",
+    "en": "judge of execution"
+  },
+  {
+    "tr": "infaz koruma memuru",
+    "en": "warden"
+  },
+  {
+    "tr": "infaz yetkisi",
+    "en": "jurisdiction to execute"
+  },
+  {
+    "tr": "infisah",
+    "en": "dissolution"
+  },
+  {
+    "tr": "insan hakları",
+    "en": "human rights"
+  },
+  {
+    "tr": "İnsan Hakları Evrensel Beyannamesi",
+    "en": "Universal Declaration of Human Rights"
+  },
+  {
+    "tr": "insan kaçakçısı",
+    "en": "human trafficker"
+  },
+  {
+    "tr": "insan ticareti",
+    "en": "human trafficking"
+  },
+  {
+    "tr": "insancıl hukuk",
+    "en": "humanitarian law"
+  },
+  {
+    "tr": "insanlığa karşı suç insanlık dışı muamele İntifa hakkı",
+    "en": "crime against humanity inhumane treatment usufruct"
+  },
+  {
+    "tr": "ipotek",
+    "en": "hypothec"
+  },
+  {
+    "tr": "iptal",
+    "en": "annulment"
+  },
+  {
+    "tr": "iptal",
+    "en": "rescission"
+  },
+  {
+    "tr": "iptal davası",
+    "en": "suit of rescission"
+  },
+  {
+    "tr": "iptal davası",
+    "en": "action for annullment"
+  },
+  {
+    "tr": "irade",
+    "en": "intention"
+  },
+  {
+    "tr": "irade açıklaması",
+    "en": "declaration of intention"
+  },
+  {
+    "tr": "irtifak hakkı",
+    "en": "right of easement"
+  },
+  {
+    "tr": "irtikap",
+    "en": "extortion"
+  },
+  {
+    "tr": "ispat yükü",
+    "en": "burden of proof"
+  },
+  {
+    "tr": "isteğe bağlı hakemlik",
+    "en": "voluntary arbitration"
+  },
+  {
+    "tr": "istifa",
+    "en": "resignation"
+  },
+  {
+    "tr": "istihdam",
+    "en": "employment"
+  },
+  {
+    "tr": "istinabe",
+    "en": "rogatory"
+  },
+  {
+    "tr": "istinabe talepnamesi",
+    "en": "letters rogatory"
+  },
+  {
+    "tr": "istinaf başvurusu",
+    "en": "request of appeal"
+  },
+  {
+    "tr": "istirdat",
+    "en": "restitution"
+  },
+  {
+    "tr": "istişari görüş",
+    "en": "advisory opinion"
+  },
+  {
+    "tr": "istişari yargı yetkisi",
+    "en": "advisory jurisdiction"
+  },
+  {
+    "tr": "isyan",
+    "en": "rebellion"
+  },
+  {
+    "tr": "isyancı",
+    "en": "insurgent"
+  },
+  {
+    "tr": "isyancı statüsünün tanınması",
+    "en": "recognition of insurgency"
+  },
+  {
+    "tr": "iş güvencesi",
+    "en": "employment security"
+  },
+  {
+    "tr": "iş hukuku",
+    "en": "labour law"
+  },
+  {
+    "tr": "iş kazası",
+    "en": "occupational accident"
+  },
+  {
+    "tr": "iş kurma hakkı",
+    "en": "right of establishment"
+  },
+  {
+    "tr": "iş sözleşmesi",
+    "en": "labour contract"
+  },
+  {
+    "tr": "işçi",
+    "en": "worker"
+  },
+  {
+    "tr": "işçi sendikası",
+    "en": "trade union"
+  },
+  {
+    "tr": "işçilerin serbest dolaşımı",
+    "en": "free movement of workers"
+  },
+  {
+    "tr": "işkence yasağı",
+    "en": "prohibition of torture"
+  },
+  {
+    "tr": "işveren",
+    "en": "employer"
+  },
+  {
+    "tr": "ithal vergisi",
+    "en": "import duty"
+  },
+  {
+    "tr": "itiraz",
+    "en": "objection"
+  },
+  {
+    "tr": "iyiniyet",
+    "en": "good faith"
+  },
+  {
+    "tr": "jüri kararı",
+    "en": "verdict"
+  },
+  {
+    "tr": "jüri raporu",
+    "en": "presentment"
+  },
+  {
+    "tr": "kabahat kabul",
+    "en": "misdemeanour acceptance"
+  },
+  {
+    "tr": "kabul eden devlet",
+    "en": "receiving State"
+  },
+  {
+    "tr": "kabul edilebilirlik",
+    "en": "admissibility"
+  },
+  {
+    "tr": "kaçak eşya",
+    "en": "smuggled goods"
+  },
+  {
+    "tr": "kaçakçılık",
+    "en": "smuggling"
+  },
+  {
+    "tr": "kaçma ve delilleri karartma tehlikesi",
+    "en": "the risk of absconding and tampering with evidence"
+  },
+  {
+    "tr": "kadastro",
+    "en": "cadastre"
+  },
+  {
+    "tr": "kambiyo",
+    "en": "foreign exchange"
+  },
+  {
+    "tr": "kamu davası",
+    "en": "criminal case"
+  },
+  {
+    "tr": "kamu denetçisi",
+    "en": "ombudsman"
+  },
+  {
+    "tr": "kamu düzeni",
+    "en": "public order"
+  },
+  {
+    "tr": "kamu görevlisi",
+    "en": "public official"
+  },
+  {
+    "tr": "kamu güvenliği",
+    "en": "public security"
+  },
+  {
+    "tr": "kamu hizmeti",
+    "en": "public service"
+  },
+  {
+    "tr": "kamu hukuku",
+    "en": "public law"
+  },
+  {
+    "tr": "kamu ihalesi",
+    "en": "public tender"
+  },
+  {
+    "tr": "kamu kurumu",
+    "en": "public institution"
+  },
+  {
+    "tr": "kamu kurumu niteliğindeki meslek kuruluşu",
+    "en": "public professional organisation"
+  },
+  {
+    "tr": "kamu yararı",
+    "en": "public interest"
+  },
+  {
+    "tr": "kamu yararına dernek",
+    "en": "public benefit association"
+  },
+  {
+    "tr": "kamulaştırma",
+    "en": "expropriation"
+  },
+  {
+    "tr": "kan esası",
+    "en": "jus sanguinis"
+  },
+  {
+    "tr": "kan hısımlığı",
+    "en": "kinship by blood"
+  },
+  {
+    "tr": "kanun",
+    "en": "code"
+  },
+  {
+    "tr": "kanun hükmünde kararname",
+    "en": "decree law"
+  },
+  {
+    "tr": "kanun tasarısı",
+    "en": "government proposal"
+  },
+  {
+    "tr": "kanun teklifi",
+    "en": "private member's bill"
+  },
+  {
+    "tr": "kanun/yasa",
+    "en": "law"
+  },
+  {
+    "tr": "kanuna aykırılık",
+    "en": "illegality"
+  },
+  {
+    "tr": "kanunkoyucu",
+    "en": "legislator"
+  },
+  {
+    "tr": "kanunlar ihtilafı",
+    "en": "conflict of laws"
+  },
+  {
+    "tr": "kapalı ceza infaz kurumu",
+    "en": "closed penitentiary institution"
+  },
+  {
+    "tr": "kapalı müzakere",
+    "en": "deliberation in private"
+  },
+  {
+    "tr": "kapalı zarf usulü teklif",
+    "en": "sealed tender"
+  },
+  {
+    "tr": "kara para",
+    "en": "black money"
+  },
+  {
+    "tr": "karar karar düzeltme",
+    "en": "resolution rectification"
+  },
+  {
+    "tr": "karar incelemesi",
+    "en": "review of judgment"
+  },
+  {
+    "tr": "karar verme yetkisi",
+    "en": "jurisdiction to adjudicate"
+  },
+  {
+    "tr": "karar yeter sayısı",
+    "en": "quorum of decision"
+  },
+  {
+    "tr": "karara itiraz etmek",
+    "en": "to make objection against a court decision"
+  },
+  {
+    "tr": "kararı bozmak",
+    "en": "to reverse the decision"
+  },
+  {
+    "tr": "kararı onamak",
+    "en": "to uphold the decision"
+  },
+  {
+    "tr": "kararın bozulması",
+    "en": "reversal of decision"
+  },
+  {
+    "tr": "kararın icrası",
+    "en": "enforcement of decision"
+  },
+  {
+    "tr": "kararname",
+    "en": "decree"
+  },
+  {
+    "tr": "kararname çıkarmak",
+    "en": "to issue a decree"
+  },
+  {
+    "tr": "karasuları",
+    "en": "territorial waters"
+  },
+  {
+    "tr": "karine",
+    "en": "presumption"
+  },
+  {
+    "tr": "karşı dava",
+    "en": "counter-action"
+  },
+  {
+    "tr": "karşı oy görüşü",
+    "en": "dissenting opinion"
+  },
+  {
+    "tr": "karşılıklı dayanışma şartı",
+    "en": "mutual solidarity clause"
+  },
+  {
+    "tr": "karşılıklı yardımlaşma",
+    "en": "mutual assistance"
+  },
+  {
+    "tr": "karşılıklılık ilkesi",
+    "en": "principle of reciprocity"
+  },
+  {
+    "tr": "kasıt",
+    "en": "intention"
+  },
+  {
+    "tr": "kasten adam öldürme",
+    "en": "murder"
+  },
+  {
+    "tr": "kat mülkiyeti",
+    "en": "flat ownership"
+  },
+  {
+    "tr": "katılan",
+    "en": "intervener"
+  },
+  {
+    "tr": "katılım belgesi",
+    "en": "instrument of accession"
+  },
+  {
+    "tr": "kayın hısımlığı",
+    "en": "kinship by marriage"
+  },
+  {
+    "tr": "kayıttan düşürme",
+    "en": "to strike out of the list (of the court)"
+  },
+  {
+    "tr": "kaymakam",
+    "en": "district governor"
+  },
+  {
+    "tr": "kayyım",
+    "en": "curator"
+  },
+  {
+    "tr": "kazandırıcı zamanaşımı",
+    "en": "prescription"
+  },
+  {
+    "tr": "kazanılmış hak",
+    "en": "acquired right"
+  },
+  {
+    "tr": "kefalet",
+    "en": "suretyship"
+  },
+  {
+    "tr": "kefaletle serbest bırakılma",
+    "en": "release on bail"
+  },
+  {
+    "tr": "kefil",
+    "en": "surety"
+  },
+  {
+    "tr": "kenar başlık",
+    "en": "title line"
+  },
+  {
+    "tr": "kesim",
+    "en": "section"
+  },
+  {
+    "tr": "kesin hüküm",
+    "en": "final judgment"
+  },
+  {
+    "tr": "kesin hükümsüz",
+    "en": "null and void"
+  },
+  {
+    "tr": "kesin hükümsüzlük",
+    "en": "nullity"
+  },
+  {
+    "tr": "keşif bedeli",
+    "en": "estimated cost"
+  },
+  {
+    "tr": "keyfi muamele",
+    "en": "arbitrary treatment"
+  },
+  {
+    "tr": "kısıtlayıcı tedbir",
+    "en": "restrictive measure"
+  },
+  {
+    "tr": "kısmi karar",
+    "en": "partial decision"
+  },
+  {
+    "tr": "kısmi tanıma",
+    "en": "de facto recognition"
+  },
+  {
+    "tr": "kıyı hakları",
+    "en": "coastal rights"
+  },
+  {
+    "tr": "kıyı suları",
+    "en": "coastal waters"
+  },
+  {
+    "tr": "kıyı şeridi",
+    "en": "coastal line"
+  },
+  {
+    "tr": "kıyıdaş",
+    "en": "riparian State"
+  },
+  {
+    "tr": "kıyıdaş",
+    "en": "coastal State"
+  },
+  {
+    "tr": "kıyıdaş",
+    "en": "littoral State"
+  },
+  {
+    "tr": "kimlik belgesi",
+    "en": "identity document"
+  },
+  {
+    "tr": "kimlik kartı",
+    "en": "identity card"
+  },
+  {
+    "tr": "kişi halleri",
+    "en": "civil status"
+  },
+  {
+    "tr": "kişisellik ilkesi",
+    "en": "active personality principle"
+  },
+  {
+    "tr": "kişisellik ilkesi",
+    "en": "passive personality principle"
+  },
+  {
+    "tr": "kollektif şirket",
+    "en": "general partnership"
+  },
+  {
+    "tr": "kolluk kuvvetleri",
+    "en": "law enforcement (forces)"
+  },
+  {
+    "tr": "komandit şirket",
+    "en": "limited partnership"
+  },
+  {
+    "tr": "konsolosluk koruması",
+    "en": "consular protection"
+  },
+  {
+    "tr": "konut dokunulmazlığı",
+    "en": "inviolability of domicile"
+  },
+  {
+    "tr": "konut finansman sistemi",
+    "en": "mortgage"
+  },
+  {
+    "tr": "kooperatif",
+    "en": "cooperative"
+  },
+  {
+    "tr": "korkutma",
+    "en": "duress"
+  },
+  {
+    "tr": "korsanlık",
+    "en": "privateering"
+  },
+  {
+    "tr": "koşul",
+    "en": "condition"
+  },
+  {
+    "tr": "kovuşturma",
+    "en": "prosecution"
+  },
+  {
+    "tr": "kovuşturmaya yer olmadığına dair karar",
+    "en": "decision of non-prosecution"
+  },
+  {
+    "tr": "körfez",
+    "en": "bay"
+  },
+  {
+    "tr": "kötü muamele",
+    "en": "maltreatment"
+  },
+  {
+    "tr": "kötü niyet",
+    "en": "bad faith"
+  },
+  {
+    "tr": "kötüye kullanma",
+    "en": "abuse"
+  },
+  {
+    "tr": "kurumlar vergisi",
+    "en": "corporation tax"
+  },
+  {
+    "tr": "kusur",
+    "en": "fault"
+  },
+  {
+    "tr": "kuvvetler ayrılığı",
+    "en": "separation of powers"
+  },
+  {
+    "tr": "küçük",
+    "en": "minor"
+  },
+  {
+    "tr": "külliyat",
+    "en": "corpus"
+  },
+  {
+    "tr": "kültürel miras",
+    "en": "cultural heritage"
+  },
+  {
+    "tr": "lağvetme",
+    "en": "abrogation"
+  },
+  {
+    "tr": "laiklik",
+    "en": "secularism"
+  },
+  {
+    "tr": "liman devleti",
+    "en": "port State"
+  },
+  {
+    "tr": "limited şirket",
+    "en": "limited liability company"
+  },
+  {
+    "tr": "madde",
+    "en": "article"
+  },
+  {
+    "tr": "maddi hukuk",
+    "en": "substantive law"
+  },
+  {
+    "tr": "maddi tazminat maddi tazminat",
+    "en": "material compensation pecuniary damages"
+  },
+  {
+    "tr": "mağdur",
+    "en": "victim"
+  },
+  {
+    "tr": "mahalli bilirkişi",
+    "en": "local expert-witness"
+  },
+  {
+    "tr": "mahkeme başkanı",
+    "en": "presiding judge"
+  },
+  {
+    "tr": "mahkeme huzuruna çıkmak",
+    "en": "to appear before the Court"
+  },
+  {
+    "tr": "mahkeme içtüzüğü",
+    "en": "rules of court"
+  },
+  {
+    "tr": "mahkeme yazı işleri müdürlüğü",
+    "en": "registry of the court"
+  },
+  {
+    "tr": "mahkemede hazır bulunma",
+    "en": "appearance before the court"
+  },
+  {
+    "tr": "mahkum",
+    "en": "convict"
+  },
+  {
+    "tr": "mahkumiyet",
+    "en": "conviction"
+  },
+  {
+    "tr": "mal beyannamesi",
+    "en": "statement of assets and lialibilities"
+  },
+  {
+    "tr": "mala yönelik zarar",
+    "en": "property damage"
+  },
+  {
+    "tr": "mali suçlar",
+    "en": "fiscal offences"
+  },
+  {
+    "tr": "manevi tazminat",
+    "en": "immaterial compensation"
+  },
+  {
+    "tr": "manevi tazminat",
+    "en": "non-pecuniary damages"
+  },
+  {
+    "tr": "masrafların iadesi",
+    "en": "reimbursement"
+  },
+  {
+    "tr": "masumiyet karinesi meclis araştırması",
+    "en": "presumption of innocence parliamentary inquiry"
+  },
+  {
+    "tr": "meclis soruşturması",
+    "en": "parliamentary investigation"
+  },
+  {
+    "tr": "Meclisin feshi",
+    "en": "dissolution of the Parliament"
+  },
+  {
+    "tr": "medeni ve siyasi haklar menkul rehni",
+    "en": "civil and political rights pledge"
+  },
+  {
+    "tr": "menşe devlet",
+    "en": "State of origin"
+  },
+  {
+    "tr": "menşe şehadetnamesi",
+    "en": "certificate of origin"
+  },
+  {
+    "tr": "menşe ülke",
+    "en": "country of origin"
+  },
+  {
+    "tr": "mesken meslek hastalığı",
+    "en": "residence occupational disease"
+  },
+  {
+    "tr": "meşru",
+    "en": "legitimate"
+  },
+  {
+    "tr": "meşru hükümet",
+    "en": "legitimate government"
+  },
+  {
+    "tr": "meşru müdafaa",
+    "en": "self-defence"
+  },
+  {
+    "tr": "meşruiyet",
+    "en": "legitimacy"
+  },
+  {
+    "tr": "mevcudun korunması kuralı",
+    "en": "stand-still clause"
+  },
+  {
+    "tr": "mevzuat",
+    "en": "legislation"
+  },
+  {
+    "tr": "milletler hukuku",
+    "en": "law of nations"
+  },
+  {
+    "tr": "milli muamele",
+    "en": "national treatment"
+  },
+  {
+    "tr": "miras",
+    "en": "succession"
+  },
+  {
+    "tr": "mirasçı",
+    "en": "successor"
+  },
+  {
+    "tr": "misak",
+    "en": "covenant"
+  },
+  {
+    "tr": "muafiyet",
+    "en": "exemption"
+  },
+  {
+    "tr": "muhalefet",
+    "en": "opposition"
+  },
+  {
+    "tr": "muhasım",
+    "en": "belligerent"
+  },
+  {
+    "tr": "muhtar",
+    "en": "headman"
+  },
+  {
+    "tr": "mutabakat şerhi mutabakat zaptı mutat ikamet ülkesi",
+    "en": "concurring opinion memorandum of understanding habitual country of residence"
+  },
+  {
+    "tr": "mutat mesken",
+    "en": "habitual residence"
+  },
+  {
+    "tr": "muvafakat",
+    "en": "assent"
+  },
+  {
+    "tr": "mücbir sebep",
+    "en": "force majeure"
+  },
+  {
+    "tr": "mükerrer",
+    "en": "repeating"
+  },
+  {
+    "tr": "mülkilik ilkesi",
+    "en": "principle of territoriality"
+  },
+  {
+    "tr": "mülkiyet",
+    "en": "ownership"
+  },
+  {
+    "tr": "mülkiyet hakkı mülkiyet hakkının devri",
+    "en": "property right transfer of ownership"
+  },
+  {
+    "tr": "mülteci",
+    "en": "refugee"
+  },
+  {
+    "tr": "münhasır ekonomik bölge",
+    "en": "exclusive economic zone"
+  },
+  {
+    "tr": "münhasıran",
+    "en": "exclusively"
+  },
+  {
+    "tr": "müsadere müsnet suç",
+    "en": "confiscation imputed offence"
+  },
+  {
+    "tr": "mütalaa",
+    "en": "opinion"
+  },
+  {
+    "tr": "mütareke",
+    "en": "armistice"
+  },
+  {
+    "tr": "mütekabiliyet ilkesi",
+    "en": "principle of reciprocity"
+  },
+  {
+    "tr": "müzakere",
+    "en": "negotiation"
+  },
+  {
+    "tr": "negatif haklar",
+    "en": "negative rights"
+  },
+  {
+    "tr": "nihai senet",
+    "en": "final act"
+  },
+  {
+    "tr": "nitelikli çoğunluk",
+    "en": "qualified majority"
+  },
+  {
+    "tr": "olağanüstü hal",
+    "en": "state of emergency"
+  },
+  {
+    "tr": "olağanüstü toplantı",
+    "en": "extraordinary meeting"
+  },
+  {
+    "tr": "onay",
+    "en": "approval"
+  },
+  {
+    "tr": "onay belgeleri",
+    "en": "instruments of ratification"
+  },
+  {
+    "tr": "organize suç",
+    "en": "organized crime"
+  },
+  {
+    "tr": "ortak girişim",
+    "en": "joint venture"
+  },
+  {
+    "tr": "ortak yönetim",
+    "en": "condominium"
+  },
+  {
+    "tr": "oturma hakkı",
+    "en": "right of habitation"
+  },
+  {
+    "tr": "oturma izni",
+    "en": "residence permit"
+  },
+  {
+    "tr": "oturum",
+    "en": "session"
+  },
+  {
+    "tr": "oy hakkı oybirliği",
+    "en": "right to vote unanimity"
+  },
+  {
+    "tr": "oybirliğiyle karar",
+    "en": "unanimous decision"
+  },
+  {
+    "tr": "oydaşma",
+    "en": "consensus"
+  },
+  {
+    "tr": "ölçülülük ilkesi",
+    "en": "principle of proportionality"
+  },
+  {
+    "tr": "ölüm cezası",
+    "en": "death penalty"
+  },
+  {
+    "tr": "ölüme bağlı tasarruf",
+    "en": "disposition mortis causa"
+  },
+  {
+    "tr": "ömür boyu hapis",
+    "en": "life imprisonment"
+  },
+  {
+    "tr": "önerge",
+    "en": "motion"
+  },
+  {
+    "tr": "örf ve adet hukuku",
+    "en": "customary law"
+  },
+  {
+    "tr": "örgütlü suçla mücadele",
+    "en": "fight against organised crime"
+  },
+  {
+    "tr": "örtülü iade",
+    "en": "rendition"
+  },
+  {
+    "tr": "özel hayata saygı gösterilmesi hakkı",
+    "en": "right to respect to privacy"
+  },
+  {
+    "tr": "özel hayata ve aile hayatına saygı gösterilmesi hakkı",
+    "en": "right to respect for private and family life"
+  },
+  {
+    "tr": "özel hayatın gizliliği özel hukuk",
+    "en": "right to privacy private law"
+  },
+  {
+    "tr": "özel hukuk kişisi",
+    "en": "private person/entity"
+  },
+  {
+    "tr": "özelleştirme",
+    "en": "privatization"
+  },
+  {
+    "tr": "özerk olmayan ülke",
+    "en": "non-self-governing territory"
+  },
+  {
+    "tr": "özerk ülke",
+    "en": "self-governing territory"
+  },
+  {
+    "tr": "pakt",
+    "en": "pact"
+  },
+  {
+    "tr": "para basma",
+    "en": "emission"
+  },
+  {
+    "tr": "para cezası paraya çevrilebilir varlıklar",
+    "en": "fine liquidable assets"
+  },
+  {
+    "tr": "pasaport birliği",
+    "en": "passport union"
+  },
+  {
+    "tr": "paylaşılan yetki",
+    "en": "shared competence"
+  },
+  {
+    "tr": "paylı mülkiyet",
+    "en": "common ownership"
+  },
+  {
+    "tr": "protektora",
+    "en": "protectorate"
+  },
+  {
+    "tr": "rehin alma",
+    "en": "hostage-taking"
+  },
+  {
+    "tr": "rehin verme",
+    "en": "pawn"
+  },
+  {
+    "tr": "rehine",
+    "en": "hostage"
+  },
+  {
+    "tr": "re'sen",
+    "en": "ex officio"
+  },
+  {
+    "tr": "resim",
+    "en": "duty"
+  },
+  {
+    "tr": "resmi borç senedi",
+    "en": "official deed"
+  },
+  {
+    "tr": "resmi gazete",
+    "en": "official gazette"
+  },
+  {
+    "tr": "rıza",
+    "en": "consent"
+  },
+  {
+    "tr": "ruhsatın geri alınması",
+    "en": "revocation of license"
+  },
+  {
+    "tr": "rücu",
+    "en": "recourse"
+  },
+  {
+    "tr": "rüşvet",
+    "en": "bribery"
+  },
+  {
+    "tr": "sadakat sahte evrak",
+    "en": "loyalty forged documents"
+  },
+  {
+    "tr": "sahte para",
+    "en": "counterfeit money"
+  },
+  {
+    "tr": "sahtecilik",
+    "en": "forgery"
+  },
+  {
+    "tr": "salt çoğunluk",
+    "en": "absolute majority"
+  },
+  {
+    "tr": "sanık",
+    "en": "accused"
+  },
+  {
+    "tr": "savaş hukuku",
+    "en": "law of war"
+  },
+  {
+    "tr": "savaş suçları",
+    "en": "war crimes"
+  },
+  {
+    "tr": "savaş suçları mahkemesi",
+    "en": "war crimes tribunal"
+  },
+  {
+    "tr": "savaş tutsağı",
+    "en": "prisoner of war"
+  },
+  {
+    "tr": "savcı",
+    "en": "prosecutor"
+  },
+  {
+    "tr": "seçim",
+    "en": "election"
+  },
+  {
+    "tr": "seçim çevresi",
+    "en": "constituency"
+  },
+  {
+    "tr": "seçim sistemi",
+    "en": "electoral system"
+  },
+  {
+    "tr": "seçimlik yetki",
+    "en": "right of option"
+  },
+  {
+    "tr": "serbest bölge",
+    "en": "free zone"
+  },
+  {
+    "tr": "serbest dolaşım",
+    "en": "free movement"
+  },
+  {
+    "tr": "sermayesi paylara bölünmüş komandit şirket",
+    "en": "limited partnership in which the capital is divided into shares"
+  },
+  {
+    "tr": "sessiz kalma",
+    "en": "acquiescence"
+  },
+  {
+    "tr": "seyahat belgeleri",
+    "en": "travel documents"
+  },
+  {
+    "tr": "seyrüsefer serbestisi",
+    "en": "freedom of navigation"
+  },
+  {
+    "tr": "sığınma hakkı",
+    "en": "right to asylum"
+  },
+  {
+    "tr": "sığınmacı",
+    "en": "asylum seeker"
+  },
+  {
+    "tr": "sıhri hısımlık",
+    "en": "lineage by marriage"
+  },
+  {
+    "tr": "sıkıyönetim",
+    "en": "martial law"
+  },
+  {
+    "tr": "sınai haklar",
+    "en": "industrial property rights"
+  },
+  {
+    "tr": "sınır",
+    "en": "frontier"
+  },
+  {
+    "tr": "sınır aşan yargı yetkisi",
+    "en": "long arm statute"
+  },
+  {
+    "tr": "sınırdışı emri",
+    "en": "expulsion order"
+  },
+  {
+    "tr": "sicil",
+    "en": "registry"
+  },
+  {
+    "tr": "sicil memuru",
+    "en": "registrar"
+  },
+  {
+    "tr": "silahlı çatışma",
+    "en": "armed conflict"
+  },
+  {
+    "tr": "silahlı çatışmalar hukuku",
+    "en": "law of armed conflicts"
+  },
+  {
+    "tr": "sivil toplum örgütü",
+    "en": "non-governmental organization"
+  },
+  {
+    "tr": "siyasi haklar",
+    "en": "political rights"
+  },
+  {
+    "tr": "siyasi mülteci",
+    "en": "political refugee"
+  },
+  {
+    "tr": "siyasi sığınma",
+    "en": "political asylum"
+  },
+  {
+    "tr": "somut delil",
+    "en": "concrete evidence"
+  },
+  {
+    "tr": "somut olmayan kültürel miras",
+    "en": "intangible cultural heritage"
+  },
+  {
+    "tr": "sona erme",
+    "en": "termination"
+  },
+  {
+    "tr": "sorgu yargıcı",
+    "en": "investigating judge"
+  },
+  {
+    "tr": "sorgulama",
+    "en": "interrogation"
+  },
+  {
+    "tr": "soruşturma soruşturmanın gizliliği",
+    "en": "investigation confidentiality of the investigation"
+  },
+  {
+    "tr": "soykırım",
+    "en": "genocide"
+  },
+  {
+    "tr": "sömürge",
+    "en": "colony"
+  },
+  {
+    "tr": "sözleşme",
+    "en": "convention"
+  },
+  {
+    "tr": "sözleşme",
+    "en": "contract"
+  },
+  {
+    "tr": "sözleşme görüşmesi sözleşme hükmü",
+    "en": "negotiation of contract term of the contract"
+  },
+  {
+    "tr": "sözleşmeye katılma",
+    "en": "accession to a convention"
+  },
+  {
+    "tr": "sözleşmeye taraf olma",
+    "en": "to become party to a convention"
+  },
+  {
+    "tr": "sözleşmeye taraf olma",
+    "en": "to become party to a contract"
+  },
+  {
+    "tr": "sözlü duruşma",
+    "en": "oral hearing"
+  },
+  {
+    "tr": "suç",
+    "en": "crime"
+  },
+  {
+    "tr": "suç duyurusu",
+    "en": "denounciation"
+  },
+  {
+    "tr": "suç duyurusunda bulunmak",
+    "en": "to denounce a crime"
+  },
+  {
+    "tr": "suç ortağı",
+    "en": "accomplice"
+  },
+  {
+    "tr": "suça iştirak",
+    "en": "complicity"
+  },
+  {
+    "tr": "suça teşebbüs",
+    "en": "attempt to commit a crime"
+  },
+  {
+    "tr": "suçluların iadesi suçlunun ıslahı",
+    "en": "extradition rehabilitation (of convict)"
+  },
+  {
+    "tr": "suçun maddi unsurları",
+    "en": "objective elements of the offence"
+  },
+  {
+    "tr": "suçun manevi unsurları",
+    "en": "subjective elements of the offence"
+  },
+  {
+    "tr": "suçun niteliği",
+    "en": "nature of the offence"
+  },
+  {
+    "tr": "suçüstü",
+    "en": "in flagrante delicto"
+  },
+  {
+    "tr": "şahsi ilişki kurma hakkı",
+    "en": "right to establish personal relation"
+  },
+  {
+    "tr": "şart şartların esaslı değişimi",
+    "en": "condition fundamental change of circumstances"
+  },
+  {
+    "tr": "şartlı tahliye",
+    "en": "conditional release"
+  },
+  {
+    "tr": "şartlı teslim",
+    "en": "conditional surrender"
+  },
+  {
+    "tr": "şikayetçi",
+    "en": "complainant"
+  },
+  {
+    "tr": "şirketlerin uyrukluğu",
+    "en": "nationality of companies"
+  },
+  {
+    "tr": "şüpheli",
+    "en": "suspect"
+  },
+  {
+    "tr": "taammüden adam öldürme",
+    "en": "premeditated murder"
+  },
+  {
+    "tr": "taammüt",
+    "en": "premediation"
+  },
+  {
+    "tr": "tabiyet",
+    "en": "nationality"
+  },
+  {
+    "tr": "tabiyet kaybı",
+    "en": "loss of nationality"
+  },
+  {
+    "tr": "tadil",
+    "en": "amendment"
+  },
+  {
+    "tr": "tahkikat",
+    "en": "inquiry"
+  },
+  {
+    "tr": "Tahkim Kurulu",
+    "en": "Arbitration Board"
+  },
+  {
+    "tr": "Tahkim Mahkemesi tahkimname tahkimname",
+    "en": "Arbitral Tribunal arbitration agreement compromise"
+  },
+  {
+    "tr": "tahliye",
+    "en": "release"
+  },
+  {
+    "tr": "tahliye",
+    "en": "eviction"
+  },
+  {
+    "tr": "takdir yetkisi",
+    "en": "discretion"
+  },
+  {
+    "tr": "takımada",
+    "en": "archipelago"
+  },
+  {
+    "tr": "takipsizlik kararı",
+    "en": "decision of non-prosecution"
+  },
+  {
+    "tr": "taklit taksir",
+    "en": "counterfeit negligence"
+  },
+  {
+    "tr": "taksirle adam öldürme",
+    "en": "manslaughter"
+  },
+  {
+    "tr": "taksirle yaralama",
+    "en": "reckless injury"
+  },
+  {
+    "tr": "talep",
+    "en": "request"
+  },
+  {
+    "tr": "tam yargı davası",
+    "en": "full remedy action"
+  },
+  {
+    "tr": "tam yetki",
+    "en": "full powers"
+  },
+  {
+    "tr": "tam yetkili temsilci",
+    "en": "plenipotentiary"
+  },
+  {
+    "tr": "tanığın dinlenmesi",
+    "en": "hearing of witness"
+  },
+  {
+    "tr": "tanık",
+    "en": "witness"
+  },
+  {
+    "tr": "tanıma",
+    "en": "recognition"
+  },
+  {
+    "tr": "tanıma ve tenfiz",
+    "en": "recognition and enforcement"
+  },
+  {
+    "tr": "tapu sicili",
+    "en": "land registry"
+  },
+  {
+    "tr": "tarafsız ülke vatandaşı",
+    "en": "neutral State citizen"
+  },
+  {
+    "tr": "tasfiye",
+    "en": "liquidation"
+  },
+  {
+    "tr": "tasfiye memuru",
+    "en": "liquidator"
+  },
+  {
+    "tr": "tavsiye kararı",
+    "en": "recommendation"
+  },
+  {
+    "tr": "tazminat teamül",
+    "en": "compensation custom"
+  },
+  {
+    "tr": "tebellüğ belgesi",
+    "en": "certificate of service"
+  },
+  {
+    "tr": "tebligat",
+    "en": "notification"
+  },
+  {
+    "tr": "tebliğ",
+    "en": "communiqué"
+  },
+  {
+    "tr": "tebliğ etmek",
+    "en": "to serve on somebody"
+  },
+  {
+    "tr": "tedarik",
+    "en": "procurement"
+  },
+  {
+    "tr": "tedbir kararı",
+    "en": "injunction"
+  },
+  {
+    "tr": "tefhim",
+    "en": "pronouncement of a judgement"
+  },
+  {
+    "tr": "tehcir",
+    "en": "relocation"
+  },
+  {
+    "tr": "tek senet",
+    "en": "single act"
+  },
+  {
+    "tr": "tek taraflı irade açıklaması",
+    "en": "unilateral declaration of intention"
+  },
+  {
+    "tr": "tek taraflı işlem",
+    "en": "unilateral act"
+  },
+  {
+    "tr": "teklif mektubu",
+    "en": "letter of tender"
+  },
+  {
+    "tr": "teklif vermek",
+    "en": "to bid"
+  },
+  {
+    "tr": "teknik takip",
+    "en": "technical surveillance"
+  },
+  {
+    "tr": "tekzip",
+    "en": "retraction"
+  },
+  {
+    "tr": "telafi",
+    "en": "reparation"
+  },
+  {
+    "tr": "telefonun dinlenmesi",
+    "en": "tapping"
+  },
+  {
+    "tr": "telif hakkı",
+    "en": "copyright"
+  },
+  {
+    "tr": "temel hak ve özgürlükler",
+    "en": "fundamental rights and freedoms"
+  },
+  {
+    "tr": "temel insan hakları",
+    "en": "fundamental human rights"
+  },
+  {
+    "tr": "temerrüt",
+    "en": "default"
+  },
+  {
+    "tr": "teminat akçesi",
+    "en": "security"
+  },
+  {
+    "tr": "teminat mektubu",
+    "en": "letter of guarantee"
+  },
+  {
+    "tr": "temsil",
+    "en": "agency"
+  },
+  {
+    "tr": "temsilci",
+    "en": "agent"
+  },
+  {
+    "tr": "temsilci",
+    "en": "representative"
+  },
+  {
+    "tr": "temyiz başvurusu",
+    "en": "request of appeal"
+  },
+  {
+    "tr": "tereke",
+    "en": "estate"
+  },
+  {
+    "tr": "terk edilmiş mallar",
+    "en": "deserted property"
+  },
+  {
+    "tr": "terkin",
+    "en": "cancellation"
+  },
+  {
+    "tr": "tescil",
+    "en": "registration"
+  },
+  {
+    "tr": "tevdi etmek tevsik",
+    "en": "to deposit authentication"
+  },
+  {
+    "tr": "ticari konularda karşılıklı adli yardımlaşma",
+    "en": "mutual assistance in commercial matters"
+  },
+  {
+    "tr": "toplantı yeter sayısı",
+    "en": "quorum of meeting"
+  },
+  {
+    "tr": "toplu tanıma",
+    "en": "collective recognition"
+  },
+  {
+    "tr": "toprak esası",
+    "en": "principle of territory"
+  },
+  {
+    "tr": "tutanak",
+    "en": "minutes"
+  },
+  {
+    "tr": "tutsat",
+    "en": "mortgage"
+  },
+  {
+    "tr": "tutukevi",
+    "en": "detention house"
+  },
+  {
+    "tr": "tutuklama",
+    "en": "arrest"
+  },
+  {
+    "tr": "tutuklama emri",
+    "en": "arrest order"
+  },
+  {
+    "tr": "tutuklama müzekkeresi",
+    "en": "arrest warrant"
+  },
+  {
+    "tr": "tutuklu",
+    "en": "detainee"
+  },
+  {
+    "tr": "tutuklu yargılanma",
+    "en": "pre-trial detention"
+  },
+  {
+    "tr": "tutukluluk",
+    "en": "detention"
+  },
+  {
+    "tr": "tutuksuz yargılanmak üzere serbest bırakılma",
+    "en": "release pending trial"
+  },
+  {
+    "tr": "tüzel kişi",
+    "en": "corporate entity"
+  },
+  {
+    "tr": "tüzel kişi",
+    "en": "legal person"
+  },
+  {
+    "tr": "tüzel kişilerin uyrukluğu",
+    "en": "nationality of legal persons"
+  },
+  {
+    "tr": "tüzük",
+    "en": "regulation"
+  },
+  {
+    "tr": "tüzük",
+    "en": "by-law"
+  },
+  {
+    "tr": "uçak kaçırma",
+    "en": "hijacking"
+  },
+  {
+    "tr": "uçuşa yasak bölge",
+    "en": "no-fly zone"
+  },
+  {
+    "tr": "uğrama limanı",
+    "en": "port of call"
+  },
+  {
+    "tr": "ulus devlet",
+    "en": "nation State"
+  },
+  {
+    "tr": "ulusal egemenlik",
+    "en": "national sovereignty"
+  },
+  {
+    "tr": "ulusal hukuk, yerel hukuk",
+    "en": "municipal law"
+  },
+  {
+    "tr": "ulusal toprak",
+    "en": "national territory"
+  },
+  {
+    "tr": "Uluslararası Adalet Divanı",
+    "en": "International Court of Justice"
+  },
+  {
+    "tr": "uluslararası boğaz",
+    "en": "international strait"
+  },
+  {
+    "tr": "uluslararası ceza hukuku",
+    "en": "international criminal law"
+  },
+  {
+    "tr": "Uluslararası Ceza Mahkemesi",
+    "en": "International Criminal Court"
+  },
+  {
+    "tr": "uluslararası göç",
+    "en": "international migration"
+  },
+  {
+    "tr": "uluslararası göç hukuku",
+    "en": "international migration law"
+  },
+  {
+    "tr": "uluslararası hukuk",
+    "en": "international law"
+  },
+  {
+    "tr": "uluslararası iş hukuku",
+    "en": "international labour law"
+  },
+  {
+    "tr": "uluslararası kamu hukuku",
+    "en": "public international law"
+  },
+  {
+    "tr": "uluslararası koruma",
+    "en": "international protection"
+  },
+  {
+    "tr": "uluslararası örgüt",
+    "en": "international organization"
+  },
+  {
+    "tr": "uluslararası özel hukuk",
+    "en": "private international law"
+  },
+  {
+    "tr": "uluslararası sorumluluk",
+    "en": "international responsibility"
+  },
+  {
+    "tr": "uluslararası suç",
+    "en": "international crime"
+  },
+  {
+    "tr": "uluslararası sular",
+    "en": "international waters"
+  },
+  {
+    "tr": "uluslararası yargı yetkisi",
+    "en": "international jurisdiction"
+  },
+  {
+    "tr": "uluslararası yükümlülük",
+    "en": "international obligation"
+  },
+  {
+    "tr": "uluslarüstü",
+    "en": "supranational"
+  },
+  {
+    "tr": "uluslarüstülük",
+    "en": "supranationality"
+  },
+  {
+    "tr": "usul hukuku",
+    "en": "procedural law"
+  },
+  {
+    "tr": "usul ve esaslar",
+    "en": "rules and procedures"
+  },
+  {
+    "tr": "usulüne uygun",
+    "en": "duly"
+  },
+  {
+    "tr": "uygulanabilir hukuk",
+    "en": "applicable law"
+  },
+  {
+    "tr": "uyuşmazlık",
+    "en": "dispute"
+  },
+  {
+    "tr": "uyuşmazlıkların barışçıl çözümü",
+    "en": "peaceful settlement of disputes"
+  },
+  {
+    "tr": "uzay hukuku",
+    "en": "space law"
+  },
+  {
+    "tr": "uzlaşı",
+    "en": "compromis"
+  },
+  {
+    "tr": "uzlaşma",
+    "en": "reconciliation"
+  },
+  {
+    "tr": "üçüncü şahıs",
+    "en": "third person"
+  },
+  {
+    "tr": "üçüncü ülke vatandaşı",
+    "en": "third country citizen"
+  },
+  {
+    "tr": "ülke",
+    "en": "country"
+  },
+  {
+    "tr": "ülkeden kaçma",
+    "en": "flee from country"
+  },
+  {
+    "tr": "ülkedışılık",
+    "en": "extra-territoriality"
+  },
+  {
+    "tr": "ülkesel bütünlük",
+    "en": "territorial integrity"
+  },
+  {
+    "tr": "ülkesel egemenlik",
+    "en": "territorial sovereignty"
+  },
+  {
+    "tr": "ülkesel uygulama",
+    "en": "territorial application"
+  },
+  {
+    "tr": "ülkesel yargı yetkisi",
+    "en": "territorial jurisdiction"
+  },
+  {
+    "tr": "ülkesel yetki",
+    "en": "domestic jurisdiction"
+  },
+  {
+    "tr": "ülkesellik",
+    "en": "territoriality"
+  },
+  {
+    "tr": "ülkesellik ilkesi",
+    "en": "principle of territoriality"
+  },
+  {
+    "tr": "ülkeye dönüş hakkı",
+    "en": "right to repatriation"
+  },
+  {
+    "tr": "ülkeye giriş yasağı",
+    "en": "prohibition of entry to a country"
+  },
+  {
+    "tr": "üniter devlet",
+    "en": "unitary State"
+  },
+  {
+    "tr": "üstsoy-altsoy hısımlığı",
+    "en": "lineal kinship"
+  },
+  {
+    "tr": "vakıf",
+    "en": "foundation"
+  },
+  {
+    "tr": "vakıf senedi",
+    "en": "deed"
+  },
+  {
+    "tr": "vali",
+    "en": "governor"
+  },
+  {
+    "tr": "varış limanı",
+    "en": "port of destination"
+  },
+  {
+    "tr": "vasi",
+    "en": "guardian"
+  },
+  {
+    "tr": "vasiyet",
+    "en": "will"
+  },
+  {
+    "tr": "vatandaş",
+    "en": "citizen"
+  },
+  {
+    "tr": "vatandaşlığa alınma",
+    "en": "naturalization"
+  },
+  {
+    "tr": "vatandaşlığı kaybettirme",
+    "en": "expatriation"
+  },
+  {
+    "tr": "vatandaşlığın kaybedilmesi",
+    "en": "loss of nationality"
+  },
+  {
+    "tr": "vatandaşlığın kazanılması",
+    "en": "acquisition of nationality"
+  },
+  {
+    "tr": "vatandaşlık",
+    "en": "citizenship"
+  },
+  {
+    "tr": "vatandaşlıktan çıkma",
+    "en": "renouncement of nationality"
+  },
+  {
+    "tr": "vatansız kişi",
+    "en": "stateless person"
+  },
+  {
+    "tr": "vekalet sözleşmesi",
+    "en": "agency contract"
+  },
+  {
+    "tr": "vekaletname",
+    "en": "power of attorney"
+  },
+  {
+    "tr": "vekil",
+    "en": "acting …"
+  },
+  {
+    "tr": "velayet",
+    "en": "custody"
+  },
+  {
+    "tr": "velayet hakkı",
+    "en": "parental right"
+  },
+  {
+    "tr": "veraset vergisi",
+    "en": "succession tax"
+  },
+  {
+    "tr": "vergi indirimi",
+    "en": "tax reduction"
+  },
+  {
+    "tr": "vergi kaçakçılığı",
+    "en": "tax evasion"
+  },
+  {
+    "tr": "vergi koymak",
+    "en": "to levy (a tax)"
+  },
+  {
+    "tr": "vergi matrahı",
+    "en": "tax base"
+  },
+  {
+    "tr": "vergi muafiyeti",
+    "en": "tax exemption"
+  },
+  {
+    "tr": "vergi tahsildarı",
+    "en": "tax collector"
+  },
+  {
+    "tr": "vergi tahsili",
+    "en": "tax collection"
+  },
+  {
+    "tr": "vergi tarhı",
+    "en": "tax assessment"
+  },
+  {
+    "tr": "vergilendirme",
+    "en": "taxation"
+  },
+  {
+    "tr": "vesayet",
+    "en": "guardianship"
+  },
+  {
+    "tr": "vesayet",
+    "en": "trusteeship"
+  },
+  {
+    "tr": "vicdan hürriyeti",
+    "en": "freedom of conscience"
+  },
+  {
+    "tr": "vicdani ret",
+    "en": "conscientious objection"
+  },
+  {
+    "tr": "vicdani retçi",
+    "en": "conscientious objector"
+  },
+  {
+    "tr": "yabancı",
+    "en": "alien"
+  },
+  {
+    "tr": "yabancı uyruklu",
+    "en": "foreign national"
+  },
+  {
+    "tr": "yakalama",
+    "en": "apprehension"
+  },
+  {
+    "tr": "yakınsama",
+    "en": "convergence"
+  },
+  {
+    "tr": "yaklaştırma",
+    "en": "approximation"
+  },
+  {
+    "tr": "yalan beyan",
+    "en": "perjury"
+  },
+  {
+    "tr": "yanılma",
+    "en": "mistake"
+  },
+  {
+    "tr": "yansoy hısımlığı",
+    "en": "collateral kinship"
+  },
+  {
+    "tr": "yararlanıcı",
+    "en": "beneficiary"
+  },
+  {
+    "tr": "yardım ve yataklık etmek",
+    "en": "to aid and abet"
+  },
+  {
+    "tr": "yargı bağımsızlığı",
+    "en": "judicial independence"
+  },
+  {
+    "tr": "yargı bağışıklığı",
+    "en": "immunity from jurisdiction"
+  },
+  {
+    "tr": "yargı denetimi",
+    "en": "judicial review"
+  },
+  {
+    "tr": "yargı teşkilatı",
+    "en": "judiciary"
+  },
+  {
+    "tr": "yargı yetkisi yargıcın reddi",
+    "en": "jurisdiction recusation"
+  },
+  {
+    "tr": "yargıç bağışıklığı",
+    "en": "judicial immunity"
+  },
+  {
+    "tr": "yargıç önüne çıkarılmak",
+    "en": "to be brought before a judge"
+  },
+  {
+    "tr": "yargılama",
+    "en": "trial"
+  },
+  {
+    "tr": "yargılamanın yenilenmesi",
+    "en": "retrial"
+  },
+  {
+    "tr": "yargının tarafsızlığı",
+    "en": "judicial impartiality"
+  },
+  {
+    "tr": "yargısal işlemler",
+    "en": "proceedings"
+  },
+  {
+    "tr": "Yargıtay",
+    "en": "Court of Cassation"
+  },
+  {
+    "tr": "yarı açık cezaevi",
+    "en": "semi-custodial prison"
+  },
+  {
+    "tr": "yarışan talepler",
+    "en": "competing requests"
+  },
+  {
+    "tr": "yasa çıkarmak",
+    "en": "to enact"
+  },
+  {
+    "tr": "yasa yayımlamak",
+    "en": "to promulgate"
+  },
+  {
+    "tr": "yasadışı giriş",
+    "en": "illegal entry"
+  },
+  {
+    "tr": "yasadışı göç",
+    "en": "illegal migration"
+  },
+  {
+    "tr": "yasadışı göçmen",
+    "en": "illegal migrant"
+  },
+  {
+    "tr": "yasal boşluk",
+    "en": "legal gap"
+  },
+  {
+    "tr": "yasaların yayımlanması",
+    "en": "promulgation of laws"
+  },
+  {
+    "tr": "yazılı bildirim",
+    "en": "written notice"
+  },
+  {
+    "tr": "yeminli tanık ifadesi",
+    "en": "testimony"
+  },
+  {
+    "tr": "yerel örf ve adet",
+    "en": "local custom"
+  },
+  {
+    "tr": "yerleşik",
+    "en": "resident"
+  },
+  {
+    "tr": "yerleşik içtihat",
+    "en": "established case-law"
+  },
+  {
+    "tr": "yetki aşımı",
+    "en": "excess of power"
+  },
+  {
+    "tr": "yetki belgesi",
+    "en": "instrument of authorization"
+  },
+  {
+    "tr": "yetki uyuşmazlığı",
+    "en": "jurisdictional dispute"
+  },
+  {
+    "tr": "yetkili adli makam",
+    "en": "competent judicial authority"
+  },
+  {
+    "tr": "yetkili mahkeme",
+    "en": "competent court"
+  },
+  {
+    "tr": "yetkili makam",
+    "en": "competent authority"
+  },
+  {
+    "tr": "yetkili temsilci",
+    "en": "authorized representative"
+  },
+  {
+    "tr": "yetkisizlik",
+    "en": "lack of jurisdiction"
+  },
+  {
+    "tr": "yokluğunda",
+    "en": "in one's absence"
+  },
+  {
+    "tr": "yolsuzluk",
+    "en": "corruption"
+  },
+  {
+    "tr": "yorum beyanı",
+    "en": "interpretative declaration"
+  },
+  {
+    "tr": "yönetmelik",
+    "en": "by-law"
+  },
+  {
+    "tr": "yürürlüğe girme",
+    "en": "entry into force"
+  },
+  {
+    "tr": "yürürlükteki hukuk",
+    "en": "law in force"
+  },
+  {
+    "tr": "zamanaşımı",
+    "en": "statute of limitations"
+  },
+  {
+    "tr": "zarar gören devlet",
+    "en": "injured State"
+  },
+  {
+    "tr": "zımni",
+    "en": "implied"
+  },
+  {
+    "tr": "zımni tanıma",
+    "en": "implied recognition"
+  },
+  {
+    "tr": "zilyetlik",
+    "en": "possession"
+  },
+  {
+    "tr": "zilyetlikten yoksun bırakma",
+    "en": "dispossession"
+  },
+  {
+    "tr": "zimmet",
+    "en": "embezzlement"
+  },
+  {
+    "tr": "zina",
+    "en": "adultery"
+  },
+  {
+    "tr": "zincirleme suç",
+    "en": "successive offense"
+  },
+  {
+    "tr": "zorla çalıştırma",
+    "en": "forced labour"
+  },
+  {
+    "tr": "zorlama",
+    "en": "coercion"
+  },
+  {
+    "tr": "zorunlu beyan",
+    "en": "mandatory declaration"
+  },
+  {
+    "tr": "zorunlu göç",
+    "en": "forced migration"
+  },
+  {
+    "tr": "zorunlu tahkim şartı",
+    "en": "compulsory submission"
+  },
+  {
+    "tr": "zorunlu toplumsal gereksinim",
+    "en": "pressing social need"
+  },
+  {
+    "tr": "zorunlu yargı yetkisi",
+    "en": "compulsory jurisdiction"
+  },
+  {
+    "tr": "zulüm",
+    "en": "persecution"
+  },
+  {
+    "tr": "(denize) atık boşaltma",
+    "en": "dumping"
+  },
+  {
+    "tr": "(sıvı) atık boşaltma",
+    "en": "discharge"
+  },
+  {
+    "tr": "açık deniz",
+    "en": "high seas"
+  },
+  {
+    "tr": "açık denizlerin serbestliği",
+    "en": "freedom of the high seas"
+  },
+  {
+    "tr": "açıortay hat",
+    "en": "bisector line"
+  },
+  {
+    "tr": "ada",
+    "en": "island"
+  },
+  {
+    "tr": "adacık",
+    "en": "islet"
+  },
+  {
+    "tr": "ağır yük gemisi",
+    "en": "heavy lift ship"
+  },
+  {
+    "tr": "Akdeniz",
+    "en": "Mediterranean"
+  },
+  {
+    "tr": "Alan",
+    "en": "the Area"
+  },
+  {
+    "tr": "ana gemi / ana destek gemisi",
+    "en": "mother ship"
+  },
+  {
+    "tr": "anadrom (yukarıgöçer) balık stokları",
+    "en": "anadromous stocks"
+  },
+  {
+    "tr": "arama kurtarma",
+    "en": "search and rescue (SAR)"
+  },
+  {
+    "tr": "arkeolojik bitişik bölge",
+    "en": "archeological contiguous zone"
+  },
+  {
+    "tr": "bağlı adacık",
+    "en": "dependent islet"
+  },
+  {
+    "tr": "balast suyu",
+    "en": "ballast water"
+  },
+  {
+    "tr": "balık stoklarının korunması",
+    "en": "conservation of fish stocks"
+  },
+  {
+    "tr": "balıkçı gemisi",
+    "en": "fishing vessel"
+  },
+  {
+    "tr": "balıkçılığa ilişkin kanun ve kurallar",
+    "en": "fisheries laws and regulations"
+  },
+  {
+    "tr": "balıkçılık bölgesi",
+    "en": "fisheries zone"
+  },
+  {
+    "tr": "bayrak devleti / geminin bayrağını taşıdığı devlet",
+    "en": "flag state"
+  },
+  {
+    "tr": "bayrak devleti yetkisi",
+    "en": "flag state jurisdiction"
+  },
+  {
+    "tr": "bayrak yasası",
+    "en": "flag law"
+  },
+  {
+    "tr": "bitişik",
+    "en": "adjacent"
+  },
+  {
+    "tr": "bitişik adacık",
+    "en": "adjacent islet"
+  },
+  {
+    "tr": "bitişik bölge",
+    "en": "contiguous zone"
+  },
+  {
+    "tr": "boğazlara kıyısı olan devletler",
+    "en": "states bordering straits"
+  },
+  {
+    "tr": "boru hattı",
+    "en": "pipeline"
+  },
+  {
+    "tr": "boş deplasman ağırlığı",
+    "en": "light displacement tonnage (LDT)"
+  },
+  {
+    "tr": "bölgede yürütülen faaliyetler",
+    "en": "activities in the area"
+  },
+  {
+    "tr": "bölgesel balıkçılık yönetim örgütü",
+    "en": "regional fisheries management organisation"
+  },
+  {
+    "tr": "bütünleşik kıyı alanları yönetimi",
+    "en": "integrated coastal zone management (ICZM)"
+  },
+  {
+    "tr": "1 Bağlamına göre mücavir kelimes",
+    "en": "i de kullanılmaktadır."
+  },
+  {
+    "tr": "2 Bağlamına göre mücavir kelimes",
+    "en": "i de kullanılmaktadır."
+  },
+  {
+    "tr": "canlı kaynak",
+    "en": "living resource"
+  },
+  {
+    "tr": "cansız kaynaklar",
+    "en": "non-living resources"
+  },
+  {
+    "tr": "cezir",
+    "en": "low-tide"
+  },
+  {
+    "tr": "cezir yükseklikleri",
+    "en": "low-tide elevations"
+  },
+  {
+    "tr": "coğrafi bakımdan elverişsiz konumda bulunan devletler",
+    "en": "geographically disadvantaged states"
+  },
+  {
+    "tr": "coğrafi koordinatlar",
+    "en": "geographical coordinates"
+  },
+  {
+    "tr": "coğrafyanın üstünlüğü",
+    "en": "primacy of geography"
+  },
+  {
+    "tr": "Çanakkale Boğazı",
+    "en": "Strait of Çanakkale"
+  },
+  {
+    "tr": "çevreleme (enclave)",
+    "en": "enclave"
+  },
+  {
+    "tr": "demirleme",
+    "en": "anchoring"
+  },
+  {
+    "tr": "deniz ablukası",
+    "en": "naval blockade"
+  },
+  {
+    "tr": "deniz alanı",
+    "en": "maritime zone"
+  },
+  {
+    "tr": "deniz bilimsel araştırmaları",
+    "en": "marine scientific research"
+  },
+  {
+    "tr": "deniz çevresi",
+    "en": "marine environment"
+  },
+  {
+    "tr": "deniz dağı / deniz altı dağı",
+    "en": "seamount"
+  },
+  {
+    "tr": "deniz diplomasisi",
+    "en": "maritime diplomacy"
+  },
+  {
+    "tr": "deniz güvenliği harekâtı",
+    "en": "maritime security operation"
+  },
+  {
+    "tr": "deniz haydudu gemi",
+    "en": "pirate ship"
+  },
+  {
+    "tr": "deniz kazası",
+    "en": "marine casualty"
+  },
+  {
+    "tr": "deniz kirliliği",
+    "en": "marine pollution"
+  },
+  {
+    "tr": "deniz koruma alanı",
+    "en": "marine protected area"
+  },
+  {
+    "tr": "deniz kuvveti",
+    "en": "naval force"
+  },
+  {
+    "tr": "deniz mekânsal planlama",
+    "en": "marine spatial planning"
+  },
+  {
+    "tr": "deniz memelileri",
+    "en": "marine mammals"
+  },
+  {
+    "tr": "deniz mili",
+    "en": "nautical mile"
+  },
+  {
+    "tr": "deniz parkı",
+    "en": "marine park"
+  },
+  {
+    "tr": "deniz savaşı",
+    "en": "naval warfare"
+  },
+  {
+    "tr": "deniz tehlikesi",
+    "en": "peril of the sea"
+  },
+  {
+    "tr": "deniz teknolojisi",
+    "en": "marine technology"
+  },
+  {
+    "tr": "deniz teknolojisinin transferi",
+    "en": "transfer of marine technology"
+  },
+  {
+    "tr": "deniz tesisleri",
+    "en": "sea installations"
+  },
+  {
+    "tr": "deniz ticareti",
+    "en": "maritime trade"
+  },
+  {
+    "tr": "deniz ticareti hukuku / deniz özel hukuku",
+    "en": "maritime law"
+  },
+  {
+    "tr": "deniz trafiği",
+    "en": "maritime traffic"
+  },
+  {
+    "tr": "deniz trafiğinin düzenlenmesi",
+    "en": "regulation of maritime traffic"
+  },
+  {
+    "tr": "deniz veri hâkimiyeti",
+    "en": "maritime data sovereignty"
+  },
+  {
+    "tr": "deniz verisi güvenliği",
+    "en": "maritime data security"
+  },
+  {
+    "tr": "deniz yatağı",
+    "en": "seabed"
+  },
+  {
+    "tr": "Deniz Yatağı Uyuşmazlıkları Dairesi",
+    "en": "Seabed Disputes Chamber"
+  },
+  {
+    "tr": "deniz yetki alanı",
+    "en": "maritime jurisdiction area"
+  },
+  {
+    "tr": "deniz yetki alanlarının sınırlandırılması deniz zayiatı",
+    "en": "delimitation of maritime jurisdiction areas maritime casualties"
+  },
+  {
+    "tr": "denizaltı",
+    "en": "submarine"
+  },
+  {
+    "tr": "denizaltı kablosu",
+    "en": "submarine cable"
+  },
+  {
+    "tr": "Denizcilik Çalışma Sözleşmesi",
+    "en": "Maritime Labour Convention (MLC)"
+  },
+  {
+    "tr": "Denizde Çatışmanın Önlenmesine İlişkin Uluslararası Kurallar",
+    "en": "International Regulations for Preventing Collisions at Sea"
+  },
+  {
+    "tr": "Denizde Çatışmanın Önlenmesine İlişkin Uluslararası Kurallar Hakkında Sözleşme",
+    "en": "Convention on The International Regulations for Preventing Collisions at Sea (COLREG)"
+  },
+  {
+    "tr": "Denizde Çatışmayı Önleme Yönetmeliği",
+    "en": "By-law on Preventing Collision at Sea"
+  },
+  {
+    "tr": "denizde kolluk yetkisi",
+    "en": "maritime enforcement jurisdiction"
+  },
+  {
+    "tr": "denizden alan kazanımı",
+    "en": "land reclamation"
+  },
+  {
+    "tr": "denize elverişlilik / seyrüsefere elverişlilik",
+    "en": "seaworthiness"
+  },
+  {
+    "tr": "denize kıyısı bulunmayan devlet",
+    "en": "landlocked state"
+  },
+  {
+    "tr": "derin deniz",
+    "en": "deep sea"
+  },
+  {
+    "tr": "derin deniz yatağı",
+    "en": "deep seabed"
+  },
+  {
+    "tr": "devlet gemisi",
+    "en": "government ship"
+  },
+  {
+    "tr": "dış liman",
+    "en": "roadstead / anchorage"
+  },
+  {
+    "tr": "doğal uzantı",
+    "en": "natural prolongation"
+  },
+  {
+    "tr": "donanma yardımcı gemisi / yardımcı sınıf gemi",
+    "en": "naval auxiliary vessel"
+  },
+  {
+    "tr": "düz esas hat",
+    "en": "straight baseline"
+  },
+  {
+    "tr": "Ege Denizi",
+    "en": "Aegean Sea"
+  },
+  {
+    "tr": "ekosistem",
+    "en": "ecosystem"
+  },
+  {
+    "tr": "emniyet bölgesi",
+    "en": "safety zone"
+  },
+  {
+    "tr": "en düşük deniz seviyesi çizgisi / cezir hattı",
+    "en": "low-water mark"
+  },
+  {
+    "tr": "esas hat",
+    "en": "baseline"
+  },
+  {
+    "tr": "eş derinlik çizgisi / eş derinlik eğrisi",
+    "en": "isobath"
+  },
+  {
+    "tr": "eşit uzaklık ilkesi",
+    "en": "principle of equidistance"
+  },
+  {
+    "tr": "filo / donanma",
+    "en": "fleet"
+  },
+  {
+    "tr": "geçiş",
+    "en": "passage"
+  },
+  {
+    "tr": "geçiş serbestisi",
+    "en": "freedom of transit"
+  },
+  {
+    "tr": "3 Bağlamına göre marine kelimesi",
+    "en": "de kullanılmaktadır."
+  },
+  {
+    "tr": "geçiş ve seyrüsefer serbestisi",
+    "en": "freedom of transit and navigation"
+  },
+  {
+    "tr": "geleneksel balıkçılık hakları",
+    "en": "traditional fishing rights"
+  },
+  {
+    "tr": "gemi kaptanı",
+    "en": "master of the ship"
+  },
+  {
+    "tr": "gemi tezgâhı / tersane",
+    "en": "dockyard"
+  },
+  {
+    "tr": "gemi trafiğinin düzenlenmesi",
+    "en": "regulation of vessel traffic"
+  },
+  {
+    "tr": "gemiadamı",
+    "en": "seafarer"
+  },
+  {
+    "tr": "gemiden ayrılma",
+    "en": "disembarkation"
+  },
+  {
+    "tr": "gemilerin tabiiyeti",
+    "en": "nationality of ships"
+  },
+  {
+    "tr": "geminin tam yük taşıma kapasitesi / ölü ağırlık tonajı",
+    "en": "deadweight tonnage (DWT)"
+  },
+  {
+    "tr": "gemiye çıkma",
+    "en": "boarding"
+  },
+  {
+    "tr": "gemiye katılma",
+    "en": "embarkation"
+  },
+  {
+    "tr": "geniş deniz ekosistemi",
+    "en": "large marine ecosystem"
+  },
+  {
+    "tr": "genişletilmiş kıta sahanlığı",
+    "en": "extended continental shelf"
+  },
+  {
+    "tr": "gölge filo",
+    "en": "shadow fleet"
+  },
+  {
+    "tr": "gözden geçirme konferansı",
+    "en": "review conference"
+  },
+  {
+    "tr": "gri alan",
+    "en": "grey area"
+  },
+  {
+    "tr": "hafif su üstü gemi",
+    "en": "light surface vessel"
+  },
+  {
+    "tr": "hak ve nısfete göre",
+    "en": "in accordance with equitable principles and proportionality"
+  },
+  {
+    "tr": "hakça ilkeler",
+    "en": "equitable principles"
+  },
+  {
+    "tr": "hakkaniyet ilkesi",
+    "en": "principle of equity"
+  },
+  {
+    "tr": "haliç",
+    "en": "estuary"
+  },
+  {
+    "tr": "harp gemisi / savaş gemisi",
+    "en": "vessel of war / warship"
+  },
+  {
+    "tr": "hidrografik ölçüm",
+    "en": "hydrographic survey"
+  },
+  {
+    "tr": "ışıklı katman / öfotik kuşak",
+    "en": "euphotic zone"
+  },
+  {
+    "tr": "iç sular",
+    "en": "internal waters / inland waters"
+  },
+  {
+    "tr": "ihlal etmeme ilkesi",
+    "en": "principle of non-encroachment"
+  },
+  {
+    "tr": "ilgili kıyı",
+    "en": "relevant coast"
+  },
+  {
+    "tr": "ilgili unsurlar",
+    "en": "relevant circumstances"
+  },
+  {
+    "tr": "insanlığın ortak mirası",
+    "en": "common heritage of mankind"
+  },
+  {
+    "tr": "insansız deniz aracı",
+    "en": "unmanned surface vehicle"
+  },
+  {
+    "tr": "İstanbul Boğazı",
+    "en": "Strait of İstanbul"
+  },
+  {
+    "tr": "izinsiz yayın",
+    "en": "unauthorized broadcasting"
+  },
+  {
+    "tr": "jeodezik referans sistemi",
+    "en": "geodetic datum"
+  },
+  {
+    "tr": "kapalı deniz",
+    "en": "enclosed sea"
+  },
+  {
+    "tr": "kapatmama ilkesi",
+    "en": "principle of non-enclosure"
+  },
+  {
+    "tr": "kara suları",
+    "en": "territorial sea / territorial waters"
+  },
+  {
+    "tr": "kara ülkesi / devletin egemenliğinde bulunan toprak parçası",
+    "en": "land territory"
+  },
+  {
+    "tr": "Karadeniz",
+    "en": "Black Sea"
+  },
+  {
+    "tr": "katadrom türler / aşağıgöçer türler",
+    "en": "catadromous species"
+  },
+  {
+    "tr": "kayalık",
+    "en": "rocks"
+  },
+  {
+    "tr": "kılavuzluk",
+    "en": "pilotage"
+  },
+  {
+    "tr": "kıta / ana kara",
+    "en": "mainland"
+  },
+  {
+    "tr": "kıta sahanlığı",
+    "en": "continental shelf"
+  },
+  {
+    "tr": "kıta yamacı",
+    "en": "continental slope"
+  },
+  {
+    "tr": "kıtasal kenar / kıta kenarı / kıtasal sınır kuşağı",
+    "en": "continental margin"
+  },
+  {
+    "tr": "kıyı devleti",
+    "en": "coastal state"
+  },
+  {
+    "tr": "kıyı hakları / kıyıya ilişkin haklar",
+    "en": "coastal rights"
+  },
+  {
+    "tr": "kıyı ötesi",
+    "en": "offshore"
+  },
+  {
+    "tr": "kıyı ötesi tesisler",
+    "en": "offshore installations"
+  },
+  {
+    "tr": "kolay bayrak / elverişli bayrak / kolaylık sağlayan bayrak",
+    "en": "flag of convenience"
+  },
+  {
+    "tr": "konşimento / deniz konşimentosu",
+    "en": "bill of lading"
+  },
+  {
+    "tr": "koy",
+    "en": "inlet / cove"
+  },
+  {
+    "tr": "köle ticareti",
+    "en": "slave trade"
+  },
+  {
+    "tr": "körfez",
+    "en": "bay / gulf"
+  },
+  {
+    "tr": "küçük muharebe gemisi / küçük savaş gemisi",
+    "en": "minor war vessel"
+  },
+  {
+    "tr": "liman",
+    "en": "port"
+  },
+  {
+    "tr": "liman devleti kontrolü",
+    "en": "port state control"
+  },
+  {
+    "tr": "liman tesisi",
+    "en": "port facility"
+  },
+  {
+    "tr": "Marmara Denizi",
+    "en": "Sea of Marmara"
+  },
+  {
+    "tr": "mavi ekonomi",
+    "en": "blue economy"
+  },
+  {
+    "tr": "mavi karbon",
+    "en": "blue carbon"
+  },
+  {
+    "tr": "met",
+    "en": "high tide"
+  },
+  {
+    "tr": "muhrip",
+    "en": "destroyer"
+  },
+  {
+    "tr": "nehir ağzı",
+    "en": "river mouth"
+  },
+  {
+    "tr": "normal esas hat",
+    "en": "normal baseline"
+  },
+  {
+    "tr": "nükleer güçle çalışan gemi",
+    "en": "nuclear-powered ship"
+  },
+  {
+    "tr": "okyanus asitlenmesi",
+    "en": "ocean acidification"
+  },
+  {
+    "tr": "orantılılık",
+    "en": "proportionality"
+  },
+  {
+    "tr": "ortay hat / eşit uzaklık hattı",
+    "en": "median line"
+  },
+  {
+    "tr": "otonom gemi",
+    "en": "autonomous ship"
+  },
+  {
+    "tr": "Otorite",
+    "en": "the Authority"
+  },
+  {
+    "tr": "öncü bölge",
+    "en": "pioneer area"
+  },
+  {
+    "tr": "özel koşullar",
+    "en": "special circumstances"
+  },
+  {
+    "tr": "4 Hukuki metinlerde sıklıkla kullan",
+    "en": "ılır."
+  },
+  {
+    "tr": "5 Hukuki metinlerde sıklıkla kullan",
+    "en": "ılır."
+  },
+  {
+    "tr": "polimetalik nodüller",
+    "en": "polymetallic nodules"
+  },
+  {
+    "tr": "resif",
+    "en": "reef"
+  },
+  {
+    "tr": "römorkaj",
+    "en": "towage"
+  },
+  {
+    "tr": "sahil / kıyı",
+    "en": "coast"
+  },
+  {
+    "tr": "sahil hattı",
+    "en": "coastline"
+  },
+  {
+    "tr": "sahilleri bitişik olan devletler",
+    "en": "states with adjacent coasts"
+  },
+  {
+    "tr": "sahilleri karşı karşıya olan devletler",
+    "en": "states with opposite coasts"
+  },
+  {
+    "tr": "seyre elverişli sular",
+    "en": "navigable waters"
+  },
+  {
+    "tr": "seyrüsefer",
+    "en": "navigation"
+  },
+  {
+    "tr": "seyrüsefer emniyeti",
+    "en": "safety of navigation"
+  },
+  {
+    "tr": "seyrüsefer hakkı",
+    "en": "right of navigation"
+  },
+  {
+    "tr": "sıcak takip hattı / kesintisiz takip hakkı",
+    "en": "right of hot pursuit"
+  },
+  {
+    "tr": "sınır çizilmesi",
+    "en": "delineation"
+  },
+  {
+    "tr": "sınırlandırma",
+    "en": "delimitation"
+  },
+  {
+    "tr": "siber deniz güvenliği",
+    "en": "maritime cyber security"
+  },
+  {
+    "tr": "sintine",
+    "en": "bilge"
+  },
+  {
+    "tr": "sondaj",
+    "en": "drilling"
+  },
+  {
+    "tr": "su altı aracı",
+    "en": "underwater vehicle"
+  },
+  {
+    "tr": "su hattı",
+    "en": "water line"
+  },
+  {
+    "tr": "su kolonu",
+    "en": "water column"
+  },
+  {
+    "tr": "su kütlesi",
+    "en": "water body"
+  },
+  {
+    "tr": "su ürünleri yetiştiriciliği",
+    "en": "aquaculture"
+  },
+  {
+    "tr": "su ürünleri yetiştiriciliği destek platformu",
+    "en": "aquaculture support platform"
+  },
+  {
+    "tr": "su ürünleri yetiştiriciliğine tahsis edilmiş yetiştiricilik alanları",
+    "en": "allocated zone for aquaculture (AZA)"
+  },
+  {
+    "tr": "suni ada / yapay ada",
+    "en": "artificial island"
+  },
+  {
+    "tr": "tabiiyetsiz gemi",
+    "en": "ship without nationality"
+  },
+  {
+    "tr": "takımada devleti",
+    "en": "archipelagic state"
+  },
+  {
+    "tr": "takımada esas hatları",
+    "en": "archipelagic baselines"
+  },
+  {
+    "tr": "takımada suları",
+    "en": "archipelagic waters"
+  },
+  {
+    "tr": "takımadalar arasından geçiş hakkı",
+    "en": "right of archipelagic sea lanes passage"
+  },
+  {
+    "tr": "tanker",
+    "en": "tanker"
+  },
+  {
+    "tr": "tatlı su",
+    "en": "freshwater"
+  },
+  {
+    "tr": "ticaret gemisi",
+    "en": "merchant vessel"
+  },
+  {
+    "tr": "tonaj",
+    "en": "tonnage"
+  },
+  {
+    "tr": "toprak altı",
+    "en": "subsoil"
+  },
+  {
+    "tr": "trafik ayrım şemaları",
+    "en": "traffic separation schemes"
+  },
+  {
+    "tr": "transit devlet",
+    "en": "transit state"
+  },
+  {
+    "tr": "transit geçiş",
+    "en": "transit passage"
+  },
+  {
+    "tr": "transit geçiş trafiği / uğraksız geçiş trafiği",
+    "en": "traffic in transit"
+  },
+  {
+    "tr": "tuzlu su",
+    "en": "saline water"
+  },
+  {
+    "tr": "ulaşım yolu",
+    "en": "sea lane"
+  },
+  {
+    "tr": "ulusal yetki alanı dışındaki alanlar",
+    "en": "areas beyond national jurisdiction (ABNJ)"
+  },
+  {
+    "tr": "Ulusal Yetki Alanı Dışındaki Alanların Deniz Biyolojik Çeşitliliğinin Korunması ve Sürdürülebilir Kullanımı Anlaşması",
+    "en": "Agreement on the Conservation and Sustainable Use of Marine Biological Diversity of Areas Beyond National Jurisdiction"
+  },
+  {
+    "tr": "Uluslararası Deniz Yatağı Otoritesi",
+    "en": "International Seabed Authority"
+  },
+  {
+    "tr": "Uluslararası Denizcilik Örgütü",
+    "en": "International Maritime Organization"
+  },
+  {
+    "tr": "uluslararası seyrüsefer",
+    "en": "international navigation"
+  },
+  {
+    "tr": "uluslararası seyrüseferde kullanılan boğazlar",
+    "en": "straits used for international navigation"
+  },
+  {
+    "tr": "Uluslararası Sivil Havacılık Teşkilatı",
+    "en": "International Civil Aviation Organization"
+  },
+  {
+    "tr": "üç aşamalı deniz yetki alanları sınırlandırma yaklaşımı",
+    "en": "three-stage approach of maritime delamination"
+  },
+  {
+    "tr": "yabancı deniz aracı",
+    "en": "foreign vessel"
+  },
+  {
+    "tr": "yabancı gemi",
+    "en": "foreign ship"
+  },
+  {
+    "tr": "yaklaşma hakkı",
+    "en": "right of approach"
+  },
+  {
+    "tr": "yapay zekâ destekli seyrüsefer",
+    "en": "AI assisted navigation"
+  },
+  {
+    "tr": "yardım etme yükümlülüğü",
+    "en": "duty to render assistance"
+  },
+  {
+    "tr": "yarı kapalı deniz",
+    "en": "semi-enclosed sea"
+  },
+  {
+    "tr": "yerleşik türler / sedanter türler",
+    "en": "sedentary species"
+  },
+  {
+    "tr": "zararsız geçiş",
+    "en": "innocent passage"
+  },
+  {
+    "tr": "zararsız geçişin ertelenmesi",
+    "en": "suspension of innocent passage"
+  },
+  {
+    "tr": "ziyaret hakkı",
+    "en": "right of visit"
+  },
+  {
+    "tr": "AB müktesebatı",
+    "en": "EU acquis"
+  },
+  {
+    "tr": "açık deniz serbestisi",
+    "en": "freedom of high seas"
+  },
+  {
+    "tr": "açık denizlerin",
+    "en": "freedom of high seas"
+  },
+  {
+    "tr": "açık kent",
+    "en": "open city"
+  },
+  {
+    "tr": "açık kent",
+    "en": "undefended city"
+  },
+  {
+    "tr": "açık semalar",
+    "en": "open skies"
+  },
+  {
+    "tr": "açık tanıma",
+    "en": "explicit recognition"
+  },
+  {
+    "tr": "adaletin engellenmesi",
+    "en": "obstruction of justice"
+  },
+  {
+    "tr": "adil yargılama",
+    "en": "due process"
+  },
+  {
+    "tr": "adil yargılanma hakkı",
+    "en": "right to a fair trial"
+  },
+  {
+    "tr": "adli takibattan bağışıklık",
+    "en": "immunity from legal process"
+  },
+  {
+    "tr": "adli ara verme",
+    "en": "judicial recess"
+  },
+  {
+    "tr": "adli yardımlaşma",
+    "en": "legal assistance"
+  },
+  {
+    "tr": "agreman",
+    "en": "agrément"
+  },
+  {
+    "tr": "ağır ihlal",
+    "en": "flagrant violation"
+  },
+  {
+    "tr": "ajans",
+    "en": "agency"
+  },
+  {
+    "tr": "akdetmek",
+    "en": "to conclude"
+  },
+  {
+    "tr": "Akifer",
+    "en": "Aquifer"
+  },
+  {
+    "tr": "yer altı suyu",
+    "en": "Aquifer"
+  },
+  {
+    "tr": "âkit devlet",
+    "en": "contracting State"
+  },
+  {
+    "tr": "alacağın temliği",
+    "en": "assignment of claims"
+  },
+  {
+    "tr": "alacağın devri",
+    "en": "assignment of claims"
+  },
+  {
+    "tr": "alım tesisi",
+    "en": "reception facility"
+  },
+  {
+    "tr": "alt derece",
+    "en": "to remit"
+  },
+  {
+    "tr": "alt havza",
+    "en": "sub-basin"
+  },
+  {
+    "tr": "alt mahkemenin kararının bozulması",
+    "en": "quash a decision"
+  },
+  {
+    "tr": "amaca göre yaklaşım",
+    "en": "teleological approach"
+  },
+  {
+    "tr": "amaca göre yorum",
+    "en": "teleological"
+  },
+  {
+    "tr": "anayasallık",
+    "en": "constitutionality"
+  },
+  {
+    "tr": "angarya",
+    "en": "forced labour"
+  },
+  {
+    "tr": "cebri çalıştırma",
+    "en": "forced labour"
+  },
+  {
+    "tr": "angarya",
+    "en": "compulsory labour"
+  },
+  {
+    "tr": "antlaşma metni",
+    "en": "text of a treaty"
+  },
+  {
+    "tr": "antlaşmaların yorumu",
+    "en": "interpretation of treaties"
+  },
+  {
+    "tr": "antlaşmanın geçerliliği",
+    "en": "validity of treaty"
+  },
+  {
+    "tr": "antlaşmanın ihlali",
+    "en": "breach of treaty"
+  },
+  {
+    "tr": "antlaşmanın konu ve amacı",
+    "en": "object and purpose of a treaty"
+  },
+  {
+    "tr": "antlaşmanın tarafı",
+    "en": "party to a treaty"
+  },
+  {
+    "tr": "antlaşmaya taraf olmak",
+    "en": "to become a party to a treaty"
+  },
+  {
+    "tr": "antlaşmaya uyulması",
+    "en": "observance of a treaty"
+  },
+  {
+    "tr": "ara buluculuk ara karar",
+    "en": "mediation interim injuction"
+  },
+  {
+    "tr": "ara vermek",
+    "en": "to adjourn"
+  },
+  {
+    "tr": "arama emri",
+    "en": "search warrant"
+  },
+  {
+    "tr": "Arap Birliği",
+    "en": "Arab League"
+  },
+  {
+    "tr": "araştırma asıl nüsha",
+    "en": "fact-finding original text"
+  },
+  {
+    "tr": "olguların tespiti",
+    "en": "fact-finding original text"
+  },
+  {
+    "tr": "isyancı",
+    "en": "rebel"
+  },
+  {
+    "tr": "askeri gereklilik",
+    "en": "military necessity"
+  },
+  {
+    "tr": "askersizleştirme",
+    "en": "demilitarisation"
+  },
+  {
+    "tr": "silahsızlandırma",
+    "en": "demilitarisation"
+  },
+  {
+    "tr": "aşağı kıyıdaş devlet",
+    "en": "downstream State"
+  },
+  {
+    "tr": "mansap devlet",
+    "en": "downstream State"
+  },
+  {
+    "tr": "aşağılayıcı ceza",
+    "en": "degrading punishment"
+  },
+  {
+    "tr": "aşırı kullanım",
+    "en": "over-exploitation"
+  },
+  {
+    "tr": "aşırıcılık",
+    "en": "extremism"
+  },
+  {
+    "tr": "ateşkes",
+    "en": "ceasefire"
+  },
+  {
+    "tr": "ateşkes",
+    "en": "truce"
+  },
+  {
+    "tr": "atfedilebilirlik",
+    "en": "imputability"
+  },
+  {
+    "tr": "atık bertarafı",
+    "en": "waste disposal"
+  },
+  {
+    "tr": "Avrupa İnsan Hakları Sözleşmesi Avrupa Konseyi",
+    "en": "European Convention on Human Rights Council of Europe"
+  },
+  {
+    "tr": "ayaklanan",
+    "en": "insurgent"
+  },
+  {
+    "tr": "ayaklanma",
+    "en": "insurgency"
+  },
+  {
+    "tr": "aykırı antlaşma",
+    "en": "non-derogation"
+  },
+  {
+    "tr": "ayrı görüş",
+    "en": "separate opinion"
+  },
+  {
+    "tr": "ayrılmaz parça",
+    "en": "integral part"
+  },
+  {
+    "tr": "ayrımcılık yapmama ilkesi",
+    "en": "non-discrimination principle"
+  },
+  {
+    "tr": "ayrımcılık yasağı",
+    "en": "non-discrimination principle"
+  },
+  {
+    "tr": "azınlık",
+    "en": "minority"
+  },
+  {
+    "tr": "bağımsızlığına yeni kavuşan devlet bağışçı ülke",
+    "en": "newly independent State donor country"
+  },
+  {
+    "tr": "donör ülke",
+    "en": "newly independent State donor country"
+  },
+  {
+    "tr": "bağlayıcı etki",
+    "en": "binding effect"
+  },
+  {
+    "tr": "bağlayıcı mahkeme kararı",
+    "en": "binding judgement"
+  },
+  {
+    "tr": "bağlayıcı olmayan etki",
+    "en": "non-binding effect"
+  },
+  {
+    "tr": "bakan",
+    "en": "minister"
+  },
+  {
+    "tr": "bakteriyolojik silahlar",
+    "en": "bacteriological weapons"
+  },
+  {
+    "tr": "barışa tehdit",
+    "en": "threat to the peace"
+  },
+  {
+    "tr": "barışçıl toplantı ve dernek kurma özgürlüğü",
+    "en": "freedom of peaceful assembly and association"
+  },
+  {
+    "tr": "barışı korumak",
+    "en": "to maintain peace"
+  },
+  {
+    "tr": "barışı yeniden tesis etmek",
+    "en": "to restore peace"
+  },
+  {
+    "tr": "barışın bozulması",
+    "en": "breach of the peace"
+  },
+  {
+    "tr": "barışın sürdürülmesi",
+    "en": "to sustain peace"
+  },
+  {
+    "tr": "basit usul",
+    "en": "simple procedure"
+  },
+  {
+    "tr": "başarısız devlet",
+    "en": "failed State"
+  },
+  {
+    "tr": "başkonsolos",
+    "en": "consul general"
+  },
+  {
+    "tr": "başlatan/kurucu devlet",
+    "en": "launching State"
+  },
+  {
+    "tr": "bayrak devleti",
+    "en": "flag State"
+  },
+  {
+    "tr": "bekletici mesele",
+    "en": "dilatory question"
+  },
+  {
+    "tr": "belgelerin değişimi",
+    "en": "exchange of instruments"
+  },
+  {
+    "tr": "belgelerin teatisi",
+    "en": "exchange of instruments"
+  },
+  {
+    "tr": "beraat",
+    "en": "acquittal"
+  },
+  {
+    "tr": "aklanma",
+    "en": "acquittal"
+  },
+  {
+    "tr": "bildiri,beyan",
+    "en": "declaration"
+  },
+  {
+    "tr": "bildirge, beyanname",
+    "en": "declaration"
+  },
+  {
+    "tr": "bildirim bilerek",
+    "en": "notification intentional"
+  },
+  {
+    "tr": "tebliğ etme isteyerek",
+    "en": "notification intentional"
+  },
+  {
+    "tr": "bilgi güvenliği",
+    "en": "information security"
+  },
+  {
+    "tr": "bilgiye erişim",
+    "en": "access to information"
+  },
+  {
+    "tr": "bireysel dilekçe hakkı",
+    "en": "right to individual petition"
+  },
+  {
+    "tr": "bireysel görüş",
+    "en": "individual opinion"
+  },
+  {
+    "tr": "birikmiş katkı payı borcu",
+    "en": "arrear"
+  },
+  {
+    "tr": "birikmiş üyelik aidatı borcu",
+    "en": "arrear"
+  },
+  {
+    "tr": "bitişiklik",
+    "en": "contiguity"
+  },
+  {
+    "tr": "bitişiklik ilkesi",
+    "en": "contiguity principle"
+  },
+  {
+    "tr": "biyoçeşitlilik",
+    "en": "biodiversity"
+  },
+  {
+    "tr": "biyoçeşitlilik kaybı",
+    "en": "biodiversity loss"
+  },
+  {
+    "tr": "biyolojik silahlar",
+    "en": "biological weapons"
+  },
+  {
+    "tr": "BM Şartı",
+    "en": "UN Charter"
+  },
+  {
+    "tr": "BM Antlaşması",
+    "en": "UN Charter"
+  },
+  {
+    "tr": "BM uzmanlık örgütleri",
+    "en": "UN specialised agencies"
+  },
+  {
+    "tr": "BM ihtisas kuruluşları/ajansları",
+    "en": "UN specialised agencies"
+  },
+  {
+    "tr": "boşaltma limanı",
+    "en": "port of discharge"
+  },
+  {
+    "tr": "bozulma",
+    "en": "contamination"
+  },
+  {
+    "tr": "bulaşma",
+    "en": "contamination"
+  },
+  {
+    "tr": "büyük miktarda",
+    "en": "substantial discharge"
+  },
+  {
+    "tr": "büyük zarar",
+    "en": "major damage"
+  },
+  {
+    "tr": "büyükelçi",
+    "en": "ambassador"
+  },
+  {
+    "tr": "canlı kaynaklar",
+    "en": "living resources"
+  },
+  {
+    "tr": "casusluk",
+    "en": "espionage"
+  },
+  {
+    "tr": "cezai şart",
+    "en": "penalty clause"
+  },
+  {
+    "tr": "cezai konularda karşılıklı adli",
+    "en": "mutual assistance in criminal matters"
+  },
+  {
+    "tr": "cezai sorumluluk",
+    "en": "criminal liability"
+  },
+  {
+    "tr": "cezai sorumsuzluk",
+    "en": "impunity"
+  },
+  {
+    "tr": "cezasızlık, cezasız bırakma",
+    "en": "impunity"
+  },
+  {
+    "tr": "cezai tazminat",
+    "en": "punitive damage"
+  },
+  {
+    "tr": "cezai yargı yetkisi",
+    "en": "criminal jurisdiction"
+  },
+  {
+    "tr": "cezasızlık",
+    "en": "impunity"
+  },
+  {
+    "tr": "ciddi bedensel veya zihinsel zarar",
+    "en": "serious bodily or mental harm"
+  },
+  {
+    "tr": "ciddi ihlal",
+    "en": "serious breach"
+  },
+  {
+    "tr": "ciddi kirlilik",
+    "en": "serious pollution"
+  },
+  {
+    "tr": "coğrafi bakımdan elverişsiz devlet",
+    "en": "geographically disadvantaged State"
+  },
+  {
+    "tr": "coğrafi bakımdan dezavantajlı devlet",
+    "en": "geographically disadvantaged State"
+  },
+  {
+    "tr": "çatışma alanı",
+    "en": "conflict zone"
+  },
+  {
+    "tr": "çatışma bölgeleri",
+    "en": "conflict areas"
+  },
+  {
+    "tr": "çekilme",
+    "en": "withdrawal"
+  },
+  {
+    "tr": "çevresel sürdürülebilirlik",
+    "en": "environmental sustainability"
+  },
+  {
+    "tr": "çifte vatandaşlık",
+    "en": "dual nationality"
+  },
+  {
+    "tr": "çok tehlikeli faaliyetler",
+    "en": "ultra-hazardous activities"
+  },
+  {
+    "tr": "çölleşme",
+    "en": "desertification"
+  },
+  {
+    "tr": "Daimi Hakemlik Mahkemesi",
+    "en": "Permanent Court of Arbitration"
+  },
+  {
+    "tr": "daimi üye",
+    "en": "permanent member"
+  },
+  {
+    "tr": "danışma",
+    "en": "consultation"
+  },
+  {
+    "tr": "istişare",
+    "en": "consultation"
+  },
+  {
+    "tr": "dava açmak",
+    "en": "file a suit, initiate/bring/institut"
+  },
+  {
+    "tr": "davadan feragat",
+    "en": "waiver from the right to action"
+  },
+  {
+    "tr": "davaların birleştirilmesi",
+    "en": "joinder of cases"
+  },
+  {
+    "tr": "davanın düşmesi",
+    "en": "abatement of case"
+  },
+  {
+    "tr": "davanın sözlü aşaması",
+    "en": "oral proceedings"
+  },
+  {
+    "tr": "davanın yazılı aşaması",
+    "en": "written proceedings"
+  },
+  {
+    "tr": "davaya katılma hakkı",
+    "en": "right to intervene"
+  },
+  {
+    "tr": "davaya müdahil olma hakkı",
+    "en": "right to intervene"
+  },
+  {
+    "tr": "davayı sürdürmeme",
+    "en": "discontinuance"
+  },
+  {
+    "tr": "davranış kuralları",
+    "en": "code of conduct"
+  },
+  {
+    "tr": "defi",
+    "en": "exceptio"
+  },
+  {
+    "tr": "defi",
+    "en": "plea"
+  },
+  {
+    "tr": "değişiklik",
+    "en": "amendment"
+  },
+  {
+    "tr": "demirleme yerleri",
+    "en": "roadsteads"
+  },
+  {
+    "tr": "deniz altı kabloları",
+    "en": "submarine cables"
+  },
+  {
+    "tr": "deniz çevresinin korunması ve muhafazası",
+    "en": "protection and preservation of marine environment"
+  },
+  {
+    "tr": "deniz kazası",
+    "en": "maritime casualty"
+  },
+  {
+    "tr": "sergileme",
+    "en": "naval demonstration"
+  },
+  {
+    "tr": "denizde yakarak imha",
+    "en": "incineration at sea"
+  },
+  {
+    "tr": "denize kıyısı olmayan devlet",
+    "en": "landlocked State"
+  },
+  {
+    "tr": "depoziter",
+    "en": "depository"
+  },
+  {
+    "tr": "saklayan",
+    "en": "depository"
+  },
+  {
+    "tr": "devlet başkanı",
+    "en": "head of state"
+  },
+  {
+    "tr": "devlet dışı aktör",
+    "en": "non-State actor"
+  },
+  {
+    "tr": "devlet dışı oluşum",
+    "en": "non-State entity"
+  },
+  {
+    "tr": "devlet dışı birim, devlet dışı varlık",
+    "en": "non-State entity"
+  },
+  {
+    "tr": "devlet dışı şikâyet",
+    "en": "non-State complaint"
+  },
+  {
+    "tr": "devlet dokunulmazlığı",
+    "en": "State immunity"
+  },
+  {
+    "tr": "devlet gemisi",
+    "en": "State-owned ship"
+  },
+  {
+    "tr": "devlet sorumluluğu",
+    "en": "State responsibility"
+  },
+  {
+    "tr": "devlet tasarrufu",
+    "en": "act of State"
+  },
+  {
+    "tr": "devletin egemenlik yetkisini kullanarak gerçekleştirdiği eylemler",
+    "en": "act of State"
+  },
+  {
+    "tr": "siber suç",
+    "en": "cyber crime"
+  },
+  {
+    "tr": "bilişim suçu",
+    "en": "cyber crime"
+  },
+  {
+    "tr": "devletin dağılması",
+    "en": "dissolution of State"
+  },
+  {
+    "tr": "devletin sorumluluğu",
+    "en": "State liability"
+  },
+  {
+    "tr": "devletin yetkisi",
+    "en": "jurisdiction"
+  },
+  {
+    "tr": "devletler arası başvuru",
+    "en": "inter-State case"
+  },
+  {
+    "tr": "devletler arası şikâyet",
+    "en": "inter-State complaint"
+  },
+  {
+    "tr": "devletler arası uyuşmazlık davası",
+    "en": "contentious case"
+  },
+  {
+    "tr": "dış uzay",
+    "en": "outer space"
+  },
+  {
+    "tr": "dilekçe hakkı",
+    "en": "right of petition"
+  },
+  {
+    "tr": "dine veya kutsal kavramlara sövme",
+    "en": "blasphemy"
+  },
+  {
+    "tr": "diplomasi temsilcisi",
+    "en": "diplomatic agent"
+  },
+  {
+    "tr": "diplomatik ajan",
+    "en": "diplomatic agent"
+  },
+  {
+    "tr": "diplomatik ayrıcalık ve dokunulmazlıklar",
+    "en": "diplomatic privileges and immunities"
+  },
+  {
+    "tr": "diplomatik koruma",
+    "en": "diplomatic protection"
+  },
+  {
+    "tr": "disipline ilişkin yargı yetkisi",
+    "en": "disciplinary jurisdiction"
+  },
+  {
+    "tr": "doğal kaynaklar",
+    "en": "natural resources"
+  },
+  {
+    "tr": "dostça girişim",
+    "en": "good offices"
+  },
+  {
+    "tr": "durum",
+    "en": "situation"
+  },
+  {
+    "tr": "düzenleme yetkisi",
+    "en": "legislative jurisdiction"
+  },
+  {
+    "tr": "düzenleyici politika",
+    "en": "regulatory policy"
+  },
+  {
+    "tr": "düzenleyici standart",
+    "en": "regulatory standard"
+  },
+  {
+    "tr": "düzenli göç",
+    "en": "regular migration"
+  },
+  {
+    "tr": "düzensiz güçler",
+    "en": "irregular forces"
+  },
+  {
+    "tr": "egemen haklar",
+    "en": "sovereign rights"
+  },
+  {
+    "tr": "egemenlik yetkisinin sınırı aşan şekilde",
+    "en": "extra-territorial jurisdiction"
+  },
+  {
+    "tr": "ek",
+    "en": "annex"
+  },
+  {
+    "tr": "Ek Protokol",
+    "en": "Additional Protocol"
+  },
+  {
+    "tr": "ekonomik büyüme",
+    "en": "economic growth"
+  },
+  {
+    "tr": "ekonomik kalkınma",
+    "en": "economic development"
+  },
+  {
+    "tr": "ekonomik yaptırımlar",
+    "en": "economic sanctions"
+  },
+  {
+    "tr": "el koyma",
+    "en": "requisition"
+  },
+  {
+    "tr": "el koyma",
+    "en": "seizure"
+  },
+  {
+    "tr": "en çok gözetilen ulus kaydı",
+    "en": "the most favored nation clause"
+  },
+  {
+    "tr": "enterne edilen",
+    "en": "internee"
+  },
+  {
+    "tr": "enterne etme",
+    "en": "internment"
+  },
+  {
+    "tr": "erişilebilirlik",
+    "en": "accessibility"
+  },
+  {
+    "tr": "erteletme",
+    "en": "moratorium"
+  },
+  {
+    "tr": "moratoryum",
+    "en": "moratorium"
+  },
+  {
+    "tr": "esas, geçerli",
+    "en": "authentic"
+  },
+  {
+    "tr": "esasa ilişkin ihlal",
+    "en": "material breach"
+  },
+  {
+    "tr": "esasa ilişkin karar",
+    "en": "merits"
+  },
+  {
+    "tr": "esaslı hata",
+    "en": "essential error"
+  },
+  {
+    "tr": "etkili başvuru hakkı",
+    "en": "right to an effective remedy"
+  },
+  {
+    "tr": "etkili çözüm",
+    "en": "effective remedy"
+  },
+  {
+    "tr": "etkililik esası",
+    "en": "principle of effectiveness"
+  },
+  {
+    "tr": "etnik grup",
+    "en": "ethnic group"
+  },
+  {
+    "tr": "ev sahibi devlet",
+    "en": "host State"
+  },
+  {
+    "tr": "ev sahipliği anlaşması",
+    "en": "headquarters agreement"
+  },
+  {
+    "tr": "ev sahipliği anlaşması",
+    "en": "host country agreement"
+  },
+  {
+    "tr": "evrensel yargı yetkisi",
+    "en": "universal jurisdiction"
+  },
+  {
+    "tr": "fahri konsolosluk görevlisi",
+    "en": "honorary consular officer"
+  },
+  {
+    "tr": "faile göre kişisellik ilkesi",
+    "en": "active personality principle"
+  },
+  {
+    "tr": "şahsilik ilkesi",
+    "en": "active personality principle"
+  },
+  {
+    "tr": "fazla temsil edilen ülke",
+    "en": "over-represented country"
+  },
+  {
+    "tr": "feragat",
+    "en": "renunciation"
+  },
+  {
+    "tr": "vazgeçme",
+    "en": "renunciation"
+  },
+  {
+    "tr": "feragat etmek",
+    "en": "to waive"
+  },
+  {
+    "tr": "feshetme",
+    "en": "denunciation"
+  },
+  {
+    "tr": "fiilî hükûmet",
+    "en": "de facto government"
+  },
+  {
+    "tr": "fiilî tanıma",
+    "en": "de facto recognition"
+  },
+  {
+    "tr": "de facto tanıma",
+    "en": "de facto recognition"
+  },
+  {
+    "tr": "fikrî haklar",
+    "en": "intellectual property rights"
+  },
+  {
+    "tr": "fikrî mülkiyet hakları",
+    "en": "intellectual property rights"
+  },
+  {
+    "tr": "fiyat indirme",
+    "en": "dumping"
+  },
+  {
+    "tr": "boşaltma,depolama",
+    "en": "dumping"
+  },
+  {
+    "tr": "gayrimeşruluk",
+    "en": "illegitimacy"
+  },
+  {
+    "tr": "temerrüt faizi",
+    "en": "interest of default"
+  },
+  {
+    "tr": "geçerli metin",
+    "en": "authentic text"
+  },
+  {
+    "tr": "geçerlilik",
+    "en": "validity"
+  },
+  {
+    "tr": "geçici (ad hoc) komite",
+    "en": "ad hoc committee"
+  },
+  {
+    "tr": "ad hoc komite",
+    "en": "ad hoc committee"
+  },
+  {
+    "tr": "geçici önlem",
+    "en": "provisional measure"
+  },
+  {
+    "tr": "geçici önlemler",
+    "en": "interim measures"
+  },
+  {
+    "tr": "ihtiyati tedbir",
+    "en": "interim measures"
+  },
+  {
+    "tr": "geçici uygulama",
+    "en": "provisional application"
+  },
+  {
+    "tr": "geçici üye",
+    "en": "non-permanent member"
+  },
+  {
+    "tr": "(deniz) geçiş yolları",
+    "en": "sea lanes"
+  },
+  {
+    "tr": "gelişmekte olan ülke",
+    "en": "developing country"
+  },
+  {
+    "tr": "gemi kaynaklı kirlilik",
+    "en": "vessel-source pollution"
+  },
+  {
+    "tr": "genetik çeşitlilik",
+    "en": "genetic diversity"
+  },
+  {
+    "tr": "gerçek kişi",
+    "en": "natural person"
+  },
+  {
+    "tr": "göçmen türler",
+    "en": "anadromous species"
+  },
+  {
+    "tr": "göçmen türler",
+    "en": "migratory species"
+  },
+  {
+    "tr": "gök cisimleri",
+    "en": "celestial bodies"
+  },
+  {
+    "tr": "göktaşı",
+    "en": "asteroid"
+  },
+  {
+    "tr": "gönüllü birlikler",
+    "en": "volunteer corps"
+  },
+  {
+    "tr": "gözden geçirme",
+    "en": "revision"
+  },
+  {
+    "tr": "gözetim altına alma",
+    "en": "detention"
+  },
+  {
+    "tr": "gözetim altındaki kişi",
+    "en": "detainee"
+  },
+  {
+    "tr": "bihakkın tahliye",
+    "en": "release ipso jure (iure )"
+  },
+  {
+    "tr": "hakça tazminat",
+    "en": "equitable"
+  },
+  {
+    "tr": "hakça ve makul kullanım",
+    "en": "equitable and reasonable utilisation"
+  },
+  {
+    "tr": "hakça yararlanma",
+    "en": "equitable utilisation"
+  },
+  {
+    "tr": "hakçalık",
+    "en": "equity"
+  },
+  {
+    "tr": "hakem kurulu",
+    "en": "arbitral tribunal"
+  },
+  {
+    "tr": "tahkim mahkemesi/ hakemlik mahkemesi",
+    "en": "arbitral tribunal"
+  },
+  {
+    "tr": "hakemlik",
+    "en": "arbitration"
+  },
+  {
+    "tr": "hakemlik kararı",
+    "en": "arbitral award"
+  },
+  {
+    "tr": "hakikat ve uzlaşma komisyonu",
+    "en": "truth and reconciliation"
+  },
+  {
+    "tr": "hakkın kötüye kullanılması",
+    "en": "abuse of a right"
+  },
+  {
+    "tr": "hakkın suistimali",
+    "en": "abuse of a right"
+  },
+  {
+    "tr": "hakların karşılıklılığı",
+    "en": "reciprocity of rights"
+  },
+  {
+    "tr": "hakların korunması",
+    "en": "protection of rights"
+  },
+  {
+    "tr": "halef devlet",
+    "en": "successor State"
+  },
+  {
+    "tr": "ardıl devlet",
+    "en": "successor State"
+  },
+  {
+    "tr": "ardıllık",
+    "en": "succession"
+  },
+  {
+    "tr": "hassas türler",
+    "en": "vulnerable species"
+  },
+  {
+    "tr": "hata",
+    "en": "error"
+  },
+  {
+    "tr": "hava sahası",
+    "en": "airspace"
+  },
+  {
+    "tr": "havale",
+    "en": "referral"
+  },
+  {
+    "tr": "hesap verebilirlik",
+    "en": "accountability"
+  },
+  {
+    "tr": "hile",
+    "en": "fraud"
+  },
+  {
+    "tr": "hukuk düzeni",
+    "en": "legal order"
+  },
+  {
+    "tr": "hukuk sistemi",
+    "en": "legal system"
+  },
+  {
+    "tr": "hukuka aykırı eylem",
+    "en": "unlawful act"
+  },
+  {
+    "tr": "hukuka aykırı tutuklama",
+    "en": "unlawful arrest"
+  },
+  {
+    "tr": "hukuki etki",
+    "en": "legal effect"
+  },
+  {
+    "tr": "hukuki konularda karşılıklı adli",
+    "en": "mutual assistance in civil matters"
+  },
+  {
+    "tr": "hukuki sorumluluk (medeni hukuk",
+    "en": "civil liability"
+  },
+  {
+    "tr": "hukuki statü",
+    "en": "legal status"
+  },
+  {
+    "tr": "hukuki süreç, adli süreç",
+    "en": "legal process"
+  },
+  {
+    "tr": "tam tanıma",
+    "en": "de jure recognition"
+  },
+  {
+    "tr": "hukuki uyuşmazlık hukuki yargı yetkisi",
+    "en": "legal dispute civil jurisdiction"
+  },
+  {
+    "tr": "hukuki ihtilaf",
+    "en": "legal dispute civil jurisdiction"
+  },
+  {
+    "tr": "hukuksal ehliyet",
+    "en": "legal capacity"
+  },
+  {
+    "tr": "hukuksal işlem hukuksal yetki",
+    "en": "legal act legal competence"
+  },
+  {
+    "tr": "hukuki tasarruf",
+    "en": "legal act legal competence"
+  },
+  {
+    "tr": "hüküm devleti hükümetler arası örgütler",
+    "en": "sentencing State intergovernmental organisations"
+  },
+  {
+    "tr": "hükümlülerin nakli hürriyetten mahrum bırakma",
+    "en": "transfer of the sentenced persons deprivation of liberty"
+  },
+  {
+    "tr": "özgürlüğünden yoksun bırakma",
+    "en": "transfer of the sentenced persons deprivation of liberty"
+  },
+  {
+    "tr": "ırk ayrımcılığı",
+    "en": "racial discrimination"
+  },
+  {
+    "tr": "ırk ayrımı rejimi",
+    "en": "Apartheid"
+  },
+  {
+    "tr": "apartheit",
+    "en": "Apartheid"
+  },
+  {
+    "tr": "ırza tecavüz ızdırap",
+    "en": "rape suffering"
+  },
+  {
+    "tr": "iade edilebilir suç",
+    "en": "extraditable offence"
+  },
+  {
+    "tr": "İcra Kurulu",
+    "en": "Executive Board"
+  },
+  {
+    "tr": "icradan bağışıklık",
+    "en": "immunity from execution"
+  },
+  {
+    "tr": "iç hukuk",
+    "en": "internal law"
+  },
+  {
+    "tr": "iç hukuk yollarının tüketilmesi",
+    "en": "exhaustion of local remedies"
+  },
+  {
+    "tr": "iç hukuka aktarma doktrini",
+    "en": "transformation doctrine"
+  },
+  {
+    "tr": "iç savaş",
+    "en": "civil war"
+  },
+  {
+    "tr": "içtihat",
+    "en": "case-law"
+  },
+  {
+    "tr": "içtihat",
+    "en": "jurisprudence"
+  },
+  {
+    "tr": "idari uygulama",
+    "en": "administrative practice"
+  },
+  {
+    "tr": "iddia",
+    "en": "allegation"
+  },
+  {
+    "tr": "iddianame",
+    "en": "bill of indictment"
+  },
+  {
+    "tr": "ifade özgürlüğünün toplu kullanımı",
+    "en": "collective exercise of freedom of expression"
+  },
+  {
+    "tr": "iftira",
+    "en": "defamation"
+  },
+  {
+    "tr": "hakaret, karalama",
+    "en": "defamation"
+  },
+  {
+    "tr": "ihlal edilemez haklar",
+    "en": "inviolable rights"
+  },
+  {
+    "tr": "ihtiyari beyan",
+    "en": "optional declaration"
+  },
+  {
+    "tr": "ihtiyat ilkesi",
+    "en": "precautionary principle"
+  },
+  {
+    "tr": "ihtiyati tedbirler",
+    "en": "precautionary measures"
+  },
+  {
+    "tr": "ikamet adresi ikili antlaşma",
+    "en": "residential address bilateral treaty"
+  },
+  {
+    "tr": "iki taraflı antlaşma",
+    "en": "residential address bilateral treaty"
+  },
+  {
+    "tr": "ilgili dosyalara erişim",
+    "en": "access to relevant files"
+  },
+  {
+    "tr": "ilgili kuruluş",
+    "en": "related body"
+  },
+  {
+    "tr": "ilhak",
+    "en": "annexation"
+  },
+  {
+    "tr": "İngiliz Uluslar Topluluğu",
+    "en": "Commonwealth"
+  },
+  {
+    "tr": "inkâr",
+    "en": "negation"
+  },
+  {
+    "tr": "inkâr",
+    "en": "denial"
+  },
+  {
+    "tr": "inkâr suçu",
+    "en": "the offence of denial"
+  },
+  {
+    "tr": "inkârcı",
+    "en": "negationist"
+  },
+  {
+    "tr": "inkârcılık",
+    "en": "negationism"
+  },
+  {
+    "tr": "İnsan Hakları Komiseri",
+    "en": "Commissioner for Human Rights"
+  },
+  {
+    "tr": "insan kaynaklı sera gazı salımı",
+    "en": "anthropogenic greenhouse emissions"
+  },
+  {
+    "tr": "insancıl hukuk kurallarına sadakatsizlik",
+    "en": "perfidy"
+  },
+  {
+    "tr": "insancıl müdahale insani muamele",
+    "en": "humanitarian intervention humane treatment"
+  },
+  {
+    "tr": "insani müdahale",
+    "en": "humanitarian intervention humane treatment"
+  },
+  {
+    "tr": "insanlığa karşı suç",
+    "en": "crime against humanity"
+  },
+  {
+    "tr": "insanlığa karşı suçlar",
+    "en": "crimes against humanity"
+  },
+  {
+    "tr": "insanlığın ortak mirası insanlık dışı eylemler",
+    "en": "common heritage of mankind inhumane acts"
+  },
+  {
+    "tr": "iskân",
+    "en": "resettlement"
+  },
+  {
+    "tr": "isteğe bağlı hakemlik",
+    "en": "facultative arbitration"
+  },
+  {
+    "tr": "istikrarlı büyüme",
+    "en": "steady growth"
+  },
+  {
+    "tr": "istila",
+    "en": "invasion"
+  },
+  {
+    "tr": "istilacı türler",
+    "en": "invasive species"
+  },
+  {
+    "tr": "istinaf başvurusu, temyiz başvurusu",
+    "en": "request of appeal"
+  },
+  {
+    "tr": "istinaf başvurusu, temyiz başvurusu",
+    "en": "appellate request"
+  },
+  {
+    "tr": "istinaf mahkemesi",
+    "en": "appeal court"
+  },
+  {
+    "tr": "istinaf mahkemesi",
+    "en": "court of appeal"
+  },
+  {
+    "tr": "istişari statü",
+    "en": "consultative status"
+  },
+  {
+    "tr": "işgal",
+    "en": "occupation"
+  },
+  {
+    "tr": "işgalci güç",
+    "en": "occupying power"
+  },
+  {
+    "tr": "işkence",
+    "en": "torture"
+  },
+  {
+    "tr": "iyi niyet",
+    "en": "good faith"
+  },
+  {
+    "tr": "kabul",
+    "en": "acceptance"
+  },
+  {
+    "tr": "kabul edilebilir",
+    "en": "admissible"
+  },
+  {
+    "tr": "kaçakçılık",
+    "en": "illegal trafficking"
+  },
+  {
+    "tr": "kaçakçılık",
+    "en": "illicit trafficking"
+  },
+  {
+    "tr": "kaçırma",
+    "en": "abduction"
+  },
+  {
+    "tr": "kamu borcu",
+    "en": "public debt"
+  },
+  {
+    "tr": "kara kökenli kirlilik",
+    "en": "land-based pollution"
+  },
+  {
+    "tr": "kara para aklama",
+    "en": "money laundering"
+  },
+  {
+    "tr": "kara para aklanmasının önlenmesi",
+    "en": "anti-money laundering"
+  },
+  {
+    "tr": "karar",
+    "en": "order"
+  },
+  {
+    "tr": "karara bağlama yetkisi",
+    "en": "jurisdiction to adjudicate"
+  },
+  {
+    "tr": "kararların icrası",
+    "en": "execution of judgments"
+  },
+  {
+    "tr": "karasuları",
+    "en": "territorial sea"
+  },
+  {
+    "tr": "karbon piyasası",
+    "en": "carbon market"
+  },
+  {
+    "tr": "karışma",
+    "en": "interference"
+  },
+  {
+    "tr": "karşı görüş",
+    "en": "dissenting opinion"
+  },
+  {
+    "tr": "muhalif görüş",
+    "en": "dissenting opinion"
+  },
+  {
+    "tr": "karşı önlem",
+    "en": "countermeasure"
+  },
+  {
+    "tr": "karşılıklı adli yardımlaşma",
+    "en": "mutual legal assistance"
+  },
+  {
+    "tr": "karşılıklı adli yardımlaşma",
+    "en": "mutual judicial assistance"
+  },
+  {
+    "tr": "karşılıklı dayanışma hükmü",
+    "en": "mutual solidarity clause"
+  },
+  {
+    "tr": "karşılıklı kıyıdaş devletler",
+    "en": "opposite coastal States"
+  },
+  {
+    "tr": "müdahil",
+    "en": "intervener"
+  },
+  {
+    "tr": "katılma",
+    "en": "accession"
+  },
+  {
+    "tr": "katliam",
+    "en": "massacre"
+  },
+  {
+    "tr": "kayıt hâkimi",
+    "en": "registrar"
+  },
+  {
+    "tr": "kayıt limanı",
+    "en": "port of registry"
+  },
+  {
+    "tr": "kayıttan düşürme",
+    "en": "striking out of list"
+  },
+  {
+    "tr": "kazandırıcı zaman aşımı",
+    "en": "prescription"
+  },
+  {
+    "tr": "kazanılmış haklar",
+    "en": "acquired rights"
+  },
+  {
+    "tr": "kendi kaderini tayin",
+    "en": "self-determination"
+  },
+  {
+    "tr": "kendi kendini yönetemeyen ülke",
+    "en": "non-self-governing territory"
+  },
+  {
+    "tr": "kendi kendini yöneten ülke",
+    "en": "self-governing territory"
+  },
+  {
+    "tr": "kesintisiz takip",
+    "en": "hot pursuit"
+  },
+  {
+    "tr": "sıcak takip",
+    "en": "hot pursuit"
+  },
+  {
+    "tr": "keyfi",
+    "en": "arbitrary"
+  },
+  {
+    "tr": "kimyasal silahlar",
+    "en": "chemical weapons"
+  },
+  {
+    "tr": "kirlenme",
+    "en": "eutrophication"
+  },
+  {
+    "tr": "bataklıklaşma,",
+    "en": "eutrophication"
+  },
+  {
+    "tr": "kirleten öder ilkesi",
+    "en": "polluter pays principle"
+  },
+  {
+    "tr": "kirliliği azaltma",
+    "en": "reduction of pollution"
+  },
+  {
+    "tr": "kişi bakımından yargı",
+    "en": "jurisdiction ratione"
+  },
+  {
+    "tr": "kişi bakımından yargı",
+    "en": "personal jurisdiction"
+  },
+  {
+    "tr": "kitle imha silahları",
+    "en": "weapons of mass destruction"
+  },
+  {
+    "tr": "kolay bayrak",
+    "en": "flag of convenience"
+  },
+  {
+    "tr": "kolektif haklar",
+    "en": "collective rights"
+  },
+  {
+    "tr": "toplu olarak kullanılan",
+    "en": "collective rights"
+  },
+  {
+    "tr": "kolektif meşru müdafaa",
+    "en": "collective self-defence"
+  },
+  {
+    "tr": "ortak meşru müdafaa",
+    "en": "collective self-defence"
+  },
+  {
+    "tr": "konsolosluk ilişkileri",
+    "en": "consular relations"
+  },
+  {
+    "tr": "konu",
+    "en": "matter"
+  },
+  {
+    "tr": "konu bakımından yargı yetkisi",
+    "en": "jurisdiction ratione materiea"
+  },
+  {
+    "tr": "konu bakımından yargı yetkisi",
+    "en": "jurisdiction in subject matter"
+  },
+  {
+    "tr": "kordiplomatik",
+    "en": "corps diplomatique"
+  },
+  {
+    "tr": "koruma altındaki kişi koruma ilkesi",
+    "en": "protected person protective principle"
+  },
+  {
+    "tr": "koruma sorumluluğu",
+    "en": "responsibility to protect"
+  },
+  {
+    "tr": "koruyucu güç",
+    "en": "protective power"
+  },
+  {
+    "tr": "koruyucu devlet",
+    "en": "protective power"
+  },
+  {
+    "tr": "koruyucu güç",
+    "en": "protective State"
+  },
+  {
+    "tr": "koşullarda köklü",
+    "en": "fundamental change"
+  },
+  {
+    "tr": "kota dağıtımı",
+    "en": "quota distribution"
+  },
+  {
+    "tr": "köleleştirme",
+    "en": "enslavement"
+  },
+  {
+    "tr": "kölelik ve zorla",
+    "en": "prohibition of slavery"
+  },
+  {
+    "tr": "körfez",
+    "en": "gulf"
+  },
+  {
+    "tr": "kötü muamele",
+    "en": "ill-treatment"
+  },
+  {
+    "tr": "kurucu belge",
+    "en": "constituent"
+  },
+  {
+    "tr": "kuvvet kullanma",
+    "en": "use of force"
+  },
+  {
+    "tr": "kuvvet kullanma",
+    "en": "threat of force"
+  },
+  {
+    "tr": "küresel ısınma",
+    "en": "global warming"
+  },
+  {
+    "tr": "maddi tazminat",
+    "en": "pecuniary damages"
+  },
+  {
+    "tr": "mağdura göre",
+    "en": "passive personality"
+  },
+  {
+    "tr": "şahsilik ilkesi",
+    "en": "passive personality"
+  },
+  {
+    "tr": "mahkeme kararı",
+    "en": "adjudication"
+  },
+  {
+    "tr": "yargılama",
+    "en": "adjudication"
+  },
+  {
+    "tr": "mahkeme kararı",
+    "en": "judgement"
+  },
+  {
+    "tr": "mahkemeye erişim",
+    "en": "access to court"
+  },
+  {
+    "tr": "mahrum bırakma",
+    "en": "deprivation"
+  },
+  {
+    "tr": "yoksun bırakma",
+    "en": "deprivation"
+  },
+  {
+    "tr": "makam",
+    "en": "authority"
+  },
+  {
+    "tr": "mercii",
+    "en": "authority"
+  },
+  {
+    "tr": "makul kullanım",
+    "en": "reasonable use"
+  },
+  {
+    "tr": "mallara el koyma",
+    "en": "sequestration"
+  },
+  {
+    "tr": "maslahatgüzar",
+    "en": "chargé d'affaires"
+  },
+  {
+    "tr": "medeni hak",
+    "en": "civil right"
+  },
+  {
+    "tr": "mekik diplomasisi",
+    "en": "shuttle diplomacy"
+  },
+  {
+    "tr": "memuriyet",
+    "en": "civil service"
+  },
+  {
+    "tr": "mercan kayalığı",
+    "en": "reef"
+  },
+  {
+    "tr": "mercan kayalığı",
+    "en": "rock"
+  },
+  {
+    "tr": "meşru hükûmet",
+    "en": "legitimate"
+  },
+  {
+    "tr": "meşru hükûmet",
+    "en": "de jure government"
+  },
+  {
+    "tr": "meşru savunma",
+    "en": "self-defence"
+  },
+  {
+    "tr": "meşrutiyet",
+    "en": "constitutional"
+  },
+  {
+    "tr": "Anayasal Monarşi",
+    "en": "constitutional"
+  },
+  {
+    "tr": "milis",
+    "en": "militia"
+  },
+  {
+    "tr": "misilleme",
+    "en": "retorsion"
+  },
+  {
+    "tr": "misyon binaları",
+    "en": "mission premises"
+  },
+  {
+    "tr": "misyon şefi",
+    "en": "head of mission"
+  },
+  {
+    "tr": "muhafaza",
+    "en": "conservation"
+  },
+  {
+    "tr": "muhafaza",
+    "en": "preservation"
+  },
+  {
+    "tr": "muharip",
+    "en": "belligerent"
+  },
+  {
+    "tr": "savaşan",
+    "en": "belligerent"
+  },
+  {
+    "tr": "mukabele",
+    "en": "retaliation"
+  },
+  {
+    "tr": "aynen karşılık",
+    "en": "retaliation"
+  },
+  {
+    "tr": "mukavele",
+    "en": "contract"
+  },
+  {
+    "tr": "mutabakat zaptı,",
+    "en": "memorandum of"
+  },
+  {
+    "tr": "mutabakat muhtırası",
+    "en": "memorandum of"
+  },
+  {
+    "tr": "mutabık görüş",
+    "en": "concurring opinion"
+  },
+  {
+    "tr": "mutat ikamet ülkesi",
+    "en": "habitual country of"
+  },
+  {
+    "tr": "olağan ikamet ülkesi",
+    "en": "habitual country of"
+  },
+  {
+    "tr": "mübadil",
+    "en": "exchangee"
+  },
+  {
+    "tr": "mücbir sebep mülkiyet hakkı",
+    "en": "force majeure right to property"
+  },
+  {
+    "tr": "mülkiyetin sahiplenilmesi",
+    "en": "appropriation of property"
+  },
+  {
+    "tr": "münhasır yargı yetkisi",
+    "en": "exclusive jurisdiction"
+  },
+  {
+    "tr": "münhasır yetki",
+    "en": "exclusive jurisdiction"
+  },
+  {
+    "tr": "görüşme",
+    "en": "negotiation"
+  },
+  {
+    "tr": "müzakereci devlet",
+    "en": "negotiating State"
+  },
+  {
+    "tr": "namevcut",
+    "en": "absentee"
+  },
+  {
+    "tr": "nedensellik bağı",
+    "en": "causal link"
+  },
+  {
+    "tr": "illiyet bağı",
+    "en": "causal link"
+  },
+  {
+    "tr": "nefret söylemi",
+    "en": "hate speech"
+  },
+  {
+    "tr": "nesli tükenmekte olan",
+    "en": "endangered species"
+  },
+  {
+    "tr": "neslin tükenmesi",
+    "en": "extinction"
+  },
+  {
+    "tr": "nükleer silahlar",
+    "en": "nuclear weapons"
+  },
+  {
+    "tr": "olağan bütçe",
+    "en": "regular budget"
+  },
+  {
+    "tr": "olağanüstü hâllerde yükümlülükleri askıya",
+    "en": "derogation in time of emergency"
+  },
+  {
+    "tr": "onay",
+    "en": "ratification"
+  },
+  {
+    "tr": "onaylama",
+    "en": "ratification"
+  },
+  {
+    "tr": "onay belgesi",
+    "en": "instrument of"
+  },
+  {
+    "tr": "onaylı salım azaltımları",
+    "en": "certified emission reductions"
+  },
+  {
+    "tr": "ormansızlaşma ve",
+    "en": "reducing emissions"
+  },
+  {
+    "tr": "ormansızlaşma ve",
+    "en": "REDD"
+  },
+  {
+    "tr": "ormansızlaştırma",
+    "en": "deforestation"
+  },
+  {
+    "tr": "ortak savunma",
+    "en": "common defence"
+  },
+  {
+    "tr": "ortak soruşturma",
+    "en": "joint investigation"
+  },
+  {
+    "tr": "ortak yönetim, kondominyum",
+    "en": "condominium"
+  },
+  {
+    "tr": "Ortak Fakat Farklılaştı rılmış Sorumluluklar",
+    "en": "The Principle of Common But"
+  },
+  {
+    "tr": "oy birliği",
+    "en": "unanimity"
+  },
+  {
+    "tr": "oy birliğiyle",
+    "en": "unanimously"
+  },
+  {
+    "tr": "ozon tabakası",
+    "en": "ozone layer"
+  },
+  {
+    "tr": "idam cezası",
+    "en": "death penalty"
+  },
+  {
+    "tr": "ölüm cezası",
+    "en": "capital punishment"
+  },
+  {
+    "tr": "ön alıcı",
+    "en": "pre-emptive"
+  },
+  {
+    "tr": "ön anlaşma",
+    "en": "preliminaries"
+  },
+  {
+    "tr": "ön dava dairesi",
+    "en": "pre-trial chamber"
+  },
+  {
+    "tr": "ön itiraz",
+    "en": "preliminary objection"
+  },
+  {
+    "tr": "ön karar",
+    "en": "preliminary ruling"
+  },
+  {
+    "tr": "önemli kirlilik",
+    "en": "significant pollution"
+  },
+  {
+    "tr": "önleyici",
+    "en": "preventive"
+  },
+  {
+    "tr": "örtülü iade",
+    "en": "extraordinary rendition"
+  },
+  {
+    "tr": "örtüşen yargı yetkisi",
+    "en": "concurrent"
+  },
+  {
+    "tr": "öz yönetim",
+    "en": "self-governance"
+  },
+  {
+    "tr": "özel alanlar",
+    "en": "special areas"
+  },
+  {
+    "tr": "özel çekme hakları",
+    "en": "special drawing rights"
+  },
+  {
+    "tr": "özel hayata ve aile hayatına saygı hakkı",
+    "en": "right to respect for private and family life"
+  },
+  {
+    "tr": "özel kasıt",
+    "en": "specific intent"
+  },
+  {
+    "tr": "özel kasıt",
+    "en": "dolus specialis"
+  },
+  {
+    "tr": "özel raportör",
+    "en": "special rapporteur"
+  },
+  {
+    "tr": "özgürlük ve güvenlik",
+    "en": "right to liberty and"
+  },
+  {
+    "tr": "özür dileme",
+    "en": "apology"
+  },
+  {
+    "tr": "Papalık temsilcisi",
+    "en": "nuncio"
+  },
+  {
+    "tr": "paraf",
+    "en": "initials"
+  },
+  {
+    "tr": "parafe etmek",
+    "en": "to initial"
+  },
+  {
+    "tr": "paralı asker",
+    "en": "mercenary"
+  },
+  {
+    "tr": "koruma altındaki ülke",
+    "en": "protectorate"
+  },
+  {
+    "tr": "radyolojik silahlar",
+    "en": "radiological weapons"
+  },
+  {
+    "tr": "raportör hâkim",
+    "en": "rapporteur judge"
+  },
+  {
+    "tr": "refakatsiz küçükler",
+    "en": "unaccompanied"
+  },
+  {
+    "tr": "resmen teyit etme",
+    "en": "formal confirmation"
+  },
+  {
+    "tr": "resmî duyuru",
+    "en": "promulgation"
+  },
+  {
+    "tr": "sabotaj",
+    "en": "sabotage"
+  },
+  {
+    "tr": "sakatlama",
+    "en": "mutilation"
+  },
+  {
+    "tr": "saldırı suçu",
+    "en": "crime of aggression"
+  },
+  {
+    "tr": "salım azaltım birimi",
+    "en": "emission reduction unit"
+  },
+  {
+    "tr": "salım ticareti",
+    "en": "emissions trading"
+  },
+  {
+    "tr": "emisyon ticareti",
+    "en": "emissions trading"
+  },
+  {
+    "tr": "savaş alanı",
+    "en": "theatre of war"
+  },
+  {
+    "tr": "savaş aldatmacası",
+    "en": "ruse of war"
+  },
+  {
+    "tr": "savaş bölgesi",
+    "en": "region of war"
+  },
+  {
+    "tr": "savaş bölgesi",
+    "en": "war theatre"
+  },
+  {
+    "tr": "savaş dışı kalmış",
+    "en": "persons hors de"
+  },
+  {
+    "tr": "savaş ganimeti",
+    "en": "war prize"
+  },
+  {
+    "tr": "savaş ganimeti",
+    "en": "spoils of war"
+  },
+  {
+    "tr": "savaş gemisi",
+    "en": "warship"
+  },
+  {
+    "tr": "savaş hukuku kuralları",
+    "en": "laws and customs of war"
+  },
+  {
+    "tr": "savaş içinde işgal",
+    "en": "belligerent occupation"
+  },
+  {
+    "tr": "savaş tazminatı",
+    "en": "war indemnity"
+  },
+  {
+    "tr": "harp esiri",
+    "en": "prisoner of war"
+  },
+  {
+    "tr": "savaş tutsağını gözetim altına alan",
+    "en": "detaining power"
+  },
+  {
+    "tr": "savaş tutsağını elinde bulunduran güç",
+    "en": "detaining power"
+  },
+  {
+    "tr": "savaşa varmayan önlemler",
+    "en": "measures short of war"
+  },
+  {
+    "tr": "savaşan statüsü",
+    "en": "belligerent status"
+  },
+  {
+    "tr": "savaşçı",
+    "en": "combatant"
+  },
+  {
+    "tr": "sayısallaştırılmış salım",
+    "en": "quantified emissions"
+  },
+  {
+    "tr": "sera gazları",
+    "en": "greenhouse gases"
+  },
+  {
+    "tr": "seyahat belgesi",
+    "en": "travel document"
+  },
+  {
+    "tr": "sınır aşan etki",
+    "en": "transboundary impact"
+  },
+  {
+    "tr": "sınır aşan hava kirliliği",
+    "en": "transboundary air"
+  },
+  {
+    "tr": "sınır aşan hava kirliliği",
+    "en": "orbital debris, space"
+  },
+  {
+    "tr": "sınır aşan nehir",
+    "en": "transboundary river"
+  },
+  {
+    "tr": "sınır aşan sular",
+    "en": "transboundary waters"
+  },
+  {
+    "tr": "sınır aşan suyolları",
+    "en": "transboundary"
+  },
+  {
+    "tr": "sınır dışı etme",
+    "en": "deportation"
+  },
+  {
+    "tr": "sınır dışı etme",
+    "en": "expulsion"
+  },
+  {
+    "tr": "sınır ötesi",
+    "en": "cross-border"
+  },
+  {
+    "tr": "sınır ötesi taşınım",
+    "en": "transboundary movement"
+  },
+  {
+    "tr": "sınırötesi hareket",
+    "en": "transboundary movement"
+  },
+  {
+    "tr": "sınır ötesi yargı yetkisi",
+    "en": "cross-border jurisdiction"
+  },
+  {
+    "tr": "sınır uyuşmazlığı",
+    "en": "boundary dispute"
+  },
+  {
+    "tr": "sınırın fiziken",
+    "en": "demarcation"
+  },
+  {
+    "tr": "demarkasyon",
+    "en": "demarcation"
+  },
+  {
+    "tr": "sınırların değişmezliği",
+    "en": "stability of boundaries"
+  },
+  {
+    "tr": "siber savunma",
+    "en": "cyber defence"
+  },
+  {
+    "tr": "siber terörizm",
+    "en": "cyber terrorism"
+  },
+  {
+    "tr": "silah ambargosu",
+    "en": "arms embargo"
+  },
+  {
+    "tr": "silahlı kuvvetler",
+    "en": "armed forces"
+  },
+  {
+    "tr": "silahlı müdahale",
+    "en": "armed intervention"
+  },
+  {
+    "tr": "silahlı saldırı",
+    "en": "armed attack"
+  },
+  {
+    "tr": "silahsızlanma",
+    "en": "disarmament"
+  },
+  {
+    "tr": "sivil havacılık",
+    "en": "civil aviation"
+  },
+  {
+    "tr": "somut olmayan",
+    "en": "intangible cultural"
+  },
+  {
+    "tr": "soruşturma",
+    "en": "commission of inquiry"
+  },
+  {
+    "tr": "soykırım planlamak",
+    "en": "conspiracy to commit genocide"
+  },
+  {
+    "tr": "soykırım suçu",
+    "en": "crime of genocide"
+  },
+  {
+    "tr": "soykırım yapmaya",
+    "en": "incitement to commit"
+  },
+  {
+    "tr": "soykırıma iştirak",
+    "en": "complicity in genocide"
+  },
+  {
+    "tr": "sömürgelerin",
+    "en": "decolonisation"
+  },
+  {
+    "tr": "sözlü beyan",
+    "en": "oral statement"
+  },
+  {
+    "tr": "statü",
+    "en": "statute"
+  },
+  {
+    "tr": "su bölümü çizgisi",
+    "en": "watershed"
+  },
+  {
+    "tr": "su güvenliği",
+    "en": "water security"
+  },
+  {
+    "tr": "su kıtlığı",
+    "en": "water scarcity"
+  },
+  {
+    "tr": "suç geliri",
+    "en": "proceeds of crime"
+  },
+  {
+    "tr": "suç hâline getirme",
+    "en": "criminalisation"
+  },
+  {
+    "tr": "suç isnadı",
+    "en": "criminal charge"
+  },
+  {
+    "tr": "suçluların iadesi suçun maddi unsurları",
+    "en": "extradition material elements of crime"
+  },
+  {
+    "tr": "suçluların iadesi suçun maddi unsurları",
+    "en": "actus reus"
+  },
+  {
+    "tr": "suçun manevi unsuru",
+    "en": "mental element of the"
+  },
+  {
+    "tr": "suçun unsurları",
+    "en": "elements of crime"
+  },
+  {
+    "tr": "sürdürülebilir kalkınma",
+    "en": "sustainable development"
+  },
+  {
+    "tr": "süregelen devlet uygulaması",
+    "en": "state practice"
+  },
+  {
+    "tr": "şahsen savunma",
+    "en": "to defend in person"
+  },
+  {
+    "tr": "şart",
+    "en": "charter"
+  },
+  {
+    "tr": "tadil",
+    "en": "modification"
+  },
+  {
+    "tr": "değişiklik",
+    "en": "modification"
+  },
+  {
+    "tr": "tahkim",
+    "en": "arbitration"
+  },
+  {
+    "tr": "tahkim kararı",
+    "en": "arbitral award"
+  },
+  {
+    "tr": "tahkim kaydı",
+    "en": "arbitration clause"
+  },
+  {
+    "tr": "tahkim şartı/tahkim",
+    "en": "arbitration clause"
+  },
+  {
+    "tr": "tahkim usulü",
+    "en": "arbitration procedure"
+  },
+  {
+    "tr": "tahkimname",
+    "en": "arbitration agreement"
+  },
+  {
+    "tr": "tahkimname",
+    "en": "compromise"
+  },
+  {
+    "tr": "tahsis",
+    "en": "allocation"
+  },
+  {
+    "tr": "takımada devleti",
+    "en": "archipelagic State decision of non-"
+  },
+  {
+    "tr": "takipsizlik kararı",
+    "en": "prosecution"
+  },
+  {
+    "tr": "talveg",
+    "en": "thalweg"
+  },
+  {
+    "tr": "tamamlayıcı yargı",
+    "en": "complementary"
+  },
+  {
+    "tr": "tamamlayıcılık ilkesi",
+    "en": "principle of"
+  },
+  {
+    "tr": "tampon bölge",
+    "en": "buffer zone"
+  },
+  {
+    "tr": "tanımama siyaseti",
+    "en": "non-recognition policy"
+  },
+  {
+    "tr": "taraf devlet",
+    "en": "State party"
+  },
+  {
+    "tr": "tarafsız bölge",
+    "en": "neutral zone"
+  },
+  {
+    "tr": "tarafsız bölge",
+    "en": "citizen of a neutral"
+  },
+  {
+    "tr": "tarafsız ülke",
+    "en": "neutral State"
+  },
+  {
+    "tr": "tarafsızlık",
+    "en": "neutrality"
+  },
+  {
+    "tr": "taslak maddeler",
+    "en": "draft articles"
+  },
+  {
+    "tr": "madde taslakları",
+    "en": "draft articles"
+  },
+  {
+    "tr": "tayin edilmiş miktar",
+    "en": "assigned amount unit"
+  },
+  {
+    "tr": "tazmin",
+    "en": "redress"
+  },
+  {
+    "tr": "telafi",
+    "en": "redress"
+  },
+  {
+    "tr": "temas hattı",
+    "en": "line of contact"
+  },
+  {
+    "tr": "temel haklar",
+    "en": "fundamental rights"
+  },
+  {
+    "tr": "temiz kalkınma mekanizması",
+    "en": "clean development mechanism"
+  },
+  {
+    "tr": "temyiz",
+    "en": "cassation"
+  },
+  {
+    "tr": "temyiz",
+    "en": "appeal"
+  },
+  {
+    "tr": "terörizmin finansmanı ile mücadele",
+    "en": "countering terrorist financing"
+  },
+  {
+    "tr": "tescil devleti tevdi etmek",
+    "en": "State of registry to deposit"
+  },
+  {
+    "tr": "ticaret karşılığı yardım",
+    "en": "aid for trade"
+  },
+  {
+    "tr": "toplu ceza",
+    "en": "collective punishment"
+  },
+  {
+    "tr": "toplu sınırdışı",
+    "en": "expulsion en masse"
+  },
+  {
+    "tr": "toplu şikâyet",
+    "en": "collective complaint"
+  },
+  {
+    "tr": "toplu yok etme",
+    "en": "extermination"
+  },
+  {
+    "tr": "topluca sınır dışı etme",
+    "en": "collective expulsion"
+  },
+  {
+    "tr": "topluluk müktesebatı",
+    "en": "acquis"
+  },
+  {
+    "tr": "doğum yeri ilkesi",
+    "en": "principle of territory"
+  },
+  {
+    "tr": "toprak ilhakı",
+    "en": "annexation of"
+  },
+  {
+    "tr": "toprak kazanma",
+    "en": "acquisition of territory"
+  },
+  {
+    "tr": "toprak kazanma",
+    "en": "territorial acquisition"
+  },
+  {
+    "tr": "trafik ayırım şemaları",
+    "en": "traffic separation"
+  },
+  {
+    "tr": "uçucu organik bileşikler",
+    "en": "volatile organic compounds"
+  },
+  {
+    "tr": "uçuş bilgi bölgesi",
+    "en": "flight information"
+  },
+  {
+    "tr": "ulus devlet",
+    "en": "nation-State"
+  },
+  {
+    "tr": "ulusal azınlık",
+    "en": "national minority"
+  },
+  {
+    "tr": "ulusal grup",
+    "en": "national group"
+  },
+  {
+    "tr": "ulusal kurtuluş",
+    "en": "national liberation"
+  },
+  {
+    "tr": "ulusal yetki",
+    "en": "domestic jurisdiction"
+  },
+  {
+    "tr": "iç yetki",
+    "en": "domestic jurisdiction"
+  },
+  {
+    "tr": "Uluslararası Ceza",
+    "en": "International Criminal"
+  },
+  {
+    "tr": "uluslararası ceza",
+    "en": "international penal"
+  },
+  {
+    "tr": "uluslararası hukuk",
+    "en": "international legal"
+  },
+  {
+    "tr": "uluslararası hukuka",
+    "en": "State responsibility"
+  },
+  {
+    "tr": "uluslararası iş birliği",
+    "en": "international"
+  },
+  {
+    "tr": "uluslararası koruma",
+    "en": "asylum seeker"
+  },
+  {
+    "tr": "uluslararası mahkeme",
+    "en": "international court"
+  },
+  {
+    "tr": "uluslararası olarak",
+    "en": "internationally"
+  },
+  {
+    "tr": "uluslararası organ",
+    "en": "international body"
+  },
+  {
+    "tr": "uluslararası teamül hukukunun oluşumu için gerekli iki unsurdan ilki: o yönde bir kuralın bulunduğuna dair inanç",
+    "en": "opinio juris"
+  },
+  {
+    "tr": "uluslararası yapılageliş hukuku",
+    "en": "customary international law"
+  },
+  {
+    "tr": "uluslararası teamül/ örf ve âdet hukuku",
+    "en": "customary international law"
+  },
+  {
+    "tr": "ulusüstü",
+    "en": "supranational"
+  },
+  {
+    "tr": "ulusüstülük",
+    "en": "supranationality"
+  },
+  {
+    "tr": "usul hukuku",
+    "en": "law of procedure"
+  },
+  {
+    "tr": "usul kuralları",
+    "en": "law of procedure"
+  },
+  {
+    "tr": "usul kuralları",
+    "en": "rules of procedure"
+  },
+  {
+    "tr": "usuli teminatlar",
+    "en": "procedural safeguards"
+  },
+  {
+    "tr": "uygulama",
+    "en": "enforcement"
+  },
+  {
+    "tr": "uygulatma",
+    "en": "enforcement"
+  },
+  {
+    "tr": "uygulama anlaşması",
+    "en": "executive agreement"
+  },
+  {
+    "tr": "uygulama yetkisi",
+    "en": "enforcement"
+  },
+  {
+    "tr": "uygun bulma",
+    "en": "approval"
+  },
+  {
+    "tr": "tasvip",
+    "en": "approval"
+  },
+  {
+    "tr": "uygun bulma, kabul",
+    "en": "adoption"
+  },
+  {
+    "tr": "uyuşmazlıkların",
+    "en": "peaceful settlement"
+  },
+  {
+    "tr": "uyuşmazlıkların",
+    "en": "dispute settlement"
+  },
+  {
+    "tr": "üçüncü devlet",
+    "en": "third State"
+  },
+  {
+    "tr": "ülke devri",
+    "en": "cession of territory"
+  },
+  {
+    "tr": "ülke dışılık",
+    "en": "extra-territoriality"
+  },
+  {
+    "tr": "ülke terki",
+    "en": "abandonment of territory"
+  },
+  {
+    "tr": "ülkesel hak",
+    "en": "territorial title"
+  },
+  {
+    "tr": "ülkesinde yerinden edilmiş kişi",
+    "en": "internally displaced person"
+  },
+  {
+    "tr": "üstün norm, emredici kural",
+    "en": "peremptory norm"
+  },
+  {
+    "tr": "üstün norm, emredici kural",
+    "en": "jus cogens"
+  },
+  {
+    "tr": "üye devlet",
+    "en": "member State"
+  },
+  {
+    "tr": "üye olmayan ülke",
+    "en": "non-member country"
+  },
+  {
+    "tr": "vahşet",
+    "en": "atrocity"
+  },
+  {
+    "tr": "vatana ihanet",
+    "en": "high treason"
+  },
+  {
+    "tr": "vatandaşlığa alınma",
+    "en": "naturalisation"
+  },
+  {
+    "tr": "uyruksuz kişi",
+    "en": "stateless person"
+  },
+  {
+    "tr": "vatansız kişi",
+    "en": "heimatlos"
+  },
+  {
+    "tr": "vergi cenneti",
+    "en": "tax haven"
+  },
+  {
+    "tr": "vize muafiyeti",
+    "en": "visa exemption"
+  },
+  {
+    "tr": "yaban hayatının",
+    "en": "wildlife conservation"
+  },
+  {
+    "tr": "yabancı düşmanlığı",
+    "en": "xenophobia"
+  },
+  {
+    "tr": "yabancı savaşçı",
+    "en": "foreign fighter"
+  },
+  {
+    "tr": "yabani türler",
+    "en": "wild species"
+  },
+  {
+    "tr": "yağma",
+    "en": "pillage"
+  },
+  {
+    "tr": "Yahudi düşmanlığı",
+    "en": "anti-Semitism"
+  },
+  {
+    "tr": "yapay adalar",
+    "en": "artificial islands"
+  },
+  {
+    "tr": "yargı işlemleri",
+    "en": "judicial proceedings"
+  },
+  {
+    "tr": "yargı yetkisi",
+    "en": "jurisdiction"
+  },
+  {
+    "tr": "yetki alanı",
+    "en": "jurisdiction"
+  },
+  {
+    "tr": "yargıcın reddi",
+    "en": "recusation"
+  },
+  {
+    "tr": "reddihâkim",
+    "en": "recusation"
+  },
+  {
+    "tr": "yargısal",
+    "en": "judicial"
+  },
+  {
+    "tr": "adlî",
+    "en": "judicial"
+  },
+  {
+    "tr": "yargısal çözüm yargısız infaz",
+    "en": "judicial settlement extrajudicial"
+  },
+  {
+    "tr": "yargısal çözüm yargısız infaz",
+    "en": "summary execution"
+  },
+  {
+    "tr": "çıkışı",
+    "en": "illicit capital outflow"
+  },
+  {
+    "tr": "yasa ve düzenlemeler",
+    "en": "laws and regulations"
+  },
+  {
+    "tr": "yasak alan",
+    "en": "prohibition zone"
+  },
+  {
+    "tr": "yasak alan",
+    "en": "prohibited zone"
+  },
+  {
+    "tr": "yaşam alanı",
+    "en": "habitat"
+  },
+  {
+    "tr": "yaşam alanı kaybı",
+    "en": "habitat loss"
+  },
+  {
+    "tr": "yaşam alanının bozulması",
+    "en": "habitat degradation"
+  },
+  {
+    "tr": "yaşam hakkı",
+    "en": "right to life"
+  },
+  {
+    "tr": "yayılma",
+    "en": "proliferation"
+  },
+  {
+    "tr": "yazılı beyan",
+    "en": "written statement"
+  },
+  {
+    "tr": "yazman",
+    "en": "registrar"
+  },
+  {
+    "tr": "yazmanlık",
+    "en": "registry"
+  },
+  {
+    "tr": "yeniden ağaçlandırma",
+    "en": "reforestation"
+  },
+  {
+    "tr": "yer altı suyu",
+    "en": "ground water"
+  },
+  {
+    "tr": "yer bakımından yargı",
+    "en": "jurisdiction ratione"
+  },
+  {
+    "tr": "yer bakımından yargı",
+    "en": "jurisdiction in venue"
+  },
+  {
+    "tr": "yer değiştirme",
+    "en": "relocation"
+  },
+  {
+    "tr": "yere sabit yörünge",
+    "en": "geostationary orbit"
+  },
+  {
+    "tr": "yere sabit yörünge",
+    "en": "geosynchronous"
+  },
+  {
+    "tr": "yerel hukuk",
+    "en": "municipal law"
+  },
+  {
+    "tr": "ulusal hukuk",
+    "en": "municipal law"
+  },
+  {
+    "tr": "yerel hukuk",
+    "en": "domestic law"
+  },
+  {
+    "tr": "yeri içinde koruma",
+    "en": "in situ conservation"
+  },
+  {
+    "tr": "yerinde ziyaret",
+    "en": "on-site visit"
+  },
+  {
+    "tr": "yerindelik",
+    "en": "expediency"
+  },
+  {
+    "tr": "yerli halklar",
+    "en": "indigenous people"
+  },
+  {
+    "tr": "yerli türler",
+    "en": "native species"
+  },
+  {
+    "tr": "yeterli ağırlık",
+    "en": "sufficient gravity"
+  },
+  {
+    "tr": "yetki aşımı",
+    "en": "excess of powers"
+  },
+  {
+    "tr": "yetkili yasal makam",
+    "en": "competent legal"
+  },
+  {
+    "tr": "yetkili yasal merci",
+    "en": "competent legal"
+  },
+  {
+    "tr": "yok etme kastı",
+    "en": "intent to destroy"
+  },
+  {
+    "tr": "yok hükmünde",
+    "en": "null and void"
+  },
+  {
+    "tr": "yok hükmünde",
+    "en": "void"
+  },
+  {
+    "tr": "yorum beyanı Yöneticiler Kurulu / Valiler kurulu",
+    "en": "interpretative Board of Governors"
+  },
+  {
+    "tr": "yukarı kıyıdaş devlet",
+    "en": "upstream State"
+  },
+  {
+    "tr": "yurt dışındaki vatandaşları koruma",
+    "en": "protection of nationals abroad"
+  },
+  {
+    "tr": "yutak",
+    "en": "sink"
+  },
+  {
+    "tr": "yürürlüğe girmek",
+    "en": "to enter into force"
+  },
+  {
+    "tr": "yüzey suyu",
+    "en": "surface water"
+  },
+  {
+    "tr": "zaman bakımından",
+    "en": "jurisdiction ratione"
+  },
+  {
+    "tr": "zaman bakımından",
+    "en": "temporal jurisdiction"
+  },
+  {
+    "tr": "zarar gören devlet zararla karşılık",
+    "en": "injured State reprisal"
+  },
+  {
+    "tr": "zaruret hâli",
+    "en": "state of necessity"
+  },
+  {
+    "tr": "örtülü tanıma",
+    "en": "implied recognition"
+  },
+  {
+    "tr": "zımni tanıma",
+    "en": "tacit recognition"
+  },
+  {
+    "tr": "zoralım/el koyma",
+    "en": "confiscation"
+  },
+  {
+    "tr": "müsadere",
+    "en": "confiscation"
+  },
+  {
+    "tr": "zorla çocuk kaçırma",
+    "en": "forcible abduction"
+  },
+  {
+    "tr": "zorla fuhuş",
+    "en": "enforced prostitution"
+  },
+  {
+    "tr": "zorla hamile bırakma",
+    "en": "forced pregnancy"
+  },
+  {
+    "tr": "zorla kaybedilme",
+    "en": "enforced"
+  },
+  {
+    "tr": "zorla kısırlaştırma",
+    "en": "enforced sterilization"
+  },
+  {
+    "tr": "zorla nakil",
+    "en": "forcible transfer"
+  }
+]

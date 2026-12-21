@@ -38,7 +38,11 @@ import {
   Upload,
   Smartphone,
   Monitor,
-  Copy
+  Copy,
+  Languages,
+  ChevronDown,
+  ChevronUp,
+  Link2
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import { Link, useNavigate } from 'react-router-dom';
@@ -49,6 +53,12 @@ import {
   buildResenPreviewHtml,
   FormattedResenArticle,
 } from '../lib/articleFormatter';
+import {
+  findMatchingGlossaryTerms,
+  buildLegalTranslationPrompt,
+  LegalGlossaryEntry,
+  TranslationDirection,
+} from '../lib/legalGlossary';
 import { auth, db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut, User as FirebaseUser } from 'firebase/auth';
 import { isAdminEmail } from '../constants/auth';
@@ -1171,12 +1181,56 @@ export default function AdminPortal() {
     return options;
   }, [teamMembers]);
 
+  interface StudioDraftPane {
+    rawText: string;
+    includeDisclaimer: boolean;
+    formatted: FormattedResenArticle | null;
+    title: string;
+    slug: string;
+    excerpt: string;
+    metaTitle: string;
+    seoMeta: string;
+    seoKeywords: string;
+    imageAlt: string;
+    htmlContent: string;
+    linkFilterCategory: string;
+    selectedLinkIds: string[];
+  }
+
+  interface StudioTranslationState {
+    direction: TranslationDirection;
+    matchedTerms: LegalGlossaryEntry[];
+    prompt: string;
+    copied: boolean;
+    showPrompt: boolean;
+  }
+
+  const createEmptyStudioPane = (defaultCategory: string): StudioDraftPane => ({
+    rawText: '',
+    includeDisclaimer: true,
+    formatted: null,
+    title: '',
+    slug: '',
+    excerpt: '',
+    metaTitle: '',
+    seoMeta: '',
+    seoKeywords: '',
+    imageAlt: '',
+    htmlContent: '',
+    linkFilterCategory: defaultCategory || 'ALL',
+    selectedLinkIds: [],
+  });
+
+  const defaultStudioCategory = MOCK_SERVICES[0]?.title?.en || 'Immigration Law';
+
+  const [studioMode, setStudioMode] = useState<'single' | 'bilingual'>('single');
+  const [studioBilingualTab, setStudioBilingualTab] = useState<'tr' | 'en'>('tr');
   const [studioLang, setStudioLang] = useState<'tr' | 'en'>('tr');
-  const [studioCategory, setStudioCategory] = useState<string>(
-    MOCK_SERVICES[0]?.title?.en || 'Immigration Law'
-  );
+  const [studioCategory, setStudioCategory] = useState<string>(defaultStudioCategory);
   const [studioAuthorId, setStudioAuthorId] = useState<string>('resen-legal');
   const [studioImage, setStudioImage] = useState<string>(DEFAULT_BLOG_COVER);
+
+  // Single-language mode state (100% preserved)
   const [studioRawText, setStudioRawText] = useState<string>('');
   const [studioIncludeDisclaimer, setStudioIncludeDisclaimer] = useState<boolean>(true);
   const [studioFormatted, setStudioFormatted] = useState<FormattedResenArticle | null>(null);
@@ -1190,11 +1244,78 @@ export default function AdminPortal() {
   const [studioHtmlContent, setStudioHtmlContent] = useState<string>('');
   const [studioLinkFilterCategory, setStudioLinkFilterCategory] = useState<string>('ALL');
   const [studioSelectedLinkIds, setStudioSelectedLinkIds] = useState<string[]>([]);
+
+  // Bilingual mode independent TR & EN panes
+  const [studioBilingualPanes, setStudioBilingualPanes] = useState<Record<'tr' | 'en', StudioDraftPane>>(() => ({
+    tr: createEmptyStudioPane(defaultStudioCategory),
+    en: createEmptyStudioPane(defaultStudioCategory),
+  }));
+
+  // Zero-API Legal Translation Assistant state per tab
+  const [studioTranslationByTab, setStudioTranslationByTab] = useState<
+    Record<'tr' | 'en', StudioTranslationState | null>
+  >({
+    tr: null,
+    en: null,
+  });
+
   const [studioSavingMode, setStudioSavingMode] = useState<'draft' | 'published' | null>(null);
   const [studioFeedback, setStudioFeedback] = useState<{
     type: 'success' | 'error';
     message: string;
   } | null>(null);
+
+  const updateBilingualPane = (
+    lang: 'tr' | 'en',
+    updater: Partial<StudioDraftPane> | ((prev: StudioDraftPane) => StudioDraftPane)
+  ) => {
+    setStudioBilingualPanes((prev) => ({
+      ...prev,
+      [lang]:
+        typeof updater === 'function'
+          ? updater(prev[lang])
+          : { ...prev[lang], ...updater },
+    }));
+  };
+
+  const handleSwitchStudioMode = (nextMode: 'single' | 'bilingual') => {
+    if (nextMode === studioMode) return;
+    setStudioFeedback(null);
+
+    // Carry over active single-mode draft into matching bilingual tab if that tab is still empty
+    if (nextMode === 'bilingual') {
+      const targetLang = studioLang;
+      const targetPane = studioBilingualPanes[targetLang];
+      const hasSingleDraft = Boolean(
+        studioRawText.trim() || studioTitle.trim() || studioHtmlContent.trim()
+      );
+      const targetIsEmpty =
+        !targetPane.rawText.trim() &&
+        !targetPane.title.trim() &&
+        !targetPane.htmlContent.trim();
+
+      if (hasSingleDraft && targetIsEmpty) {
+        updateBilingualPane(targetLang, {
+          rawText: studioRawText,
+          includeDisclaimer: studioIncludeDisclaimer,
+          formatted: studioFormatted,
+          title: studioTitle,
+          slug: studioSlug,
+          excerpt: studioExcerpt,
+          metaTitle: studioMetaTitle,
+          seoMeta: studioSeoMeta,
+          seoKeywords: studioSeoKeywords,
+          imageAlt: studioImageAlt,
+          htmlContent: studioHtmlContent,
+          linkFilterCategory: studioLinkFilterCategory,
+          selectedLinkIds: studioSelectedLinkIds,
+        });
+      }
+      setStudioBilingualTab(targetLang);
+    }
+
+    setStudioMode(nextMode);
+  };
 
   useEffect(() => {
     if (studioCategories.length > 0 && !studioCategories.includes(studioCategory)) {
@@ -1205,6 +1326,10 @@ export default function AdminPortal() {
   useEffect(() => {
     if (studioCategory) {
       setStudioLinkFilterCategory(studioCategory);
+      setStudioBilingualPanes((prev) => ({
+        tr: { ...prev.tr, linkFilterCategory: studioCategory },
+        en: { ...prev.en, linkFilterCategory: studioCategory },
+      }));
     }
   }, [studioCategory]);
 
@@ -1222,6 +1347,26 @@ export default function AdminPortal() {
     setStudioSelectedLinkIds([]);
   }, [studioLang]);
 
+  const activeStudioLang: 'tr' | 'en' = studioMode === 'bilingual' ? studioBilingualTab : studioLang;
+  const activeStudioPane: StudioDraftPane =
+    studioMode === 'bilingual'
+      ? studioBilingualPanes[studioBilingualTab]
+      : {
+          rawText: studioRawText,
+          includeDisclaimer: studioIncludeDisclaimer,
+          formatted: studioFormatted,
+          title: studioTitle,
+          slug: studioSlug,
+          excerpt: studioExcerpt,
+          metaTitle: studioMetaTitle,
+          seoMeta: studioSeoMeta,
+          seoKeywords: studioSeoKeywords,
+          imageAlt: studioImageAlt,
+          htmlContent: studioHtmlContent,
+          linkFilterCategory: studioLinkFilterCategory,
+          selectedLinkIds: studioSelectedLinkIds,
+        };
+
   const studioAllInternalLinkCandidates = useMemo(() => {
     const items: {
       id: string;
@@ -1232,7 +1377,9 @@ export default function AdminPortal() {
       categoryLabel: string;
       kind: 'service' | 'blog';
     }[] = [];
-    const currentSlugLower = generateSlug(studioSlug.trim() || studioTitle.trim()).toLowerCase();
+    const currentSlugLower = generateSlug(
+      activeStudioPane.slug.trim() || activeStudioPane.title.trim()
+    ).toLowerCase();
 
     // 1. All service detail pages
     studioServicesList.forEach((svc) => {
@@ -1241,26 +1388,26 @@ export default function AdminPortal() {
       const svcLabel =
         (typeof svc.title === 'string'
           ? svc.title
-          : getTranslation(svc.title, studioLang)) || enTitle;
+          : getTranslation(svc.title, activeStudioLang)) || enTitle;
       items.push({
         id: `service:${svc.id}`,
         label: svcLabel,
         href: `/service/${svc.id}/`,
-        badge: studioLang === 'tr' ? 'Hizmet' : 'Service',
+        badge: activeStudioLang === 'tr' ? 'Hizmet' : 'Service',
         categoryKey: enTitle.toLowerCase(),
         categoryLabel: svcLabel,
         kind: 'service',
       });
     });
 
-    // 2. All published Firestore blog posts matching studioLang (excluding current slug)
+    // 2. All published Firestore blog posts matching activeStudioLang (excluding current slug)
     firestoreBlog.forEach((post) => {
       if (!isPostPublished(post)) return;
 
       const postLang = ((post as any).language || '').toLowerCase();
       if (postLang) {
-        if (!postLang.startsWith(studioLang)) return;
-      } else if (typeof post.title === 'object' && !post.title?.[studioLang]) {
+        if (!postLang.startsWith(activeStudioLang)) return;
+      } else if (typeof post.title === 'object' && !post.title?.[activeStudioLang]) {
         return;
       }
 
@@ -1272,16 +1419,16 @@ export default function AdminPortal() {
       const label =
         (typeof post.title === 'string'
           ? post.title
-          : post.title?.[studioLang] || getPostTitle(post)) || postSlug;
+          : post.title?.[activeStudioLang] || getPostTitle(post)) || postSlug;
       items.push({
         id: `blog:${post.id || postSlug}`,
         label,
         href: `/blog/${postSlug}/`,
-        badge: studioLang === 'tr' ? 'Makale' : 'Article',
+        badge: activeStudioLang === 'tr' ? 'Makale' : 'Article',
         categoryKey: rawCategory.toLowerCase(),
         categoryLabel: rawCategory
-          ? getCategoryTranslation(rawCategory, studioLang, studioServicesList)
-          : studioLang === 'tr'
+          ? getCategoryTranslation(rawCategory, activeStudioLang, studioServicesList)
+          : activeStudioLang === 'tr'
           ? 'Genel'
           : 'General',
         kind: 'blog',
@@ -1289,33 +1436,49 @@ export default function AdminPortal() {
     });
 
     return items;
-  }, [firestoreBlog, studioServicesList, studioLang, studioSlug, studioTitle]);
+  }, [
+    firestoreBlog,
+    studioServicesList,
+    activeStudioLang,
+    activeStudioPane.slug,
+    activeStudioPane.title,
+  ]);
 
   const studioInternalLinkSuggestions = useMemo(() => {
-    if (studioLinkFilterCategory === 'ALL') {
+    if (activeStudioPane.linkFilterCategory === 'ALL') {
       return studioAllInternalLinkCandidates;
     }
 
-    const targetCatLower = (studioLinkFilterCategory || '').trim().toLowerCase();
-    const matched = studioAllInternalLinkCandidates.filter((item) => {
+    const targetCatLower = (activeStudioPane.linkFilterCategory || '').trim().toLowerCase();
+    return studioAllInternalLinkCandidates.filter((item) => {
       if (item.categoryKey === targetCatLower) return true;
       if (item.kind === 'service' && item.categoryLabel.trim().toLowerCase() === targetCatLower) {
         return true;
       }
       return false;
     });
-
-    return matched;
-  }, [studioAllInternalLinkCandidates, studioLinkFilterCategory]);
+  }, [studioAllInternalLinkCandidates, activeStudioPane.linkFilterCategory]);
 
   const handleToggleStudioLink = (linkId: string) => {
+    if (studioMode === 'bilingual') {
+      updateBilingualPane(studioBilingualTab, (prev) => ({
+        ...prev,
+        selectedLinkIds: prev.selectedLinkIds.includes(linkId)
+          ? prev.selectedLinkIds.filter((id) => id !== linkId)
+          : [...prev.selectedLinkIds, linkId],
+      }));
+      return;
+    }
     setStudioSelectedLinkIds((prev) =>
       prev.includes(linkId) ? prev.filter((id) => id !== linkId) : [...prev, linkId]
     );
   };
 
   const handleInsertStudioInternalLinks = () => {
-    if (!studioHtmlContent.trim()) {
+    const currentHtml = activeStudioPane.htmlContent;
+    const currentSelectedIds = activeStudioPane.selectedLinkIds;
+
+    if (!currentHtml.trim()) {
       setStudioFeedback({
         type: 'error',
         message: 'İç link eklemek için önce ham metni dönüştürün.',
@@ -1325,16 +1488,24 @@ export default function AdminPortal() {
 
     // Resolve selected links against ALL available candidates across all categories
     const selectedItems = studioAllInternalLinkCandidates.filter((item) =>
-      studioSelectedLinkIds.includes(item.id)
+      currentSelectedIds.includes(item.id)
     );
 
     // Strip any previously inserted internal links block so repeated clicks never duplicate
     const existingBlockRe = /\n*<!-- resen-internal-links -->[\s\S]*?<!-- \/resen-internal-links -->\n*/g;
-    const baseHtml = studioHtmlContent.replace(existingBlockRe, '\n\n').replace(/\n{3,}/g, '\n\n').trim();
+    const baseHtml = currentHtml.replace(existingBlockRe, '\n\n').replace(/\n{3,}/g, '\n\n').trim();
 
     if (selectedItems.length === 0) {
-      setStudioHtmlContent(baseHtml);
-      setStudioFormatted((prev) => (prev ? { ...prev, htmlContent: baseHtml } : prev));
+      if (studioMode === 'bilingual') {
+        updateBilingualPane(studioBilingualTab, (prev) => ({
+          ...prev,
+          htmlContent: baseHtml,
+          formatted: prev.formatted ? { ...prev.formatted, htmlContent: baseHtml } : prev.formatted,
+        }));
+      } else {
+        setStudioHtmlContent(baseHtml);
+        setStudioFormatted((prev) => (prev ? { ...prev, htmlContent: baseHtml } : prev));
+      }
       setStudioFeedback({
         type: 'success',
         message: 'Seçili iç link olmadığı için mevcut iç link bloğu kaldırıldı.',
@@ -1349,7 +1520,7 @@ export default function AdminPortal() {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
 
-    const headingText = studioLang === 'en' ? 'Related Guides' : 'İlgili Rehberler';
+    const headingText = activeStudioLang === 'en' ? 'Related Guides' : 'İlgili Rehberler';
     const linksBlock = [
       '<!-- resen-internal-links -->',
       `<h2>${headingText}</h2>`,
@@ -1374,17 +1545,29 @@ export default function AdminPortal() {
       updatedHtml = `${baseHtml}\n\n${linksBlock}`;
     }
 
-    setStudioHtmlContent(updatedHtml);
-    setStudioFormatted((prev) => (prev ? { ...prev, htmlContent: updatedHtml } : prev));
+    if (studioMode === 'bilingual') {
+      updateBilingualPane(studioBilingualTab, (prev) => ({
+        ...prev,
+        htmlContent: updatedHtml,
+        formatted: prev.formatted ? { ...prev.formatted, htmlContent: updatedHtml } : prev.formatted,
+      }));
+    } else {
+      setStudioHtmlContent(updatedHtml);
+      setStudioFormatted((prev) => (prev ? { ...prev, htmlContent: updatedHtml } : prev));
+    }
+
     setStudioFeedback({
       type: 'success',
-      message: `${selectedItems.length} iç link "${headingText}" başlığı altında yazıya eklendi.`,
+      message: `${selectedItems.length} iç link "${headingText}" başlığı altında ${
+        studioMode === 'bilingual' ? `${activeStudioLang.toUpperCase()} ` : ''
+      }yazıya eklendi.`,
     });
   };
 
   const handleFormatStudioArticle = () => {
     setStudioFeedback(null);
-    if (!studioRawText.trim()) {
+    const raw = activeStudioPane.rawText;
+    if (!raw.trim()) {
       setStudioFeedback({
         type: 'error',
         message: 'Lütfen önce ham makale metnini sol alana yapıştırın.',
@@ -1393,21 +1576,133 @@ export default function AdminPortal() {
     }
 
     const result = formatPlainTextToResenArticle(
-      studioRawText,
-      studioLang,
+      raw,
+      activeStudioLang,
       studioCategory,
-      studioIncludeDisclaimer
+      activeStudioPane.includeDisclaimer
     );
 
-    setStudioFormatted(result);
-    setStudioTitle(result.title);
-    setStudioSlug(result.slug);
-    setStudioExcerpt(result.excerpt);
-    setStudioMetaTitle(result.metaTitle);
-    setStudioSeoMeta(result.seoMeta);
-    setStudioSeoKeywords(result.seoKeywords);
-    setStudioImageAlt(result.imageAlt);
-    setStudioHtmlContent(result.htmlContent);
+    if (studioMode === 'bilingual') {
+      updateBilingualPane(studioBilingualTab, {
+        formatted: result,
+        title: result.title,
+        slug: result.slug,
+        excerpt: result.excerpt,
+        metaTitle: result.metaTitle,
+        seoMeta: result.seoMeta,
+        seoKeywords: result.seoKeywords,
+        imageAlt: result.imageAlt,
+        htmlContent: result.htmlContent,
+      });
+    } else {
+      setStudioFormatted(result);
+      setStudioTitle(result.title);
+      setStudioSlug(result.slug);
+      setStudioExcerpt(result.excerpt);
+      setStudioMetaTitle(result.metaTitle);
+      setStudioSeoMeta(result.seoMeta);
+      setStudioSeoKeywords(result.seoKeywords);
+      setStudioImageAlt(result.imageAlt);
+      setStudioHtmlContent(result.htmlContent);
+    }
+  };
+
+  const copyTextToClipboardSafe = async (text: string): Promise<boolean> => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // Fallback below
+    }
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const copied = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return copied;
+    } catch {
+      return false;
+    }
+  };
+
+  const handleGenerateTranslationPrompt = async () => {
+    setStudioFeedback(null);
+    const tabLang = studioBilingualTab;
+    const direction: TranslationDirection = tabLang === 'tr' ? 'tr-to-en' : 'en-to-tr';
+    const pane = studioBilingualPanes[tabLang];
+
+    const rawTrimmed = pane.rawText.trim();
+    const htmlTrimmed = pane.htmlContent.trim();
+    const explicitTitle = pane.title.trim();
+
+    if (!rawTrimmed && !htmlTrimmed && !explicitTitle) {
+      setStudioFeedback({
+        type: 'error',
+        message: `Çeviri promptu oluşturmak için önce ${tabLang.toUpperCase()} sekmesine kaynak makale metnini girin.`,
+      });
+      return;
+    }
+
+    let sourceTitle = explicitTitle;
+    let sourceBody = rawTrimmed || htmlTrimmed;
+
+    if (rawTrimmed) {
+      const lines = rawTrimmed.replace(/\r\n/g, '\n').split('\n');
+      const firstNonEmptyIdx = lines.findIndex((l) => l.trim().length > 0);
+      if (firstNonEmptyIdx !== -1) {
+        const firstLineClean = lines[firstNonEmptyIdx]
+          .trim()
+          .replace(/^#{1,6}\s+/, '')
+          .replace(/\*\*(.+?)\*\*/g, '$1')
+          .trim();
+        const restBody = lines.slice(firstNonEmptyIdx + 1).join('\n').trim();
+        if (!sourceTitle) {
+          sourceTitle = firstLineClean;
+          if (restBody) sourceBody = restBody;
+        } else if (
+          restBody &&
+          firstLineClean.toLocaleLowerCase('tr-TR') === sourceTitle.toLocaleLowerCase('tr-TR')
+        ) {
+          sourceBody = restBody;
+        }
+      }
+    }
+
+    const scanText = `${sourceTitle}\n\n${sourceBody}`;
+    const matchedTerms = findMatchingGlossaryTerms(scanText, direction);
+    const prompt = buildLegalTranslationPrompt({
+      title: sourceTitle,
+      bodyText: sourceBody,
+      direction,
+      matchedTerms,
+    });
+
+    const copied = await copyTextToClipboardSafe(prompt);
+
+    setStudioTranslationByTab((prev) => ({
+      ...prev,
+      [tabLang]: {
+        direction,
+        matchedTerms,
+        prompt,
+        copied,
+        showPrompt: prev[tabLang]?.showPrompt ?? false,
+      },
+    }));
+
+    setStudioFeedback({
+      type: 'success',
+      message: copied
+        ? `${direction === 'tr-to-en' ? 'TR → EN' : 'EN → TR'} hukuki çeviri promptu ${matchedTerms.length} resmi terim eşleşmesiyle oluşturuldu ve panoya kopyalandı.`
+        : `${direction === 'tr-to-en' ? 'TR → EN' : 'EN → TR'} hukuki çeviri promptu oluşturuldu (${matchedTerms.length} terim). Önizlemeden kopyalayabilirsiniz.`,
+    });
   };
 
   const handleStudioSave = async (status: 'draft' | 'published') => {
@@ -1505,6 +1800,160 @@ export default function AdminPortal() {
       setStudioFeedback({
         type: 'error',
         message: `Kayıt sırasında hata oluştu: ${err?.message || 'Bilinmeyen hata'}`,
+      });
+    } finally {
+      setStudioSavingMode(null);
+    }
+  };
+
+  const handleStudioBilingualSave = async (status: 'draft' | 'published') => {
+    setStudioFeedback(null);
+
+    const trPane = studioBilingualPanes.tr;
+    const enPane = studioBilingualPanes.en;
+
+    const trTitle = trPane.title.trim();
+    const enTitle = enPane.title.trim();
+    const trSlug = generateSlug(trPane.slug.trim() || trTitle);
+    const enSlug = generateSlug(enPane.slug.trim() || enTitle);
+
+    if (!studioCategory.trim()) {
+      setStudioFeedback({
+        type: 'error',
+        message: 'Lütfen üst alandan ortak bir kategori seçin.',
+      });
+      return;
+    }
+
+    if (!trTitle || !trPane.htmlContent.trim()) {
+      setStudioFeedback({
+        type: 'error',
+        message: 'TR sekmesinde başlık ve formatlanmış içerik eksik. Lütfen önce TR metnini dönüştürün.',
+      });
+      return;
+    }
+    if (!trSlug || /^\d+$/.test(trSlug)) {
+      setStudioFeedback({
+        type: 'error',
+        message: 'TR sekmesi için geçerli bir URL slug girin (yalnızca rakamlardan oluşamaz).',
+      });
+      return;
+    }
+
+    if (!enTitle || !enPane.htmlContent.trim()) {
+      setStudioFeedback({
+        type: 'error',
+        message: 'EN sekmesinde başlık ve formatlanmış içerik eksik. Lütfen önce EN metnini dönüştürün.',
+      });
+      return;
+    }
+    if (!enSlug || /^\d+$/.test(enSlug)) {
+      setStudioFeedback({
+        type: 'error',
+        message: 'EN sekmesi için geçerli bir URL slug girin (yalnızca rakamlardan oluşamaz).',
+      });
+      return;
+    }
+
+    if (trSlug.toLowerCase() === enSlug.toLowerCase()) {
+      setStudioFeedback({
+        type: 'error',
+        message: 'TR ve EN makalelerinin URL slug değerleri birbirinden farklı olmalıdır.',
+      });
+      return;
+    }
+
+    setStudioSavingMode(status);
+    try {
+      const todayStr = new Date().toISOString().split('T')[0];
+      const coverUrl = studioImage.trim() || DEFAULT_BLOG_COVER;
+      const authorId = studioAuthorId || 'resen-legal';
+
+      const trExcerpt = trPane.excerpt.trim();
+      const enExcerpt = enPane.excerpt.trim();
+
+      const trDocData = {
+        title: { tr: trTitle, en: trTitle },
+        excerpt: { tr: trExcerpt, en: trExcerpt },
+        content: { tr: trPane.htmlContent, en: trPane.htmlContent },
+        image: coverUrl,
+        category: studioCategory,
+        authorId,
+        date: todayStr,
+        seoMeta: trPane.seoMeta.trim(),
+        seoKeywords: trPane.seoKeywords.trim(),
+        status,
+        publishAt: '',
+        language: 'tr' as const,
+        slug: trSlug,
+        imageAlt: trPane.imageAlt.trim() || trTitle,
+        metaTitle: trPane.metaTitle.trim(),
+        linkedPostSlug: enSlug,
+        linkedPostLang: 'en' as const,
+      };
+
+      const enDocData = {
+        title: { tr: enTitle, en: enTitle },
+        excerpt: { tr: enExcerpt, en: enExcerpt },
+        content: { tr: enPane.htmlContent, en: enPane.htmlContent },
+        image: coverUrl,
+        category: studioCategory,
+        authorId,
+        date: todayStr,
+        seoMeta: enPane.seoMeta.trim(),
+        seoKeywords: enPane.seoKeywords.trim(),
+        status,
+        publishAt: '',
+        language: 'en' as const,
+        slug: enSlug,
+        imageAlt: enPane.imageAlt.trim() || enTitle,
+        metaTitle: enPane.metaTitle.trim(),
+        linkedPostSlug: trSlug,
+        linkedPostLang: 'tr' as const,
+      };
+
+      const [trDocRef, enDocRef] = await Promise.all([
+        addDoc(collection(db, 'blog'), trDocData),
+        addDoc(collection(db, 'blog'), enDocData),
+      ]);
+
+      await Promise.all([
+        logActivity('CREATE', 'blog', trDocRef.id),
+        logActivity('CREATE', 'blog', enDocRef.id),
+      ]);
+
+      if (status === 'published' && auth.currentUser) {
+        auth.currentUser
+          .getIdToken()
+          .then((token) =>
+            fetch('/api/deploy', {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${token}` },
+            })
+          )
+          .catch((deployErr) => console.error('Deploy trigger error from Bilingual Studio:', deployErr));
+      }
+
+      updateBilingualPane('tr', { slug: trSlug });
+      updateBilingualPane('en', { slug: enSlug });
+      setStudioImage(DEFAULT_BLOG_COVER);
+      setStudioFeedback({
+        type: 'success',
+        message:
+          status === 'published'
+            ? `Çift dilli makale çifti bağlantılı olarak yayına alındı: TR (/blog/${trSlug}/) ↔ EN (/blog/${enSlug}/).`
+            : `Çift dilli makale çifti bağlantılı taslak olarak kaydedildi: TR (/blog/${trSlug}/) ↔ EN (/blog/${enSlug}/).`,
+      });
+    } catch (err: any) {
+      console.error('Bilingual Article Studio save error:', err);
+      try {
+        handleFirestoreError(err, OperationType.CREATE, 'blog');
+      } catch {
+        // Logged without crashing UI
+      }
+      setStudioFeedback({
+        type: 'error',
+        message: `Çift dil kaydı sırasında hata oluştu: ${err?.message || 'Bilinmeyen hata'}`,
       });
     } finally {
       setStudioSavingMode(null);
@@ -2156,12 +2605,67 @@ export default function AdminPortal() {
   };
 
   const renderStudio = () => {
-    const previewHtml = buildResenPreviewHtml(studioHtmlContent);
-    const metaTitleLen = studioMetaTitle.trim().length;
-    const seoMetaLen = studioSeoMeta.trim().length;
-    const slugLen = studioSlug.trim().length;
+    const isBilingual = studioMode === 'bilingual';
+    const pane = activeStudioPane;
+    const lang = activeStudioLang;
 
-    const seoChecks = studioFormatted
+    const setActiveField = <K extends keyof StudioDraftPane>(
+      field: K,
+      value: StudioDraftPane[K]
+    ) => {
+      if (isBilingual) {
+        updateBilingualPane(studioBilingualTab, { [field]: value } as Partial<StudioDraftPane>);
+        return;
+      }
+      switch (field) {
+        case 'rawText':
+          setStudioRawText(value as string);
+          break;
+        case 'includeDisclaimer':
+          setStudioIncludeDisclaimer(value as boolean);
+          break;
+        case 'formatted':
+          setStudioFormatted(value as FormattedResenArticle | null);
+          break;
+        case 'title':
+          setStudioTitle(value as string);
+          break;
+        case 'slug':
+          setStudioSlug(value as string);
+          break;
+        case 'excerpt':
+          setStudioExcerpt(value as string);
+          break;
+        case 'metaTitle':
+          setStudioMetaTitle(value as string);
+          break;
+        case 'seoMeta':
+          setStudioSeoMeta(value as string);
+          break;
+        case 'seoKeywords':
+          setStudioSeoKeywords(value as string);
+          break;
+        case 'imageAlt':
+          setStudioImageAlt(value as string);
+          break;
+        case 'htmlContent':
+          setStudioHtmlContent(value as string);
+          break;
+        case 'linkFilterCategory':
+          setStudioLinkFilterCategory(value as string);
+          break;
+        case 'selectedLinkIds':
+          setStudioSelectedLinkIds(value as string[]);
+          break;
+      }
+    };
+
+    const previewHtml = buildResenPreviewHtml(pane.htmlContent);
+    const metaTitleLen = pane.metaTitle.trim().length;
+    const seoMetaLen = pane.seoMeta.trim().length;
+    const slugLen = pane.slug.trim().length;
+
+    const seoChecks = pane.formatted
       ? [
           {
             label: 'Meta Başlık',
@@ -2180,186 +2684,561 @@ export default function AdminPortal() {
           },
           {
             label: 'İçerik Derinliği',
-            detail: `${studioFormatted.stats.h2Count} H2 · ${studioFormatted.stats.wordCount} klm`,
-            pass: studioFormatted.stats.h2Count >= 3 && studioFormatted.stats.wordCount >= 700,
+            detail: `${pane.formatted.stats.h2Count} H2 · ${pane.formatted.stats.wordCount} klm`,
+            pass: pane.formatted.stats.h2Count >= 3 && pane.formatted.stats.wordCount >= 700,
           },
           {
             label: 'Yapı',
-            detail: `${studioFormatted.stats.listCount} liste · ${studioFormatted.stats.boxCount} kutu`,
-            pass: studioFormatted.stats.listCount > 0 || studioFormatted.stats.boxCount > 0,
+            detail: `${pane.formatted.stats.listCount} liste · ${pane.formatted.stats.boxCount} kutu`,
+            pass: pane.formatted.stats.listCount > 0 || pane.formatted.stats.boxCount > 0,
           },
         ]
       : [];
 
     const activeCoverPreview = studioImage.trim() || DEFAULT_BLOG_COVER;
 
+    // Bilingual readiness helpers
+    const isPaneComplete = (p: StudioDraftPane) => {
+      const cleaned = generateSlug(p.slug.trim() || p.title.trim());
+      return Boolean(p.title.trim() && cleaned && !/^\d+$/.test(cleaned) && p.htmlContent.trim());
+    };
+    const trComplete = isPaneComplete(studioBilingualPanes.tr);
+    const enComplete = isPaneComplete(studioBilingualPanes.en);
+    const trCleanSlug = generateSlug(
+      studioBilingualPanes.tr.slug.trim() || studioBilingualPanes.tr.title.trim()
+    );
+    const enCleanSlug = generateSlug(
+      studioBilingualPanes.en.slug.trim() || studioBilingualPanes.en.title.trim()
+    );
+    const hasDuplicateBilingualSlug = Boolean(
+      trCleanSlug && enCleanSlug && trCleanSlug.toLowerCase() === enCleanSlug.toLowerCase()
+    );
+    const bilingualBothReady = trComplete && enComplete && !hasDuplicateBilingualSlug;
+
+    const activeTranslationState = isBilingual ? studioTranslationByTab[studioBilingualTab] : null;
+    const activeDirectionLabel = studioBilingualTab === 'tr' ? 'TR → EN' : 'EN → TR';
+
     return (
       <div className="space-y-8">
-        {/* Top Intro Banner */}
-        <div className="bg-white p-8 border border-brand-navy/5 rounded-sm shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-3">
-              <Sparkles className="w-5 h-5 text-brand-gold" />
-              <h3 className="text-sm uppercase tracking-[0.28em] font-black text-brand-navy">
-                Makale Stüdyosu
-              </h3>
+        {/* Top Intro Banner + Mode Toggle */}
+        <div className="bg-white p-8 border border-brand-navy/5 rounded-sm shadow-sm space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-3">
+                <Sparkles className="w-5 h-5 text-brand-gold" />
+                <h3 className="text-sm uppercase tracking-[0.28em] font-black text-brand-navy">
+                  Makale Stüdyosu
+                </h3>
+              </div>
+              <p className="text-xs text-brand-navy/60 leading-relaxed">
+                Düz metin, Word/Docs çıktısı veya Markdown yapıştırın; kelimeleri değiştirmeden tek tıkla Resen Legal formatına ve SEO alanlarına dönüştürün.
+              </p>
             </div>
-            <p className="text-xs text-brand-navy/60 leading-relaxed">
-              Düz metin, Word/Docs çıktısı veya Markdown yapıştırın; kelimeleri değiştirmeden tek tıkla Resen Legal formatına ve SEO alanlarına dönüştürün.
-            </p>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <div
+                role="tablist"
+                aria-label="Yayınlama modu"
+                className="inline-flex p-1 bg-brand-offwhite border border-brand-navy/10 rounded-sm"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={!isBilingual}
+                  onClick={() => handleSwitchStudioMode('single')}
+                  className={cn(
+                    'px-4 py-2 text-[10px] uppercase tracking-[0.18em] font-black rounded-sm transition-all',
+                    !isBilingual
+                      ? 'bg-brand-navy text-white shadow-sm'
+                      : 'text-brand-navy/60 hover:text-brand-navy'
+                  )}
+                >
+                  Tek Dil
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isBilingual}
+                  onClick={() => handleSwitchStudioMode('bilingual')}
+                  className={cn(
+                    'px-4 py-2 text-[10px] uppercase tracking-[0.18em] font-black rounded-sm transition-all flex items-center gap-1.5',
+                    isBilingual
+                      ? 'bg-brand-navy text-white shadow-sm'
+                      : 'text-brand-navy/60 hover:text-brand-navy'
+                  )}
+                >
+                  <Languages className="w-3.5 h-3.5 text-brand-gold" />
+                  Hem TR Hem EN (Çift Dil)
+                </button>
+              </div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#f6f8f6] border border-emerald-600/20 rounded-sm text-[10px] uppercase tracking-widest font-bold text-brand-navy">
+                <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                100% İstemci Taraflı · Sıfır API
+              </div>
+            </div>
           </div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#f6f8f6] border border-emerald-600/20 rounded-sm text-[10px] uppercase tracking-widest font-bold text-brand-navy shrink-0">
-            <span className="w-2 h-2 rounded-full bg-emerald-600" />
-            100% İstemci Taraflı · Sıfır API
-          </div>
+
+          {/* Bilingual Shared Metadata & TR/EN Sub-Tabs */}
+          {isBilingual && (
+            <div className="pt-6 border-t border-brand-navy/10 space-y-6">
+              {/* Shared Metadata Row */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+                <div className="lg:col-span-3 space-y-1.5">
+                  <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                    Ortak Kategori
+                  </label>
+                  <select
+                    value={studioCategory}
+                    onChange={(e) => setStudioCategory(e.target.value)}
+                    className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
+                  >
+                    {studioCategories.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {getCategoryTranslation(cat, studioBilingualTab, studioServicesList)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="lg:col-span-3 space-y-1.5">
+                  <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                    Ortak Yazar
+                  </label>
+                  <select
+                    value={studioAuthorId}
+                    onChange={(e) => setStudioAuthorId(e.target.value)}
+                    className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
+                  >
+                    {studioAuthorOptions.map((member) => (
+                      <option key={member.id} value={member.id}>
+                        {member.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="lg:col-span-6 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <label
+                      htmlFor="studio-bilingual-cover-url"
+                      className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50"
+                    >
+                      Ortak Kapak Görseli URL (Değiştirmezseniz varsayılan kullanılır)
+                    </label>
+                    {studioImage !== DEFAULT_BLOG_COVER && (
+                      <button
+                        type="button"
+                        onClick={() => setStudioImage(DEFAULT_BLOG_COVER)}
+                        className="text-[10px] uppercase tracking-wider font-bold text-brand-gold hover:text-brand-navy transition-colors shrink-0"
+                      >
+                        Varsayılan
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={activeCoverPreview}
+                      alt="Kapak görseli önizleme"
+                      className="w-12 h-9 object-cover rounded-sm shrink-0 border border-brand-navy/10 bg-brand-offwhite"
+                    />
+                    <input
+                      id="studio-bilingual-cover-url"
+                      type="url"
+                      value={studioImage}
+                      onChange={(e) => setStudioImage(e.target.value)}
+                      placeholder={DEFAULT_BLOG_COVER}
+                      className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2 text-xs font-mono text-brand-navy focus:border-brand-gold outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* TR / EN Sub-Tabs with Completion Indicators */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {(['tr', 'en'] as const).map((tabKey) => {
+                  const isActive = studioBilingualTab === tabKey;
+                  const tabPane = studioBilingualPanes[tabKey];
+                  const isReady = tabKey === 'tr' ? trComplete : enComplete;
+                  const slugPreview = generateSlug(tabPane.slug.trim() || tabPane.title.trim());
+
+                  return (
+                    <button
+                      key={tabKey}
+                      type="button"
+                      onClick={() => setStudioBilingualTab(tabKey)}
+                      className={cn(
+                        'p-4 rounded-sm border text-left transition-all flex items-center justify-between gap-3',
+                        isActive
+                          ? 'bg-brand-navy text-white border-brand-navy shadow-md'
+                          : 'bg-brand-offwhite/70 text-brand-navy border-brand-navy/10 hover:border-brand-gold/60'
+                      )}
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={cn(
+                              'px-2 py-0.5 rounded-sm text-[9px] uppercase tracking-widest font-black',
+                              isActive
+                                ? 'bg-brand-gold text-white'
+                                : 'bg-white border border-brand-navy/10 text-brand-navy'
+                            )}
+                          >
+                            {tabKey.toUpperCase()}
+                          </span>
+                          <span className="text-xs font-bold tracking-wide">
+                            {tabKey === 'tr' ? 'Türkçe Makale' : 'English Article'}
+                          </span>
+                        </div>
+                        <p
+                          className={cn(
+                            'text-[11px] truncate mt-1.5',
+                            isActive ? 'text-white/70' : 'text-brand-navy/55'
+                          )}
+                        >
+                          {tabPane.title.trim()
+                            ? `${tabPane.title.trim()}${slugPreview ? ` · /blog/${slugPreview}/` : ''}`
+                            : tabKey === 'tr'
+                            ? 'Henüz TR içerik formatlanmadı'
+                            : 'EN article not formatted yet'}
+                        </p>
+                      </div>
+                      <div className="shrink-0 flex items-center gap-1.5">
+                        {isReady ? (
+                          <span
+                            className={cn(
+                              'inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-[9px] uppercase tracking-wider font-black',
+                              isActive
+                                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
+                                : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            )}
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            Hazır
+                          </span>
+                        ) : (
+                          <span
+                            className={cn(
+                              'inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-[9px] uppercase tracking-wider font-bold',
+                              isActive
+                                ? 'bg-white/10 text-white/70 border border-white/15'
+                                : 'bg-white text-brand-navy/50 border border-brand-navy/10'
+                            )}
+                          >
+                            Bekliyor
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* 2-Column Workspace */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
-          {/* LEFT COLUMN: Input */}
-          <div className="xl:col-span-5 bg-white p-8 border border-brand-navy/5 rounded-sm shadow-sm space-y-6">
-            {/* Selectors row */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="space-y-1.5">
-                <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
-                  Dil
-                </label>
-                <select
-                  value={studioLang}
-                  onChange={(e) => setStudioLang(e.target.value as 'tr' | 'en')}
-                  className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
-                >
-                  <option value="tr">TR (Türkçe)</option>
-                  <option value="en">EN (English)</option>
-                </select>
-              </div>
+          {/* LEFT COLUMN: Input (+ Legal Translation Assistant in Bilingual Mode) */}
+          <div className="xl:col-span-5 space-y-6">
+            <div className="bg-white p-8 border border-brand-navy/5 rounded-sm shadow-sm space-y-6">
+              {/* Single-mode selectors row (preserved 100%) */}
+              {!isBilingual ? (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                      Dil
+                    </label>
+                    <select
+                      value={studioLang}
+                      onChange={(e) => setStudioLang(e.target.value as 'tr' | 'en')}
+                      className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
+                    >
+                      <option value="tr">TR (Türkçe)</option>
+                      <option value="en">EN (English)</option>
+                    </select>
+                  </div>
 
-              <div className="space-y-1.5">
-                <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
-                  Kategori
-                </label>
-                <select
-                  value={studioCategory}
-                  onChange={(e) => setStudioCategory(e.target.value)}
-                  className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
-                >
-                  {studioCategories.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {getCategoryTranslation(cat, studioLang, studioServicesList)}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                      Kategori
+                    </label>
+                    <select
+                      value={studioCategory}
+                      onChange={(e) => setStudioCategory(e.target.value)}
+                      className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
+                    >
+                      {studioCategories.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {getCategoryTranslation(cat, studioLang, studioServicesList)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
 
-              <div className="space-y-1.5">
-                <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
-                  Yazar
-                </label>
-                <select
-                  value={studioAuthorId}
-                  onChange={(e) => setStudioAuthorId(e.target.value)}
-                  className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
-                >
-                  {studioAuthorOptions.map((member) => (
-                    <option key={member.id} value={member.id}>
-                      {member.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
+                      Yazar
+                    </label>
+                    <select
+                      value={studioAuthorId}
+                      onChange={(e) => setStudioAuthorId(e.target.value)}
+                      className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
+                    >
+                      {studioAuthorOptions.map((member) => (
+                        <option key={member.id} value={member.id}>
+                          {member.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-center justify-between border-b border-brand-navy/5 pb-3">
+                  <div className="flex items-center gap-2">
+                    <Globe className="w-4 h-4 text-brand-gold" />
+                    <span className="text-xs uppercase tracking-[0.2em] font-black text-brand-navy">
+                      {lang === 'tr' ? 'TR — Türkçe Ham Metin' : 'EN — English Raw Draft'}
+                    </span>
+                  </div>
+                  <span className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/45">
+                    {getCategoryTranslation(studioCategory, lang, studioServicesList)}
+                  </span>
+                </div>
+              )}
 
-            {/* Raw Textarea */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label
-                  htmlFor="studio-raw-text"
-                  className="text-[10px] uppercase tracking-widest font-black text-brand-navy/60"
-                >
-                  Ham Metni Buraya Yapıştırın
-                </label>
-                {studioRawText && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStudioRawText('');
-                      setStudioImage(DEFAULT_BLOG_COVER);
-                      setStudioFeedback(null);
-                    }}
-                    className="text-[10px] uppercase tracking-wider font-bold text-brand-navy/40 hover:text-red-600 transition-colors"
+              {/* Raw Textarea */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label
+                    htmlFor="studio-raw-text"
+                    className="text-[10px] uppercase tracking-widest font-black text-brand-navy/60"
                   >
-                    Temizle
-                  </button>
-                )}
-              </div>
-              <textarea
-                id="studio-raw-text"
-                rows={16}
-                value={studioRawText}
-                onChange={(e) => setStudioRawText(e.target.value)}
-                placeholder={`İlk satır makale başlığı olarak alınır.\n\nÖrnek:\nMavi Kart Nedir? Başvuru Süreci ve Haklar\n\nGiriş paragrafınızı doğrudan buraya yapıştırabilirsiniz.\n\n## Mavi Kart Kimlere Verilir?\n- Doğumla Türk vatandaşı olup çıkma izniyle vatandaşlıktan ayrılanlar\n- Altsoyları (3. dereceye kadar)\n\nKritik Uyarı: Eksik belgeyle yapılan başvurular iade edilir.\nPratik Tavsiye: Başvuru öncesi konsolosluk randevusunu erkenden alın.`}
-                className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm p-4 text-xs leading-relaxed text-brand-navy placeholder:text-brand-navy/35 focus:border-brand-gold outline-none resize-y font-sans"
-              />
-            </div>
-
-            {/* Optional Cover Image URL Input */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <label
-                  htmlFor="studio-cover-url"
-                  className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/55"
-                >
-                  Kapak Görseli URL (Değiştirmezseniz varsayılan kullanılır)
-                </label>
-                {studioImage !== DEFAULT_BLOG_COVER && (
-                  <button
-                    type="button"
-                    onClick={() => setStudioImage(DEFAULT_BLOG_COVER)}
-                    className="text-[10px] uppercase tracking-wider font-bold text-brand-gold hover:text-brand-navy transition-colors shrink-0"
-                  >
-                    Varsayılan
-                  </button>
-                )}
-              </div>
-              <div className="flex items-center gap-3">
-                <img
-                  src={activeCoverPreview}
-                  alt="Kapak görseli önizleme"
-                  className="w-12 h-9 object-cover rounded-sm shrink-0 border border-brand-navy/10 bg-brand-offwhite"
+                    {isBilingual
+                      ? lang === 'tr'
+                        ? 'Türkçe Ham Metni Buraya Yapıştırın'
+                        : 'Paste English Article Markdown / Plain Text Here'
+                      : 'Ham Metni Buraya Yapıştırın'}
+                  </label>
+                  {pane.rawText && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveField('rawText', '');
+                        if (!isBilingual) {
+                          setStudioImage(DEFAULT_BLOG_COVER);
+                        }
+                        setStudioFeedback(null);
+                      }}
+                      className="text-[10px] uppercase tracking-wider font-bold text-brand-navy/40 hover:text-red-600 transition-colors"
+                    >
+                      Temizle
+                    </button>
+                  )}
+                </div>
+                <textarea
+                  id="studio-raw-text"
+                  rows={16}
+                  value={pane.rawText}
+                  onChange={(e) => setActiveField('rawText', e.target.value)}
+                  placeholder={
+                    lang === 'en'
+                      ? `The first line is extracted as the article title.\n\nExample:\nBlue Card (Law No. 5901): Rights & Application Guide\n\nPaste your English legal draft or translated Markdown directly here.\n\n## Who Is Eligible?\n- Former Turkish citizens by birth who renounced with permission\n- Descendants up to the third degree\n\nCritical Warning: Incomplete consular filings are returned.\nPractical Advice: Book consular appointments in advance.`
+                      : `İlk satır makale başlığı olarak alınır.\n\nÖrnek:\nMavi Kart Nedir? Başvuru Süreci ve Haklar\n\nGiriş paragrafınızı doğrudan buraya yapıştırabilirsiniz.\n\n## Mavi Kart Kimlere Verilir?\n- Doğumla Türk vatandaşı olup çıkma izniyle vatandaşlıktan ayrılanlar\n- Altsoyları (3. dereceye kadar)\n\nKritik Uyarı: Eksik belgeyle yapılan başvurular iade edilir.\nPratik Tavsiye: Başvuru öncesi konsolosluk randevusunu erkenden alın.`
+                  }
+                  className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm p-4 text-xs leading-relaxed text-brand-navy placeholder:text-brand-navy/35 focus:border-brand-gold outline-none resize-y font-sans"
                 />
+              </div>
+
+              {/* Single-mode Optional Cover Image URL Input (preserved 100%) */}
+              {!isBilingual && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <label
+                      htmlFor="studio-cover-url"
+                      className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/55"
+                    >
+                      Kapak Görseli URL (Değiştirmezseniz varsayılan kullanılır)
+                    </label>
+                    {studioImage !== DEFAULT_BLOG_COVER && (
+                      <button
+                        type="button"
+                        onClick={() => setStudioImage(DEFAULT_BLOG_COVER)}
+                        className="text-[10px] uppercase tracking-wider font-bold text-brand-gold hover:text-brand-navy transition-colors shrink-0"
+                      >
+                        Varsayılan
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={activeCoverPreview}
+                      alt="Kapak görseli önizleme"
+                      className="w-12 h-9 object-cover rounded-sm shrink-0 border border-brand-navy/10 bg-brand-offwhite"
+                    />
+                    <input
+                      id="studio-cover-url"
+                      type="url"
+                      value={studioImage}
+                      onChange={(e) => setStudioImage(e.target.value)}
+                      placeholder={DEFAULT_BLOG_COVER}
+                      className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2 text-xs font-mono text-brand-navy focus:border-brand-gold outline-none"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Default Legal Disclaimer Checkbox */}
+              <label className="flex items-start gap-3 cursor-pointer select-none">
                 <input
-                  id="studio-cover-url"
-                  type="url"
-                  value={studioImage}
-                  onChange={(e) => setStudioImage(e.target.value)}
-                  placeholder={DEFAULT_BLOG_COVER}
-                  className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2 text-xs font-mono text-brand-navy focus:border-brand-gold outline-none"
+                  type="checkbox"
+                  checked={pane.includeDisclaimer}
+                  onChange={(e) => setActiveField('includeDisclaimer', e.target.checked)}
+                  className="mt-0.5 w-4 h-4 accent-brand-navy rounded-sm cursor-pointer shrink-0"
                 />
-              </div>
+                <span className="text-xs text-brand-navy/75 leading-relaxed">
+                  {lang === 'en'
+                    ? 'Sonunda yoksa standart İngilizce Disclaimer bölümünü ekle'
+                    : 'Sonunda yoksa standart yasal Uyarı bölümünü ekle'}
+                </span>
+              </label>
+
+              {/* Primary Format Button */}
+              <button
+                type="button"
+                onClick={handleFormatStudioArticle}
+                className="w-full bg-brand-navy hover:bg-brand-gold text-white py-4 px-6 text-[10px] uppercase tracking-[0.22em] font-black flex items-center justify-center gap-2.5 transition-all shadow-lg rounded-sm"
+              >
+                <Wand2 className="w-4 h-4" />
+                Resen Formatına Çevir &amp; SEO Hazırla
+              </button>
             </div>
 
-            {/* Default Legal Disclaimer Checkbox */}
-            <label className="flex items-start gap-3 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={studioIncludeDisclaimer}
-                onChange={(e) => setStudioIncludeDisclaimer(e.target.checked)}
-                className="mt-0.5 w-4 h-4 accent-brand-navy rounded-sm cursor-pointer shrink-0"
-              />
-              <span className="text-xs text-brand-navy/75 leading-relaxed">
-                Sonunda yoksa standart yasal Uyarı bölümünü ekle
-              </span>
-            </label>
+            {/* Zero-API Legal Translation Assistant Card (Bilingual Mode) */}
+            {isBilingual && (
+              <div className="bg-white p-6 border border-brand-gold/30 rounded-sm shadow-sm space-y-4">
+                <div className="flex items-start justify-between gap-3 border-b border-brand-navy/5 pb-3">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <Languages className="w-4 h-4 text-brand-gold shrink-0" />
+                      <h4 className="text-xs uppercase tracking-[0.2em] font-black text-brand-navy">
+                        Hukuki Çeviri Asistanı (TR ↔ EN — API&apos;siz)
+                      </h4>
+                    </div>
+                    <p className="text-[11px] text-brand-navy/60 leading-relaxed">
+                      Aktif sekmedeki metni 2.072 terimlik resmi hukuk sözlüğünde tarar; yalnızca metinde geçen terimlerle Resen Legal çeviri promptunu üretip panoya kopyalar.
+                    </p>
+                  </div>
+                </div>
 
-            {/* Primary Format Button */}
-            <button
-              type="button"
-              onClick={handleFormatStudioArticle}
-              className="w-full bg-brand-navy hover:bg-brand-gold text-white py-4 px-6 text-[10px] uppercase tracking-[0.22em] font-black flex items-center justify-center gap-2.5 transition-all shadow-lg rounded-sm"
-            >
-              <Wand2 className="w-4 h-4" />
-              Resen Formatına Çevir &amp; SEO Hazırla
-            </button>
+                <button
+                  type="button"
+                  onClick={handleGenerateTranslationPrompt}
+                  className="w-full bg-[#FDFCFB] hover:bg-brand-navy text-brand-navy hover:text-white border border-brand-navy/20 hover:border-brand-navy py-3.5 px-4 text-[10px] uppercase tracking-[0.18em] font-black flex items-center justify-center gap-2 transition-all rounded-sm"
+                >
+                  <Copy className="w-3.5 h-3.5 text-brand-gold shrink-0" />
+                  Hukuki Çeviri Promptu Oluştur &amp; Kopyala ({activeDirectionLabel})
+                </button>
+
+                {activeTranslationState && (
+                  <div className="space-y-3 pt-1">
+                    {/* Status & Matched Count */}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#f6f8f6] border border-emerald-600/20 rounded-sm text-[10px] font-bold text-emerald-800">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>
+                          {activeTranslationState.matchedTerms.length} resmi hukuki terim eşleşti
+                        </span>
+                      </div>
+                      {activeTranslationState.copied && (
+                        <span className="text-[10px] font-bold text-brand-gold uppercase tracking-wider">
+                          Panoya Kopyalandı
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Matched TR <-> EN Pills */}
+                    {activeTranslationState.matchedTerms.length > 0 ? (
+                      <div className="max-h-40 overflow-y-auto flex flex-wrap gap-1.5 p-2.5 bg-brand-offwhite/80 border border-brand-navy/5 rounded-sm">
+                        {activeTranslationState.matchedTerms.map((term, idx) => (
+                          <span
+                            key={`${term.tr}-${term.en}-${idx}`}
+                            className="inline-flex items-center gap-1 px-2 py-1 bg-white border border-brand-navy/10 rounded-sm text-[10px] text-brand-navy"
+                          >
+                            <span className="font-semibold">{term.tr}</span>
+                            <span className="text-brand-gold font-bold">↔</span>
+                            <span className="text-brand-navy/75">{term.en}</span>
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-[11px] text-brand-navy/50 italic">
+                        Metinde sözlükle birebir eşleşen özel terim bulunmadı; standart Resen Legal hukuk çeviri promptu hazırlandı.
+                      </p>
+                    )}
+
+                    {/* Collapsible Read-Only Prompt Preview */}
+                    <div className="border border-brand-navy/10 rounded-sm overflow-hidden">
+                      <div className="flex items-center justify-between px-3 py-2 bg-brand-offwhite/80">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setStudioTranslationByTab((prev) => {
+                              const current = prev[studioBilingualTab];
+                              if (!current) return prev;
+                              return {
+                                ...prev,
+                                [studioBilingualTab]: {
+                                  ...current,
+                                  showPrompt: !current.showPrompt,
+                                },
+                              };
+                            })
+                          }
+                          className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-bold text-brand-navy hover:text-brand-gold transition-colors"
+                        >
+                          {activeTranslationState.showPrompt ? (
+                            <ChevronUp className="w-3.5 h-3.5" />
+                          ) : (
+                            <ChevronDown className="w-3.5 h-3.5" />
+                          )}
+                          {activeTranslationState.showPrompt
+                            ? 'Prompt Önizlemesini Gizle'
+                            : 'Prompt Önizlemesini Göster'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            const ok = await copyTextToClipboardSafe(activeTranslationState.prompt);
+                            if (ok) {
+                              setStudioTranslationByTab((prev) => {
+                                const current = prev[studioBilingualTab];
+                                if (!current) return prev;
+                                return {
+                                  ...prev,
+                                  [studioBilingualTab]: { ...current, copied: true },
+                                };
+                              });
+                            }
+                          }}
+                          className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold text-brand-gold hover:text-brand-navy transition-colors"
+                        >
+                          <Copy className="w-3 h-3" />
+                          Kopyala
+                        </button>
+                      </div>
+
+                      {activeTranslationState.showPrompt && (
+                        <textarea
+                          readOnly
+                          rows={10}
+                          value={activeTranslationState.prompt}
+                          className="w-full p-3 text-[11px] font-mono leading-relaxed text-brand-navy/85 bg-white border-t border-brand-navy/10 outline-none resize-y"
+                        />
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           {/* RIGHT COLUMN: Result & Live Preview */}
@@ -2367,15 +3246,15 @@ export default function AdminPortal() {
             {/* Format Stats Counters */}
             <div className="bg-white p-5 border border-brand-navy/5 rounded-sm shadow-sm flex flex-wrap items-center gap-2.5">
               <span className="text-[10px] uppercase tracking-widest font-black text-brand-navy/40 mr-2">
-                Format Özeti:
+                {isBilingual ? `Format Özeti (${lang.toUpperCase()}):` : 'Format Özeti:'}
               </span>
               {[
-                { label: 'H2', value: studioFormatted?.stats.h2Count ?? 0 },
-                { label: 'H3', value: studioFormatted?.stats.h3Count ?? 0 },
-                { label: 'Liste', value: studioFormatted?.stats.listCount ?? 0 },
-                { label: 'Kutu', value: studioFormatted?.stats.boxCount ?? 0 },
-                { label: 'Tablo', value: studioFormatted?.stats.tableCount ?? 0 },
-                { label: 'Kelime', value: studioFormatted?.stats.wordCount ?? 0 },
+                { label: 'H2', value: pane.formatted?.stats.h2Count ?? 0 },
+                { label: 'H3', value: pane.formatted?.stats.h3Count ?? 0 },
+                { label: 'Liste', value: pane.formatted?.stats.listCount ?? 0 },
+                { label: 'Kutu', value: pane.formatted?.stats.boxCount ?? 0 },
+                { label: 'Tablo', value: pane.formatted?.stats.tableCount ?? 0 },
+                { label: 'Kelime', value: pane.formatted?.stats.wordCount ?? 0 },
               ].map((stat) => (
                 <div
                   key={stat.label}
@@ -2395,7 +3274,7 @@ export default function AdminPortal() {
                 <div className="flex items-center gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-brand-gold" />
                   <h4 className="text-xs uppercase tracking-[0.25em] font-black text-brand-navy">
-                    Otomatik SEO &amp; Meta Alanları
+                    Otomatik SEO &amp; Meta Alanları{isBilingual ? ` (${lang.toUpperCase()})` : ''}
                   </h4>
                 </div>
                 <span className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40">
@@ -2435,9 +3314,9 @@ export default function AdminPortal() {
                   </label>
                   <input
                     type="text"
-                    value={studioTitle}
-                    onChange={(e) => setStudioTitle(e.target.value)}
-                    placeholder="Makale başlığı..."
+                    value={pane.title}
+                    onChange={(e) => setActiveField('title', e.target.value)}
+                    placeholder={lang === 'en' ? 'Article title...' : 'Makale başlığı...'}
                     className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
                   />
                 </div>
@@ -2448,9 +3327,9 @@ export default function AdminPortal() {
                   </label>
                   <input
                     type="text"
-                    value={studioSlug}
-                    onChange={(e) => setStudioSlug(e.target.value)}
-                    placeholder="url-slug-ornegi"
+                    value={pane.slug}
+                    onChange={(e) => setActiveField('slug', e.target.value)}
+                    placeholder={lang === 'en' ? 'english-url-slug' : 'url-slug-ornegi'}
                     className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs font-mono text-brand-navy focus:border-brand-gold outline-none"
                   />
                 </div>
@@ -2461,9 +3340,9 @@ export default function AdminPortal() {
                   </label>
                   <input
                     type="text"
-                    value={studioImageAlt}
-                    onChange={(e) => setStudioImageAlt(e.target.value)}
-                    placeholder="Görsel açıklaması..."
+                    value={pane.imageAlt}
+                    onChange={(e) => setActiveField('imageAlt', e.target.value)}
+                    placeholder={lang === 'en' ? 'Cover image alt text...' : 'Görsel açıklaması...'}
                     className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs text-brand-navy focus:border-brand-gold outline-none"
                   />
                 </div>
@@ -2484,8 +3363,8 @@ export default function AdminPortal() {
                   </div>
                   <input
                     type="text"
-                    value={studioMetaTitle}
-                    onChange={(e) => setStudioMetaTitle(e.target.value)}
+                    value={pane.metaTitle}
+                    onChange={(e) => setActiveField('metaTitle', e.target.value)}
                     placeholder="Arama sonuçları için kısa başlık (<= 60 karakter)"
                     className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs font-medium text-brand-navy focus:border-brand-gold outline-none"
                   />
@@ -2507,8 +3386,8 @@ export default function AdminPortal() {
                   </div>
                   <textarea
                     rows={2}
-                    value={studioSeoMeta}
-                    onChange={(e) => setStudioSeoMeta(e.target.value)}
+                    value={pane.seoMeta}
+                    onChange={(e) => setActiveField('seoMeta', e.target.value)}
                     placeholder="Google arama özeti (145-155 karakter)..."
                     className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs text-brand-navy focus:border-brand-gold outline-none resize-none"
                   />
@@ -2520,8 +3399,8 @@ export default function AdminPortal() {
                   </label>
                   <textarea
                     rows={2}
-                    value={studioExcerpt}
-                    onChange={(e) => setStudioExcerpt(e.target.value)}
+                    value={pane.excerpt}
+                    onChange={(e) => setActiveField('excerpt', e.target.value)}
                     placeholder="Makale kartı özeti..."
                     className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs text-brand-navy focus:border-brand-gold outline-none resize-none"
                   />
@@ -2533,8 +3412,8 @@ export default function AdminPortal() {
                   </label>
                   <input
                     type="text"
-                    value={studioSeoKeywords}
-                    onChange={(e) => setStudioSeoKeywords(e.target.value)}
+                    value={pane.seoKeywords}
+                    onChange={(e) => setActiveField('seoKeywords', e.target.value)}
                     placeholder="virgülle ayrılmış anahtar kelimeler..."
                     className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2.5 text-xs text-brand-navy focus:border-brand-gold outline-none"
                   />
@@ -2554,19 +3433,19 @@ export default function AdminPortal() {
                 <div className="flex items-center gap-2">
                   <select
                     aria-label="İç link kategori filtresi"
-                    value={studioLinkFilterCategory}
-                    onChange={(e) => setStudioLinkFilterCategory(e.target.value)}
+                    value={pane.linkFilterCategory}
+                    onChange={(e) => setActiveField('linkFilterCategory', e.target.value)}
                     className="bg-brand-offwhite border border-brand-navy/10 rounded-sm px-2.5 py-1.5 text-[11px] font-bold text-brand-navy focus:border-brand-gold outline-none max-w-[220px]"
                   >
                     <option value="ALL">Tüm Kategoriler</option>
                     {studioCategories.map((cat) => (
                       <option key={cat} value={cat}>
-                        {getCategoryTranslation(cat, studioLang, studioServicesList)}
+                        {getCategoryTranslation(cat, lang, studioServicesList)}
                       </option>
                     ))}
                   </select>
                   <span className="px-2 py-1 bg-brand-navy/5 border border-brand-navy/10 rounded-sm text-[9px] uppercase tracking-widest font-black text-brand-navy shrink-0">
-                    {studioLang.toUpperCase()}
+                    {lang.toUpperCase()}
                   </span>
                 </div>
               </div>
@@ -2574,7 +3453,7 @@ export default function AdminPortal() {
               {studioInternalLinkSuggestions.length > 0 ? (
                 <div className="max-h-72 overflow-y-auto space-y-2 pr-1">
                   {studioInternalLinkSuggestions.map((item) => {
-                    const isChecked = studioSelectedLinkIds.includes(item.id);
+                    const isChecked = pane.selectedLinkIds.includes(item.id);
                     return (
                       <label
                         key={item.id}
@@ -2599,7 +3478,7 @@ export default function AdminPortal() {
                             <span className="text-[9px] uppercase tracking-wider font-bold px-1.5 py-0.5 bg-white border border-brand-navy/10 text-brand-gold rounded-sm shrink-0">
                               {item.badge}
                             </span>
-                            {studioLinkFilterCategory === 'ALL' && (
+                            {pane.linkFilterCategory === 'ALL' && (
                               <span className="text-[9px] font-medium px-1.5 py-0.5 bg-brand-navy/5 text-brand-navy/65 rounded-sm shrink-0">
                                 {item.categoryLabel}
                               </span>
@@ -2621,12 +3500,12 @@ export default function AdminPortal() {
 
               <div className="flex items-center justify-between gap-3 pt-1">
                 <span className="text-[10px] text-brand-navy/50">
-                  {studioSelectedLinkIds.length} link seçildi (Uyarı bölümünden hemen önce eklenir)
+                  {pane.selectedLinkIds.length} link seçildi (Uyarı bölümünden hemen önce eklenir)
                 </span>
                 <button
                   type="button"
                   onClick={handleInsertStudioInternalLinks}
-                  disabled={!studioHtmlContent.trim() || studioAllInternalLinkCandidates.length === 0}
+                  disabled={!pane.htmlContent.trim() || studioAllInternalLinkCandidates.length === 0}
                   className="px-4 py-2.5 bg-brand-navy hover:bg-brand-gold text-white text-[10px] uppercase tracking-[0.18em] font-black rounded-sm transition-all disabled:opacity-40"
                 >
                   Seçilen İç Linkleri Yazıya Ekle
@@ -2640,24 +3519,24 @@ export default function AdminPortal() {
                 <div className="flex items-center gap-2.5">
                   <Eye className="w-4 h-4 text-brand-gold" />
                   <h4 className="text-xs uppercase tracking-[0.25em] font-black text-brand-navy">
-                    Canlı Resen Legal Önizleme
+                    Canlı Resen Legal Önizleme{isBilingual ? ` (${lang.toUpperCase()})` : ''}
                   </h4>
                 </div>
                 <span className="text-[10px] uppercase tracking-widest font-bold text-brand-gold">
-                  {getCategoryTranslation(studioCategory, studioLang, studioServicesList)}
+                  {getCategoryTranslation(studioCategory, lang, studioServicesList)}
                 </span>
               </div>
 
               <div className="p-8 max-h-[540px] overflow-y-auto">
-                {studioTitle || previewHtml ? (
+                {pane.title || previewHtml ? (
                   <article className="max-w-none">
-                    {studioTitle && (
+                    {pane.title && (
                       <div className="mb-6 pb-5 border-b border-brand-navy/10">
                         <div className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-gold mb-2">
-                          {getCategoryTranslation(studioCategory, studioLang, studioServicesList)}
+                          {getCategoryTranslation(studioCategory, lang, studioServicesList)}
                         </div>
                         <h1 className="text-2xl sm:text-3xl font-serif text-brand-navy leading-snug">
-                          {studioTitle}
+                          {pane.title}
                         </h1>
                       </div>
                     )}
@@ -2719,35 +3598,94 @@ export default function AdminPortal() {
             )}
 
             {/* Bottom Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-4">
-              <button
-                type="button"
-                disabled={studioSavingMode !== null || !studioHtmlContent.trim()}
-                onClick={() => handleStudioSave('draft')}
-                className="px-8 py-4 bg-white border border-brand-navy/20 hover:border-brand-navy text-brand-navy text-[10px] uppercase tracking-[0.2em] font-black flex items-center justify-center gap-2.5 transition-all disabled:opacity-40 rounded-sm"
-              >
-                {studioSavingMode === 'draft' ? (
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Save className="w-4 h-4" />
-                )}
-                {studioSavingMode === 'draft' ? 'Kaydediliyor...' : 'Taslak Olarak Kaydet'}
-              </button>
+            {!isBilingual ? (
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-4">
+                <button
+                  type="button"
+                  disabled={studioSavingMode !== null || !studioHtmlContent.trim()}
+                  onClick={() => handleStudioSave('draft')}
+                  className="px-8 py-4 bg-white border border-brand-navy/20 hover:border-brand-navy text-brand-navy text-[10px] uppercase tracking-[0.2em] font-black flex items-center justify-center gap-2.5 transition-all disabled:opacity-40 rounded-sm"
+                >
+                  {studioSavingMode === 'draft' ? (
+                    <RefreshCw className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Save className="w-4 h-4" />
+                  )}
+                  {studioSavingMode === 'draft' ? 'Kaydediliyor...' : 'Taslak Olarak Kaydet'}
+                </button>
 
-              <button
-                type="button"
-                disabled={studioSavingMode !== null || !studioHtmlContent.trim()}
-                onClick={() => handleStudioSave('published')}
-                className="px-8 py-4 bg-brand-gold hover:bg-brand-navy text-white text-[10px] uppercase tracking-[0.2em] font-black flex items-center justify-center gap-2.5 transition-all disabled:opacity-40 shadow-xl rounded-sm"
-              >
-                {studioSavingMode === 'published' ? (
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Check className="w-4 h-4" />
-                )}
-                {studioSavingMode === 'published' ? 'Yayınlanıyor...' : 'Hemen Yayınla'}
-              </button>
-            </div>
+                <button
+                  type="button"
+                  disabled={studioSavingMode !== null || !studioHtmlContent.trim()}
+                  onClick={() => handleStudioSave('published')}
+                  className="px-8 py-4 bg-brand-gold hover:bg-brand-navy text-white text-[10px] uppercase tracking-[0.2em] font-black flex items-center justify-center gap-2.5 transition-all disabled:opacity-40 shadow-xl rounded-sm"
+                >
+                  {studioSavingMode === 'published' ? (
+                    <RefreshCw className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Check className="w-4 h-4" />
+                  )}
+                  {studioSavingMode === 'published' ? 'Yayınlanıyor...' : 'Hemen Yayınla'}
+                </button>
+              </div>
+            ) : (
+              <div className="bg-white p-6 border border-brand-navy/10 rounded-sm shadow-sm space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <div className="flex items-center gap-2 text-brand-navy/70">
+                    <Link2 className="w-4 h-4 text-brand-gold shrink-0" />
+                    <span className="font-semibold">
+                      Çift Dil Bağlantısı:{' '}
+                      <span className="font-mono text-brand-navy">
+                        {trCleanSlug ? `/blog/${trCleanSlug}/` : 'TR slug bekleniyor'}
+                      </span>{' '}
+                      ↔{' '}
+                      <span className="font-mono text-brand-navy">
+                        {enCleanSlug ? `/blog/${enCleanSlug}/` : 'EN slug bekleniyor'}
+                      </span>
+                    </span>
+                  </div>
+                  {hasDuplicateBilingualSlug && (
+                    <span className="text-[10px] font-bold text-red-600">
+                      TR ve EN slug değerleri farklı olmalıdır!
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-4">
+                  <button
+                    type="button"
+                    disabled={studioSavingMode !== null || !bilingualBothReady}
+                    onClick={() => handleStudioBilingualSave('draft')}
+                    className="px-7 py-4 bg-white border border-brand-navy/20 hover:border-brand-navy text-brand-navy text-[10px] uppercase tracking-[0.2em] font-black flex items-center justify-center gap-2.5 transition-all disabled:opacity-40 rounded-sm"
+                  >
+                    {studioSavingMode === 'draft' ? (
+                      <RefreshCw className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Save className="w-4 h-4" />
+                    )}
+                    {studioSavingMode === 'draft'
+                      ? 'Kaydediliyor...'
+                      : 'İkisini de Taslak Olarak Kaydet'}
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={studioSavingMode !== null || !bilingualBothReady}
+                    onClick={() => handleStudioBilingualSave('published')}
+                    className="px-7 py-4 bg-brand-gold hover:bg-brand-navy text-white text-[10px] uppercase tracking-[0.2em] font-black flex items-center justify-center gap-2.5 transition-all disabled:opacity-40 shadow-xl rounded-sm"
+                  >
+                    {studioSavingMode === 'published' ? (
+                      <RefreshCw className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Check className="w-4 h-4" />
+                    )}
+                    {studioSavingMode === 'published'
+                      ? 'Yayınlanıyor...'
+                      : 'İkisini de Hemen Yayınla'}
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
