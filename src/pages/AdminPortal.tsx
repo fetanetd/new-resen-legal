@@ -1283,6 +1283,14 @@ export default function AdminPortal() {
     selectedLinkIds: [],
   });
 
+  const getTodayDateString = (): string => {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
   const defaultStudioCategory = MOCK_SERVICES[0]?.title?.en || 'Immigration Law';
 
   const [studioMode, setStudioMode] = useState<'single' | 'bilingual'>('single');
@@ -1290,6 +1298,7 @@ export default function AdminPortal() {
   const [studioLang, setStudioLang] = useState<'tr' | 'en'>('tr');
   const [studioCategory, setStudioCategory] = useState<string>(defaultStudioCategory);
   const [studioAuthorId, setStudioAuthorId] = useState<string>('resen-legal');
+  const [studioDate, setStudioDate] = useState<string>(() => getTodayDateString());
   const [studioImage, setStudioImage] = useState<string>(DEFAULT_BLOG_COVER);
 
   // Single-language mode state (100% preserved)
@@ -1817,7 +1826,7 @@ export default function AdminPortal() {
         image: studioImage.trim() || DEFAULT_BLOG_COVER,
         category: studioCategory,
         authorId: studioAuthorId || 'resen-legal',
-        date: new Date().toISOString().split('T')[0],
+        date: studioDate.trim() || getTodayDateString(),
         seoMeta: studioSeoMeta.trim(),
         seoKeywords: studioSeoKeywords.trim(),
         status,
@@ -1833,6 +1842,7 @@ export default function AdminPortal() {
 
       setStudioSlug(cleanedSlug);
       setStudioImage(DEFAULT_BLOG_COVER);
+      setStudioDate(getTodayDateString());
 
       if (status === 'published') {
         const deployResult = await triggerCloudflareDeploy();
@@ -1928,7 +1938,7 @@ export default function AdminPortal() {
 
     setStudioSavingMode(status);
     try {
-      const todayStr = new Date().toISOString().split('T')[0];
+      const selectedDate = studioDate.trim() || getTodayDateString();
       const coverUrl = studioImage.trim() || DEFAULT_BLOG_COVER;
       const authorId = studioAuthorId || 'resen-legal';
 
@@ -1942,7 +1952,7 @@ export default function AdminPortal() {
         image: coverUrl,
         category: studioCategory,
         authorId,
-        date: todayStr,
+        date: selectedDate,
         seoMeta: trPane.seoMeta.trim(),
         seoKeywords: trPane.seoKeywords.trim(),
         status,
@@ -1962,7 +1972,7 @@ export default function AdminPortal() {
         image: coverUrl,
         category: studioCategory,
         authorId,
-        date: todayStr,
+        date: selectedDate,
         seoMeta: enPane.seoMeta.trim(),
         seoKeywords: enPane.seoKeywords.trim(),
         status,
@@ -1988,6 +1998,7 @@ export default function AdminPortal() {
       updateBilingualPane('tr', { slug: trSlug });
       updateBilingualPane('en', { slug: enSlug });
       setStudioImage(DEFAULT_BLOG_COVER);
+      setStudioDate(getTodayDateString());
 
       if (status === 'published') {
         const deployResult = await triggerCloudflareDeploy();
@@ -2891,8 +2902,8 @@ export default function AdminPortal() {
           {isBilingual && (
             <div className="pt-6 border-t border-brand-navy/10 space-y-6">
               {/* Shared Metadata Row */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
-                <div className="lg:col-span-3 space-y-1.5">
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-4 items-end">
+                <div className="lg:col-span-4 space-y-1.5">
                   <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
                     Ortak Kategori
                   </label>
@@ -2909,7 +2920,7 @@ export default function AdminPortal() {
                   </select>
                 </div>
 
-                <div className="lg:col-span-3 space-y-1.5">
+                <div className="lg:col-span-4 space-y-1.5">
                   <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
                     Ortak Yazar
                   </label>
@@ -2926,7 +2937,23 @@ export default function AdminPortal() {
                   </select>
                 </div>
 
-                <div className="lg:col-span-6 space-y-1.5">
+                <div className="lg:col-span-4 space-y-1.5">
+                  <label
+                    htmlFor="studio-bilingual-date"
+                    className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50"
+                  >
+                    Yayın Tarihi
+                  </label>
+                  <input
+                    id="studio-bilingual-date"
+                    type="date"
+                    value={studioDate}
+                    onChange={(e) => setStudioDate(e.target.value)}
+                    className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
+                  />
+                </div>
+
+                <div className="md:col-span-3 lg:col-span-12 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
                     <label
                       htmlFor="studio-bilingual-cover-url"
@@ -3050,9 +3077,9 @@ export default function AdminPortal() {
           {/* LEFT COLUMN: Input (+ Legal Translation Assistant in Bilingual Mode) */}
           <div className="xl:col-span-5 space-y-6">
             <div className="bg-white p-8 border border-brand-navy/5 rounded-sm shadow-sm space-y-6">
-              {/* Single-mode selectors row (preserved 100%) */}
+              {/* Single-mode selectors row */}
               {!isBilingual ? (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50">
                       Dil
@@ -3100,6 +3127,22 @@ export default function AdminPortal() {
                       ))}
                     </select>
                   </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="studio-single-date"
+                      className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/50"
+                    >
+                      Yayın Tarihi
+                    </label>
+                    <input
+                      id="studio-single-date"
+                      type="date"
+                      value={studioDate}
+                      onChange={(e) => setStudioDate(e.target.value)}
+                      className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
+                    />
+                  </div>
                 </div>
               ) : (
                 <div className="flex items-center justify-between border-b border-brand-navy/5 pb-3">
@@ -3135,6 +3178,7 @@ export default function AdminPortal() {
                         setActiveField('rawText', '');
                         if (!isBilingual) {
                           setStudioImage(DEFAULT_BLOG_COVER);
+                          setStudioDate(getTodayDateString());
                         }
                         setStudioFeedback(null);
                       }}
