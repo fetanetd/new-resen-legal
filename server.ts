@@ -115,8 +115,13 @@ function isPostPublishedServer(post: any): boolean {
 }
 
 function getSocialThumbnailUrl(imageUrl?: string): string {
+  const defaultOgImage = "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png";
   if (!imageUrl || typeof imageUrl !== "string") {
-    return "https://res.cloudinary.com/dlrsifk2y/image/upload/c_fill,w_256,h_256,g_auto,q_auto,f_jpg/v1783084549/og_xi5mco.jpg";
+    return defaultOgImage;
+  }
+
+  if (imageUrl.includes("resen-legal-og-square-cream-600x600_udjzoh.png")) {
+    return imageUrl;
   }
 
   if (imageUrl.includes("res.cloudinary.com") && imageUrl.includes("/upload/")) {
@@ -124,6 +129,21 @@ function getSocialThumbnailUrl(imageUrl?: string): string {
       return imageUrl;
     }
     return imageUrl.replace("/upload/", "/upload/c_fill,w_256,h_256,g_auto,q_auto,f_jpg/");
+  }
+
+  try {
+    const parsed = new URL(imageUrl);
+    if (parsed.hostname === "images.unsplash.com") {
+      parsed.searchParams.delete("auto");
+      parsed.searchParams.set("w", "256");
+      parsed.searchParams.set("h", "256");
+      parsed.searchParams.set("fit", "crop");
+      parsed.searchParams.set("fm", "jpg");
+      parsed.searchParams.set("q", "80");
+      return parsed.toString();
+    }
+  } catch {
+    // Keep original URL if parsing fails
   }
 
   return imageUrl;

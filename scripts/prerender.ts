@@ -129,6 +129,21 @@ function getSocialThumbnailUrl(imageUrl?: string): string {
     return imageUrl.replace("/upload/", "/upload/c_fill,w_256,h_256,g_auto,q_auto,f_jpg/");
   }
 
+  try {
+    const parsed = new URL(imageUrl);
+    if (parsed.hostname === "images.unsplash.com") {
+      parsed.searchParams.delete("auto");
+      parsed.searchParams.set("w", "256");
+      parsed.searchParams.set("h", "256");
+      parsed.searchParams.set("fit", "crop");
+      parsed.searchParams.set("fm", "jpg");
+      parsed.searchParams.set("q", "80");
+      return parsed.toString();
+    }
+  } catch {
+    // Keep original URL if parsing fails
+  }
+
   return imageUrl;
 }
 
@@ -419,7 +434,9 @@ async function main() {
     html = html.replace(/<meta data-static="true" property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${postExcerpt.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${postCanonical}" />`);
     const postSocialThumbnail = getSocialThumbnailUrl(postImage);
+    const postImageType = postSocialThumbnail.includes(".png") ? "image/png" : "image/jpeg";
     html = html.replace(/<meta data-static="true" property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${postSocialThumbnail}" />`);
+    html = html.replace(/<meta data-static="true" property="og:image:type" content="[^"]*"\s*\/?>/, `<meta property="og:image:type" content="${postImageType}" />`);
     
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:card" content="[^"]*"\s*\/?>/, `<meta name="twitter:card" content="summary" />`);
     html = html.replace(/<meta data-static="true" property="twitter:title" content="[^"]*"\s*\/?>/, `<meta property="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
@@ -1150,12 +1167,15 @@ async function main() {
     html = html.replace(/<meta data-static="true" property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${page.description.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${page.canonical}" />`);
-    html = html.replace(/<meta data-static="true" property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${page.image}" />`);
+    const pageSocialThumbnail = getSocialThumbnailUrl(page.image);
+    const pageImageType = pageSocialThumbnail.includes(".png") ? "image/png" : "image/jpeg";
+    html = html.replace(/<meta data-static="true" property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${pageSocialThumbnail}" />`);
+    html = html.replace(/<meta data-static="true" property="og:image:type" content="[^"]*"\s*\/?>/, `<meta property="og:image:type" content="${pageImageType}" />`);
     
     html = html.replace(/<meta data-static="true" property="twitter:title" content="[^"]*"\s*\/?>/, `<meta property="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" property="twitter:description" content="[^"]*"\s*\/?>/, `<meta property="twitter:description" content="${page.description.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" property="twitter:url" content="[^"]*"\s*\/?>/, `<meta property="twitter:url" content="${page.canonical}" />`);
-    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${page.image}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${pageSocialThumbnail}" />`);
     
     // Replace the default canonical tag
     if (html.includes('<link rel="canonical" href="https://resenlegal.com/" />')) {

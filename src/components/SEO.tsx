@@ -87,7 +87,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta property="og:image" content={socialThumbnailImage} />
       <meta property="og:image:width" content="256" />
       <meta property="og:image:height" content="256" />
-      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:type" content={socialThumbnailImage.includes('.png') ? 'image/png' : 'image/jpeg'} />
       <meta property="og:image:alt" content={title || siteName} />
       <meta property="og:locale" content={i18n.language === 'tr' ? 'tr_TR' : 'en_US'} />
       <meta property="og:site_name" content={siteName} />
@@ -107,7 +107,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:url" content={pageUrl} />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={metaDescription} />
-      <meta name="twitter:image" content={article ? socialThumbnailImage : metaImage} />
+      <meta name="twitter:image" content={socialThumbnailImage} />
 
       {/* Structured Data */}
       {structuredData && (

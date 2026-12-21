@@ -306,6 +306,21 @@ export function getSocialThumbnailUrl(imageUrl?: string): string {
     return imageUrl.replace('/upload/', '/upload/c_fill,w_256,h_256,g_auto,q_auto,f_jpg/');
   }
 
+  try {
+    const parsed = new URL(imageUrl);
+    if (parsed.hostname === 'images.unsplash.com') {
+      parsed.searchParams.delete('auto');
+      parsed.searchParams.set('w', '256');
+      parsed.searchParams.set('h', '256');
+      parsed.searchParams.set('fit', 'crop');
+      parsed.searchParams.set('fm', 'jpg');
+      parsed.searchParams.set('q', '80');
+      return parsed.toString();
+    }
+  } catch {
+    // Keep original URL if parsing fails
+  }
+
   return imageUrl;
 }
 
