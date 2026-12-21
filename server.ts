@@ -904,9 +904,9 @@ async function startServer() {
               html = html.replace(/<meta data-static="true" property="twitter:image" content="[^"]*"\s*\/?>/, `<meta property="twitter:image" content="${postSocialThumbnail}" />`);
             }
 
-            html = html.replace(/<meta data-static="true" property="twitter:title" content="[^"]*"\s*\/?>/, `<meta property="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
-            html = html.replace(/<meta data-static="true" property="twitter:description" content="[^"]*"\s*\/?>/, `<meta property="twitter:description" content="${postExcerpt.replace(/"/g, '&quot;')}" />`);
-            html = html.replace(/<meta data-static="true" property="twitter:url" content="[^"]*"\s*\/?>/, `<meta property="twitter:url" content="${postCanonical}" />`);
+            html = html.replace(/<meta data-static="true" (?:property|name)="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
+            html = html.replace(/<meta data-static="true" (?:property|name)="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${postExcerpt.replace(/"/g, '&quot;')}" />`);
+            html = html.replace(/<meta data-static="true" (?:property|name)="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${postCanonical}" />`);
 
             // Inject custom script and canonical tags to closing </head>
             html = html.replace('</head>', `<link rel="canonical" href="${postCanonical}" />\n<script type="application/ld+json">${JSON.stringify(articleStructuredData)}</script>\n</head>`);

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /resen-gate/
 
 Sitemap: https://resenlegal.com/sitemap.xml

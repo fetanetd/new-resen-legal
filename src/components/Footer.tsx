@@ -44,36 +44,36 @@ const Footer: React.FC = () => {
           
           {/* Middle Section: Centered Tagline - Highly Compact */}
           <div className="py-6 flex justify-center items-center">
-            <div className="text-[10px] md:text-xs uppercase tracking-[0.6em] font-bold text-gray-400 text-center leading-relaxed max-w-2xl px-4">
+            <div className="text-[11px] md:text-xs uppercase tracking-[0.55em] font-semibold text-brand-navy/65 text-center leading-relaxed max-w-2xl px-4">
               {t('footer.tagline')}
             </div>
           </div>
 
           {/* Bottom Section: Legal and Copyright - Reduced spacing */}
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6 pt-6 border-t border-theme-border/10">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6 pt-6 border-t border-theme-border/15">
             <div className="flex flex-wrap justify-center md:justify-start gap-x-8 gap-y-2">
               <button 
                 onClick={() => setModalContent({ title: t('legal.dataProtection.title'), content: dataProtectionContent })}
-                className="text-[9px] uppercase tracking-widest font-bold text-gray-400 hover:text-brand-gold transition-colors"
+                className="text-[11px] uppercase tracking-[0.14em] font-medium text-brand-navy/75 hover:text-brand-gold transition-colors"
               >
                 {t('legal.dataProtection.label')}
               </button>
               <button 
                 onClick={() => setModalContent({ title: t('legal.cookiePolicy.title'), content: cookiePolicyContent })}
-                className="text-[9px] uppercase tracking-widest font-bold text-gray-400 hover:text-brand-gold transition-colors"
+                className="text-[11px] uppercase tracking-[0.14em] font-medium text-brand-navy/75 hover:text-brand-gold transition-colors"
               >
                 {t('legal.cookiePolicy.label')}
               </button>
               <button 
                 onClick={() => setModalContent({ title: t('legal.privacyPolicy.title'), content: privacyPolicyContent })}
-                className="text-[9px] uppercase tracking-widest font-bold text-gray-400 hover:text-brand-gold transition-colors"
+                className="text-[11px] uppercase tracking-[0.14em] font-medium text-brand-navy/75 hover:text-brand-gold transition-colors"
               >
                 {t('legal.privacyPolicy.label')}
               </button>
             </div>
             
             <div className="flex items-center gap-8">
-              <div className="text-[9px] tracking-[0.2em] text-gray-400 opacity-60 uppercase font-medium">
+              <div className="text-[11px] tracking-[0.15em] text-brand-navy/60 uppercase font-medium">
                 &copy; {new Date().getFullYear()} Resen Legal. {t('footer.rights')}
               </div>
 

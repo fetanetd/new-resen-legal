@@ -7,7 +7,8 @@ import Blog from '../components/Blog';
 import { motion } from 'motion/react';
 
 export default function BlogPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isTr = (i18n.language || 'tr').startsWith('tr');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -17,8 +18,16 @@ export default function BlogPage() {
     <div className="min-h-screen bg-bg-deep">
       <SEO 
         title={t('nav.blog')}
-        description="Stay updated with the latest legal insights, advisory, and professional commentary from our experts at Resen Legal & Consultancy."
-        keywords="legal blog, law updates, legal insights, immigration news, corporate law articles, GDPR advice"
+        description={
+          isTr
+            ? "Resen Hukuk & Danışmanlık uzmanlarından güncel hukuki değerlendirmeler, mevzuat analizleri ve profesyonel makaleler."
+            : "Stay updated with the latest legal insights, advisory, and professional commentary from our experts at Resen Legal & Consultancy."
+        }
+        keywords={
+          isTr
+            ? "hukuk blogu, mevzuat güncellemeleri, hukuki değerlendirmeler, göçmenlik hukuku, şirketler hukuku makaleleri, KVKK rehberi"
+            : "legal blog, law updates, legal insights, immigration news, corporate law articles, GDPR advice"
+        }
         image="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80"
         canonical="/blog/"
       />

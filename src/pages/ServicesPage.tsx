@@ -8,7 +8,8 @@ import Services from '../components/Services';
 import Contact from '../components/Contact';
 
 export default function ServicesPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isTr = (i18n.language || 'tr').startsWith('tr');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -18,8 +19,16 @@ export default function ServicesPage() {
     <div className="min-h-screen bg-bg-deep">
       <SEO 
         title={t('nav.services')}
-        description="Explore our wide range of specialized legal services including immigration law, corporate consultancy, intellectual property, and GDPR compliance."
-        keywords="legal services, immigration consultancy, corporate law, GDPR compliance, intellectual property law Turkey"
+        description={
+          isTr
+            ? "Göçmenlik hukuku, şirketler hukuku, fikri mülkiyet ve KVKK/GDPR uyumu dahil uzman hukuki danışmanlık hizmetlerimizi inceleyin."
+            : "Explore our wide range of specialized legal services including immigration law, corporate consultancy, intellectual property, and GDPR compliance."
+        }
+        keywords={
+          isTr
+            ? "hukuki danışmanlık, göçmenlik hukuku, şirketler hukuku, KVKK uyumu, GDPR uyumu, fikri mülkiyet hukuku Türkiye"
+            : "legal services, immigration consultancy, corporate law, GDPR compliance, intellectual property law Turkey"
+        }
         canonical="/services/"
       />
       

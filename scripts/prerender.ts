@@ -439,9 +439,9 @@ async function main() {
     html = html.replace(/<meta data-static="true" property="og:image:type" content="[^"]*"\s*\/?>/, `<meta property="og:image:type" content="${postImageType}" />`);
     
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:card" content="[^"]*"\s*\/?>/, `<meta name="twitter:card" content="summary" />`);
-    html = html.replace(/<meta data-static="true" property="twitter:title" content="[^"]*"\s*\/?>/, `<meta property="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
-    html = html.replace(/<meta data-static="true" property="twitter:description" content="[^"]*"\s*\/?>/, `<meta property="twitter:description" content="${postExcerpt.replace(/"/g, '&quot;')}" />`);
-    html = html.replace(/<meta data-static="true" property="twitter:url" content="[^"]*"\s*\/?>/, `<meta property="twitter:url" content="${postCanonical}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${postExcerpt.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${postCanonical}" />`);
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${postSocialThumbnail}" />`);
     
     // Replace the default canonical tag
@@ -626,9 +626,9 @@ async function main() {
     html = html.replace(/<meta data-static="true" property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${serviceCanonical}" />`);
     html = html.replace(/<meta data-static="true" property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${serviceImage}" />`);
     
-    html = html.replace(/<meta data-static="true" property="twitter:title" content="[^"]*"\s*\/?>/, `<meta property="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
-    html = html.replace(/<meta data-static="true" property="twitter:description" content="[^"]*"\s*\/?>/, `<meta property="twitter:description" content="${serviceDescription.replace(/"/g, '&quot;')}" />`);
-    html = html.replace(/<meta data-static="true" property="twitter:url" content="[^"]*"\s*\/?>/, `<meta property="twitter:url" content="${serviceCanonical}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${serviceDescription.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${serviceCanonical}" />`);
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${serviceImage}" />`);
     
     // Replace the default canonical tag
@@ -1172,9 +1172,9 @@ async function main() {
     html = html.replace(/<meta data-static="true" property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${pageSocialThumbnail}" />`);
     html = html.replace(/<meta data-static="true" property="og:image:type" content="[^"]*"\s*\/?>/, `<meta property="og:image:type" content="${pageImageType}" />`);
     
-    html = html.replace(/<meta data-static="true" property="twitter:title" content="[^"]*"\s*\/?>/, `<meta property="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
-    html = html.replace(/<meta data-static="true" property="twitter:description" content="[^"]*"\s*\/?>/, `<meta property="twitter:description" content="${page.description.replace(/"/g, '&quot;')}" />`);
-    html = html.replace(/<meta data-static="true" property="twitter:url" content="[^"]*"\s*\/?>/, `<meta property="twitter:url" content="${page.canonical}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${page.description.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${page.canonical}" />`);
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${pageSocialThumbnail}" />`);
     
     // Replace the default canonical tag
