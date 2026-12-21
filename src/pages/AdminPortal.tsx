@@ -233,6 +233,122 @@ export default function AdminPortal() {
   const [lastSitemapFetch, setLastSitemapFetch] = useState<Date | null>(null);
   const [sitemapLogs, setSitemapLogs] = useState<any[]>([]);
   const [sitemapLogsLoading, setSitemapLogsLoading] = useState(false);
+  const [isExportingBackup, setIsExportingBackup] = useState(false);
+  const [backupStatus, setBackupStatus] = useState<string | null>(null);
+
+  const serializeFirestoreValue = (value: any): any => {
+    if (value === null || value === undefined) return value;
+    if (typeof value === 'object' && typeof value.toDate === 'function') {
+      try {
+        return value.toDate().toISOString();
+      } catch {
+        return String(value);
+      }
+    }
+    if (value instanceof Date) {
+      return value.toISOString();
+    }
+    if (Array.isArray(value)) {
+      return value.map(serializeFirestoreValue);
+    }
+    if (typeof value === 'object') {
+      const result: Record<string, any> = {};
+      for (const [k, v] of Object.entries(value)) {
+        result[k] = serializeFirestoreValue(v);
+      }
+      return result;
+    }
+    return value;
+  };
+
+  const handleExportFirestoreBackup = async () => {
+    setIsExportingBackup(true);
+    setBackupStatus(null);
+    const collectionNames = ['blog', 'team', 'services', 'settings', 'contactMessages'] as const;
+    type BackupCollectionName = (typeof collectionNames)[number];
+
+    try {
+      const results = await Promise.allSettled(
+        collectionNames.map((name) => getDocs(collection(db, name)))
+      );
+
+      const collectionsData: Record<BackupCollectionName, any[]> = {
+        blog: [],
+        team: [],
+        services: [],
+        settings: [],
+        contactMessages: [],
+      };
+      const counts: Record<BackupCollectionName, number> = {
+        blog: 0,
+        team: 0,
+        services: 0,
+        settings: 0,
+        contactMessages: 0,
+      };
+      const failedCollections: string[] = [];
+
+      results.forEach((result, idx) => {
+        const colName = collectionNames[idx];
+        if (result.status === 'fulfilled') {
+          const docs = result.value.docs.map((docSnap) => ({
+            id: docSnap.id,
+            ...serializeFirestoreValue(docSnap.data()),
+          }));
+          collectionsData[colName] = docs;
+          counts[colName] = docs.length;
+        } else {
+          failedCollections.push(colName);
+          console.error(`Failed to read collection "${colName}" for backup:`, result.reason);
+          try {
+            handleFirestoreError(result.reason, OperationType.LIST, colName);
+          } catch {
+            // Logged without interrupting remaining collection reads
+          }
+        }
+      });
+
+      if (failedCollections.length === collectionNames.length) {
+        setBackupStatus('Hata: Firestore koleksiyonları okunamadı. Yetki veya bağlantıyı kontrol edin.');
+        return;
+      }
+
+      const exportedAt = new Date().toISOString();
+      const payload = {
+        exportedAt,
+        counts,
+        collections: collectionsData,
+      };
+
+      const fileDate = exportedAt.slice(0, 10);
+      const fileName = `resen-legal-backup-${fileDate}.json`;
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+        type: 'application/json;charset=utf-8',
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      const summary = `${counts.blog} blog, ${counts.team} ekip, ${counts.services} hizmet, ${counts.settings} ayar, ${counts.contactMessages} mesaj`;
+      if (failedCollections.length > 0) {
+        setBackupStatus(
+          `Kısmi yedek indirildi (${fileName}): ${summary}. Okunamayan koleksiyonlar: ${failedCollections.join(', ')}.`
+        );
+      } else {
+        setBackupStatus(`Yedek başarıyla indirildi (${fileName}): ${summary}.`);
+      }
+    } catch (err: any) {
+      console.error('Firestore backup export error:', err);
+      setBackupStatus(`Hata: Yedek oluşturulamadı (${err?.message || 'Bilinmeyen hata'}).`);
+    } finally {
+      setIsExportingBackup(false);
+    }
+  };
 
   const fetchSitemapLogs = async () => {
     setSitemapLogsLoading(true);
@@ -1375,6 +1491,49 @@ export default function AdminPortal() {
             <Save className="w-4 h-4" />
             {isSubmitting ? 'Updating System...' : 'Save Site Settings'}
           </button>
+        </div>
+
+        {/* Firestore Backup Card */}
+        <div className="bg-white p-12 border border-brand-navy/5 rounded-sm shadow-sm space-y-6">
+          <div className="flex items-center gap-4">
+            <ShieldCheck className="w-6 h-6 text-brand-gold" />
+            <h3 className="text-sm uppercase tracking-[0.3em] font-black text-brand-navy">
+              Veritabanı Yedeği (Firestore Backup)
+            </h3>
+          </div>
+
+          <p className="text-xs text-brand-navy/70 leading-relaxed">
+            Tüm blog yazılarını, ekip üyelerini, hizmetleri, site ayarlarını ve iletişim mesajlarını canlı siteyi etkilemeden tek bir tarihli <code className="font-mono text-brand-navy">.json</code> dosyası olarak bilgisayarınıza indirebilirsiniz.
+          </p>
+
+          <div className="space-y-4">
+            <button
+              type="button"
+              onClick={handleExportFirestoreBackup}
+              disabled={isExportingBackup}
+              className="bg-brand-navy text-white px-10 py-5 text-[10px] uppercase tracking-[0.2em] font-black inline-flex items-center gap-3 hover:bg-brand-gold transition-all disabled:opacity-50 shadow-xl"
+            >
+              {isExportingBackup ? (
+                <RefreshCw className="w-4 h-4 animate-spin" />
+              ) : (
+                <Download className="w-4 h-4" />
+              )}
+              {isExportingBackup ? 'Yedek Hazırlanıyor...' : 'Tam Yedek İndir (.json)'}
+            </button>
+
+            {backupStatus && (
+              <div
+                className={cn(
+                  'p-4 rounded-sm text-xs leading-relaxed border',
+                  backupStatus.startsWith('Hata:')
+                    ? 'bg-red-50 border-red-200 text-red-700'
+                    : 'bg-brand-offwhite border-brand-navy/10 text-brand-navy/80'
+                )}
+              >
+                {backupStatus}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Sitemap XML Diagnostics Panel */}
