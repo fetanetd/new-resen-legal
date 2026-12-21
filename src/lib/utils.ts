@@ -329,7 +329,7 @@ export function getSocialThumbnailUrl(imageUrl?: string): string {
  */
 export function getLinkedInLargeImageUrl(imageUrl?: string): string {
   if (!imageUrl || typeof imageUrl !== 'string') {
-    return 'https://res.cloudinary.com/dlrsifk2y/image/upload/c_fill,w_1200,h_630,g_auto,q_auto,f_jpg/v1783084549/og_xi5mco.jpg';
+    return 'https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png';
   }
 
   if (imageUrl.includes('res.cloudinary.com') && imageUrl.includes('/upload/')) {

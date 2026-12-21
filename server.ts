@@ -151,7 +151,7 @@ function getSocialThumbnailUrl(imageUrl?: string): string {
 
 function getLinkedInLargeImageUrl(imageUrl?: string): string {
   if (!imageUrl || typeof imageUrl !== "string") {
-    return "https://res.cloudinary.com/dlrsifk2y/image/upload/c_fill,w_1200,h_630,g_auto,q_auto,f_jpg/v1783084549/og_xi5mco.jpg";
+    return "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png";
   }
 
   if (imageUrl.includes("res.cloudinary.com") && imageUrl.includes("/upload/")) {
@@ -839,7 +839,7 @@ async function startServer() {
             const postCategory = post.category || "Legal Insights";
             const postDate = post.date || "2026-06-16";
             const postKeywords = post.seoKeywords ? `${postTitle}, ${postCategory}, ${post.seoKeywords}` : `${postTitle}, ${postCategory}, legal insights, blog`;
-            const postImage = post.image || "https://res.cloudinary.com/dlrsifk2y/image/upload/v1783084549/og_xi5mco.jpg";
+            const postImage = post.image || "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png";
             const postCanonical = `https://resenlegal.com/blog/${getPostSlug(post)}/`;
 
             // Create Article Schema
@@ -860,7 +860,7 @@ async function startServer() {
                 "name": "Resen Legal & Consultancy",
                 "logo": {
                   "@type": "ImageObject",
-                  "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1778684376/favicon_yatsiz.png"
+                  "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png"
                 }
               },
               "mainEntityOfPage": {

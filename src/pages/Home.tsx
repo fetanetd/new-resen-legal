@@ -47,7 +47,7 @@ export default function Home() {
         "@id": "https://resenlegal.com/#organization",
         "name": "Resen Legal & Consultancy",
         "url": "https://resenlegal.com/",
-        "logo": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1782769600/last_t2oqne.png",
+        "logo": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png",
         "description": "Expert legal consultancy specializing in Immigration Law, Corporate Law, and GDPR. Resen Legal & Consultancy provides professional advice for international and local legal matters.",
         "address": {
           "@type": "PostalAddress",

@@ -273,7 +273,7 @@ async function main() {
     <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md py-4 border-b border-gray-100 shadow-sm transition-all duration-300">
       <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
         <a href="/" class="flex items-center gap-3 group shrink-0 no-underline">
-          <img src="https://res.cloudinary.com/dlrsifk2y/image/upload/v1778684376/favicon_yatsiz.png" alt="Resen Legal Logo" class="w-8 h-8 md:w-9 md:h-9 object-contain" />
+          <img src="https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png" alt="Resen Legal Logo" class="w-8 h-8 md:w-9 md:h-9 object-contain" />
           <span class="text-xl font-serif font-bold tracking-tight text-brand-navy">
             RESEN <span class="font-normal text-brand-gold">LEGAL</span>
           </span>
@@ -406,7 +406,7 @@ async function main() {
         "name": "Resen Legal & Consultancy",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1778684376/favicon_yatsiz.png"
+          "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png"
         }
       },
       "mainEntityOfPage": {
@@ -493,7 +493,7 @@ async function main() {
         const rPostSlug = getPostSlug(rPost);
         const rPostTitle = getServerTranslation(rPost.title, postLang, rPost.language);
         const rPostCategory = getPrerenderCategory(rPost.category, postLang);
-        const rPostImage = rPost.image || "https://res.cloudinary.com/dlrsifk2y/image/upload/v1783084549/og_xi5mco.jpg";
+        const rPostImage = rPost.image || "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png";
 
         let authorName = "Resen Legal Team";
         if (rPost.authorId) {
@@ -650,7 +650,7 @@ async function main() {
         "url": "https://resenlegal.com/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1778684376/favicon_yatsiz.png"
+          "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png"
         },
         "telephone": "+905467962854",
         "email": "info@resenlegal.com"
@@ -1067,7 +1067,7 @@ async function main() {
         "url": "https://resenlegal.com/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1778684376/favicon_yatsiz.png"
+          "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png"
         },
         "image": "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",
         "description": "Resen Legal & Consultancy is a premier boutique international law firm based in Istanbul and London, specializing in Turkish citizenship by investment, residency, corporate law, real estate, and cross-border commercial transactions.",
@@ -1344,7 +1344,7 @@ async function main() {
           "name": "Resen Legal & Consultancy",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1778684376/favicon_yatsiz.png"
+            "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png"
           }
         }
       };

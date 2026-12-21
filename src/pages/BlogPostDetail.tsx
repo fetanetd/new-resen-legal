@@ -803,7 +803,7 @@ export default function BlogPostDetail() {
       "name": "Resen Legal & Consultancy",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1782769600/last_t2oqne.png"
+        "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png"
       }
     },
     "mainEntityOfPage": {
