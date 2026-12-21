@@ -6,12 +6,16 @@ import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { SERVICES } from '../constants/mockData';
 import { getTranslation } from '../lib/utils';
+import LegalModal from './LegalModal';
 
 export default function Contact() {
   const { t, i18n } = useTranslation();
+  const isTr = (i18n.language || 'tr').startsWith('tr');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [consentAccepted, setConsentAccepted] = useState(false);
+  const [showLegalModal, setShowLegalModal] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -41,6 +45,14 @@ export default function Contact() {
       setErrorMessage(t('form.errorMessageShort'));
       return;
     }
+    if (!consentAccepted) {
+      setErrorMessage(
+        isTr
+          ? 'Lütfen devam etmek için Aydınlatma Metni\'ni onaylayın.'
+          : 'Please accept the Data Protection Notice to continue.'
+      );
+      return;
+    }
 
     setIsSubmitting(true);
     
@@ -61,6 +73,7 @@ export default function Contact() {
         department: SERVICES[0].title.en, 
         message: '' 
       });
+      setConsentAccepted(false);
 
       // Clear success message after 5 seconds
       setTimeout(() => {
@@ -93,6 +106,7 @@ export default function Contact() {
   };
 
   return (
+    <>
     <section id="contact" className="py-24 bg-brand-offwhite text-brand-navy relative overflow-hidden transition-colors duration-300">
       {/* Decorative background circle */}
       <div className="absolute -bottom-24 inset-inline-end-[-6rem] w-96 h-96 border border-brand-navy/5 rounded-full" />
@@ -241,6 +255,45 @@ export default function Contact() {
                   className="w-full border-b border-theme-border py-3 bg-transparent focus:border-brand-gold outline-none transition-all font-light resize-none placeholder:text-gray-400"
                 />
               </div>
+              <div className="flex items-start gap-3 pt-1">
+                <input
+                  id="contact-kvkk-consent"
+                  type="checkbox"
+                  checked={consentAccepted}
+                  onChange={(e) => setConsentAccepted(e.target.checked)}
+                  className="mt-0.5 w-4 h-4 accent-brand-navy rounded-sm border-theme-border cursor-pointer shrink-0"
+                />
+                <label
+                  htmlFor="contact-kvkk-consent"
+                  className="text-xs text-brand-navy/75 leading-relaxed font-light"
+                >
+                  {isTr ? (
+                    <>
+                      Kişisel verilerimin işlenmesine ilişkin{' '}
+                      <button
+                        type="button"
+                        onClick={() => setShowLegalModal(true)}
+                        className="underline decoration-brand-gold/60 underline-offset-2 text-brand-navy font-medium hover:text-brand-gold transition-colors"
+                      >
+                        Aydınlatma Metni
+                      </button>
+                      &apos;ni okudum, onaylıyorum.
+                    </>
+                  ) : (
+                    <>
+                      I have read and accept the{' '}
+                      <button
+                        type="button"
+                        onClick={() => setShowLegalModal(true)}
+                        className="underline decoration-brand-gold/60 underline-offset-2 text-brand-navy font-medium hover:text-brand-gold transition-colors"
+                      >
+                        Data Protection Notice
+                      </button>
+                      .
+                    </>
+                  )}
+                </label>
+              </div>
               <button 
                 disabled={isSubmitting}
                 className="w-full bg-brand-gold text-white font-bold uppercase tracking-[0.2em] py-5 mt-4 hover:bg-brand-gold/90 transition-all flex items-center justify-center gap-3 disabled:opacity-50"
@@ -253,5 +306,13 @@ export default function Contact() {
         </div>
       </div>
     </section>
+
+    <LegalModal
+      isOpen={showLegalModal}
+      onClose={() => setShowLegalModal(false)}
+      title={t('legal.dataProtection.title')}
+      content={t('legal.dataProtection.content')}
+    />
+    </>
   );
 }

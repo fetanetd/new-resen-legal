@@ -83,7 +83,7 @@ export default function About() {
                 alt="Lawyer Working"
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-1000"
+                className="w-full h-full object-cover object-center grayscale transition-all duration-1000"
               />
               <div className="absolute inset-0 bg-brand-navy/10 group-hover:bg-transparent transition-colors duration-1000" />
             </div>

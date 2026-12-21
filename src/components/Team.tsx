@@ -63,7 +63,7 @@ export default function Team() {
                    loading="lazy"
                    decoding="async"
                    referrerPolicy="no-referrer"
-                   className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                   className="w-full h-full object-cover object-top grayscale group-hover:scale-105 transition-all duration-700"
                 />
               </div>
               <div className="p-8 md:w-1/2 flex flex-col flex-1">
@@ -139,7 +139,7 @@ export default function Team() {
                 <img 
                   src={selectedMember.image || null} 
                   alt={selectedMember.name}
-                  className="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-700"
+                  className="w-full h-full object-cover object-top grayscale transition-all duration-700"
                 />
               </div>
               
