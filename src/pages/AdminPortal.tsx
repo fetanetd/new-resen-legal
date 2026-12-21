@@ -1161,11 +1161,22 @@ export default function AdminPortal() {
     return Array.from(set).sort();
   }, [studioServicesList, blogCategories]);
 
+  const studioAuthorOptions = useMemo(() => {
+    const options: { id: string; name: string }[] = [{ id: 'resen-legal', name: 'Resen Legal' }];
+    teamMembers.forEach((member) => {
+      if (member.id !== 'resen-legal') {
+        options.push({ id: member.id, name: member.name });
+      }
+    });
+    return options;
+  }, [teamMembers]);
+
   const [studioLang, setStudioLang] = useState<'tr' | 'en'>('tr');
   const [studioCategory, setStudioCategory] = useState<string>(
     MOCK_SERVICES[0]?.title?.en || 'Immigration Law'
   );
-  const [studioAuthorId, setStudioAuthorId] = useState<string>('1');
+  const [studioAuthorId, setStudioAuthorId] = useState<string>('resen-legal');
+  const [studioImage, setStudioImage] = useState<string>(DEFAULT_BLOG_COVER);
   const [studioRawText, setStudioRawText] = useState<string>('');
   const [studioIncludeDisclaimer, setStudioIncludeDisclaimer] = useState<boolean>(true);
   const [studioFormatted, setStudioFormatted] = useState<FormattedResenArticle | null>(null);
@@ -1177,6 +1188,7 @@ export default function AdminPortal() {
   const [studioSeoKeywords, setStudioSeoKeywords] = useState<string>('');
   const [studioImageAlt, setStudioImageAlt] = useState<string>('');
   const [studioHtmlContent, setStudioHtmlContent] = useState<string>('');
+  const [studioSelectedLinkIds, setStudioSelectedLinkIds] = useState<string[]>([]);
   const [studioSavingMode, setStudioSavingMode] = useState<'draft' | 'published' | null>(null);
   const [studioFeedback, setStudioFeedback] = useState<{
     type: 'success' | 'error';
@@ -1190,10 +1202,161 @@ export default function AdminPortal() {
   }, [studioCategories, studioCategory]);
 
   useEffect(() => {
-    if (teamMembers.length > 0 && !teamMembers.some((m) => m.id === studioAuthorId)) {
-      setStudioAuthorId(teamMembers[0].id);
+    if (
+      studioAuthorId !== 'resen-legal' &&
+      teamMembers.length > 0 &&
+      !teamMembers.some((m) => m.id === studioAuthorId)
+    ) {
+      setStudioAuthorId('resen-legal');
     }
   }, [teamMembers, studioAuthorId]);
+
+  useEffect(() => {
+    setStudioSelectedLinkIds([]);
+  }, [studioCategory, studioLang]);
+
+  const studioInternalLinkSuggestions = useMemo(() => {
+    const items: { id: string; label: string; href: string; badge: string }[] = [];
+    const targetCatLower = (studioCategory || '').trim().toLowerCase();
+    const currentSlugLower = generateSlug(studioSlug.trim() || studioTitle.trim()).toLowerCase();
+
+    // 1. Matching service detail page (or /services/ fallback)
+    const matchedService = studioServicesList.find((svc) => {
+      const enTitle = (typeof svc.title === 'string' ? svc.title : svc.title?.en || '').trim().toLowerCase();
+      const trTitle = (typeof svc.title === 'object' ? svc.title?.tr || '' : '').trim().toLowerCase();
+      return (enTitle && enTitle === targetCatLower) || (trTitle && trTitle === targetCatLower);
+    });
+
+    if (matchedService && matchedService.id) {
+      const svcLabel =
+        (typeof matchedService.title === 'string'
+          ? matchedService.title
+          : getTranslation(matchedService.title, studioLang)) || studioCategory;
+      items.push({
+        id: `service:${matchedService.id}`,
+        label: svcLabel,
+        href: `/service/${matchedService.id}/`,
+        badge: studioLang === 'tr' ? 'Hizmet' : 'Service',
+      });
+    } else {
+      items.push({
+        id: 'service:all',
+        label: studioLang === 'tr' ? 'Hukuki Hizmetlerimiz' : 'Our Legal Services',
+        href: '/services/',
+        badge: studioLang === 'tr' ? 'Hizmetler' : 'Services',
+      });
+    }
+
+    // 2. Published Firestore blog posts matching category & language (up to 6)
+    const matchingPosts = firestoreBlog
+      .filter((post) => {
+        if (!isPostPublished(post)) return false;
+        const postCat = (post.category || '').trim().toLowerCase();
+        if (!targetCatLower || postCat !== targetCatLower) return false;
+
+        const postLang = ((post as any).language || '').toLowerCase();
+        if (postLang) {
+          if (!postLang.startsWith(studioLang)) return false;
+        } else if (typeof post.title === 'object' && !post.title?.[studioLang]) {
+          return false;
+        }
+
+        const postSlug = getPostSlug(post).toLowerCase();
+        if (!postSlug) return false;
+        if (currentSlugLower && postSlug === currentSlugLower) return false;
+        return true;
+      })
+      .slice(0, 6);
+
+    matchingPosts.forEach((post) => {
+      const postSlug = getPostSlug(post);
+      const label =
+        (typeof post.title === 'string'
+          ? post.title
+          : post.title?.[studioLang] || getPostTitle(post)) || postSlug;
+      items.push({
+        id: `blog:${post.id || postSlug}`,
+        label,
+        href: `/blog/${postSlug}/`,
+        badge: studioLang === 'tr' ? 'Makale' : 'Article',
+      });
+    });
+
+    return items;
+  }, [firestoreBlog, studioServicesList, studioCategory, studioLang, studioSlug, studioTitle]);
+
+  const handleToggleStudioLink = (linkId: string) => {
+    setStudioSelectedLinkIds((prev) =>
+      prev.includes(linkId) ? prev.filter((id) => id !== linkId) : [...prev, linkId]
+    );
+  };
+
+  const handleInsertStudioInternalLinks = () => {
+    if (!studioHtmlContent.trim()) {
+      setStudioFeedback({
+        type: 'error',
+        message: 'İç link eklemek için önce ham metni dönüştürün.',
+      });
+      return;
+    }
+
+    const selectedItems = studioInternalLinkSuggestions.filter((item) =>
+      studioSelectedLinkIds.includes(item.id)
+    );
+
+    // Strip any previously inserted internal links block so repeated clicks never duplicate
+    const existingBlockRe = /\n*<!-- resen-internal-links -->[\s\S]*?<!-- \/resen-internal-links -->\n*/g;
+    const baseHtml = studioHtmlContent.replace(existingBlockRe, '\n\n').replace(/\n{3,}/g, '\n\n').trim();
+
+    if (selectedItems.length === 0) {
+      setStudioHtmlContent(baseHtml);
+      setStudioFormatted((prev) => (prev ? { ...prev, htmlContent: baseHtml } : prev));
+      setStudioFeedback({
+        type: 'success',
+        message: 'Seçili iç link olmadığı için mevcut iç link bloğu kaldırıldı.',
+      });
+      return;
+    }
+
+    const escapeLinkAttrOrText = (str: string) =>
+      str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const headingText = studioLang === 'en' ? 'Related Guides' : 'İlgili Rehberler';
+    const linksBlock = [
+      '<!-- resen-internal-links -->',
+      `<h2>${headingText}</h2>`,
+      '<ul>',
+      ...selectedItems.map(
+        (item) =>
+          `  <li><a href="${escapeLinkAttrOrText(item.href)}">${escapeLinkAttrOrText(item.label)}</a></li>`
+      ),
+      '</ul>',
+      '<!-- /resen-internal-links -->',
+    ].join('\n');
+
+    const disclaimerRe = /<h2\b[^>]*>\s*(?:Uyarı|Yasal Uyarı|Hukuki Uyarı|Disclaimer|Legal Disclaimer)\s*<\/h2>/i;
+    const disclaimerMatch = baseHtml.match(disclaimerRe);
+
+    let updatedHtml: string;
+    if (disclaimerMatch && disclaimerMatch.index !== undefined) {
+      const before = baseHtml.slice(0, disclaimerMatch.index).trimEnd();
+      const after = baseHtml.slice(disclaimerMatch.index).trimStart();
+      updatedHtml = `${before}\n\n${linksBlock}\n\n${after}`;
+    } else {
+      updatedHtml = `${baseHtml}\n\n${linksBlock}`;
+    }
+
+    setStudioHtmlContent(updatedHtml);
+    setStudioFormatted((prev) => (prev ? { ...prev, htmlContent: updatedHtml } : prev));
+    setStudioFeedback({
+      type: 'success',
+      message: `${selectedItems.length} iç link "${headingText}" başlığı altında yazıya eklendi.`,
+    });
+  };
 
   const handleFormatStudioArticle = () => {
     setStudioFeedback(null);
@@ -1270,9 +1433,9 @@ export default function AdminPortal() {
         title: finalTitle,
         excerpt: finalExcerpt,
         content: finalContent,
-        image: DEFAULT_BLOG_COVER,
+        image: studioImage.trim() || DEFAULT_BLOG_COVER,
         category: studioCategory,
-        authorId: studioAuthorId || teamMembers[0]?.id || '1',
+        authorId: studioAuthorId || 'resen-legal',
         date: new Date().toISOString().split('T')[0],
         seoMeta: studioSeoMeta.trim(),
         seoKeywords: studioSeoKeywords.trim(),
@@ -1300,6 +1463,7 @@ export default function AdminPortal() {
       }
 
       setStudioSlug(cleanedSlug);
+      setStudioImage(DEFAULT_BLOG_COVER);
       setStudioFeedback({
         type: 'success',
         message:
@@ -1969,8 +2133,41 @@ export default function AdminPortal() {
 
   const renderStudio = () => {
     const previewHtml = buildResenPreviewHtml(studioHtmlContent);
-    const metaTitleLen = studioMetaTitle.length;
-    const seoMetaLen = studioSeoMeta.length;
+    const metaTitleLen = studioMetaTitle.trim().length;
+    const seoMetaLen = studioSeoMeta.trim().length;
+    const slugLen = studioSlug.trim().length;
+
+    const seoChecks = studioFormatted
+      ? [
+          {
+            label: 'Meta Başlık',
+            detail: `${metaTitleLen} krk`,
+            pass: metaTitleLen >= 35 && metaTitleLen <= 60,
+          },
+          {
+            label: 'Meta Açıklama',
+            detail: `${seoMetaLen} krk`,
+            pass: seoMetaLen >= 130 && seoMetaLen <= 160,
+          },
+          {
+            label: 'Slug',
+            detail: `${slugLen} krk`,
+            pass: slugLen > 0 && slugLen <= 75,
+          },
+          {
+            label: 'İçerik Derinliği',
+            detail: `${studioFormatted.stats.h2Count} H2 · ${studioFormatted.stats.wordCount} klm`,
+            pass: studioFormatted.stats.h2Count >= 3 && studioFormatted.stats.wordCount >= 700,
+          },
+          {
+            label: 'Yapı',
+            detail: `${studioFormatted.stats.listCount} liste · ${studioFormatted.stats.boxCount} kutu`,
+            pass: studioFormatted.stats.listCount > 0 || studioFormatted.stats.boxCount > 0,
+          },
+        ]
+      : [];
+
+    const activeCoverPreview = studioImage.trim() || DEFAULT_BLOG_COVER;
 
     return (
       <div className="space-y-8">
@@ -2039,7 +2236,7 @@ export default function AdminPortal() {
                   onChange={(e) => setStudioAuthorId(e.target.value)}
                   className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3 py-2.5 text-xs font-bold text-brand-navy focus:border-brand-gold outline-none"
                 >
-                  {teamMembers.map((member) => (
+                  {studioAuthorOptions.map((member) => (
                     <option key={member.id} value={member.id}>
                       {member.name}
                     </option>
@@ -2062,6 +2259,7 @@ export default function AdminPortal() {
                     type="button"
                     onClick={() => {
                       setStudioRawText('');
+                      setStudioImage(DEFAULT_BLOG_COVER);
                       setStudioFeedback(null);
                     }}
                     className="text-[10px] uppercase tracking-wider font-bold text-brand-navy/40 hover:text-red-600 transition-colors"
@@ -2078,6 +2276,42 @@ export default function AdminPortal() {
                 placeholder={`İlk satır makale başlığı olarak alınır.\n\nÖrnek:\nMavi Kart Nedir? Başvuru Süreci ve Haklar\n\nGiriş paragrafınızı doğrudan buraya yapıştırabilirsiniz.\n\n## Mavi Kart Kimlere Verilir?\n- Doğumla Türk vatandaşı olup çıkma izniyle vatandaşlıktan ayrılanlar\n- Altsoyları (3. dereceye kadar)\n\nKritik Uyarı: Eksik belgeyle yapılan başvurular iade edilir.\nPratik Tavsiye: Başvuru öncesi konsolosluk randevusunu erkenden alın.`}
                 className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm p-4 text-xs leading-relaxed text-brand-navy placeholder:text-brand-navy/35 focus:border-brand-gold outline-none resize-y font-sans"
               />
+            </div>
+
+            {/* Optional Cover Image URL Input */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="studio-cover-url"
+                  className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/55"
+                >
+                  Kapak Görseli URL (Değiştirmezseniz varsayılan kullanılır)
+                </label>
+                {studioImage !== DEFAULT_BLOG_COVER && (
+                  <button
+                    type="button"
+                    onClick={() => setStudioImage(DEFAULT_BLOG_COVER)}
+                    className="text-[10px] uppercase tracking-wider font-bold text-brand-gold hover:text-brand-navy transition-colors shrink-0"
+                  >
+                    Varsayılan
+                  </button>
+                )}
+              </div>
+              <div className="flex items-center gap-3">
+                <img
+                  src={activeCoverPreview}
+                  alt="Kapak görseli önizleme"
+                  className="w-12 h-9 object-cover rounded-sm shrink-0 border border-brand-navy/10 bg-brand-offwhite"
+                />
+                <input
+                  id="studio-cover-url"
+                  type="url"
+                  value={studioImage}
+                  onChange={(e) => setStudioImage(e.target.value)}
+                  placeholder={DEFAULT_BLOG_COVER}
+                  className="w-full bg-brand-offwhite border border-brand-navy/10 rounded-sm px-3.5 py-2 text-xs font-mono text-brand-navy focus:border-brand-gold outline-none"
+                />
+              </div>
             </div>
 
             {/* Default Legal Disclaimer Checkbox */}
@@ -2102,23 +2336,6 @@ export default function AdminPortal() {
               <Wand2 className="w-4 h-4" />
               Resen Formatına Çevir &amp; SEO Hazırla
             </button>
-
-            {/* Static Default Cover Info Pill */}
-            <div className="p-3 bg-brand-offwhite border border-brand-navy/10 rounded-sm flex items-center gap-3">
-              <img
-                src={DEFAULT_BLOG_COVER}
-                alt="Varsayılan kapak görseli"
-                className="w-12 h-9 object-cover rounded-sm shrink-0 border border-brand-navy/10"
-              />
-              <div className="min-w-0">
-                <div className="text-[9px] uppercase tracking-widest font-black text-brand-navy/50">
-                  Sabit Varsayılan Kapak Görseli
-                </div>
-                <div className="text-[10px] font-mono text-brand-navy/70 truncate">
-                  {DEFAULT_BLOG_COVER}
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* RIGHT COLUMN: Result & Live Preview */}
@@ -2161,6 +2378,31 @@ export default function AdminPortal() {
                   Düzenlenebilir
                 </span>
               </div>
+
+              {/* Live 5-Point SEO Checklist Bar */}
+              {seoChecks.length > 0 && (
+                <div className="flex flex-wrap gap-2 pb-1">
+                  {seoChecks.map((check) => (
+                    <div
+                      key={check.label}
+                      className={cn(
+                        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border text-[10px] font-medium',
+                        check.pass
+                          ? 'bg-emerald-50/90 border-emerald-200/80 text-emerald-800'
+                          : 'bg-amber-50/90 border-amber-200/80 text-amber-800'
+                      )}
+                    >
+                      {check.pass ? (
+                        <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
+                      ) : (
+                        <AlertCircle className="w-3 h-3 text-amber-600 shrink-0" />
+                      )}
+                      <span className="font-bold">{check.label}</span>
+                      <span className="opacity-75 font-mono text-[9px]">({check.detail})</span>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5 md:col-span-2">
@@ -2276,6 +2518,78 @@ export default function AdminPortal() {
               </div>
             </div>
 
+            {/* Category-Based Internal Link Suggestions Card */}
+            <div className="bg-white p-6 border border-brand-navy/5 rounded-sm shadow-sm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-brand-navy/5 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <ExternalLink className="w-4 h-4 text-brand-gold" />
+                  <h4 className="text-xs uppercase tracking-[0.22em] font-black text-brand-navy">
+                    Kategoriye Özel İç Link Önerileri
+                  </h4>
+                </div>
+                <span className="text-[10px] text-brand-navy/45 font-medium">
+                  {getCategoryTranslation(studioCategory, studioLang, studioServicesList)} · {studioLang.toUpperCase()}
+                </span>
+              </div>
+
+              {studioInternalLinkSuggestions.length > 0 ? (
+                <div className="space-y-2">
+                  {studioInternalLinkSuggestions.map((item) => {
+                    const isChecked = studioSelectedLinkIds.includes(item.id);
+                    return (
+                      <label
+                        key={item.id}
+                        className={cn(
+                          'flex items-start gap-3 p-2.5 rounded-sm border cursor-pointer transition-colors',
+                          isChecked
+                            ? 'bg-[#f6f8f6] border-emerald-600/30'
+                            : 'bg-brand-offwhite/60 border-brand-navy/5 hover:border-brand-navy/15'
+                        )}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={isChecked}
+                          onChange={() => handleToggleStudioLink(item.id)}
+                          className="mt-0.5 w-3.5 h-3.5 accent-brand-navy rounded-sm cursor-pointer shrink-0"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-xs font-medium text-brand-navy leading-snug">
+                              {item.label}
+                            </span>
+                            <span className="text-[9px] uppercase tracking-wider font-bold px-1.5 py-0.5 bg-white border border-brand-navy/10 text-brand-gold rounded-sm shrink-0">
+                              {item.badge}
+                            </span>
+                          </div>
+                          <div className="text-[10px] font-mono text-brand-navy/45 truncate mt-0.5">
+                            {item.href}
+                          </div>
+                        </div>
+                      </label>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="text-xs text-brand-navy/45 italic">
+                  Bu kategori ve dilde yayınlanmış başka makale bulunamadı.
+                </p>
+              )}
+
+              <div className="flex items-center justify-between gap-3 pt-1">
+                <span className="text-[10px] text-brand-navy/50">
+                  {studioSelectedLinkIds.length} link seçildi (Uyarı bölümünden hemen önce eklenir)
+                </span>
+                <button
+                  type="button"
+                  onClick={handleInsertStudioInternalLinks}
+                  disabled={!studioHtmlContent.trim() || studioInternalLinkSuggestions.length === 0}
+                  className="px-4 py-2.5 bg-brand-navy hover:bg-brand-gold text-white text-[10px] uppercase tracking-[0.18em] font-black rounded-sm transition-all disabled:opacity-40"
+                >
+                  Seçilen İç Linkleri Yazıya Ekle
+                </button>
+              </div>
+            </div>
+
             {/* Live Resen Legal Article Preview */}
             <div className="bg-[#FDFCFB] border border-brand-navy/10 rounded-sm shadow-sm overflow-hidden">
               <div className="bg-white px-6 py-4 border-b border-brand-navy/10 flex items-center justify-between">
@@ -2310,6 +2624,7 @@ export default function AdminPortal() {
                         '[&_h3]:font-serif [&_h3]:text-[18px] [&_h3]:text-brand-navy [&_h3]:mt-6 [&_h3]:mb-2',
                         '[&_p]:text-[15px] [&_p]:leading-[1.8] [&_p]:text-brand-navy/85 [&_p]:font-light [&_p]:mb-4',
                         '[&_strong]:font-semibold [&_strong]:text-brand-navy',
+                        '[&_a]:text-brand-navy [&_a]:underline [&_a]:decoration-brand-gold/70 [&_a]:underline-offset-4 hover:[&_a]:text-brand-gold',
                         '[&_ul]:space-y-2.5 [&_ul]:my-5 [&_ul]:pl-5 [&_ul]:list-disc [&_ul]:marker:text-brand-gold [&_ul_li]:text-[15px] [&_ul_li]:leading-[1.7] [&_ul_li]:font-light',
                         '[&_ol]:space-y-2.5 [&_ol]:my-5 [&_ol]:pl-5 [&_ol]:list-decimal [&_ol]:marker:text-brand-gold [&_ol]:marker:font-semibold [&_ol_li]:text-[15px] [&_ol_li]:leading-[1.7] [&_ol_li]:font-light',
                         '[&_blockquote]:my-6 [&_blockquote]:pl-5 [&_blockquote]:border-l-2 [&_blockquote]:border-brand-gold [&_blockquote]:italic [&_blockquote]:text-brand-navy/75',
