@@ -1112,8 +1112,8 @@ async function main() {
     {
       path: "about",
       title: "About Us | Resen Legal & Consultancy",
-      description: "Learn more about Resen Legal & Consultancy, our mission, values, and the expert legal team dedicated to providing excellence in legal practice.",
-      keywords: "about Resen Legal, legal mission, legal values, expert lawyers, legal excellence Turkey",
+      description: "Turkish lawyers advising international & UK clients on inheritance, property, Mavi Kart, divorce recognition, and cross-border legal matters in Turkey.",
+      keywords: "Turkish lawyers, Turkish law UK clients, inheritance law Turkey, property disputes Turkey, Mavi Kart lawyer, UK divorce recognition Turkey, Resen Legal",
       canonical: "https://resenlegal.com/about/",
       image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80",
     },

@@ -23,13 +23,13 @@ export default function AboutPage() {
         title={t('nav.about')}
         description={
           isTr
-            ? "Resen Hukuk & Danışmanlık; yurt içinde ve başta İngiltere olmak üzere yurt dışında yaşayan müvekkiller için miras, gayrimenkul, ortaklığın giderilmesi ve tanıma-tenfiz süreçlerinde Türk hukuku temsili sunar."
-            : "Resen Legal & Consultancy advises and represents clients in Turkey and abroad, including across England and the UK, on Turkish inheritance, property, co-ownership, and UK divorce recognition matters."
+            ? "Türkiye'de ve yurt dışında yaşayan müvekkiller için miras, gayrimenkul, tapu, Mavi Kart ve yabancı boşanma tanıma/tenfiz süreçlerinde Türk hukuku temsili."
+            : "Turkish lawyers advising international & UK clients on inheritance, property, Mavi Kart, divorce recognition, and cross-border legal matters in Turkey."
         }
         keywords={
           isTr
-            ? "Resen Hukuk hakkında, Türk hukuku avukatı, İngiltere Türkiye vekaletname, miras ve gayrimenkul davaları, boşanma tanıma tenfiz"
-            : "about Resen Legal, Turkish law firm, cross-border Turkish counsel, UK Turkey inheritance lawyer, Turkish property disputes, UK divorce recognition Turkey"
+            ? "Türk avukat, miras hukuku, gayrimenkul davaları, tapu işlemleri, Mavi Kart hukuk, yabancı boşanma tanıma tenfiz, Resen Hukuk"
+            : "Turkish lawyers, Turkish law UK clients, inheritance law Turkey, property disputes Turkey, Mavi Kart lawyer, UK divorce recognition Turkey, Resen Legal"
         }
         canonical="/about/"
       />
