@@ -23,10 +23,20 @@ export default function CookieConsent() {
     }
   }, []);
 
+  const updateGtagConsent = (analytics: boolean, marketing: boolean) => {
+    (window as any).gtag?.('consent', 'update', {
+      analytics_storage: analytics ? 'granted' : 'denied',
+      ad_storage: marketing ? 'granted' : 'denied',
+      ad_user_data: marketing ? 'granted' : 'denied',
+      ad_personalization: marketing ? 'granted' : 'denied',
+    });
+  };
+
   const handleAcceptAll = () => {
     localStorage.setItem('cookie-consent', 'accepted-all');
     localStorage.setItem('cookie-pref-analytics', 'true');
     localStorage.setItem('cookie-pref-marketing', 'true');
+    updateGtagConsent(true, true);
     setIsVisible(false);
   };
 
@@ -34,6 +44,7 @@ export default function CookieConsent() {
     localStorage.setItem('cookie-consent', 'accepted-essential');
     localStorage.setItem('cookie-pref-analytics', 'false');
     localStorage.setItem('cookie-pref-marketing', 'false');
+    updateGtagConsent(false, false);
     setIsVisible(false);
   };
 
@@ -41,6 +52,7 @@ export default function CookieConsent() {
     localStorage.setItem('cookie-consent', 'accepted-custom');
     localStorage.setItem('cookie-pref-analytics', prefs.analytics.toString());
     localStorage.setItem('cookie-pref-marketing', prefs.marketing.toString());
+    updateGtagConsent(prefs.analytics, prefs.marketing);
     setIsVisible(false);
   };
 

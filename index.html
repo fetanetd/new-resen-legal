@@ -22,6 +22,21 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+
+      var analyticsGranted = false;
+      var marketingGranted = false;
+      try {
+        analyticsGranted = localStorage.getItem('cookie-pref-analytics') === 'true';
+        marketingGranted = localStorage.getItem('cookie-pref-marketing') === 'true';
+      } catch (e) {}
+
+      gtag('consent', 'default', {
+        analytics_storage: analyticsGranted ? 'granted' : 'denied',
+        ad_storage: marketingGranted ? 'granted' : 'denied',
+        ad_user_data: marketingGranted ? 'granted' : 'denied',
+        ad_personalization: marketingGranted ? 'granted' : 'denied'
+      });
+
       gtag('js', new Date());
 
       gtag('config', 'G-1W7XZV8KX7');
