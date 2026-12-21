@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
-import { History, Target, ShieldCheck } from 'lucide-react';
+import { ShieldCheck, Globe, Target } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 export default function About() {
@@ -9,17 +9,17 @@ export default function About() {
 
   const values = [
     {
-      icon: <History className="w-6 h-6 text-brand-gold" />,
+      icon: <ShieldCheck className="w-6 h-6 text-brand-gold" />,
       title: t('about.history.title'),
       description: t('about.history.text')
     },
     {
-      icon: <Target className="w-6 h-6 text-brand-gold" />,
+      icon: <Globe className="w-6 h-6 text-brand-gold" />,
       title: t('about.mission.title'),
       description: t('about.mission.text')
     },
     {
-      icon: <ShieldCheck className="w-6 h-6 text-brand-gold" />,
+      icon: <Target className="w-6 h-6 text-brand-gold" />,
       title: t('about.values.title'),
       description: t('about.values.text')
     }

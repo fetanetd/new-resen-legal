@@ -140,9 +140,9 @@ const resources = {
         deleteConfirm: 'Are you sure you want to delete this post?'
       },
       about: {
-        tagline: 'Excellence in Legal Practice',
-        title: 'Crafting legal solutions with a heritage of excellence and a vision for the future.',
-        subtitle: 'At Resen Legal & Consultancy, we bridge the gap between tradition and innovation. Our firm is built on a foundation of rigorous legal analysis and a commitment to personalized service.',
+        tagline: 'TURKISH LAW & CROSS-BORDER COUNSEL',
+        title: 'Focused Turkish legal representation for clients in Turkey and abroad.',
+        subtitle: 'Resen Legal & Consultancy advises individuals, families, and businesses on matters governed by Turkish law—delivering direct lawyer-led counsel with clear scope, structured procedure, and practical cross-border execution.',
         excellenceIntegrity: 'Excellence & Integrity',
         ourMission: 'Our Mission',
         missionText: 'To provide high-quality legal services with a focus on integrity, excellence, and client success. We strive to navigate the complexities of the law so our clients don\'t have to.',
@@ -151,16 +151,16 @@ const resources = {
         ourValues: 'Our Values',
         valuesText: 'Integrity, client-centric approach, excellence in research, and a collaborative spirit define everything we do at Resen Legal.',
         history: {
-          title: 'Our Heritage',
-          text: 'Founded by senior legal professionals with decades of combined experience, Resen has evolved from a boutique practice into a leading multidisciplinary consultancy.'
+          title: 'Turkish Law Focus',
+          text: 'Dedicated advice and litigation across inheritance, co-ownership disputes, title deed & property transactions, and recognition of UK divorce orders in Turkey.'
         },
         mission: {
-          title: 'Our Mission',
-          text: 'To provide sophisticated legal guidance that empowers our international and local clients to navigate complex regulatory landscapes with confidence and clarity.'
+          title: 'Accessible from Abroad',
+          text: 'Structured representation for clients across England, the wider UK, and overseas—acting under consular or apostilled power of attorney wherever permitted.'
         },
         values: {
-          title: 'Our Values',
-          text: 'Integrity, Diligence, and Innovation. We believe that the best legal solutions are those that anticipate future challenges while respecting established principles.'
+          title: 'Transparent Scope & Fees',
+          text: 'Chargeable initial consultations with fees and scope confirmed in advance, followed by a clear written roadmap before any formal instruction proceeds.'
         }
       },
       servicesPage: {
@@ -361,9 +361,9 @@ const resources = {
         deleteConfirm: 'Bu yazıyı silmek istediğinizden emin misiniz?'
       },
       about: {
-        tagline: 'Hukuk Pratiğinde Mükemmellik',
-        title: 'Geçmişin birikimi ve geleceğin vizyonuyla hukuki çözümler üretiyoruz.',
-        subtitle: 'Resen Legal & Consultancy olarak gelenek ile inovasyon arasındaki köprüyü kuruyoruz. Firmamız, titiz hukuki analizler ve kişiselleştirilmiş hizmet anlayışı üzerine inşa edilmiştir.',
+        tagline: 'TÜRK HUKUKU · ULUSLARARASI TEMSİL',
+        title: 'Türkiye\'deki hukuki süreçleriniz için net, doğrudan ve güvenilir temsil.',
+        subtitle: 'Resen Hukuk & Danışmanlık; yurt içinde ve yurt dışında yaşayan bireyler, aileler ve şirketler için Türk hukukuna tabi tüm süreçleri doğrudan avukat takibiyle yürütür.',
         excellenceIntegrity: 'Mükemmellik ve Dürüstlük',
         ourMission: 'Misyonumuz',
         missionText: 'Dürüstlük, mükemmellik ve müvekkil başarısına odaklanarak yüksek kaliteli hukuk hizmetleri sunmak. Müvekkillerimizin yasanın karmaşıklıklarıyla uğraşmak zorunda kalmaması için çalışıyoruz.',
@@ -372,16 +372,16 @@ const resources = {
         ourValues: 'Değerlerimiz',
         valuesText: 'Dürüstlük, müvekkil odaklı yaklaşım, araştırmada mükemmellik ve işbirlikçi ruh, Resen Legal\'de yaptığımız her şeyi tanımlar.',
         history: {
-          title: 'Geçmişimiz',
-          text: 'Onlarca yıllık birleşik deneyime sahip kıdemli hukuk profesyonelleri tarafından kurulan Resen, butik bir danışmanlıktan lider bir multidisipliner yapıya dönüşmüştür.'
+          title: 'Türk Hukuku Uzmanlığı',
+          text: 'Miras, tapu ve gayrimenkul davaları, ortaklığın giderilmesi ile yabancı mahkeme boşanma kararlarının Türkiye\'de tanıma ve tenfizi.'
         },
         mission: {
-          title: 'Misyonumuz',
-          text: 'Uluslararası ve yerel müvekkillerimizin karmaşık düzenleyici süreçleri güvenle ve netlikle yönetmelerini sağlayacak sofistike hukuki rehberlik sunmak.'
+          title: 'Yurt Dışından Sorunsuz Takip',
+          text: 'Başta İngiltere olmak üzere yurt dışında yaşayan müvekkillerimizin Türkiye\'deki işlemlerini konsolosluk veya apostilli vekaletnameyle adlarına yürütüyoruz.'
         },
         values: {
-          title: 'Değerlerimiz',
-          text: 'Dürüstlük, Titizlik ve İnovasyon. En iyi hukuki çözümlerin, yerleşik ilkelere saygı duyarken gelecekteki zorlukları öngören çözümler olduğuna inanıyoruz.'
+          title: 'Şeffaf Süreç ve Ücretlendirme',
+          text: 'Her dosya, kapsamı ve ücreti önceden netleştirilen planlı bir hukuki yol haritasıyla ilerler.'
         }
       },
       servicesPage: {
