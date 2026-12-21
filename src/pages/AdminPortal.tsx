@@ -1188,6 +1188,7 @@ export default function AdminPortal() {
   const [studioSeoKeywords, setStudioSeoKeywords] = useState<string>('');
   const [studioImageAlt, setStudioImageAlt] = useState<string>('');
   const [studioHtmlContent, setStudioHtmlContent] = useState<string>('');
+  const [studioLinkFilterCategory, setStudioLinkFilterCategory] = useState<string>('ALL');
   const [studioSelectedLinkIds, setStudioSelectedLinkIds] = useState<string[]>([]);
   const [studioSavingMode, setStudioSavingMode] = useState<'draft' | 'published' | null>(null);
   const [studioFeedback, setStudioFeedback] = useState<{
@@ -1202,6 +1203,12 @@ export default function AdminPortal() {
   }, [studioCategories, studioCategory]);
 
   useEffect(() => {
+    if (studioCategory) {
+      setStudioLinkFilterCategory(studioCategory);
+    }
+  }, [studioCategory]);
+
+  useEffect(() => {
     if (
       studioAuthorId !== 'resen-legal' &&
       teamMembers.length > 0 &&
@@ -1213,63 +1220,55 @@ export default function AdminPortal() {
 
   useEffect(() => {
     setStudioSelectedLinkIds([]);
-  }, [studioCategory, studioLang]);
+  }, [studioLang]);
 
-  const studioInternalLinkSuggestions = useMemo(() => {
-    const items: { id: string; label: string; href: string; badge: string }[] = [];
-    const targetCatLower = (studioCategory || '').trim().toLowerCase();
+  const studioAllInternalLinkCandidates = useMemo(() => {
+    const items: {
+      id: string;
+      label: string;
+      href: string;
+      badge: string;
+      categoryKey: string;
+      categoryLabel: string;
+      kind: 'service' | 'blog';
+    }[] = [];
     const currentSlugLower = generateSlug(studioSlug.trim() || studioTitle.trim()).toLowerCase();
 
-    // 1. Matching service detail page (or /services/ fallback)
-    const matchedService = studioServicesList.find((svc) => {
-      const enTitle = (typeof svc.title === 'string' ? svc.title : svc.title?.en || '').trim().toLowerCase();
-      const trTitle = (typeof svc.title === 'object' ? svc.title?.tr || '' : '').trim().toLowerCase();
-      return (enTitle && enTitle === targetCatLower) || (trTitle && trTitle === targetCatLower);
+    // 1. All service detail pages
+    studioServicesList.forEach((svc) => {
+      if (!svc || !svc.id) return;
+      const enTitle = (typeof svc.title === 'string' ? svc.title : svc.title?.en || '').trim();
+      const svcLabel =
+        (typeof svc.title === 'string'
+          ? svc.title
+          : getTranslation(svc.title, studioLang)) || enTitle;
+      items.push({
+        id: `service:${svc.id}`,
+        label: svcLabel,
+        href: `/service/${svc.id}/`,
+        badge: studioLang === 'tr' ? 'Hizmet' : 'Service',
+        categoryKey: enTitle.toLowerCase(),
+        categoryLabel: svcLabel,
+        kind: 'service',
+      });
     });
 
-    if (matchedService && matchedService.id) {
-      const svcLabel =
-        (typeof matchedService.title === 'string'
-          ? matchedService.title
-          : getTranslation(matchedService.title, studioLang)) || studioCategory;
-      items.push({
-        id: `service:${matchedService.id}`,
-        label: svcLabel,
-        href: `/service/${matchedService.id}/`,
-        badge: studioLang === 'tr' ? 'Hizmet' : 'Service',
-      });
-    } else {
-      items.push({
-        id: 'service:all',
-        label: studioLang === 'tr' ? 'Hukuki Hizmetlerimiz' : 'Our Legal Services',
-        href: '/services/',
-        badge: studioLang === 'tr' ? 'Hizmetler' : 'Services',
-      });
-    }
+    // 2. All published Firestore blog posts matching studioLang (excluding current slug)
+    firestoreBlog.forEach((post) => {
+      if (!isPostPublished(post)) return;
 
-    // 2. Published Firestore blog posts matching category & language (up to 6)
-    const matchingPosts = firestoreBlog
-      .filter((post) => {
-        if (!isPostPublished(post)) return false;
-        const postCat = (post.category || '').trim().toLowerCase();
-        if (!targetCatLower || postCat !== targetCatLower) return false;
+      const postLang = ((post as any).language || '').toLowerCase();
+      if (postLang) {
+        if (!postLang.startsWith(studioLang)) return;
+      } else if (typeof post.title === 'object' && !post.title?.[studioLang]) {
+        return;
+      }
 
-        const postLang = ((post as any).language || '').toLowerCase();
-        if (postLang) {
-          if (!postLang.startsWith(studioLang)) return false;
-        } else if (typeof post.title === 'object' && !post.title?.[studioLang]) {
-          return false;
-        }
-
-        const postSlug = getPostSlug(post).toLowerCase();
-        if (!postSlug) return false;
-        if (currentSlugLower && postSlug === currentSlugLower) return false;
-        return true;
-      })
-      .slice(0, 6);
-
-    matchingPosts.forEach((post) => {
       const postSlug = getPostSlug(post);
+      if (!postSlug) return;
+      if (currentSlugLower && postSlug.toLowerCase() === currentSlugLower) return;
+
+      const rawCategory = (post.category || '').trim();
       const label =
         (typeof post.title === 'string'
           ? post.title
@@ -1279,11 +1278,35 @@ export default function AdminPortal() {
         label,
         href: `/blog/${postSlug}/`,
         badge: studioLang === 'tr' ? 'Makale' : 'Article',
+        categoryKey: rawCategory.toLowerCase(),
+        categoryLabel: rawCategory
+          ? getCategoryTranslation(rawCategory, studioLang, studioServicesList)
+          : studioLang === 'tr'
+          ? 'Genel'
+          : 'General',
+        kind: 'blog',
       });
     });
 
     return items;
-  }, [firestoreBlog, studioServicesList, studioCategory, studioLang, studioSlug, studioTitle]);
+  }, [firestoreBlog, studioServicesList, studioLang, studioSlug, studioTitle]);
+
+  const studioInternalLinkSuggestions = useMemo(() => {
+    if (studioLinkFilterCategory === 'ALL') {
+      return studioAllInternalLinkCandidates;
+    }
+
+    const targetCatLower = (studioLinkFilterCategory || '').trim().toLowerCase();
+    const matched = studioAllInternalLinkCandidates.filter((item) => {
+      if (item.categoryKey === targetCatLower) return true;
+      if (item.kind === 'service' && item.categoryLabel.trim().toLowerCase() === targetCatLower) {
+        return true;
+      }
+      return false;
+    });
+
+    return matched;
+  }, [studioAllInternalLinkCandidates, studioLinkFilterCategory]);
 
   const handleToggleStudioLink = (linkId: string) => {
     setStudioSelectedLinkIds((prev) =>
@@ -1300,7 +1323,8 @@ export default function AdminPortal() {
       return;
     }
 
-    const selectedItems = studioInternalLinkSuggestions.filter((item) =>
+    // Resolve selected links against ALL available candidates across all categories
+    const selectedItems = studioAllInternalLinkCandidates.filter((item) =>
       studioSelectedLinkIds.includes(item.id)
     );
 
@@ -2520,20 +2544,35 @@ export default function AdminPortal() {
 
             {/* Category-Based Internal Link Suggestions Card */}
             <div className="bg-white p-6 border border-brand-navy/5 rounded-sm shadow-sm space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-brand-navy/5 pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-brand-navy/5 pb-3">
                 <div className="flex items-center gap-2.5">
-                  <ExternalLink className="w-4 h-4 text-brand-gold" />
+                  <ExternalLink className="w-4 h-4 text-brand-gold shrink-0" />
                   <h4 className="text-xs uppercase tracking-[0.22em] font-black text-brand-navy">
                     Kategoriye Özel İç Link Önerileri
                   </h4>
                 </div>
-                <span className="text-[10px] text-brand-navy/45 font-medium">
-                  {getCategoryTranslation(studioCategory, studioLang, studioServicesList)} · {studioLang.toUpperCase()}
-                </span>
+                <div className="flex items-center gap-2">
+                  <select
+                    aria-label="İç link kategori filtresi"
+                    value={studioLinkFilterCategory}
+                    onChange={(e) => setStudioLinkFilterCategory(e.target.value)}
+                    className="bg-brand-offwhite border border-brand-navy/10 rounded-sm px-2.5 py-1.5 text-[11px] font-bold text-brand-navy focus:border-brand-gold outline-none max-w-[220px]"
+                  >
+                    <option value="ALL">Tüm Kategoriler</option>
+                    {studioCategories.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {getCategoryTranslation(cat, studioLang, studioServicesList)}
+                      </option>
+                    ))}
+                  </select>
+                  <span className="px-2 py-1 bg-brand-navy/5 border border-brand-navy/10 rounded-sm text-[9px] uppercase tracking-widest font-black text-brand-navy shrink-0">
+                    {studioLang.toUpperCase()}
+                  </span>
+                </div>
               </div>
 
               {studioInternalLinkSuggestions.length > 0 ? (
-                <div className="space-y-2">
+                <div className="max-h-72 overflow-y-auto space-y-2 pr-1">
                   {studioInternalLinkSuggestions.map((item) => {
                     const isChecked = studioSelectedLinkIds.includes(item.id);
                     return (
@@ -2553,13 +2592,18 @@ export default function AdminPortal() {
                           className="mt-0.5 w-3.5 h-3.5 accent-brand-navy rounded-sm cursor-pointer shrink-0"
                         />
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2 flex-wrap">
+                          <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="text-xs font-medium text-brand-navy leading-snug">
                               {item.label}
                             </span>
                             <span className="text-[9px] uppercase tracking-wider font-bold px-1.5 py-0.5 bg-white border border-brand-navy/10 text-brand-gold rounded-sm shrink-0">
                               {item.badge}
                             </span>
+                            {studioLinkFilterCategory === 'ALL' && (
+                              <span className="text-[9px] font-medium px-1.5 py-0.5 bg-brand-navy/5 text-brand-navy/65 rounded-sm shrink-0">
+                                {item.categoryLabel}
+                              </span>
+                            )}
                           </div>
                           <div className="text-[10px] font-mono text-brand-navy/45 truncate mt-0.5">
                             {item.href}
@@ -2571,7 +2615,7 @@ export default function AdminPortal() {
                 </div>
               ) : (
                 <p className="text-xs text-brand-navy/45 italic">
-                  Bu kategori ve dilde yayınlanmış başka makale bulunamadı.
+                  Seçili kategori ve dilde yayınlanmış başka makale veya hizmet bulunamadı.
                 </p>
               )}
 
@@ -2582,7 +2626,7 @@ export default function AdminPortal() {
                 <button
                   type="button"
                   onClick={handleInsertStudioInternalLinks}
-                  disabled={!studioHtmlContent.trim() || studioInternalLinkSuggestions.length === 0}
+                  disabled={!studioHtmlContent.trim() || studioAllInternalLinkCandidates.length === 0}
                   className="px-4 py-2.5 bg-brand-navy hover:bg-brand-gold text-white text-[10px] uppercase tracking-[0.18em] font-black rounded-sm transition-all disabled:opacity-40"
                 >
                   Seçilen İç Linkleri Yazıya Ekle
