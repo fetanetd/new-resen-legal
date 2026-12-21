@@ -12,8 +12,9 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isSignedIn() && 
-        (request.auth.token.email == "fetanetdarioglu@gmail.com" || 
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        (request.auth.token.email == "fetanetdarioglu@gmail.com" ||
          request.auth.token.email == "resenlegal@gmail.com");
     }
 
@@ -21,7 +22,8 @@ service cloud.firestore {
     // | Collection      | Identity Spoofing | State Shortcutting | Resource Poisoning |
     // |-----------------|-------------------|-------------------|--------------------|
     // | contactMessages | BLOCKED (Public Create Only) | N/A (Atomic) | PROTECTED (Size/Regex) |
-    // | blog/team/etc   | BLOCKED (Admin Only) | N/A | PROTECTED (Admin Only) |
+    // | blog/team/etc   | BLOCKED (Admin Only + Verified Email) | PROTECTED (Scheduled->Published Only) | PROTECTED (Strict Keys/Types/Bounds) |
+    // | sitemapLogs     | BLOCKED (Admin Read Only) | N/A (Immutable) | PROTECTED (Strict Keys/Size/Range Bounds) |
 
     function incoming() {
       return request.resource.data;
@@ -34,10 +36,16 @@ service cloud.firestore {
       allow read: if true;
       allow create, delete: if isAdmin();
       allow update: if isAdmin() || (
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views'])
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views']) &&
+        request.resource.data.views is int &&
+        ((!('views' in resource.data) && request.resource.data.views == 1) ||
+         (resource.data.views is int && request.resource.data.views == resource.data.views + 1))
       ) || (
-        request.resource.data.title == resource.data.title &&
-        request.resource.data.content == resource.data.content
+        resource.data.status == 'scheduled' &&
+        request.resource.data.status == 'published' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        request.resource.data.updatedAt is string &&
+        request.resource.data.updatedAt.size() <= 100
       );
     }
 
@@ -83,10 +91,11 @@ service cloud.firestore {
     // Sitemap Logs
     match /sitemapLogs/{logId} {
       allow create: if incoming().keys().hasAll(['timestamp', 'status', 'urlsCount', 'triggeredBy'])
-        && incoming().timestamp is string
-        && incoming().status is string
-        && incoming().urlsCount is int
-        && incoming().triggeredBy is string;
+        && incoming().keys().hasOnly(['timestamp', 'status', 'urlsCount', 'triggeredBy'])
+        && incoming().timestamp is string && incoming().timestamp.size() > 0 && incoming().timestamp.size() <= 100
+        && incoming().status is string && incoming().status.size() > 0 && incoming().status.size() <= 100
+        && incoming().urlsCount is int && incoming().urlsCount >= 0 && incoming().urlsCount <= 10000
+        && incoming().triggeredBy is string && incoming().triggeredBy.size() > 0 && incoming().triggeredBy.size() <= 100;
       allow read: if isAdmin();
       allow update, delete: if false;
     }
