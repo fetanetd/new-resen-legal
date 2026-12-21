@@ -3,7 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
 import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
-import { ArrowLeft, Calendar, User, Tag, Share2, Clock, ArrowRight, Facebook, Linkedin, X, Link as LinkIcon, Check, BookOpen, Layers, MapPin, ChevronDown, Type } from 'lucide-react';
+import { ArrowLeft, Calendar, User, Tag, Share2, Clock, ArrowRight, Facebook, Linkedin, X, Link as LinkIcon, Check, BookOpen, Layers, MapPin, ChevronDown, Type, Globe } from 'lucide-react';
 import { doc, getDoc, collection, query, where, getDocs, updateDoc, increment } from 'firebase/firestore';
 import { db, auth } from '../lib/firebase';
 import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
@@ -783,6 +783,29 @@ export default function BlogPostDetail() {
 
   const postTitle = getTranslation(post.title, i18n.language, post.language);
   const postExcerpt = getTranslation(post.excerpt, i18n.language, post.language);
+
+  const currentSlug = getPostSlug(post);
+  const linkedSlug = post.linkedPostSlug?.trim();
+  const postLang: 'tr' | 'en' = post.language === 'tr' ? 'tr' : 'en';
+  const linkedLang: 'tr' | 'en' = post.linkedPostLang || (postLang === 'tr' ? 'en' : 'tr');
+
+  const alternateLinks = linkedSlug
+    ? (() => {
+        const currentHref = `https://resenlegal.com/blog/${currentSlug}/`;
+        const linkedHref = `https://resenlegal.com/blog/${linkedSlug}/`;
+        const enHref =
+          postLang === 'en'
+            ? currentHref
+            : linkedLang === 'en'
+            ? linkedHref
+            : currentHref;
+        return [
+          { hrefLang: postLang, href: currentHref },
+          { hrefLang: linkedLang, href: linkedHref },
+          { hrefLang: 'x-default', href: enHref },
+        ];
+      })()
+    : undefined;
   
   const hasCustomStyling = true;
 
@@ -1034,10 +1057,11 @@ export default function BlogPostDetail() {
         author={author?.name}
         section={postCategory}
         isBlogDetail={true}
-        canonical={`/blog/${getPostSlug(post)}/`}
+        canonical={`/blog/${currentSlug}/`}
         structuredData={articleStructuredData}
         lang={post.language}
         disableSuffix={!!post.metaTitle}
+        alternateLinks={alternateLinks}
       />
       
       <Navbar />
@@ -1126,7 +1150,7 @@ export default function BlogPostDetail() {
 
         <div className="max-w-7xl mx-auto px-6 lg:px-12 mt-16 md:mt-24 w-full">
           {/* Back to Blog Button */}
-          <div className="mb-12 blog-back-button">
+          <div className={`mb-12 blog-back-button${linkedSlug ? ' flex flex-wrap items-center justify-between gap-4' : ''}`}>
             <Link 
               to="/blog/"
               className="inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] font-black text-brand-navy/60 hover:text-brand-gold transition-all"
@@ -1134,6 +1158,20 @@ export default function BlogPostDetail() {
               <ArrowLeft className="w-4 h-4" />
               {t('blogSection.backToBlog')}
             </Link>
+            {linkedSlug && (
+              <Link
+                to={`/blog/${linkedSlug}/`}
+                onClick={() => {
+                  if (i18n.language !== linkedLang) {
+                    i18n.changeLanguage(linkedLang);
+                  }
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-brand-navy/15 hover:border-brand-gold text-brand-navy hover:text-brand-gold shadow-sm hover:shadow transition-all text-[10px] uppercase tracking-[0.18em] font-bold"
+              >
+                <Globe className="w-3.5 h-3.5 text-brand-gold shrink-0" />
+                <span>{linkedLang === 'en' ? 'Read in English →' : 'Türkçe Oku →'}</span>
+              </Link>
+            )}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start w-full blog-grid-layout">

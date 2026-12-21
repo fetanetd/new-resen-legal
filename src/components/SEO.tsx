@@ -20,6 +20,7 @@ interface SEOProps {
   lang?: string;
   disableSuffix?: boolean;
   noIndex?: boolean;
+  alternateLinks?: Array<{ hrefLang: string; href: string }>;
 }
 
 const SEO: React.FC<SEOProps> = ({
@@ -36,7 +37,8 @@ const SEO: React.FC<SEOProps> = ({
   isBlogDetail,
   lang,
   disableSuffix,
-  noIndex
+  noIndex,
+  alternateLinks
 }) => {
   const { i18n } = useTranslation();
   const [dynamicSettings, setDynamicSettings] = useState<any>(null);
@@ -77,6 +79,9 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="description" content={metaDescription} />
       <meta name="keywords" content={metaKeywords} />
       <link rel="canonical" href={pageUrl} />
+      {alternateLinks && alternateLinks.length > 0 && alternateLinks.map((alt) => (
+        <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />
+      ))}
       <html lang={resolvedLang} />
 
       {/* Open Graph / Facebook / WhatsApp */}

@@ -444,11 +444,31 @@ async function main() {
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${postCanonical}" />`);
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${postSocialThumbnail}" />`);
     
+    const linkedPostSlug = typeof post.linkedPostSlug === "string" ? post.linkedPostSlug.trim() : "";
+    const linkedPostLang =
+      post.linkedPostLang === "tr" || post.linkedPostLang === "en"
+        ? post.linkedPostLang
+        : postLang === "tr"
+        ? "en"
+        : "tr";
+
+    let canonicalWithAlternates = `<link rel="canonical" href="${postCanonical}" />`;
+    if (linkedPostSlug) {
+      const trSlug = postLang === "tr" ? slug : linkedPostLang === "tr" ? linkedPostSlug : slug;
+      const enSlug = postLang === "en" ? slug : linkedPostLang === "en" ? linkedPostSlug : linkedPostSlug;
+      canonicalWithAlternates = [
+        `<link rel="canonical" href="${postCanonical}" />`,
+        `<link rel="alternate" hreflang="tr" href="https://resenlegal.com/blog/${trSlug}/" />`,
+        `<link rel="alternate" hreflang="en" href="https://resenlegal.com/blog/${enSlug}/" />`,
+        `<link rel="alternate" hreflang="x-default" href="https://resenlegal.com/blog/${enSlug}/" />`,
+      ].join("\n    ");
+    }
+
     // Replace the default canonical tag
     if (html.includes('<link rel="canonical" href="https://resenlegal.com/" />')) {
-      html = html.replace('<link rel="canonical" href="https://resenlegal.com/" />', `<link rel="canonical" href="${postCanonical}" />`);
+      html = html.replace('<link rel="canonical" href="https://resenlegal.com/" />', canonicalWithAlternates);
     } else {
-      html = html.replace('</head>', `<link rel="canonical" href="${postCanonical}" />\n</head>`);
+      html = html.replace('</head>', `${canonicalWithAlternates}\n</head>`);
     }
     // Inject custom structured data script
     html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(articleStructuredData)}</script>\n</head>`);
