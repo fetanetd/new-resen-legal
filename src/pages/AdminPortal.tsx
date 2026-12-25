@@ -58,6 +58,7 @@ import { readArticleFile } from '../lib/documentReader';
 import {
   findMatchingGlossaryTerms,
   buildLegalTranslationPrompt,
+  auditArticleTerminology,
   LegalGlossaryEntry,
   TranslationDirection,
 } from '../lib/legalGlossary';
@@ -1336,6 +1337,7 @@ export default function AdminPortal() {
   const [studioImportingFile, setStudioImportingFile] = useState<boolean>(false);
   const studioFileInputRef = useRef<HTMLInputElement | null>(null);
   const [studioPreviewMode, setStudioPreviewMode] = useState<'preview' | 'edit'>('preview');
+  const [studioAuditExpanded, setStudioAuditExpanded] = useState<boolean>(false);
   const studioVisualEditorRef = useRef<HTMLDivElement | null>(null);
   const [studioFeedback, setStudioFeedback] = useState<{
     type: 'success' | 'error';
@@ -1490,6 +1492,19 @@ export default function AdminPortal() {
           linkFilterCategory: studioLinkFilterCategory,
           selectedLinkIds: studioSelectedLinkIds,
         };
+
+  const studioActiveAuditText = useMemo(
+    () =>
+      [activeStudioPane.title, activeStudioPane.htmlContent || activeStudioPane.rawText]
+        .filter((part) => Boolean(part && part.trim()))
+        .join('\n\n'),
+    [activeStudioPane.title, activeStudioPane.htmlContent, activeStudioPane.rawText]
+  );
+
+  const studioTerminologyAudit = useMemo(
+    () => auditArticleTerminology(studioActiveAuditText, activeStudioLang),
+    [studioActiveAuditText, activeStudioLang]
+  );
 
   useEffect(() => {
     if (studioPreviewMode === 'edit' && studioVisualEditorRef.current) {
@@ -1973,9 +1988,25 @@ export default function AdminPortal() {
       const docRef = await addDoc(collection(db, 'blog'), dbData);
       await logActivity('CREATE', 'blog', docRef.id);
 
-      setStudioSlug(cleanedSlug);
+      setStudioRawText('');
+      setStudioFormatted(null);
+      setStudioTitle('');
+      setStudioSlug('');
+      setStudioExcerpt('');
+      setStudioMetaTitle('');
+      setStudioSeoMeta('');
+      setStudioSeoKeywords('');
+      setStudioImageAlt('');
+      setStudioHtmlContent('');
+      setStudioSelectedLinkIds([]);
+      setStudioTranslationByTab({ tr: null, en: null });
+      setStudioPreviewMode('preview');
+      setStudioAuditExpanded(false);
       setStudioImage(DEFAULT_BLOG_COVER);
       setStudioDate(getTodayDateString());
+      if (studioFileInputRef.current) {
+        studioFileInputRef.current.value = '';
+      }
 
       if (status === 'published') {
         const deployResult = await triggerCloudflareDeploy();
@@ -2136,10 +2167,19 @@ export default function AdminPortal() {
         logActivity('CREATE', 'blog', enDocRef.id),
       ]);
 
-      updateBilingualPane('tr', { slug: trSlug });
-      updateBilingualPane('en', { slug: enSlug });
+      setStudioBilingualPanes({
+        tr: createEmptyStudioPane(studioCategory),
+        en: createEmptyStudioPane(studioCategory),
+      });
+      setStudioSelectedLinkIds([]);
+      setStudioTranslationByTab({ tr: null, en: null });
+      setStudioPreviewMode('preview');
+      setStudioAuditExpanded(false);
       setStudioImage(DEFAULT_BLOG_COVER);
       setStudioDate(getTodayDateString());
+      if (studioFileInputRef.current) {
+        studioFileInputRef.current.value = '';
+      }
 
       if (status === 'published') {
         const deployResult = await triggerCloudflareDeploy();
@@ -3619,6 +3659,125 @@ export default function AdminPortal() {
                       <span className="opacity-75 font-mono text-[9px]">({check.detail})</span>
                     </div>
                   ))}
+                </div>
+              )}
+
+              {/* Live Zero-API Legal Terminology Audit Card */}
+              {studioActiveAuditText.trim().length > 0 && (
+                <div className="bg-brand-offwhite/70 border border-brand-navy/10 rounded-sm p-3.5 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Languages className="w-3.5 h-3.5 text-brand-gold shrink-0" />
+                      <span className="text-[10px] uppercase tracking-[0.18em] font-black text-brand-navy">
+                        Resmi Hukuk Terminolojisi Kontrolü
+                      </span>
+                      <span className="text-[9px] uppercase tracking-widest font-bold px-1.5 py-0.5 bg-white border border-brand-navy/10 text-brand-navy/60 rounded-sm">
+                        {lang.toUpperCase()}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      {studioTerminologyAudit.suggestions.length > 0 && (
+                        <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-amber-50 border border-amber-200/90 text-amber-800 text-[10px] font-bold">
+                          <AlertCircle className="w-3 h-3 text-amber-600 shrink-0" />
+                          {studioTerminologyAudit.suggestions.length} öneri
+                        </span>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          studioTerminologyAudit.matchedTerms.length > 0 &&
+                          setStudioAuditExpanded((prev) => !prev)
+                        }
+                        disabled={studioTerminologyAudit.matchedTerms.length === 0}
+                        className={cn(
+                          'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border text-[10px] font-bold transition-colors',
+                          studioTerminologyAudit.matchedTerms.length > 0
+                            ? 'bg-emerald-50/90 border-emerald-200/80 text-emerald-800 hover:bg-emerald-100/80 cursor-pointer'
+                            : 'bg-white border-brand-navy/10 text-brand-navy/50 cursor-default'
+                        )}
+                      >
+                        <CheckCircle2
+                          className={cn(
+                            'w-3 h-3 shrink-0',
+                            studioTerminologyAudit.matchedTerms.length > 0
+                              ? 'text-emerald-600'
+                              : 'text-brand-navy/35'
+                          )}
+                        />
+                        <span>{studioTerminologyAudit.matchedTerms.length} resmi terim doğrulandı</span>
+                        {studioTerminologyAudit.matchedTerms.length > 0 &&
+                          (studioAuditExpanded ? (
+                            <ChevronUp className="w-3 h-3 opacity-70" />
+                          ) : (
+                            <ChevronDown className="w-3 h-3 opacity-70" />
+                          ))}
+                      </button>
+                    </div>
+                  </div>
+
+                  {studioAuditExpanded && studioTerminologyAudit.matchedTerms.length > 0 && (
+                    <div className="pt-2 border-t border-brand-navy/10 flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
+                      {studioTerminologyAudit.matchedTerms.map((term, idx) => (
+                        <span
+                          key={`${term.tr}-${term.en}-${idx}`}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 bg-white border border-emerald-200/80 rounded-sm text-[10px] text-brand-navy/85"
+                        >
+                          <span className="font-semibold text-brand-navy">
+                            {lang === 'tr' ? term.tr : term.en}
+                          </span>
+                          <span className="text-brand-gold font-bold">↔</span>
+                          <span className="text-brand-navy/65">
+                            {lang === 'tr' ? term.en : term.tr}
+                          </span>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {studioTerminologyAudit.suggestions.length > 0 && (
+                    <div className="bg-amber-50/90 border border-amber-200/90 rounded-sm p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-black text-amber-900">
+                          <AlertCircle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                          <span>Resen Legal Terminoloji Önerileri</span>
+                        </div>
+                        {pane.htmlContent.trim() && studioPreviewMode !== 'edit' && (
+                          <button
+                            type="button"
+                            onClick={() => handleSetStudioPreviewMode('edit')}
+                            className="inline-flex items-center gap-1 text-[9px] uppercase tracking-widest font-black text-amber-900 hover:text-brand-navy underline underline-offset-4"
+                          >
+                            <Edit2 className="w-2.5 h-2.5" />
+                            Doğrudan Düzenle&apos;ye Geç
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="space-y-1.5">
+                        {studioTerminologyAudit.suggestions.map((item, idx) => (
+                          <div
+                            key={`${item.found}-${item.preferred}-${idx}`}
+                            className="bg-white/85 border border-amber-200/70 rounded-sm px-2.5 py-2 text-[11px] space-y-0.5"
+                          >
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="px-1.5 py-0.5 rounded-sm bg-amber-100/90 text-amber-900 font-semibold line-through decoration-amber-700/60">
+                                {item.found}
+                              </span>
+                              <span className="text-brand-navy/40 font-bold">→</span>
+                              <span className="px-1.5 py-0.5 rounded-sm bg-emerald-50 border border-emerald-200/80 text-emerald-900 font-bold">
+                                {item.preferred}
+                              </span>
+                            </div>
+                            <p className="text-[10px] text-brand-navy/65 leading-snug">
+                              {item.reason}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 

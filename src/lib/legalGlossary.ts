@@ -206,3 +206,198 @@ export function buildLegalTranslationPrompt(params: LegalTranslationPromptParams
     .filter(Boolean)
     .join('\n');
 }
+
+export interface TerminologySuggestion {
+  found: string;
+  preferred: string;
+  reason: string;
+}
+
+export interface TerminologyAuditResult {
+  matchedTerms: LegalGlossaryEntry[];
+  suggestions: TerminologySuggestion[];
+}
+
+interface TerminologyAuditRule {
+  termNorm: string;
+  fallbackLabel: string;
+  preferred: string;
+  reason: string;
+  /** Optional term that, if already present in the text, suppresses this suggestion */
+  suppressIfPresentNorm?: string;
+}
+
+const EN_AUDIT_RULES: TerminologyAuditRule[] = [
+  // Untranslated Turkish Resen Legal terms inside an English article
+  {
+    termNorm: 'tahdit kodu',
+    fallbackLabel: 'tahdit kodu',
+    preferred: 'Restriction Code',
+    reason: 'İngilizce makalede Türkçe terim çevrilmeden bırakılmış; Resen Legal resmi karşılığını kullanın.',
+  },
+  {
+    termNorm: 'izale-i şuyu',
+    fallbackLabel: 'izale-i şuyu',
+    preferred: 'Dissolution of Joint Ownership (Partition Lawsuit)',
+    reason: 'İngilizce makalede Türkçe terim çevrilmeden bırakılmış; Resen Legal resmi karşılığını kullanın.',
+  },
+  {
+    termNorm: 'izale-i suyu',
+    fallbackLabel: 'izale-i suyu',
+    preferred: 'Dissolution of Joint Ownership (Partition Lawsuit)',
+    reason: 'İngilizce makalede Türkçe terim çevrilmeden bırakılmış; Resen Legal resmi karşılığını kullanın.',
+  },
+  {
+    termNorm: 'tapu incelemesi',
+    fallbackLabel: 'tapu incelemesi',
+    preferred: 'Title Deed Due Diligence',
+    reason: 'İngilizce makalede Türkçe terim çevrilmeden bırakılmış; Resen Legal resmi karşılığını kullanın.',
+  },
+  {
+    termNorm: 'mavi kart',
+    fallbackLabel: 'mavi kart',
+    preferred: 'Blue Card (Law No. 5901)',
+    reason: 'İngilizce makalede Türkçe terim çevrilmeden bırakılmış; Resen Legal resmi karşılığını kullanın.',
+  },
+
+  // Informal English equivalents inside an English article
+  {
+    termNorm: 'entry ban code',
+    fallbackLabel: 'entry ban code',
+    preferred: 'Restriction Code',
+    reason: 'Gayriresmi İngilizce ifade yerine Resen Legal standart hukuk terminolojisini kullanın.',
+  },
+  {
+    termNorm: 'title deed check',
+    fallbackLabel: 'title deed check',
+    preferred: 'Title Deed Due Diligence',
+    reason: 'Gayriresmi İngilizce ifade yerine Resen Legal standart hukuk terminolojisini kullanın.',
+  },
+  {
+    termNorm: 'title deed review',
+    fallbackLabel: 'title deed review',
+    preferred: 'Title Deed Due Diligence',
+    reason: 'Gayriresmi İngilizce ifade yerine Resen Legal standart hukuk terminolojisini kullanın.',
+  },
+  {
+    termNorm: 'deed inspection',
+    fallbackLabel: 'deed inspection',
+    preferred: 'Title Deed Due Diligence',
+    reason: 'Gayriresmi İngilizce ifade yerine Resen Legal standart hukuk terminolojisini kullanın.',
+  },
+  {
+    termNorm: 'partition case',
+    fallbackLabel: 'partition case',
+    preferred: 'Dissolution of Joint Ownership (Partition Lawsuit)',
+    reason: 'Gayriresmi İngilizce ifade yerine Resen Legal standart hukuk terminolojisini kullanın.',
+  },
+  {
+    termNorm: 'dissolution of partnership',
+    fallbackLabel: 'dissolution of partnership',
+    preferred: 'Dissolution of Joint Ownership (Partition Lawsuit)',
+    reason: 'Gayriresmi İngilizce ifade yerine Resen Legal standart hukuk terminolojisini kullanın.',
+  },
+  {
+    termNorm: 'turkish data protection law',
+    fallbackLabel: 'Turkish Data Protection Law',
+    preferred: 'Turkish Personal Data Protection Law (KVKK)',
+    reason: 'Resmi mevzuat adıyla birlikte "(KVKK)" kısaltmasının kullanılması önerilir.',
+    suppressIfPresentNorm: 'kvkk',
+  },
+];
+
+const TR_AUDIT_RULES: TerminologyAuditRule[] = [
+  {
+    termNorm: 'restriction code',
+    fallbackLabel: 'Restriction Code',
+    preferred: 'Tahdit Kodu',
+    reason: 'Türkçe makalede İngilizce terim çevrilmeden bırakılmış; resmi Türkçe karşılığını kullanın.',
+  },
+  {
+    termNorm: 'title deed due diligence',
+    fallbackLabel: 'Title Deed Due Diligence',
+    preferred: 'Tapu İncelemesi',
+    reason: 'Türkçe makalede İngilizce terim çevrilmeden bırakılmış; resmi Türkçe karşılığını kullanın.',
+  },
+  {
+    termNorm: 'dissolution of joint ownership',
+    fallbackLabel: 'Dissolution of Joint Ownership',
+    preferred: 'İzale-i Şuyu',
+    reason: 'Türkçe makalede İngilizce terim çevrilmeden bırakılmış; resmi Türkçe karşılığını kullanın.',
+  },
+  {
+    termNorm: 'blue card',
+    fallbackLabel: 'Blue Card',
+    preferred: 'Mavi Kart',
+    reason: 'Türkçe makalede İngilizce terim çevrilmeden bırakılmış; resmi Türkçe karşılığını kullanın.',
+  },
+  {
+    termNorm: 'turkish personal data protection law',
+    fallbackLabel: 'Turkish Personal Data Protection Law',
+    preferred: 'KVKK',
+    reason: 'Türkçe makalede İngilizce mevzuat adı yerine resmi "KVKK" karşılığını kullanın.',
+  },
+];
+
+function extractSurfacePhrase(
+  plainText: string,
+  normalizedTerm: string,
+  fallbackLabel: string
+): string {
+  const escaped = escapeRegExp(normalizedTerm)
+    .replace(/i/g, '[iİ]')
+    .replace(/ı/g, '[ıI]');
+  const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'iu');
+  const match = plainText.match(pattern);
+  return match ? match[0] : fallbackLabel;
+}
+
+/**
+ * Performs a 100% client-side, zero-API legal terminology audit on TR or EN article text
+ * against the official Resen Legal glossary and custom firm terminology standards.
+ */
+export function auditArticleTerminology(
+  text: string,
+  lang: 'tr' | 'en'
+): TerminologyAuditResult {
+  const plainText = stripHtmlAndNormalizeText(text);
+  if (!plainText) {
+    return { matchedTerms: [], suggestions: [] };
+  }
+
+  const matchedTerms = findMatchingGlossaryTerms(
+    plainText,
+    lang === 'tr' ? 'tr-to-en' : 'en-to-tr'
+  );
+
+  const normalizedText = normalizeForTurkishMatch(plainText);
+  const rules = lang === 'en' ? EN_AUDIT_RULES : TR_AUDIT_RULES;
+  const suggestions: TerminologySuggestion[] = [];
+  const seenKeys = new Set<string>();
+
+  for (const rule of rules) {
+    if (!hasWholeTermMatch(normalizedText, rule.termNorm)) {
+      continue;
+    }
+    if (
+      rule.suppressIfPresentNorm &&
+      hasWholeTermMatch(normalizedText, rule.suppressIfPresentNorm)
+    ) {
+      continue;
+    }
+
+    const dedupeKey = `${rule.termNorm}=>${rule.preferred}`;
+    if (seenKeys.has(dedupeKey)) continue;
+    seenKeys.add(dedupeKey);
+
+    const found = extractSurfacePhrase(plainText, rule.termNorm, rule.fallbackLabel);
+    suggestions.push({
+      found,
+      preferred: rule.preferred,
+      reason: rule.reason,
+    });
+  }
+
+  return { matchedTerms, suggestions };
+}
+
