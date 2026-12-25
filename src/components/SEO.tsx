@@ -23,6 +23,54 @@ interface SEOProps {
   alternateLinks?: Array<{ hrefLang: string; href: string }>;
 }
 
+function formatBlogMetaTitle(
+  rawTitle: string | undefined,
+  disableSuffix: boolean | undefined,
+  fallbackSiteName: string
+): string {
+  const trimmed = (rawTitle || '').trim();
+  if (!trimmed) return fallbackSiteName;
+  if (disableSuffix || /resen\s+legal/i.test(trimmed)) {
+    return trimmed;
+  }
+  if (trimmed.length <= 51) {
+    return `${trimmed} | Resen Legal`;
+  }
+  return trimmed;
+}
+
+function clampMetaDescription(desc: string, maxLen = 158): string {
+  const normalized = (desc || '').replace(/\s+/g, ' ').trim();
+  if (!normalized || normalized.length <= maxLen) {
+    return normalized;
+  }
+
+  // Prefer ending cleanly at a sentence boundary between 115 and maxLen chars
+  const windowText = normalized.slice(0, maxLen);
+  let bestSentenceEnd = -1;
+  for (let i = windowText.length - 1; i >= 114; i--) {
+    const ch = windowText[i];
+    if (ch === '.' || ch === '!' || ch === '?') {
+      const nextChar = normalized[i + 1];
+      if (!nextChar || /\s/.test(nextChar)) {
+        bestSentenceEnd = i + 1;
+        break;
+      }
+    }
+  }
+  if (bestSentenceEnd >= 115) {
+    return normalized.slice(0, bestSentenceEnd).trim();
+  }
+
+  // Otherwise trim at the last word boundary before maxLen - 1, strip trailing punctuation, and append ellipsis
+  const slice = normalized.slice(0, maxLen - 1);
+  const lastSpace = slice.lastIndexOf(' ');
+  const trimmed = (lastSpace > 0 ? slice.slice(0, lastSpace) : slice)
+    .replace(/[\s,;:–—-]+$/g, '')
+    .trim();
+  return `${trimmed}…`;
+}
+
 const SEO: React.FC<SEOProps> = ({
   title,
   description,
@@ -58,9 +106,14 @@ const SEO: React.FC<SEOProps> = ({
   }, []);
 
   const siteName = dynamicSettings?.title || 'Resen Legal & Consultancy';
-  const fullTitle = disableSuffix ? (title || siteName) : (title ? `${title} | ${siteName}` : siteName);
+  const fullTitle = isBlogDetail
+    ? formatBlogMetaTitle(title, disableSuffix, siteName)
+    : disableSuffix
+      ? (title || siteName)
+      : (title ? `${title} | ${siteName}` : siteName);
   const defaultDescription = dynamicSettings?.description || 'Expert legal consultancy specializing in Immigration Law, Corporate Law, and GDPR. Resen Legal & Consultancy provides professional advice for international and local legal matters.';
-  const metaDescription = description || defaultDescription;
+  const rawDescription = description || defaultDescription;
+  const metaDescription = isBlogDetail ? clampMetaDescription(rawDescription, 158) : rawDescription;
   const baseUrl = 'https://resenlegal.com';
   const pageUrl = canonical ? `${baseUrl}${canonical}` : baseUrl;
   const metaImage = image || 'https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png';

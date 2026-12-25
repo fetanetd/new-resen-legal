@@ -147,6 +147,52 @@ function getSocialThumbnailUrl(imageUrl?: string): string {
   return imageUrl;
 }
 
+function formatBlogMetaTitle(
+  rawTitle: string | undefined,
+  disableSuffix: boolean,
+  fallbackSiteName = "Resen Legal & Consultancy"
+): string {
+  const trimmed = (rawTitle || "").trim();
+  if (!trimmed) return fallbackSiteName;
+  if (disableSuffix || /resen\s+legal/i.test(trimmed)) {
+    return trimmed;
+  }
+  if (trimmed.length <= 51) {
+    return `${trimmed} | Resen Legal`;
+  }
+  return trimmed;
+}
+
+function clampMetaDescription(desc: string, maxLen = 158): string {
+  const normalized = (desc || "").replace(/\s+/g, " ").trim();
+  if (!normalized || normalized.length <= maxLen) {
+    return normalized;
+  }
+
+  const windowText = normalized.slice(0, maxLen);
+  let bestSentenceEnd = -1;
+  for (let i = windowText.length - 1; i >= 114; i--) {
+    const ch = windowText[i];
+    if (ch === "." || ch === "!" || ch === "?") {
+      const nextChar = normalized[i + 1];
+      if (!nextChar || /\s/.test(nextChar)) {
+        bestSentenceEnd = i + 1;
+        break;
+      }
+    }
+  }
+  if (bestSentenceEnd >= 115) {
+    return normalized.slice(0, bestSentenceEnd).trim();
+  }
+
+  const slice = normalized.slice(0, maxLen - 1);
+  const lastSpace = slice.lastIndexOf(" ");
+  const trimmed = (lastSpace > 0 ? slice.slice(0, lastSpace) : slice)
+    .replace(/[\s,;:–—-]+$/g, "")
+    .trim();
+  return `${trimmed}…`;
+}
+
 // Timeout wrap for firestore calls to ensure build never hangs
 const withTimeout = <T>(promise: Promise<T>, ms: number = 15000): Promise<T> => {
   return new Promise<T>((resolve, reject) => {
@@ -388,12 +434,24 @@ async function main() {
     const postImage = post.image || "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png";
     const postCanonical = `https://resenlegal.com/blog/${slug}/`;
     
+    const rawMetaDesc =
+      (typeof post.metaDescription === "string" && post.metaDescription.trim()) ||
+      (typeof post.metaDescription === "object" && post.metaDescription
+        ? getServerTranslation(post.metaDescription, postLang, post.language).trim()
+        : "") ||
+      (typeof post.seoMeta === "string" && post.seoMeta.trim()) ||
+      (typeof post.seoMeta === "object" && post.seoMeta
+        ? getServerTranslation(post.seoMeta, postLang, post.language).trim()
+        : "") ||
+      postExcerpt;
+    const clampedPostDescription = clampMetaDescription(rawMetaDesc, 158);
+
     // Create Article Schema
     const articleStructuredData = {
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": postTitle,
-      "description": postExcerpt,
+      "description": clampedPostDescription,
       "image": [postImage],
       "datePublished": postDate,
       "dateModified": postDate,
@@ -416,7 +474,8 @@ async function main() {
     };
     
     const siteName = "Resen Legal & Consultancy";
-    const fullTitle = post.metaTitle ? post.metaTitle : `${postTitle} | ${siteName}`;
+    const explicitMetaTitle = typeof post.metaTitle === "string" ? post.metaTitle.trim() : "";
+    const fullTitle = formatBlogMetaTitle(explicitMetaTitle || postTitle, Boolean(explicitMetaTitle), siteName);
     
     // Replace page-level lang on <html> structure
     html = html.replace('<html lang="en">', `<html lang="${postLang}">`);
@@ -424,14 +483,14 @@ async function main() {
     // Replace Head elements with dynamic properties
     html = html.replace(/<title data-static="true">.*?<\/title>/, `<title>${fullTitle}</title>`);
     html = html.replace(/<meta data-static="true" name="title" content="[^"]*"\s*\/?>/, `<meta name="title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
-    html = html.replace(/<meta data-static="true" name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${postExcerpt.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${clampedPostDescription.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" name="keywords" content="[^"]*"\s*\/?>/, `<meta name="keywords" content="${postKeywords.replace(/"/g, '&quot;')}" />`);
     
     html = html.replace(/<meta data-static="true" property="og:type" content="[^"]*"\s*\/?>/, `<meta property="og:type" content="article" />`);
     const postLocale = postLang === "tr" ? "tr_TR" : "en_US";
     html = html.replace(/<meta data-static="true" property="og:locale" content="[^"]*"\s*\/?>/, `<meta property="og:locale" content="${postLocale}" />`);
     html = html.replace(/<meta data-static="true" property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
-    html = html.replace(/<meta data-static="true" property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${postExcerpt.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${clampedPostDescription.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${postCanonical}" />`);
     const postSocialThumbnail = getSocialThumbnailUrl(postImage);
     const postImageType = postSocialThumbnail.includes(".png") ? "image/png" : "image/jpeg";
@@ -440,7 +499,7 @@ async function main() {
     
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:card" content="[^"]*"\s*\/?>/, `<meta name="twitter:card" content="summary" />`);
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${fullTitle.replace(/"/g, '&quot;')}" />`);
-    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${postExcerpt.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${clampedPostDescription.replace(/"/g, '&quot;')}" />`);
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${postCanonical}" />`);
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${postSocialThumbnail}" />`);
     
