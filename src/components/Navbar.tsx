@@ -183,10 +183,13 @@ export default function Navbar() {
         />
       </div>
 
-      <nav className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-500 py-6 px-6 lg:px-12",
-        isScrolled ? "bg-brand-offwhite/95 backdrop-blur-md shadow-sm py-4" : "bg-transparent"
-      )}>
+      <nav
+        lang={i18n.language?.startsWith('tr') ? 'tr' : 'en'}
+        className={cn(
+          "fixed top-0 w-full z-50 transition-all duration-500 py-6 px-6 lg:px-12",
+          isScrolled ? "bg-brand-offwhite/95 backdrop-blur-md shadow-sm py-4" : "bg-transparent"
+        )}
+      >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
         <Link 
@@ -346,6 +349,7 @@ export default function Navbar() {
     <AnimatePresence>
       {showContactPrompt && (
         <motion.div
+          lang={i18n.language?.startsWith('tr') ? 'tr' : 'en'}
           initial={{ opacity: 0, y: 50, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}

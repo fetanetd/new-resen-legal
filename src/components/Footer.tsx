@@ -8,7 +8,7 @@ import { isAdminEmail } from '../constants/auth';
 import LegalModal from './LegalModal';
 
 const Footer: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [modalContent, setModalContent] = useState<{ title: string; content: string } | null>(null);
   const [user, setUser] = useState<FirebaseUser | null>(null);
 
@@ -27,7 +27,10 @@ const Footer: React.FC = () => {
 
   return (
     <>
-      <footer className="bg-bg-deep pt-8 pb-4 border-t border-theme-border transition-colors duration-300">
+      <footer
+        lang={i18n.language?.startsWith('tr') ? 'tr' : 'en'}
+        className="bg-bg-deep pt-8 pb-4 border-t border-theme-border transition-colors duration-300"
+      >
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           {/* Top Section: Logo */}
           <div className="flex justify-center md:justify-start mb-2">

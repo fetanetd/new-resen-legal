@@ -68,9 +68,11 @@ export default function BlogPostDetail() {
   const postCategory = useMemo(() => {
     if (!post) return '';
 
+    const postDisplayLang: 'tr' | 'en' = post.language === 'tr' ? 'tr' : 'en';
+
     // Prioritize showing the actual selected category chosen when the article was published/saved
     if (post.category) {
-      return getCategoryTranslation(post.category, i18n.language, firestoreServices);
+      return getCategoryTranslation(post.category, postDisplayLang, firestoreServices);
     }
 
     // Fallback heuristic overrides for older/mock posts where the category was not explicitly stored
@@ -85,11 +87,11 @@ export default function BlogPostDetail() {
       contentText.includes('galler mahkemelerinden');
 
     if (isFamilyAndDivorce) {
-      return i18n.language.startsWith('tr') ? 'Aile Hukuku & Tanıma-Tenfiz' : 'International Family Law';
+      return postDisplayLang === 'tr' ? 'Aile Hukuku & Tanıma-Tenfiz' : 'International Family Law';
     }
 
     return '';
-  }, [post, i18n.language, firestoreServices]);
+  }, [post, firestoreServices]);
 
   const teamMembers = useMemo(() => {
     const merged = [...firestoreTeam];
@@ -534,14 +536,14 @@ export default function BlogPostDetail() {
           .trim();
 
         const alertDiv = document.createElement('div');
-        alertDiv.className = 'my-8 p-5 sm:p-6 bg-amber-50/70 border-l-[3.5px] border-amber-600 rounded-sm flex gap-4 shadow-sm break-inside-avoid text-left';
+        alertDiv.className = 'resen-callout resen-callout-warning flex gap-3.5 sm:gap-4 shadow-sm break-inside-avoid text-left';
         alertDiv.innerHTML = `
           <div class="text-amber-600 shrink-0 mt-0.5">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
-          <div>
-            <h5 class="text-brand-navy font-bold text-[11px] uppercase tracking-[0.15em] mb-1.5">${title}</h5>
-            <div class="text-brand-navy/85 text-[15px] sm:text-[15.5px] font-light leading-relaxed m-0 p-0">${rawContent || text}</div>
+          <div class="min-w-0 flex-1">
+            <h5 class="resen-callout-title">${title}</h5>
+            <div class="resen-callout-body">${rawContent || text}</div>
           </div>
         `;
         node.replaceWith(alertDiv);
@@ -554,14 +556,14 @@ export default function BlogPostDetail() {
           .trim();
 
         const infoDiv = document.createElement('div');
-        infoDiv.className = 'my-8 p-5 sm:p-6 bg-[#f6f8f6] border-l-[3.5px] border-emerald-600 rounded-sm flex gap-4 shadow-sm break-inside-avoid text-left';
+        infoDiv.className = 'resen-callout resen-callout-advisory flex gap-3.5 sm:gap-4 shadow-sm break-inside-avoid text-left';
         infoDiv.innerHTML = `
           <div class="text-emerald-700 shrink-0 mt-0.5">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
           </div>
-          <div>
-            <h5 class="text-brand-navy font-bold text-[11px] uppercase tracking-[0.15em] mb-1.5">${title}</h5>
-            <div class="text-brand-navy/85 text-[15px] sm:text-[15.5px] font-light leading-relaxed m-0 p-0">${rawContent || text}</div>
+          <div class="min-w-0 flex-1">
+            <h5 class="resen-callout-title">${title}</h5>
+            <div class="resen-callout-body">${rawContent || text}</div>
           </div>
         `;
         node.replaceWith(infoDiv);
@@ -571,16 +573,16 @@ export default function BlogPostDetail() {
     // 4. Transform lists programmatically (UL Unordered checklists)
     const uls = Array.from(div.querySelectorAll('ul'));
     uls.forEach((ul) => {
-      ul.className = "space-y-4 my-8 pl-0 list-none text-left";
+      ul.className = "space-y-3 my-6 pl-0 list-none text-left";
       const lis = Array.from(ul.querySelectorAll('li'));
       lis.forEach((li) => {
         const originalContent = li.innerHTML || '';
-        li.className = "flex items-start gap-x-3.5 text-[17px] sm:text-[18px] text-brand-navy/85 font-light leading-[1.75] mb-2";
+        li.className = "flex items-start gap-x-3 text-[#1B2220] leading-[1.75]";
         li.innerHTML = `
           <span class="text-brand-gold shrink-0 mt-1.5">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           </span>
-          <span class="flex-1">${originalContent}</span>
+          <span class="flex-1 min-w-0">${originalContent}</span>
         `;
       });
     });
@@ -588,10 +590,10 @@ export default function BlogPostDetail() {
     // 5. Transform ordered lists (OL Ordered lists)
     const ols = Array.from(div.querySelectorAll('ol'));
     ols.forEach((ol) => {
-      ol.className = "space-y-4 my-8 pl-4 list-decimal marker:text-brand-gold marker:font-bold marker:font-mono text-left";
+      ol.className = "space-y-3 my-6 pl-5 list-decimal marker:text-brand-gold marker:font-bold marker:font-mono text-left";
       const lis = Array.from(ol.querySelectorAll('li'));
       lis.forEach((li) => {
-        li.className = "pl-2 text-[17px] sm:text-[18px] text-brand-navy/85 font-light leading-[1.75] mb-2";
+        li.className = "pl-1.5 text-[#1B2220] leading-[1.75]";
       });
     });
 
@@ -601,29 +603,29 @@ export default function BlogPostDetail() {
       // Style headers
       const ths = Array.from(table.querySelectorAll('th'));
       ths.forEach((th) => {
-        th.className = "px-6 py-4.5 bg-brand-navy/5 font-serif text-[12px] sm:text-xs font-bold uppercase tracking-widest text-brand-navy border-b border-brand-navy/15 text-left font-serif min-w-[120px]";
+        th.className = "px-4 sm:px-5 py-3.5 bg-brand-navy/5 font-serif text-xs font-bold uppercase tracking-wider text-brand-navy border-b border-brand-navy/15 text-left whitespace-nowrap";
       });
 
       // Style details
       const tds = Array.from(table.querySelectorAll('td'));
       tds.forEach((td) => {
-        td.className = "px-6 py-4.5 border-b border-brand-navy/5 text-brand-navy/80 hover:text-brand-navy transition-colors font-sans text-xs sm:text-sm leading-relaxed align-middle";
+        td.className = "px-4 sm:px-5 py-3.5 border-b border-brand-navy/10 text-[#1B2220] font-sans leading-relaxed align-top";
       });
 
       // Zebra rows
       const trs = Array.from(table.querySelectorAll('tbody tr'));
       trs.forEach((tr, index) => {
-        tr.className = index % 2 === 0 ? "bg-white hover:bg-brand-navy/[0.01] transition-colors" : "bg-[#fcfbf9]/60 hover:bg-brand-navy/[0.01] transition-colors";
+        tr.className = index % 2 === 0 ? "bg-white hover:bg-brand-navy/[0.015] transition-colors" : "bg-[#fcfbf9]/75 hover:bg-brand-navy/[0.015] transition-colors";
       });
 
       // Wrap in responsive container
       const wrapper = document.createElement('div');
-      wrapper.className = "my-10 overflow-x-auto w-full border border-brand-navy/10 rounded-sm shadow-sm max-w-full block scrollbar-thin scrollbar-thumb-brand-gold";
+      wrapper.className = "resen-table-wrapper block max-w-full scrollbar-thin scrollbar-thumb-brand-gold";
       
       table.parentNode?.insertBefore(wrapper, table);
       wrapper.appendChild(table);
       
-      table.className = "w-full border-collapse text-left text-brand-navy min-w-[650px]";
+      table.className = "w-full border-collapse text-left text-[#1B2220] min-w-[540px]";
     });
 
     return {
@@ -631,7 +633,7 @@ export default function BlogPostDetail() {
       headings: extractedHeadings,
       readingTime: estimatedTime
     };
-  }, [postContent, editorialIntro]);
+  }, [postContent, editorialIntro, post?.language]);
 
   const [activeId, setActiveId] = useState<string>('');
 
@@ -787,8 +789,9 @@ export default function BlogPostDetail() {
 
   const currentSlug = getPostSlug(post);
   const linkedSlug = post.linkedPostSlug?.trim();
-  const postLang: 'tr' | 'en' = post.language === 'tr' ? 'tr' : 'en';
-  const linkedLang: 'tr' | 'en' = post.linkedPostLang || (postLang === 'tr' ? 'en' : 'tr');
+  const isTurkishPost = post.language === 'tr';
+  const postLang: 'tr' | 'en' = isTurkishPost ? 'tr' : 'en';
+  const linkedLang: 'tr' | 'en' = post.linkedPostLang || (isTurkishPost ? 'en' : 'tr');
 
   const alternateLinks = linkedSlug
     ? (() => {
@@ -837,26 +840,24 @@ export default function BlogPostDetail() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-deep overflow-x-hidden blog-print-container">
+    <div className="min-h-screen bg-bg-deep overflow-x-clip blog-print-container">
       <style>{`
-        /* Desktop alignment: ensure first-child elements of the article start from exactly mt-0 and pt-0 */
-        .article-content > *:first-child,
-        .article-content > *:first-child > *:first-child {
+        /* Desktop alignment: ensure first-child text/headings start cleanly at top without stripping callouts or table wrappers */
+        .article-content > *:first-child:not(.resen-callout):not(.resen-table-wrapper) {
           margin-top: 0 !important;
           padding-top: 0 !important;
         }
 
-        /* Force transparent & borderless layouts for nested layout tags within article container style */
+        /* Force transparent & borderless layouts only for pasted structural wrappers — NEVER callouts or table wrappers */
         .article-content main,
         .article-content section,
-        .article-content > div {
+        .article-content > div:not(.resen-callout):not(.resen-table-wrapper) {
           background: transparent !important;
           background-color: transparent !important;
           background-image: none !important;
           border: none !important;
           border-width: 0 !important;
           box-shadow: none !important;
-          box-shadow: 0 0 0 0 transparent !important;
           border-radius: 0 !important;
           --tw-shadow: 0 0 #0000 !important;
           --tw-ring-width: 0px !important;
@@ -871,7 +872,6 @@ export default function BlogPostDetail() {
           border: none !important;
           border-width: 0 !important;
           box-shadow: none !important;
-          box-shadow: 0 0 0 0 transparent !important;
           border-radius: 0 !important;
           --tw-shadow: 0 0 #0000 !important;
           --tw-ring-width: 0px !important;
@@ -879,16 +879,146 @@ export default function BlogPostDetail() {
           margin-top: 0 !important;
         }
 
-        /* Ensure all text elements (paragraphs, list items, etc) except headings inside article-content have the exact same size as standard paragraphs (falling back to 14px) */
-        .article-content p,
+        /* Explicit vertical rhythm, darker charcoal text (#1B2220), and crisp typography (default 14px) */
+        .article-content {
+          color: #1B2220;
+          font-size: var(--article-font-size, 14px);
+        }
+
+        .article-content p {
+          font-size: var(--article-font-size, 14px) !important;
+          color: #1B2220;
+          margin-top: 0;
+          margin-bottom: 1.35em;
+          line-height: 1.78 !important;
+        }
+
         .article-content li,
         .article-content blockquote,
         .article-content td,
-        .article-content th,
         .article-content span,
         .article-content a:not([class*="heading"]) {
           font-size: var(--article-font-size, 14px) !important;
           line-height: 1.75 !important;
+        }
+
+        .article-content li,
+        .article-content td,
+        .article-content blockquote {
+          color: #1B2220;
+        }
+
+        .article-content strong {
+          color: #0d3b32;
+          font-weight: 600;
+        }
+
+        .article-content a:not([class*="heading"]) {
+          color: #8f6f2c;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+
+        .article-content a:not([class*="heading"]):hover {
+          color: #0d3b32;
+        }
+
+        .article-content h2 {
+          font-family: Georgia, serif;
+          font-size: 1.55em;
+          font-weight: 600;
+          line-height: 1.3;
+          color: #0d3b32;
+          border-left: 3px solid #b89b5e;
+          padding-left: 14px;
+          margin-top: 2.25rem;
+          margin-bottom: 1rem;
+        }
+
+        .article-content h3 {
+          font-family: Georgia, serif;
+          font-size: 1.25em;
+          font-weight: 600;
+          line-height: 1.35;
+          color: #0d3b32;
+          margin-top: 1.75rem;
+          margin-bottom: 0.75rem;
+        }
+
+        /* Callout boxes (Advisory / Note & Warning) */
+        .article-content .resen-callout {
+          border-radius: 4px;
+          padding: 18px 22px;
+          margin: 24px 0;
+        }
+
+        .article-content .resen-callout-advisory {
+          background-color: #f3f7f5;
+          border-left: 4px solid #0d6e58;
+        }
+
+        .article-content .resen-callout-warning {
+          background-color: #fffbeb;
+          border-left: 4px solid #d97706;
+        }
+
+        .article-content .resen-callout-title {
+          font-family: var(--font-sans);
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.15em;
+          color: #0d3b32;
+          margin: 0 0 6px 0;
+          text-transform: uppercase;
+        }
+
+        .article-content .resen-callout-body {
+          color: #1B2220;
+          font-size: var(--article-font-size, 14px);
+          line-height: 1.72;
+          margin: 0;
+          padding: 0;
+        }
+
+        .article-content .resen-callout p:last-child {
+          margin-bottom: 0;
+        }
+
+        /* Table wrappers & non-splitting headers */
+        .article-content .resen-table-wrapper {
+          margin: 24px 0;
+          overflow-x: auto;
+          width: 100%;
+          border: 1px solid rgba(6, 78, 59, 0.12);
+          border-radius: 4px;
+          box-shadow: 0 1px 3px rgba(6, 78, 59, 0.06);
+          background-color: #ffffff;
+        }
+
+        .article-content th {
+          font-size: 12px !important;
+          line-height: 1.4 !important;
+          word-break: normal !important;
+          overflow-wrap: normal !important;
+          white-space: nowrap !important;
+          color: #0d3b32;
+        }
+
+        .article-content td {
+          word-break: normal;
+          overflow-wrap: break-word;
+          color: #1B2220;
+        }
+
+        .article-content img {
+          max-width: 100%;
+          height: auto;
+          border-radius: 4px;
+        }
+
+        .article-content pre {
+          max-width: 100%;
+          overflow-x: auto;
         }
 
         .article-content span {
@@ -1083,9 +1213,9 @@ export default function BlogPostDetail() {
         style={{ scaleX }}
       />
 
-      <main lang={postLang} className="pt-24 pb-24 overflow-x-hidden">
+      <main lang={postLang} className="pt-20 md:pt-24 pb-20 md:pb-24 overflow-x-clip">
         {/* Shortened Hero Header with high-contrast screen styling */}
-        <div className="relative h-[35vh] md:h-[45vh] min-h-[300px] w-full overflow-hidden blog-hero-header">
+        <div lang={postLang} className="relative h-[34vh] md:h-[45vh] min-h-[280px] md:min-h-[300px] w-full overflow-hidden blog-hero-header">
           <img 
             src={post.image || null} 
             alt={post.imageAlt || postTitle}
@@ -1111,7 +1241,7 @@ export default function BlogPostDetail() {
                   transition={{ delay: 0.05 }}
                   className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-navy/80 backdrop-blur-md rounded-full text-[10px] font-extrabold text-white border border-white/10 uppercase tracking-[0.1em] animate-fadeIn"
                 >
-                  <span>{i18n.language === 'tr' ? 'DİL' : 'LANG'}: {post.language ? post.language.toUpperCase() : 'TR'}</span>
+                  <span>{isTurkishPost ? 'DİL: TR' : 'LANG: EN'}</span>
                 </motion.div>
               </div>
               
@@ -1136,11 +1266,13 @@ export default function BlogPostDetail() {
                 </div>
                 <div className="flex items-center gap-1.5 text-[10px] md:text-xs uppercase tracking-widest font-semibold">
                   <Clock className="w-3.5 h-3.5 text-brand-gold" />
-                  {readingTime} {t('common.minRead')}
+                  {isTurkishPost ? `${readingTime} DK OKUMA` : `${readingTime} MIN READ`}
                 </div>
                 {author && (
                   <div className="flex items-center gap-1.5 text-[10px] md:text-xs font-semibold">
-                    <span className="uppercase tracking-tight opacity-40">{t('blogSection.writtenBy')}</span>
+                    <span className="uppercase tracking-tight opacity-40">
+                      {isTurkishPost ? 'YAZAN:' : 'WRITTEN BY'}
+                    </span>
                     <span className="text-white hover:text-brand-gold transition-colors">{author.name}</span>
                   </div>
                 )}
@@ -1149,19 +1281,20 @@ export default function BlogPostDetail() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 mt-16 md:mt-24 w-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mt-6 sm:mt-10 md:mt-20 w-full">
           {/* Back to Blog Button */}
-          <div className={`mb-12 blog-back-button${linkedSlug ? ' flex flex-wrap items-center justify-between gap-4' : ''}`}>
+          <div className={`mb-5 sm:mb-8 md:mb-10 blog-back-button${linkedSlug ? ' flex flex-wrap items-center justify-between gap-3 sm:gap-4' : ''}`}>
             <Link 
               to="/blog/"
-              className="inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] font-black text-brand-navy/60 hover:text-brand-gold transition-all"
+              className="inline-flex items-center gap-2.5 text-[10px] uppercase tracking-[0.2em] font-black text-brand-navy/60 hover:text-brand-gold transition-all py-1.5"
             >
               <ArrowLeft className="w-4 h-4" />
-              {t('blogSection.backToBlog')}
+              {isTurkishPost ? 'BLOG’A DÖN' : 'BACK TO BLOG'}
             </Link>
             {linkedSlug && (
               <Link
                 to={`/blog/${linkedSlug}/`}
+                lang={linkedLang}
                 onClick={() => {
                   if (i18n.language !== linkedLang) {
                     i18n.changeLanguage(linkedLang);
@@ -1175,19 +1308,21 @@ export default function BlogPostDetail() {
             )}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start w-full blog-grid-layout">
-            {/* Left Column: Table of Contents and Sharing */}
-            <aside className="lg:col-span-4 mt-0 pt-0 w-full overflow-hidden self-start">
-              <div className="sticky top-32 mt-0 pt-0 space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start w-full blog-grid-layout">
+            {/* Left Column: Sticky Desktop Table of Contents, Reading Options, and Sharing */}
+            <aside lang={postLang} className="hidden lg:block lg:col-span-4 mt-0 pt-0 w-full lg:sticky lg:top-28 self-start">
+              <div className="mt-0 pt-0 space-y-6">
                 {/* Table of Contents Card (Desktop Only) */}
                 {headings.length > 0 && (
-                  <div className="hidden lg:block bg-white border border-brand-navy/10 p-6 md:p-8 rounded-sm shadow-sm hover:shadow-md transition-shadow duration-300 w-full blog-toc-card mt-0">
-                    <div className="flex items-center gap-3 text-brand-gold mb-6 pb-4 border-b border-brand-navy/5">
+                  <div className="bg-white border border-brand-navy/10 p-6 md:p-7 rounded-sm shadow-sm hover:shadow-md transition-shadow duration-300 w-full blog-toc-card mt-0">
+                    <div className="flex items-center gap-3 text-brand-gold mb-5 pb-3.5 border-b border-brand-navy/5">
                       <div className="w-8 h-[1px] bg-brand-gold" />
-                      <span className="text-[10px] uppercase tracking-[0.3em] font-black">{t('blogSection.contents')}</span>
+                      <span className="text-[10px] uppercase tracking-[0.3em] font-black">
+                        {isTurkishPost ? 'İÇİNDEKİLER' : 'CONTENTS'}
+                      </span>
                     </div>
                     
-                    <nav className="space-y-4 max-h-[45vh] overflow-y-auto pr-2 custom-scrollbar">
+                    <nav className="space-y-3.5 max-h-[42vh] overflow-y-auto pr-2 custom-scrollbar">
                       {headings.map((heading) => (
                         <button
                           key={heading.id}
@@ -1210,7 +1345,7 @@ export default function BlogPostDetail() {
                           <span className={`${
                             activeId === heading.id 
                               ? 'text-brand-gold font-bold translate-x-1' 
-                              : 'text-brand-navy/60 font-medium group-hover:text-brand-gold group-hover:translate-x-1'
+                              : 'text-brand-navy/65 font-medium group-hover:text-brand-gold group-hover:translate-x-1'
                           } transition-all duration-300 leading-relaxed`}>
                             {heading.text}
                           </span>
@@ -1218,30 +1353,30 @@ export default function BlogPostDetail() {
                       ))}
                     </nav>
 
-                    <div className="mt-6 pt-4 border-t border-brand-navy/5 blog-back-to-top">
+                    <div className="mt-5 pt-4 border-t border-brand-navy/5 blog-back-to-top">
                       <button 
                         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                        className="text-[10px] uppercase tracking-widest font-black text-brand-navy/40 hover:text-brand-gold transition-colors flex items-center gap-2"
+                        className="text-[10px] uppercase tracking-widest font-black text-brand-navy/45 hover:text-brand-gold transition-colors flex items-center gap-2"
                       >
                         <div className="w-4 h-[1px] bg-brand-navy/20" />
-                        {t('blogSection.backToTop')}
+                        {isTurkishPost ? 'YUKARI ÇIK' : 'BACK TO TOP'}
                       </button>
                     </div>
                   </div>
                 )}
 
                 {/* Font Size Settings Card (Desktop Only) */}
-                <div className="hidden lg:block bg-white border border-brand-navy/10 p-6 rounded-sm shadow-sm hover:shadow-md transition-all duration-300 w-full blog-font-size-card">
+                <div className="bg-white border border-brand-navy/10 p-6 rounded-sm shadow-sm hover:shadow-md transition-all duration-300 w-full blog-font-size-card">
                   <div className="flex items-center gap-3 text-brand-gold mb-4 pb-3 border-b border-brand-navy/5">
                     <Type className="w-4 h-4 text-brand-gold" />
                     <span className="text-[10px] uppercase tracking-[0.3em] font-black">
-                      {i18n.language === 'tr' ? 'OKUMA SEÇENEKLERİ' : 'READING OPTIONS'}
+                      {isTurkishPost ? 'OKUMA SEÇENEKLERİ' : 'READING OPTIONS'}
                     </span>
                   </div>
                   <div className="space-y-4">
                     <div>
                       <span className="text-[10px] uppercase font-bold tracking-wider text-brand-navy/65 block mb-2">
-                        {i18n.language === 'tr' ? 'MAKALENİN PUNTO BOYUTU:' : 'ARTICLE FONT SIZE:'}
+                        {isTurkishPost ? 'YAZI BOYUTU' : 'ARTICLE FONT SIZE'}
                       </span>
                       <div className="flex gap-2">
                         {(['14px', '16px', '18px'] as const).map((size) => (
@@ -1251,7 +1386,7 @@ export default function BlogPostDetail() {
                             className={`flex-1 py-2 text-xs font-semibold rounded-sm border transition-all duration-300 ${
                               fontSize === size
                                 ? 'bg-brand-navy text-white border-brand-navy shadow-sm'
-                                : 'bg-transparent text-brand-navy/60 border-brand-navy/10 hover:border-brand-gold hover:text-brand-gold'
+                                : 'bg-transparent text-brand-navy/65 border-brand-navy/10 hover:border-brand-gold hover:text-brand-gold'
                             }`}
                           >
                             {size}
@@ -1263,14 +1398,16 @@ export default function BlogPostDetail() {
                 </div>
 
                 {/* Share Insights (Desktop Only) */}
-                <div className="hidden lg:block bg-white/50 border border-brand-navy/10 p-6 rounded-sm w-full blog-share-card">
-                  <p className="text-[10px] uppercase tracking-widest font-black text-brand-navy/40 mb-4">{t('blogSection.shareInsights')}</p>
+                <div className="bg-white/60 border border-brand-navy/10 p-6 rounded-sm w-full blog-share-card">
+                  <p className="text-[10px] uppercase tracking-widest font-black text-brand-navy/45 mb-4">
+                    {isTurkishPost ? 'PAYLAŞ' : 'SHARE INSIGHTS'}
+                  </p>
                   <div className="flex flex-wrap gap-3">
                     <a 
                       href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-full border border-brand-navy/5 flex items-center justify-center text-brand-navy/60 hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-all"
+                      className="w-10 h-10 rounded-full border border-brand-navy/10 flex items-center justify-center text-brand-navy/65 hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-all"
                       title="Share on LinkedIn"
                     >
                       <Linkedin className="w-4 h-4" />
@@ -1279,7 +1416,7 @@ export default function BlogPostDetail() {
                       href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(postTitle)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-full border border-brand-navy/5 flex items-center justify-center text-brand-navy/60 hover:bg-black hover:text-white hover:border-black transition-all"
+                      className="w-10 h-10 rounded-full border border-brand-navy/10 flex items-center justify-center text-brand-navy/65 hover:bg-black hover:text-white hover:border-black transition-all"
                       title="Share on X"
                     >
                       <X className="w-4 h-4" />
@@ -1288,7 +1425,7 @@ export default function BlogPostDetail() {
                       href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-full border border-brand-navy/5 flex items-center justify-center text-brand-navy/60 hover:bg-[#1877f2] hover:text-white hover:border-[#1877f2] transition-all"
+                      className="w-10 h-10 rounded-full border border-brand-navy/10 flex items-center justify-center text-brand-navy/65 hover:bg-[#1877f2] hover:text-white hover:border-[#1877f2] transition-all"
                       title="Share on Facebook"
                     >
                       <Facebook className="w-4 h-4" />
@@ -1299,8 +1436,8 @@ export default function BlogPostDetail() {
                         setShowCopyFeedback(true);
                         setTimeout(() => setShowCopyFeedback(false), 2000);
                       }}
-                      className="w-10 h-10 rounded-full border border-brand-navy/5 flex items-center justify-center text-brand-navy/60 hover:bg-brand-gold hover:text-white hover:border-brand-gold transition-all relative"
-                      title="Copy Link"
+                      className="w-10 h-10 rounded-full border border-brand-navy/10 flex items-center justify-center text-brand-navy/65 hover:bg-brand-gold hover:text-white hover:border-brand-gold transition-all relative"
+                      title={isTurkishPost ? 'Bağlantıyı Kopyala' : 'Copy Link'}
                     >
                       {showCopyFeedback ? <Check className="w-4 h-4" /> : <LinkIcon className="w-4 h-4" />}
                     </button>
@@ -1309,31 +1446,31 @@ export default function BlogPostDetail() {
               </div>
             </aside>
 
-            {/* Right Column: main Content */}
-            <div className="lg:col-span-8 mt-0 pt-0 w-full overflow-hidden self-start">
+            {/* Right Column: Main Content */}
+            <div className="lg:col-span-8 mt-0 pt-0 w-full min-w-0 self-start">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
-                className={`w-full mt-0 pt-0 overflow-hidden blog-content-card ${
+                className={`w-full mt-0 pt-0 blog-content-card ${
                   hasCustomStyling 
-                    ? 'bg-white border border-brand-navy/10 p-6 sm:p-10 md:p-12 rounded-sm shadow-sm' 
+                    ? 'bg-white border border-brand-navy/10 p-5 sm:p-8 md:p-12 rounded-sm shadow-sm' 
                     : ''
                 }`}
               >
                 {/* Mobile & Tablet Table of Contents - Collapsible Accordion (Hidden on Desktop) */}
                 {headings.length > 0 && (
-                  <div className={`lg:hidden border border-brand-navy/10 rounded-sm mb-8 overflow-hidden transition-all shadow-sm ${
+                  <div className={`lg:hidden border border-brand-navy/10 rounded-sm mb-5 overflow-hidden transition-all shadow-sm ${
                     hasCustomStyling ? 'bg-white' : 'bg-[#fafafc]'
                   }`}>
                     <button
                       onClick={() => setIsMobileTocOpen(!isMobileTocOpen)}
-                      className="w-full px-5 py-4 flex items-center justify-between text-brand-navy hover:text-brand-gold transition-colors font-serif"
+                      className="w-full px-4 py-3.5 min-h-[44px] flex items-center justify-between text-brand-navy hover:text-brand-gold transition-colors font-serif"
                     >
                       <div className="flex items-center gap-2.5">
                         <BookOpen className="w-4 h-4 text-brand-gold shrink-0" />
                         <span className="text-sm font-semibold tracking-wide text-brand-navy">
-                          {i18n.language.startsWith('tr') ? "İçindekiler" : "Contents"}
+                          {isTurkishPost ? 'İçindekiler' : 'Contents'}
                         </span>
                         <span className="inline-flex items-center justify-center text-[10px] font-mono bg-brand-gold/15 text-brand-gold font-bold px-1.5 py-0.5 rounded-full min-w-[20px] h-[18px]">
                           {headings.length}
@@ -1482,11 +1619,11 @@ export default function BlogPostDetail() {
 
                 <div className="w-full text-left max-w-none mt-0 pt-0">
                   {/* Mobile Font Size Selection Bar (Hidden on Desktop) */}
-                  <div className="lg:hidden flex items-center justify-between bg-white border border-brand-navy/10 px-4 py-3 rounded-sm shadow-sm mb-6">
-                    <div className="flex items-center gap-2 text-brand-navy/60">
-                      <Type className="w-4 h-4 text-brand-gold" />
-                      <span className="text-xs font-semibold tracking-wide">
-                        {i18n.language === 'tr' ? 'Yazı Boyutu:' : 'Text Size:'}
+                  <div lang={postLang} className="lg:hidden flex flex-wrap items-center justify-between gap-2 bg-white border border-brand-navy/10 px-3.5 py-2.5 rounded-sm shadow-sm mb-6">
+                    <div className="flex items-center gap-2 text-brand-navy/70">
+                      <Type className="w-4 h-4 text-brand-gold shrink-0" />
+                      <span className="text-[11px] uppercase tracking-wider font-bold">
+                        {isTurkishPost ? 'YAZI BOYUTU' : 'ARTICLE FONT SIZE'}
                       </span>
                     </div>
                     <div className="flex gap-1.5">
@@ -1494,13 +1631,13 @@ export default function BlogPostDetail() {
                         <button
                           key={size}
                           onClick={() => handleFontSizeChange(size)}
-                          className={`px-3 py-1 text-xs font-semibold rounded-sm border transition-all duration-300 ${
+                          className={`min-h-[44px] min-w-[52px] px-3 py-2 text-xs font-semibold rounded-sm border transition-all duration-300 ${
                             fontSize === size
-                              ? 'bg-brand-navy text-white border-brand-navy'
-                              : 'bg-transparent text-brand-navy/60 border-brand-navy/10'
+                              ? 'bg-brand-navy text-white border-brand-navy shadow-sm'
+                              : 'bg-transparent text-brand-navy/70 border-brand-navy/15'
                           }`}
                         >
-                          {size === '14px' ? '14px' : size}
+                          {size}
                         </button>
                       ))}
                     </div>
@@ -1508,28 +1645,28 @@ export default function BlogPostDetail() {
 
                   <div 
                     lang={postLang}
-                    className="prose prose-brand max-w-none article-content prose-headings:font-serif prose-headings:text-brand-navy prose-h2:text-[22px] md:prose-h2:text-[28px] prose-h2:font-bold prose-h2:tracking-tight prose-h2:mt-16 prose-h2:mb-6 prose-h2:pl-4 prose-h2:border-l-[3.5px] prose-h2:border-brand-gold prose-h2:pb-1 prose-h3:text-[19px] md:prose-h3:text-[22px] prose-h3:font-semibold prose-h3:tracking-tight prose-h3:mt-11 prose-h3:mb-4 prose-p:text-[18px] prose-p:text-brand-navy/85 hover:prose-p:text-brand-navy/95 prose-p:leading-[1.75] prose-p:mb-8 md:prose-p:mb-10 text-brand-navy break-words [overflow-wrap:break-word] [word-break:break-word] overflow-hidden prose-img:max-w-full prose-img:h-auto prose-img:rounded-sm prose-pre:max-w-full prose-pre:overflow-x-auto prose-table:max-w-full prose-table:overflow-x-auto prose-a:text-brand-gold prose-a:underline hover:prose-a:text-brand-navy transition-colors w-full mt-0 pt-0 [&>*:first-child]:mt-0 [&>*:first-child]:pt-0"
+                    className="max-w-none article-content text-[#1B2220] [overflow-wrap:break-word] w-full mt-0 pt-0"
                     style={{ '--article-font-size': fontSize } as React.CSSProperties}
                     dangerouslySetInnerHTML={{ __html: processedContent }}
                   />
                 </div>
 
                 {author && (
-                  <div className="mt-20 pt-12 border-t border-brand-navy/5">
-                    <div className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-gold mb-8 italic">
-                      {t('blogSection.aboutAuthor')}
+                  <div lang={postLang} className="mt-16 md:mt-20 pt-10 md:pt-12 border-t border-brand-navy/5">
+                    <div className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-gold mb-6 md:mb-8 italic">
+                      {isTurkishPost ? 'YAZAR HAKKINDA' : 'ABOUT THE AUTHOR'}
                     </div>
                     <div className="flex flex-col md:flex-row items-center gap-8">
                       <div className="space-y-4 text-center md:text-left">
                         <div>
                           <h4 className="text-xl font-serif text-brand-navy">{author.name}</h4>
                           <p className="text-[10px] uppercase tracking-widest font-bold text-brand-gold">
-                            {getTranslation(author.role, i18n.language)}
+                            {getTranslation(author.role, postLang)}
                           </p>
                         </div>
                         {author.bio && (
-                          <p className="text-sm text-brand-navy/60 font-light max-w-lg italic">
-                            "{getTranslation(author.bio, i18n.language)}"
+                          <p className="text-sm text-brand-navy/65 font-light max-w-lg italic">
+                            "{getTranslation(author.bio, postLang)}"
                           </p>
                         )}
                       </div>
@@ -1538,8 +1675,10 @@ export default function BlogPostDetail() {
                 )}
 
                 {/* Mobile-Only Share Box (hidden on lg) */}
-                <div className="lg:hidden mt-12 pt-8 border-t border-brand-navy/5 blog-share-card">
-                  <p className="text-[10px] uppercase tracking-widest font-black text-brand-navy/40 mb-4">{t('blogSection.shareInsights')}</p>
+                <div lang={postLang} className="lg:hidden mt-10 pt-8 border-t border-brand-navy/5 blog-share-card">
+                  <p className="text-[10px] uppercase tracking-widest font-black text-brand-navy/45 mb-4">
+                    {isTurkishPost ? 'PAYLAŞ' : 'SHARE INSIGHTS'}
+                  </p>
                   <div className="flex flex-wrap gap-3">
                     <a 
                       href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`}
@@ -1586,7 +1725,10 @@ export default function BlogPostDetail() {
           </div>
 
           {/* Related Posts Section */}
-          <div className="mt-40 pt-20 border-t border-brand-navy/5 blog-related-posts">
+          <div
+            lang={i18n.language?.startsWith('tr') ? 'tr' : 'en'}
+            className="mt-20 md:mt-32 pt-14 md:pt-20 border-t border-brand-navy/5 blog-related-posts"
+          >
             <div className="flex flex-col items-center text-center justify-center mb-16 gap-6 max-w-2xl mx-auto">
               <div className="flex flex-col items-center w-full">
                 <div className="text-[10px] uppercase tracking-[0.4em] font-medium text-brand-gold mb-4 text-center">
