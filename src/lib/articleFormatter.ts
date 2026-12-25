@@ -98,7 +98,26 @@ function stripInlineMarkdown(text: string): string {
     .trim();
 }
 
-function formatInlineMarkdown(text: string): string {
+const LINK_CLASS =
+  'underline underline-offset-2 text-brand-navy hover:text-brand-gold transition-colors';
+
+function sanitizeLinkHref(rawUrl: string): { href: string; isExternal: boolean } | null {
+  const cleaned = decodeBasicEntities(rawUrl).trim();
+  if (!cleaned) return null;
+  if (/[\u0000-\u001f\u007f\s]/.test(cleaned)) return null;
+
+  if (/^https?:\/\//i.test(cleaned)) {
+    return { href: cleaned, isExternal: true };
+  }
+
+  if (cleaned.startsWith('/') && !cleaned.startsWith('//')) {
+    return { href: cleaned, isExternal: false };
+  }
+
+  return null;
+}
+
+function formatBasicInlineMarkdown(text: string): string {
   let safe = escapeHtml(text);
   // Bold (**text** or __text__)
   safe = safe.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
@@ -108,13 +127,54 @@ function formatInlineMarkdown(text: string): string {
   return safe;
 }
 
+function formatInlineMarkdown(text: string): string {
+  const linkPlaceholders: string[] = [];
+
+  const withPlaceholders = text.replace(
+    /\[([^\]]+)\]\(\s*((?:[^()\s]+|\([^()\s]*\))+)\s*\)/g,
+    (_match, label: string, rawUrl: string) => {
+      const validated = sanitizeLinkHref(rawUrl);
+      const formattedLabel = formatBasicInlineMarkdown(label);
+
+      if (!validated) {
+        const idx = linkPlaceholders.length;
+        linkPlaceholders.push(formattedLabel);
+        return `\uE000RESENLINK${idx}\uE001`;
+      }
+
+      const escapedHref = escapeHtml(validated.href);
+      const anchorHtml = validated.isExternal
+        ? `<a href="${escapedHref}" target="_blank" rel="noopener noreferrer" class="${LINK_CLASS}">${formattedLabel}</a>`
+        : `<a href="${escapedHref}" class="${LINK_CLASS}">${formattedLabel}</a>`;
+
+      const idx = linkPlaceholders.length;
+      linkPlaceholders.push(anchorHtml);
+      return `\uE000RESENLINK${idx}\uE001`;
+    }
+  );
+
+  let safe = formatBasicInlineMarkdown(withPlaceholders);
+
+  if (linkPlaceholders.length > 0) {
+    safe = safe.replace(/\uE000RESENLINK(\d+)\uE001/g, (_match, idxStr: string) => {
+      const idx = Number(idxStr);
+      return linkPlaceholders[idx] ?? '';
+    });
+  }
+
+  return safe;
+}
+
 function normalizePastedInput(rawText: string): string {
   let text = (rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
 
-  // Remove script/style/noscript/iframe blocks completely
-  text = text.replace(/<(script|style|noscript|iframe)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+  // Remove doctype declarations, HTML comments, and head/script/style/noscript/iframe blocks completely
+  text = text
+    .replace(/<!doctype\b[^>]*>/gi, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<(head|script|style|noscript|iframe)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
 
-  // If HTML was pasted from Word/Docs/web, preserve structural breaks and basic emphasis
+  // If HTML was pasted from Word/Docs/web, preserve structural breaks, links, notes, and basic emphasis
   if (/<\/?[a-z][a-z0-9-]*(?:\s[^>]*)?>/i.test(text)) {
     text = text
       .replace(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi, '\n# $1\n\n')
@@ -122,6 +182,46 @@ function normalizePastedInput(rawText: string): string {
       .replace(/<h[3-6]\b[^>]*>([\s\S]*?)<\/h[3-6]>/gi, '\n### $1\n\n')
       .replace(/<(?:strong|b)\b[^>]*>([\s\S]*?)<\/(?:strong|b)>/gi, '**$1**')
       .replace(/<(?:em|i)\b[^>]*>([\s\S]*?)<\/(?:em|i)>/gi, '*$1*')
+      .replace(
+        /<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/a>/gi,
+        (_match, doubleQuotedHref: string | undefined, singleQuotedHref: string | undefined, innerHtml: string) => {
+          const rawHref = doubleQuotedHref ?? singleQuotedHref ?? '';
+          const anchorText = decodeBasicEntities(
+            innerHtml.replace(/<\/?[a-z][a-z0-9-]*(?:\s[^>]*)?\/?>/gi, '')
+          )
+            .replace(/\s+/g, ' ')
+            .trim();
+
+          const validated = sanitizeLinkHref(rawHref);
+          if (!validated) {
+            return anchorText;
+          }
+
+          const label = (anchorText || validated.href).replace(/\[/g, '(').replace(/\]/g, ')');
+          const mdUrl = validated.href.replace(/\(/g, '%28').replace(/\)/g, '%29');
+          return `[${label}](${mdUrl})`;
+        }
+      )
+      .replace(
+        /<p\b[^>]*\bclass\s*=\s*(?:"[^"]*\b(?:note|callout|notice)\b[^"]*"|'[^']*\b(?:note|callout|notice)\b[^']*')[^>]*>([\s\S]*?)<\/p>/gi,
+        (_match, inner: string) => {
+          const cleaned = inner
+            .replace(/<br\s*\/?>/gi, ' ')
+            .replace(/<\/?[a-z][a-z0-9-]*(?:\s[^>]*)?\/?>/gi, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          return cleaned ? `\n\n> ${cleaned}\n\n` : '\n\n';
+        }
+      )
+      .replace(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/gi, (_match, inner: string) => {
+        const cleaned = inner
+          .replace(/<br\s*\/?>/gi, ' ')
+          .replace(/<\/p>/gi, ' ')
+          .replace(/<\/?[a-z][a-z0-9-]*(?:\s[^>]*)?\/?>/gi, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return cleaned ? `\n\n> ${cleaned}\n\n` : '\n\n';
+      })
       .replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, '\n- $1')
       .replace(/<br\s*\/?>/gi, '\n')
       .replace(/<\/(?:p|div|section|article|blockquote|tr|ul|ol)>/gi, '\n\n')
@@ -205,6 +305,7 @@ function isStandaloneSectionHeading(
   if (BULLET_LINE_RE.test(raw) || BLOCKQUOTE_LINE_RE.test(raw) || isPipeTableRow(raw)) {
     return null;
   }
+  if (/\[[^\]]+\]\(\s*(?:[^()\s]+|\([^()\s]*\))+\s*\)/.test(raw)) return null;
 
   const plain = stripInlineMarkdown(raw);
   if (!plain || plain.length >= 90) return null;
