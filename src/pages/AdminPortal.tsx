@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -53,6 +53,7 @@ import {
   buildResenPreviewHtml,
   FormattedResenArticle,
 } from '../lib/articleFormatter';
+import { readArticleFile } from '../lib/documentReader';
 import {
   findMatchingGlossaryTerms,
   buildLegalTranslationPrompt,
@@ -1331,6 +1332,8 @@ export default function AdminPortal() {
   });
 
   const [studioSavingMode, setStudioSavingMode] = useState<'draft' | 'published' | null>(null);
+  const [studioImportingFile, setStudioImportingFile] = useState<boolean>(false);
+  const studioFileInputRef = useRef<HTMLInputElement | null>(null);
   const [studioFeedback, setStudioFeedback] = useState<{
     type: 'success' | 'error';
     message: string;
@@ -1675,6 +1678,71 @@ export default function AdminPortal() {
       setStudioSeoKeywords(result.seoKeywords);
       setStudioImageAlt(result.imageAlt);
       setStudioHtmlContent(result.htmlContent);
+    }
+  };
+
+  const handleStudioFileImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setStudioFeedback(null);
+    setStudioImportingFile(true);
+
+    try {
+      const extractedText = await readArticleFile(file);
+      if (!extractedText.trim()) {
+        setStudioFeedback({
+          type: 'error',
+          message: `"${file.name}" dosyasında okunabilir metin bulunamadı.`,
+        });
+        return;
+      }
+
+      const result = formatPlainTextToResenArticle(
+        extractedText,
+        activeStudioLang,
+        studioCategory,
+        activeStudioPane.includeDisclaimer
+      );
+
+      if (studioMode === 'bilingual') {
+        updateBilingualPane(studioBilingualTab, {
+          rawText: extractedText,
+          formatted: result,
+          title: result.title,
+          slug: result.slug,
+          excerpt: result.excerpt,
+          metaTitle: result.metaTitle,
+          seoMeta: result.seoMeta,
+          seoKeywords: result.seoKeywords,
+          imageAlt: result.imageAlt,
+          htmlContent: result.htmlContent,
+        });
+      } else {
+        setStudioRawText(extractedText);
+        setStudioFormatted(result);
+        setStudioTitle(result.title);
+        setStudioSlug(result.slug);
+        setStudioExcerpt(result.excerpt);
+        setStudioMetaTitle(result.metaTitle);
+        setStudioSeoMeta(result.seoMeta);
+        setStudioSeoKeywords(result.seoKeywords);
+        setStudioImageAlt(result.imageAlt);
+        setStudioHtmlContent(result.htmlContent);
+      }
+
+      setStudioFeedback({
+        type: 'success',
+        message: `"${file.name}" yüklendi ve Resen formatına çevrildi ✓`,
+      });
+    } catch (err: any) {
+      setStudioFeedback({
+        type: 'error',
+        message: err?.message || 'Dosya okunurken bir hata oluştu.',
+      });
+    } finally {
+      e.target.value = '';
+      setStudioImportingFile(false);
     }
   };
 
@@ -3160,7 +3228,7 @@ export default function AdminPortal() {
 
               {/* Raw Textarea */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <label
                     htmlFor="studio-raw-text"
                     className="text-[10px] uppercase tracking-widest font-black text-brand-navy/60"
@@ -3171,22 +3239,42 @@ export default function AdminPortal() {
                         : 'Paste English Article Markdown / Plain Text Here'
                       : 'Ham Metni Buraya Yapıştırın'}
                   </label>
-                  {pane.rawText && (
+                  <div className="flex items-center gap-3">
+                    <input
+                      ref={studioFileInputRef}
+                      type="file"
+                      accept=".docx,.md,.markdown,.html,.htm,.txt"
+                      onChange={handleStudioFileImport}
+                      className="hidden"
+                    />
                     <button
                       type="button"
-                      onClick={() => {
-                        setActiveField('rawText', '');
-                        if (!isBilingual) {
-                          setStudioImage(DEFAULT_BLOG_COVER);
-                          setStudioDate(getTodayDateString());
-                        }
-                        setStudioFeedback(null);
-                      }}
-                      className="text-[10px] uppercase tracking-wider font-bold text-brand-navy/40 hover:text-red-600 transition-colors"
+                      disabled={studioImportingFile}
+                      onClick={() => studioFileInputRef.current?.click()}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-brand-offwhite hover:bg-brand-navy hover:text-white text-brand-navy border border-brand-navy/15 rounded-sm text-[10px] font-bold tracking-wide transition-colors disabled:opacity-50"
                     >
-                      Temizle
+                      <Upload className="w-3.5 h-3.5 text-brand-gold" />
+                      {studioImportingFile
+                        ? 'Yükleniyor...'
+                        : 'Dosyadan Yükle (.docx / .md / .html / .txt)'}
                     </button>
-                  )}
+                    {pane.rawText && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveField('rawText', '');
+                          if (!isBilingual) {
+                            setStudioImage(DEFAULT_BLOG_COVER);
+                            setStudioDate(getTodayDateString());
+                          }
+                          setStudioFeedback(null);
+                        }}
+                        className="text-[10px] uppercase tracking-wider font-bold text-brand-navy/40 hover:text-red-600 transition-colors"
+                      >
+                        Temizle
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <textarea
                   id="studio-raw-text"
