@@ -519,17 +519,18 @@ export default function BlogPostDetail() {
       const htmlContent = node.innerHTML || '';
       const text = (node.textContent || '').trim();
 
-      // Check for Critical Warnings
-      const isCritical = /^(Kritik Uyarı|Önemli Uyarı|Warning|Critical Warning)/i.test(text);
+      const calloutLocale = post?.language === 'tr' ? 'tr-TR' : 'en-US';
+      // Check for Critical Warnings (match both mixed-case and Turkish uppercase İ / I)
+      const isCritical = /^(Kr[iİ]t[iİ]k Uyar[ıI]|Öneml[iİ] Uyar[ıI]|Warning|Critical Warning)/i.test(text);
       // Check for Practical Advice or Important Notes
-      const isAdvisory = /^(Pratik Tavsiye|Önemli Not|Practical Advice|Practical Advisory|Important Note|Not|İpucu|Note)/i.test(text);
+      const isAdvisory = /^(Prat[iİ]k Tavs[iİ]ye|Öneml[iİ] Not|Practical Advice|Practical Advisory|Important Note|Not|[iİ]pucu|Note)/i.test(text);
 
       if (isCritical) {
-        const titleMatch = text.match(/^(Kritik Uyarı|Önemli Uyarı|Warning|Critical Warning):?/i);
-        const title = titleMatch ? titleMatch[1] : 'Kritik Uyarı';
+        const titleMatch = text.match(/^(Kr[iİ]t[iİ]k Uyar[ıI]|Öneml[iİ] Uyar[ıI]|Warning|Critical Warning):?/i);
+        const title = (titleMatch ? titleMatch[1] : 'Kritik Uyarı').toLocaleUpperCase(calloutLocale);
         const rawContent = htmlContent
           .replace(/^\s*<strong[^>]*>.*?<\/strong>/i, '') // strip strong tag prefix
-          .replace(/^\s*(Kritik Uyarı|Önemli Uyarı|Warning|Critical Warning):?\s*/i, '') // strip text prefix
+          .replace(/^\s*(Kr[iİ]t[iİ]k Uyar[ıI]|Öneml[iİ] Uyar[ıI]|Warning|Critical Warning):?\s*/i, '') // strip text prefix
           .trim();
 
         const alertDiv = document.createElement('div');
@@ -545,11 +546,11 @@ export default function BlogPostDetail() {
         `;
         node.replaceWith(alertDiv);
       } else if (isAdvisory) {
-        const titleMatch = text.match(/^(Pratik Tavsiye|Önemli Not|Practical Advice|Practical Advisory|Important Note|Not|İpucu|Note):?/i);
-        const title = titleMatch ? titleMatch[1] : 'Pratik Tavsiye';
+        const titleMatch = text.match(/^(Prat[iİ]k Tavs[iİ]ye|Öneml[iİ] Not|Practical Advice|Practical Advisory|Important Note|Not|[iİ]pucu|Note):?/i);
+        const title = (titleMatch ? titleMatch[1] : 'Pratik Tavsiye').toLocaleUpperCase(calloutLocale);
         const rawContent = htmlContent
           .replace(/^\s*<strong[^>]*>.*?<\/strong>/i, '') // strip strong tag
-          .replace(/^\s*(Pratik Tavsiye|Önemli Not|Practical Advice|Practical Advisory|Important Note|Not|İpucu|Note):?\s*/i, '') // strip text prefix
+          .replace(/^\s*(Prat[iİ]k Tavs[iİ]ye|Öneml[iİ] Not|Practical Advice|Practical Advisory|Important Note|Not|[iİ]pucu|Note):?\s*/i, '') // strip text prefix
           .trim();
 
         const infoDiv = document.createElement('div');
@@ -1082,7 +1083,7 @@ export default function BlogPostDetail() {
         style={{ scaleX }}
       />
 
-      <main className="pt-24 pb-24 overflow-x-hidden">
+      <main lang={postLang} className="pt-24 pb-24 overflow-x-hidden">
         {/* Shortened Hero Header with high-contrast screen styling */}
         <div className="relative h-[35vh] md:h-[45vh] min-h-[300px] w-full overflow-hidden blog-hero-header">
           <img 
@@ -1506,6 +1507,7 @@ export default function BlogPostDetail() {
                   </div>
 
                   <div 
+                    lang={postLang}
                     className="prose prose-brand max-w-none article-content prose-headings:font-serif prose-headings:text-brand-navy prose-h2:text-[22px] md:prose-h2:text-[28px] prose-h2:font-bold prose-h2:tracking-tight prose-h2:mt-16 prose-h2:mb-6 prose-h2:pl-4 prose-h2:border-l-[3.5px] prose-h2:border-brand-gold prose-h2:pb-1 prose-h3:text-[19px] md:prose-h3:text-[22px] prose-h3:font-semibold prose-h3:tracking-tight prose-h3:mt-11 prose-h3:mb-4 prose-p:text-[18px] prose-p:text-brand-navy/85 hover:prose-p:text-brand-navy/95 prose-p:leading-[1.75] prose-p:mb-8 md:prose-p:mb-10 text-brand-navy break-words [overflow-wrap:break-word] [word-break:break-word] overflow-hidden prose-img:max-w-full prose-img:h-auto prose-img:rounded-sm prose-pre:max-w-full prose-pre:overflow-x-auto prose-table:max-w-full prose-table:overflow-x-auto prose-a:text-brand-gold prose-a:underline hover:prose-a:text-brand-navy transition-colors w-full mt-0 pt-0 [&>*:first-child]:mt-0 [&>*:first-child]:pt-0"
                     style={{ '--article-font-size': fontSize } as React.CSSProperties}
                     dangerouslySetInnerHTML={{ __html: processedContent }}

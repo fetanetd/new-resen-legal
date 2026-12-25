@@ -51,6 +51,7 @@ import {
   DEFAULT_BLOG_COVER,
   formatPlainTextToResenArticle,
   buildResenPreviewHtml,
+  extractSemanticHtmlFromPreview,
   FormattedResenArticle,
 } from '../lib/articleFormatter';
 import { readArticleFile } from '../lib/documentReader';
@@ -1334,6 +1335,8 @@ export default function AdminPortal() {
   const [studioSavingMode, setStudioSavingMode] = useState<'draft' | 'published' | null>(null);
   const [studioImportingFile, setStudioImportingFile] = useState<boolean>(false);
   const studioFileInputRef = useRef<HTMLInputElement | null>(null);
+  const [studioPreviewMode, setStudioPreviewMode] = useState<'preview' | 'edit'>('preview');
+  const studioVisualEditorRef = useRef<HTMLDivElement | null>(null);
   const [studioFeedback, setStudioFeedback] = useState<{
     type: 'success' | 'error';
     message: string;
@@ -1352,16 +1355,61 @@ export default function AdminPortal() {
     }));
   };
 
+  const syncStudioVisualEditor = (): string | null => {
+    if (studioPreviewMode !== 'edit' || !studioVisualEditorRef.current) return null;
+    const targetLang: 'tr' | 'en' = studioMode === 'bilingual' ? studioBilingualTab : studioLang;
+    const cleanedHtml = extractSemanticHtmlFromPreview(
+      studioVisualEditorRef.current.innerHTML,
+      targetLang
+    );
+
+    if (studioMode === 'bilingual') {
+      updateBilingualPane(studioBilingualTab, (prev) => ({
+        ...prev,
+        htmlContent: cleanedHtml,
+        formatted: prev.formatted ? { ...prev.formatted, htmlContent: cleanedHtml } : prev.formatted,
+      }));
+    } else {
+      setStudioHtmlContent(cleanedHtml);
+      setStudioFormatted((prev) => (prev ? { ...prev, htmlContent: cleanedHtml } : prev));
+    }
+
+    return cleanedHtml;
+  };
+
+  const handleSetStudioPreviewMode = (nextMode: 'preview' | 'edit') => {
+    if (nextMode === studioPreviewMode) return;
+    if (studioPreviewMode === 'edit') {
+      syncStudioVisualEditor();
+    }
+    setStudioPreviewMode(nextMode);
+  };
+
+  const handleSwitchStudioBilingualTab = (nextTab: 'tr' | 'en') => {
+    if (nextTab === studioBilingualTab) return;
+    if (studioPreviewMode === 'edit') {
+      syncStudioVisualEditor();
+      setStudioPreviewMode('preview');
+    }
+    setStudioBilingualTab(nextTab);
+  };
+
   const handleSwitchStudioMode = (nextMode: 'single' | 'bilingual') => {
     if (nextMode === studioMode) return;
+    const syncedHtml = studioPreviewMode === 'edit' ? syncStudioVisualEditor() : null;
+    if (studioPreviewMode === 'edit') {
+      setStudioPreviewMode('preview');
+    }
     setStudioFeedback(null);
+
+    const effectiveSingleHtml = syncedHtml ?? studioHtmlContent;
 
     // Carry over active single-mode draft into matching bilingual tab if that tab is still empty
     if (nextMode === 'bilingual') {
       const targetLang = studioLang;
       const targetPane = studioBilingualPanes[targetLang];
       const hasSingleDraft = Boolean(
-        studioRawText.trim() || studioTitle.trim() || studioHtmlContent.trim()
+        studioRawText.trim() || studioTitle.trim() || effectiveSingleHtml.trim()
       );
       const targetIsEmpty =
         !targetPane.rawText.trim() &&
@@ -1372,7 +1420,9 @@ export default function AdminPortal() {
         updateBilingualPane(targetLang, {
           rawText: studioRawText,
           includeDisclaimer: studioIncludeDisclaimer,
-          formatted: studioFormatted,
+          formatted: studioFormatted
+            ? { ...studioFormatted, htmlContent: effectiveSingleHtml }
+            : studioFormatted,
           title: studioTitle,
           slug: studioSlug,
           excerpt: studioExcerpt,
@@ -1380,7 +1430,7 @@ export default function AdminPortal() {
           seoMeta: studioSeoMeta,
           seoKeywords: studioSeoKeywords,
           imageAlt: studioImageAlt,
-          htmlContent: studioHtmlContent,
+          htmlContent: effectiveSingleHtml,
           linkFilterCategory: studioLinkFilterCategory,
           selectedLinkIds: studioSelectedLinkIds,
         });
@@ -1440,6 +1490,15 @@ export default function AdminPortal() {
           linkFilterCategory: studioLinkFilterCategory,
           selectedLinkIds: studioSelectedLinkIds,
         };
+
+  useEffect(() => {
+    if (studioPreviewMode === 'edit' && studioVisualEditorRef.current) {
+      studioVisualEditorRef.current.innerHTML = buildResenPreviewHtml(
+        activeStudioPane.htmlContent,
+        activeStudioLang
+      );
+    }
+  }, [studioPreviewMode]);
 
   const studioAllInternalLinkCandidates = useMemo(() => {
     const items: {
@@ -1629,6 +1688,7 @@ export default function AdminPortal() {
       setStudioHtmlContent(updatedHtml);
       setStudioFormatted((prev) => (prev ? { ...prev, htmlContent: updatedHtml } : prev));
     }
+    setStudioPreviewMode('preview');
 
     setStudioFeedback({
       type: 'success',
@@ -1640,6 +1700,7 @@ export default function AdminPortal() {
 
   const handleFormatStudioArticle = () => {
     setStudioFeedback(null);
+    setStudioPreviewMode('preview');
     const raw = activeStudioPane.rawText;
     if (!raw.trim()) {
       setStudioFeedback({
@@ -1686,6 +1747,7 @@ export default function AdminPortal() {
     if (!file) return;
 
     setStudioFeedback(null);
+    setStudioPreviewMode('preview');
     setStudioImportingFile(true);
 
     try {
@@ -1847,6 +1909,9 @@ export default function AdminPortal() {
   const handleStudioSave = async (status: 'draft' | 'published') => {
     setStudioFeedback(null);
 
+    const syncedHtml = studioPreviewMode === 'edit' ? syncStudioVisualEditor() : null;
+    const effectiveHtmlContent = syncedHtml ?? studioHtmlContent;
+
     const trimmedTitle = studioTitle.trim();
     const cleanedSlug = generateSlug(studioSlug.trim() || trimmedTitle);
 
@@ -1857,7 +1922,7 @@ export default function AdminPortal() {
       });
       return;
     }
-    if (!studioHtmlContent.trim()) {
+    if (!effectiveHtmlContent.trim()) {
       setStudioFeedback({
         type: 'error',
         message: 'İçerik boş olamaz. Lütfen önce "Resen Formatına Çevir & SEO Hazırla" butonuna basın.',
@@ -1885,7 +1950,7 @@ export default function AdminPortal() {
       const trimmedExcerpt = studioExcerpt.trim();
       const finalTitle = { tr: trimmedTitle, en: trimmedTitle, [lang]: trimmedTitle };
       const finalExcerpt = { tr: trimmedExcerpt, en: trimmedExcerpt, [lang]: trimmedExcerpt };
-      const finalContent = { tr: studioHtmlContent, en: studioHtmlContent, [lang]: studioHtmlContent };
+      const finalContent = { tr: effectiveHtmlContent, en: effectiveHtmlContent, [lang]: effectiveHtmlContent };
 
       const dbData = {
         title: finalTitle,
@@ -1950,8 +2015,16 @@ export default function AdminPortal() {
   const handleStudioBilingualSave = async (status: 'draft' | 'published') => {
     setStudioFeedback(null);
 
-    const trPane = studioBilingualPanes.tr;
-    const enPane = studioBilingualPanes.en;
+    const syncedHtml = studioPreviewMode === 'edit' ? syncStudioVisualEditor() : null;
+
+    const trPane =
+      studioBilingualTab === 'tr' && syncedHtml !== null
+        ? { ...studioBilingualPanes.tr, htmlContent: syncedHtml }
+        : studioBilingualPanes.tr;
+    const enPane =
+      studioBilingualTab === 'en' && syncedHtml !== null
+        ? { ...studioBilingualPanes.en, htmlContent: syncedHtml }
+        : studioBilingualPanes.en;
 
     const trTitle = trPane.title.trim();
     const enTitle = enPane.title.trim();
@@ -2849,7 +2922,7 @@ export default function AdminPortal() {
       }
     };
 
-    const previewHtml = buildResenPreviewHtml(pane.htmlContent);
+    const previewHtml = buildResenPreviewHtml(pane.htmlContent, lang);
     const metaTitleLen = pane.metaTitle.trim().length;
     const seoMetaLen = pane.seoMeta.trim().length;
     const slugLen = pane.slug.trim().length;
@@ -3069,7 +3142,7 @@ export default function AdminPortal() {
                     <button
                       key={tabKey}
                       type="button"
-                      onClick={() => setStudioBilingualTab(tabKey)}
+                      onClick={() => handleSwitchStudioBilingualTab(tabKey)}
                       className={cn(
                         'p-4 rounded-sm border text-left transition-all flex items-center justify-between gap-3',
                         isActive
@@ -3755,23 +3828,80 @@ export default function AdminPortal() {
               </div>
             </div>
 
-            {/* Live Resen Legal Article Preview */}
+            {/* Live Resen Legal Article Preview / Direct Visual Editor */}
             <div className="bg-[#FDFCFB] border border-brand-navy/10 rounded-sm shadow-sm overflow-hidden">
-              <div className="bg-white px-6 py-4 border-b border-brand-navy/10 flex items-center justify-between">
+              <div className="bg-white px-6 py-4 border-b border-brand-navy/10 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <Eye className="w-4 h-4 text-brand-gold" />
+                  {studioPreviewMode === 'edit' ? (
+                    <Edit2 className="w-4 h-4 text-brand-gold" />
+                  ) : (
+                    <Eye className="w-4 h-4 text-brand-gold" />
+                  )}
                   <h4 className="text-xs uppercase tracking-[0.25em] font-black text-brand-navy">
                     Canlı Resen Legal Önizleme{isBilingual ? ` (${lang.toUpperCase()})` : ''}
                   </h4>
                 </div>
-                <span className="text-[10px] uppercase tracking-widest font-bold text-brand-gold">
-                  {getCategoryTranslation(studioCategory, lang, studioServicesList)}
-                </span>
+
+                <div className="flex items-center gap-3">
+                  <span
+                    lang={lang === 'tr' ? 'tr' : 'en'}
+                    className="hidden sm:inline text-[10px] uppercase tracking-widest font-bold text-brand-gold"
+                  >
+                    {getCategoryTranslation(studioCategory, lang, studioServicesList)}
+                  </span>
+
+                  <div
+                    role="tablist"
+                    aria-label="Önizleme ve Doğrudan Düzenleme Modu"
+                    className="inline-flex items-center p-0.5 bg-brand-offwhite border border-brand-navy/10 rounded-sm"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={studioPreviewMode === 'preview'}
+                      onClick={() => handleSetStudioPreviewMode('preview')}
+                      className={cn(
+                        'px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] font-black rounded-sm transition-all inline-flex items-center gap-1.5',
+                        studioPreviewMode === 'preview'
+                          ? 'bg-brand-navy text-white shadow-sm'
+                          : 'text-brand-navy/60 hover:text-brand-navy'
+                      )}
+                    >
+                      <Eye className="w-3 h-3" />
+                      Önizleme
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={studioPreviewMode === 'edit'}
+                      disabled={!pane.htmlContent.trim()}
+                      onClick={() => handleSetStudioPreviewMode('edit')}
+                      className={cn(
+                        'px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] font-black rounded-sm transition-all inline-flex items-center gap-1.5 disabled:opacity-40',
+                        studioPreviewMode === 'edit'
+                          ? 'bg-brand-gold text-white shadow-sm'
+                          : 'text-brand-navy/60 hover:text-brand-navy'
+                      )}
+                    >
+                      <Edit2 className="w-3 h-3" />
+                      Doğrudan Düzenle
+                    </button>
+                  </div>
+                </div>
               </div>
+
+              {studioPreviewMode === 'edit' && (
+                <div className="bg-amber-50/80 border-b border-brand-gold/30 px-6 py-2.5 flex items-center gap-2 text-[11px] text-brand-navy/85">
+                  <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
+                  <span>
+                    Düzenleme modu açık: Metin, başlık, tablo veya kutulara tıklayıp doğrudan düzeltebilirsiniz.
+                  </span>
+                </div>
+              )}
 
               <div className="p-8 max-h-[540px] overflow-y-auto">
                 {pane.title || previewHtml ? (
-                  <article className="max-w-none">
+                  <article lang={lang === 'tr' ? 'tr' : 'en'} className="max-w-none">
                     {pane.title && (
                       <div className="mb-6 pb-5 border-b border-brand-navy/10">
                         <div className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-gold mb-2">
@@ -3782,21 +3912,43 @@ export default function AdminPortal() {
                         </h1>
                       </div>
                     )}
-                    <div
-                      className={cn(
-                        'text-brand-navy/85',
-                        '[&_h2]:font-serif [&_h2]:text-[22px] [&_h2]:text-brand-navy [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:pb-2 [&_h2]:border-b [&_h2]:border-brand-gold/30',
-                        '[&_h3]:font-serif [&_h3]:text-[18px] [&_h3]:text-brand-navy [&_h3]:mt-6 [&_h3]:mb-2',
-                        '[&_p]:text-[15px] [&_p]:leading-[1.8] [&_p]:text-brand-navy/85 [&_p]:font-light [&_p]:mb-4',
-                        '[&_strong]:font-semibold [&_strong]:text-brand-navy',
-                        '[&_a]:text-brand-navy [&_a]:underline [&_a]:decoration-brand-gold/70 [&_a]:underline-offset-4 hover:[&_a]:text-brand-gold',
-                        '[&_ul]:space-y-2.5 [&_ul]:my-5 [&_ul]:pl-5 [&_ul]:list-disc [&_ul]:marker:text-brand-gold [&_ul_li]:text-[15px] [&_ul_li]:leading-[1.7] [&_ul_li]:font-light',
-                        '[&_ol]:space-y-2.5 [&_ol]:my-5 [&_ol]:pl-5 [&_ol]:list-decimal [&_ol]:marker:text-brand-gold [&_ol]:marker:font-semibold [&_ol_li]:text-[15px] [&_ol_li]:leading-[1.7] [&_ol_li]:font-light',
-                        '[&_blockquote]:my-6 [&_blockquote]:pl-5 [&_blockquote]:border-l-2 [&_blockquote]:border-brand-gold [&_blockquote]:italic [&_blockquote]:text-brand-navy/75',
-                        '[&_table]:w-full [&_table]:my-6 [&_table]:border-collapse [&_table]:text-left [&_th]:bg-brand-navy [&_th]:text-white [&_th]:text-[11px] [&_th]:uppercase [&_th]:tracking-wider [&_th]:px-3.5 [&_th]:py-2.5 [&_td]:border-b [&_td]:border-brand-navy/10 [&_td]:px-3.5 [&_td]:py-2.5 [&_td]:text-xs [&_td]:text-brand-navy/80'
-                      )}
-                      dangerouslySetInnerHTML={{ __html: previewHtml }}
-                    />
+                    {studioPreviewMode === 'edit' ? (
+                      <div
+                        ref={studioVisualEditorRef}
+                        contentEditable
+                        suppressContentEditableWarning
+                        onInput={() => syncStudioVisualEditor()}
+                        onBlur={() => syncStudioVisualEditor()}
+                        className={cn(
+                          'text-brand-navy/85 outline-none focus:ring-1 focus:ring-brand-gold/40 rounded-sm p-2 -m-2 transition-shadow',
+                          '[&_h2]:font-serif [&_h2]:text-[22px] [&_h2]:text-brand-navy [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:pb-2 [&_h2]:border-b [&_h2]:border-brand-gold/30',
+                          '[&_h3]:font-serif [&_h3]:text-[18px] [&_h3]:text-brand-navy [&_h3]:mt-6 [&_h3]:mb-2',
+                          '[&_p]:text-[15px] [&_p]:leading-[1.8] [&_p]:text-brand-navy/85 [&_p]:font-light [&_p]:mb-4',
+                          '[&_strong]:font-semibold [&_strong]:text-brand-navy',
+                          '[&_a]:text-brand-navy [&_a]:underline [&_a]:decoration-brand-gold/70 [&_a]:underline-offset-4 hover:[&_a]:text-brand-gold',
+                          '[&_ul]:space-y-2.5 [&_ul]:my-5 [&_ul]:pl-5 [&_ul]:list-disc [&_ul]:marker:text-brand-gold [&_ul_li]:text-[15px] [&_ul_li]:leading-[1.7] [&_ul_li]:font-light',
+                          '[&_ol]:space-y-2.5 [&_ol]:my-5 [&_ol]:pl-5 [&_ol]:list-decimal [&_ol]:marker:text-brand-gold [&_ol]:marker:font-semibold [&_ol_li]:text-[15px] [&_ol_li]:leading-[1.7] [&_ol_li]:font-light',
+                          '[&_blockquote]:my-6 [&_blockquote]:pl-5 [&_blockquote]:border-l-2 [&_blockquote]:border-brand-gold [&_blockquote]:italic [&_blockquote]:text-brand-navy/75',
+                          '[&_table]:w-full [&_table]:my-6 [&_table]:border-collapse [&_table]:text-left [&_th]:bg-brand-navy [&_th]:text-white [&_th]:text-[11px] [&_th]:uppercase [&_th]:tracking-wider [&_th]:px-3.5 [&_th]:py-2.5 [&_td]:border-b [&_td]:border-brand-navy/10 [&_td]:px-3.5 [&_td]:py-2.5 [&_td]:text-xs [&_td]:text-brand-navy/80'
+                        )}
+                      />
+                    ) : (
+                      <div
+                        className={cn(
+                          'text-brand-navy/85',
+                          '[&_h2]:font-serif [&_h2]:text-[22px] [&_h2]:text-brand-navy [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:pb-2 [&_h2]:border-b [&_h2]:border-brand-gold/30',
+                          '[&_h3]:font-serif [&_h3]:text-[18px] [&_h3]:text-brand-navy [&_h3]:mt-6 [&_h3]:mb-2',
+                          '[&_p]:text-[15px] [&_p]:leading-[1.8] [&_p]:text-brand-navy/85 [&_p]:font-light [&_p]:mb-4',
+                          '[&_strong]:font-semibold [&_strong]:text-brand-navy',
+                          '[&_a]:text-brand-navy [&_a]:underline [&_a]:decoration-brand-gold/70 [&_a]:underline-offset-4 hover:[&_a]:text-brand-gold',
+                          '[&_ul]:space-y-2.5 [&_ul]:my-5 [&_ul]:pl-5 [&_ul]:list-disc [&_ul]:marker:text-brand-gold [&_ul_li]:text-[15px] [&_ul_li]:leading-[1.7] [&_ul_li]:font-light',
+                          '[&_ol]:space-y-2.5 [&_ol]:my-5 [&_ol]:pl-5 [&_ol]:list-decimal [&_ol]:marker:text-brand-gold [&_ol]:marker:font-semibold [&_ol_li]:text-[15px] [&_ol_li]:leading-[1.7] [&_ol_li]:font-light',
+                          '[&_blockquote]:my-6 [&_blockquote]:pl-5 [&_blockquote]:border-l-2 [&_blockquote]:border-brand-gold [&_blockquote]:italic [&_blockquote]:text-brand-navy/75',
+                          '[&_table]:w-full [&_table]:my-6 [&_table]:border-collapse [&_table]:text-left [&_th]:bg-brand-navy [&_th]:text-white [&_th]:text-[11px] [&_th]:uppercase [&_th]:tracking-wider [&_th]:px-3.5 [&_th]:py-2.5 [&_td]:border-b [&_td]:border-brand-navy/10 [&_td]:px-3.5 [&_td]:py-2.5 [&_td]:text-xs [&_td]:text-brand-navy/80'
+                        )}
+                        dangerouslySetInnerHTML={{ __html: previewHtml }}
+                      />
+                    )}
                   </article>
                 ) : (
                   <div className="py-16 text-center space-y-2">

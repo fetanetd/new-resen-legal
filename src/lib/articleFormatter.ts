@@ -25,10 +25,10 @@ export interface FormattedResenArticle {
 }
 
 const CRITICAL_PREFIX_RE =
-  /^(?:⚠️\s*)?(?:\*\*)?(Kritik Uyarı|Önemli Uyarı|Warning|Critical Warning)\s*:?\s*(?:\*\*)?:?\s*(.*)$/i;
+  /^(?:⚠️\s*)?(?:\*\*)?(Kr[iİ]t[iİ]k Uyar[ıI]|Öneml[iİ] Uyar[ıI]|Warning|Critical Warning)\s*:?\s*(?:\*\*)?:?\s*(.*)$/i;
 
 const ADVISORY_PREFIX_RE =
-  /^(?:💡\s*)?(?:\*\*)?(Pratik Tavsiye|Önemli Not|Practical Advice|Practical Advisory|Important Note|İpucu|Not|Note)\s*:\s*(?:\*\*)?\s*(.*)$/i;
+  /^(?:💡\s*)?(?:\*\*)?(Prat[iİ]k Tavs[iİ]ye|Öneml[iİ] Not|Practical Advice|Practical Advisory|Important Note|[iİ]pucu|Not|Note)\s*:\s*(?:\*\*)?\s*(.*)$/i;
 
 const KNOWN_SECTION_HEADINGS = new Set([
   'sonuç',
@@ -272,12 +272,17 @@ function isCalloutLine(line: string): boolean {
   return CRITICAL_PREFIX_RE.test(cleaned) || ADVISORY_PREFIX_RE.test(cleaned);
 }
 
-function formatCalloutParagraph(line: string): { html: string; isBox: boolean } {
+function formatCalloutLabel(label: string, lang: 'tr' | 'en'): string {
+  const cleaned = label.replace(/:+$/, '').trim();
+  return cleaned.toLocaleUpperCase(lang === 'tr' ? 'tr-TR' : 'en-US');
+}
+
+function formatCalloutParagraph(line: string, lang: 'tr' | 'en'): { html: string; isBox: boolean } {
   const trimmed = line.trim();
 
   const critMatch = trimmed.match(CRITICAL_PREFIX_RE);
   if (critMatch) {
-    const prefix = critMatch[1].trim();
+    const prefix = formatCalloutLabel(critMatch[1], lang);
     const rest = critMatch[2].trim();
     return {
       html: `<p><strong>${escapeHtml(prefix)}:</strong> ${formatInlineMarkdown(rest)}</p>`,
@@ -287,7 +292,7 @@ function formatCalloutParagraph(line: string): { html: string; isBox: boolean } 
 
   const advMatch = trimmed.match(ADVISORY_PREFIX_RE);
   if (advMatch) {
-    const prefix = advMatch[1].trim();
+    const prefix = formatCalloutLabel(advMatch[1], lang);
     const rest = advMatch[2].trim();
     return {
       html: `<p><strong>${escapeHtml(prefix)}:</strong> ${formatInlineMarkdown(rest)}</p>`,
@@ -1284,7 +1289,7 @@ export function formatPlainTextToResenArticle(
       }
       const quoteText = quoteLines.filter(Boolean).join(' ').trim();
       if (quoteText) {
-        const calloutCheck = formatCalloutParagraph(quoteText);
+        const calloutCheck = formatCalloutParagraph(quoteText, lang);
         if (calloutCheck.isBox) {
           boxCount++;
           htmlBlocks.push(`<blockquote>${calloutCheck.html}</blockquote>`);
@@ -1369,7 +1374,7 @@ export function formatPlainTextToResenArticle(
         j++;
       }
       const joined = paraLines.join(' ');
-      const { html, isBox } = formatCalloutParagraph(joined);
+      const { html, isBox } = formatCalloutParagraph(joined, lang);
       htmlBlocks.push(html);
       if (isBox) boxCount++;
       i = j;
@@ -1471,33 +1476,85 @@ export function formatPlainTextToResenArticle(
  * BlogPostDetail.tsx (amber/emerald callout boxes, gold checkmarks, editorial tables).
  * Note: This is strictly for visual preview; Firestore always receives clean semantic htmlContent.
  */
-export function buildResenPreviewHtml(semanticHtml: string): string {
+export function buildResenPreviewHtml(semanticHtml: string, lang: 'tr' | 'en' = 'tr'): string {
   if (!semanticHtml) return '';
 
   // Transform critical & advisory callout paragraphs to match BlogPostDetail.tsx
   let html = semanticHtml.replace(
-    /<p><strong>(Kritik Uyarı|Önemli Uyarı|Warning|Critical Warning):<\/strong>\s*([\s\S]*?)<\/p>/gi,
-    (_match, title: string, content: string) =>
-      `<div class="my-6 p-5 bg-amber-50/80 border-l-[3.5px] border-amber-600 rounded-sm flex gap-3.5 shadow-sm text-left">
-        <div class="text-amber-600 shrink-0 mt-0.5 font-bold text-sm">!</div>
-        <div>
-          <div class="text-brand-navy font-bold text-[10px] uppercase tracking-[0.15em] mb-1">${title}</div>
-          <div class="text-brand-navy/85 text-sm font-light leading-relaxed">${content}</div>
+    /<p><strong>(Kr[iİ]t[iİ]k Uyar[ıI]|Öneml[iİ] Uyar[ıI]|Warning|Critical Warning):<\/strong>\s*([\s\S]*?)<\/p>/gi,
+    (_match, title: string, content: string) => {
+      const displayTitle = escapeHtml(formatCalloutLabel(title, lang));
+      return `<div data-resen-callout="critical" class="my-6 p-5 bg-amber-50/80 border-l-[3.5px] border-amber-600 rounded-sm flex gap-3.5 shadow-sm text-left">
+        <div contenteditable="false" class="text-amber-600 shrink-0 mt-0.5 font-bold text-sm select-none">!</div>
+        <div class="flex-1 min-w-0">
+          <div data-resen-callout-title class="text-brand-navy font-bold text-[10px] tracking-[0.15em] mb-1">${displayTitle}</div>
+          <div data-resen-callout-body class="text-brand-navy/85 text-sm font-light leading-relaxed">${content}</div>
         </div>
-      </div>`
+      </div>`;
+    }
   );
 
   html = html.replace(
-    /<p><strong>(Pratik Tavsiye|Önemli Not|Practical Advice|Practical Advisory|Important Note|İpucu|Not|Note):<\/strong>\s*([\s\S]*?)<\/p>/gi,
-    (_match, title: string, content: string) =>
-      `<div class="my-6 p-5 bg-[#f6f8f6] border-l-[3.5px] border-emerald-600 rounded-sm flex gap-3.5 shadow-sm text-left">
-        <div class="text-emerald-700 shrink-0 mt-0.5 font-bold text-sm">i</div>
-        <div>
-          <div class="text-brand-navy font-bold text-[10px] uppercase tracking-[0.15em] mb-1">${title}</div>
-          <div class="text-brand-navy/85 text-sm font-light leading-relaxed">${content}</div>
+    /<p><strong>(Prat[iİ]k Tavs[iİ]ye|Öneml[iİ] Not|Practical Advice|Practical Advisory|Important Note|[iİ]pucu|Not|Note):<\/strong>\s*([\s\S]*?)<\/p>/gi,
+    (_match, title: string, content: string) => {
+      const displayTitle = escapeHtml(formatCalloutLabel(title, lang));
+      return `<div data-resen-callout="advisory" class="my-6 p-5 bg-[#f6f8f6] border-l-[3.5px] border-emerald-600 rounded-sm flex gap-3.5 shadow-sm text-left">
+        <div contenteditable="false" class="text-emerald-700 shrink-0 mt-0.5 font-bold text-sm select-none">i</div>
+        <div class="flex-1 min-w-0">
+          <div data-resen-callout-title class="text-brand-navy font-bold text-[10px] tracking-[0.15em] mb-1">${displayTitle}</div>
+          <div data-resen-callout-body class="text-brand-navy/85 text-sm font-light leading-relaxed">${content}</div>
         </div>
-      </div>`
+      </div>`;
+    }
   );
 
   return html;
+}
+
+/**
+ * Converts edited HTML from the visual contentEditable preview back into clean semantic HTML
+ * so Firestore always stores semantic <p><strong>LABEL:</strong> ...</p> callouts.
+ */
+export function extractSemanticHtmlFromPreview(
+  previewHtml: string,
+  lang: 'tr' | 'en' = 'tr'
+): string {
+  if (!previewHtml) return '';
+  if (typeof DOMParser === 'undefined') return previewHtml.trim();
+
+  const doc = new DOMParser().parseFromString(previewHtml, 'text/html');
+  const calloutBoxes = Array.from(doc.body.querySelectorAll('[data-resen-callout]'));
+
+  for (const box of calloutBoxes) {
+    const titleEl = box.querySelector('[data-resen-callout-title]');
+    const bodyEl = box.querySelector('[data-resen-callout-body]');
+    const fallbackTitle =
+      box.getAttribute('data-resen-callout') === 'critical'
+        ? lang === 'tr'
+          ? 'KRİTİK UYARI'
+          : 'CRITICAL WARNING'
+        : lang === 'tr'
+        ? 'ÖNEMLİ NOT'
+        : 'IMPORTANT NOTE';
+
+    const rawTitle = (titleEl?.textContent || fallbackTitle).replace(/:+$/, '').trim();
+    const formattedTitle = formatCalloutLabel(rawTitle || fallbackTitle, lang);
+    const bodyInner = (bodyEl?.innerHTML || '').trim();
+
+    const p = doc.createElement('p');
+    const strong = doc.createElement('strong');
+    strong.textContent = `${formattedTitle}:`;
+    p.appendChild(strong);
+    if (bodyInner) {
+      p.appendChild(doc.createTextNode(' '));
+      const temp = doc.createElement('span');
+      temp.innerHTML = bodyInner;
+      while (temp.firstChild) {
+        p.appendChild(temp.firstChild);
+      }
+    }
+    box.replaceWith(p);
+  }
+
+  return doc.body.innerHTML.trim();
 }
