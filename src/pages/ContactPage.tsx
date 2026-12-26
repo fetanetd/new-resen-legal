@@ -65,13 +65,6 @@ export default function ContactPage() {
             />
           </div>
           <div className="relative z-10 max-w-3xl mx-auto text-center px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-[10px] uppercase tracking-[0.4em] text-brand-gold mb-4 font-bold"
-            >
-              {isTr ? 'RESEN HUKUK & DANIŞMANLIK · İSTANBUL & LONDRA' : 'RESEN LEGAL & CONSULTANCY · ISTANBUL & LONDON'}
-            </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -84,18 +77,8 @@ export default function ContactPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="w-24 h-1 bg-brand-gold mx-auto mb-6"
+              className="w-24 h-1 bg-brand-gold mx-auto"
             />
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25 }}
-              className="text-sm md:text-[15px] text-brand-offwhite/90 font-light leading-relaxed max-w-2xl mx-auto bg-white/[0.06] border border-brand-gold/30 rounded-sm px-5 py-3.5"
-            >
-              {isTr
-                ? 'Hukuki danışmanlık hizmetlerimiz ücrete tabi olup kapsam ve ücret randevu öncesinde teyit edilir.'
-                : 'We charge for legal consultations. The scope and fee are confirmed in advance before your appointment.'}
-            </motion.p>
 
             {BOOKING_URL && (
               <motion.div

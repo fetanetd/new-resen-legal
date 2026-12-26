@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Mail, MapPin, Send, CheckCircle, MessageCircle } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
@@ -227,27 +227,41 @@ export default function Contact({ showWhatsApp = false, standalonePage = false }
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-start gap-5 p-5 rounded-sm border border-brand-gold/30 bg-white/80 hover:border-brand-gold hover:bg-white shadow-sm transition-all duration-300 group"
+                    className="group flex items-start gap-6 hover:text-brand-gold transition-colors duration-300"
                   >
-                    <div className="w-12 h-12 rounded-sm border border-brand-gold/30 flex items-center justify-center text-brand-gold bg-brand-navy/5 group-hover:bg-brand-navy group-hover:text-brand-gold transition-all shrink-0">
+                    <div className="w-12 h-12 rounded-sm border border-theme-border flex items-center justify-center text-brand-gold bg-bg-deep group-hover:border-brand-gold/50 group-hover:bg-brand-gold/5 transition-all shrink-0">
                       <MessageCircle className="w-5 h-5" />
                     </div>
-                    <div className="space-y-1">
-                      <div className="text-brand-gold text-[11px] uppercase tracking-[0.2em] font-semibold">
-                        {isTr ? 'WhatsApp ile Hızlı İletişim' : 'Quick Contact via WhatsApp'}
+                    <div>
+                      <div className="text-brand-navy/60 text-xs uppercase tracking-widest mb-1 group-hover:text-brand-gold/70 transition-colors">
+                        {isTr ? 'WHATSAPP HATTI' : 'WHATSAPP DIRECT'}
                       </div>
-                      <div className="font-medium text-brand-navy group-hover:text-brand-gold transition-colors">
-                        +90 546 796 28 54
+                      <div className="font-light inline-flex items-center gap-1.5 border-b border-transparent group-hover:border-brand-gold/30 transition-colors">
+                        <span>+90 546 796 28 54</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-brand-navy/45 group-hover:text-brand-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </div>
-                      <p className="text-xs text-brand-navy/65 font-light leading-relaxed">
+                      <p className="text-xs text-brand-navy/55 mt-1 font-light">
                         {isTr
-                          ? 'Ön bilgi ve randevu planlaması için WhatsApp hattımızdan bize ulaşabilirsiniz.'
-                          : 'Reach our team directly on WhatsApp for initial inquiries and appointment scheduling.'}
+                          ? 'İlk değerlendirme ve randevu için doğrudan yazın'
+                          : 'Direct message for initial inquiries'}
                       </p>
                     </div>
                   </a>
                 )}
               </div>
+
+              {standalonePage && (
+                <div className="mt-10 bg-[#faf9f5] border border-brand-navy/10 border-l-[3px] border-l-brand-gold rounded-[4px] p-5 max-w-md">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-gold mb-2">
+                    {isTr ? 'DANIŞMANLIK BİLGİLENDİRMESİ' : 'CONSULTATION FEE NOTICE'}
+                  </div>
+                  <p className="text-[13.5px] leading-[1.7] text-[#1B2220] font-light">
+                    {isTr
+                      ? 'Hukuki danışmanlık hizmetlerimiz ücrete tabi olup kapsam ve ücret randevu öncesinde teyit edilir.'
+                      : 'We charge for legal consultations. The scope and fee are confirmed in advance before your appointment.'}
+                  </p>
+                </div>
+              )}
             </div>
 
             <motion.div
