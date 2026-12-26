@@ -313,7 +313,7 @@ const resources = {
         floatingAccent: 'Güvenilir Hukuki Rehberlik',
       },
       form: {
-        title: 'Yasayı ve toprakları bilen avukatlardan doğrudan tavsiye.',
+        title: 'Mevzuatı ve uygulamayı bilen avukatlardan doğrudan danışmanlık.',
         name: 'Ad Soyad',
         email: 'E-posta Adresi',
         message: 'Size nasıl yardımcı olabiliriz?',
