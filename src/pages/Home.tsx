@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
@@ -10,27 +11,131 @@ import BlogCarousel from '../components/BlogCarousel';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 
+const SCROLL_KEYS = new Set([
+  'ArrowUp',
+  'ArrowDown',
+  'PageUp',
+  'PageDown',
+  'Home',
+  'End',
+  ' ',
+]);
+
 export default function Home() {
   const { t, i18n } = useTranslation();
+  const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.location.hash) {
-        const id = window.location.hash.substring(1);
-        const element = document.getElementById(id);
-        if (element) {
-          // Small timeout to ensure DOM is fully rendered
-          setTimeout(() => {
-            element.scrollIntoView({ behavior: 'smooth' });
-          }, 100);
-        }
+    let activeCleanup: (() => void) | null = null;
+
+    const startHashScroll = () => {
+      if (activeCleanup) {
+        activeCleanup();
+        activeCleanup = null;
       }
+
+      const rawHash = window.location.hash;
+      if (!rawHash || rawHash.length <= 1) return;
+
+      let targetId = rawHash.substring(1);
+      try {
+        targetId = decodeURIComponent(targetId);
+      } catch {
+        // Keep raw hash id if malformed URI component
+      }
+
+      let cancelled = false;
+      let lastBodyHeight = document.body.scrollHeight;
+      let rafId: number | null = null;
+      let resizeObserver: ResizeObserver | null = null;
+      const timers: number[] = [];
+
+      const scrollToTarget = (behavior: ScrollBehavior) => {
+        if (cancelled) return;
+        const element = document.getElementById(targetId);
+        if (element) {
+          element.scrollIntoView({ behavior, block: 'start' });
+        }
+      };
+
+      const stopTracking = () => {
+        if (cancelled) return;
+        cancelled = true;
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        timers.forEach((id) => window.clearTimeout(id));
+        timers.length = 0;
+        if (resizeObserver) {
+          resizeObserver.disconnect();
+          resizeObserver = null;
+        }
+        window.removeEventListener('wheel', handleUserInteract);
+        window.removeEventListener('touchstart', handleUserInteract);
+        window.removeEventListener('keydown', handleKeyDown);
+      };
+
+      const handleUserInteract = () => {
+        stopTracking();
+      };
+
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (SCROLL_KEYS.has(e.key)) {
+          stopTracking();
+        }
+      };
+
+      window.addEventListener('wheel', handleUserInteract, { passive: true });
+      window.addEventListener('touchstart', handleUserInteract, { passive: true });
+      window.addEventListener('keydown', handleKeyDown);
+
+      // Initial scroll once paint is ready
+      rafId = window.requestAnimationFrame(() => {
+        scrollToTarget('smooth');
+      });
+
+      // Re-align immediately whenever async sections above the target expand page height
+      if (typeof ResizeObserver !== 'undefined' && document.body) {
+        resizeObserver = new ResizeObserver(() => {
+          if (cancelled) return;
+          const nextHeight = document.body.scrollHeight;
+          if (nextHeight !== lastBodyHeight) {
+            lastBodyHeight = nextHeight;
+            scrollToTarget('auto');
+          }
+        });
+        resizeObserver.observe(document.body);
+      }
+
+      // Fallback alignment timers during the 2000ms settling window
+      [150, 450, 1000, 1600].forEach((delay) => {
+        const timerId = window.setTimeout(() => {
+          scrollToTarget('auto');
+        }, delay);
+        timers.push(timerId);
+      });
+
+      // Automatically stop tracking after 2000ms
+      const expiryTimer = window.setTimeout(() => {
+        stopTracking();
+      }, 2000);
+      timers.push(expiryTimer);
+
+      activeCleanup = stopTracking;
     };
 
-    handleScroll();
-    window.addEventListener('hashchange', handleScroll);
-    return () => window.removeEventListener('hashchange', handleScroll);
-  }, []);
+    startHashScroll();
+    window.addEventListener('hashchange', startHashScroll);
+
+    return () => {
+      window.removeEventListener('hashchange', startHashScroll);
+      if (activeCleanup) {
+        activeCleanup();
+        activeCleanup = null;
+      }
+    };
+  }, [location.hash]);
 
   const homeStructuredData = {
     "@context": "https://schema.org",

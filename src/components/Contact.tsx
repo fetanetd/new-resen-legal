@@ -107,7 +107,7 @@ export default function Contact() {
 
   return (
     <>
-    <section id="contact" className="py-24 bg-brand-offwhite text-brand-navy relative overflow-hidden transition-colors duration-300">
+    <section id="contact" className="scroll-mt-24 py-24 bg-brand-offwhite text-brand-navy relative overflow-hidden transition-colors duration-300">
       {/* Decorative background circle */}
       <div className="absolute -bottom-24 inset-inline-end-[-6rem] w-96 h-96 border border-brand-navy/5 rounded-full" />
       
