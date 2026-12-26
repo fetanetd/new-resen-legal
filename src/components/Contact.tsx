@@ -30,10 +30,7 @@ export default function Contact({ showWhatsApp = false, standalonePage = false }
     message: ''
   });
 
-  const whatsappGreeting = isTr
-    ? 'Merhaba, Resen Legal web sitesi üzerinden hukuki danışmanlık hakkında bilgi almak istiyorum.'
-    : 'Hello, I am reaching out via the Resen Legal website regarding a legal consultation.';
-  const whatsappUrl = `https://wa.me/905467962854?text=${encodeURIComponent(whatsappGreeting)}`;
+  const whatsappUrl = 'https://wa.me/message/MB2KW3YUIOK5M1';
 
   const validateEmail = (email: string) => {
     return /^[^@]+@[^@]+\.[^@]+$/.test(email);
@@ -237,7 +234,7 @@ export default function Contact({ showWhatsApp = false, standalonePage = false }
                         {isTr ? 'WHATSAPP HATTI' : 'WHATSAPP DIRECT'}
                       </div>
                       <div className="font-light inline-flex items-center gap-1.5 border-b border-transparent group-hover:border-brand-gold/30 transition-colors">
-                        <span>+90 546 796 28 54</span>
+                        <span>@resenlegal</span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-brand-navy/45 group-hover:text-brand-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </div>
                       <p className="text-xs text-brand-navy/55 mt-1 font-light">
@@ -309,7 +306,7 @@ export default function Contact({ showWhatsApp = false, standalonePage = false }
                             className="inline-flex items-center gap-1.5 font-semibold text-brand-navy hover:text-brand-gold underline underline-offset-2 transition-colors"
                           >
                             <MessageCircle className="w-3.5 h-3.5 text-brand-gold" />
-                            <span>WhatsApp (+90 546 796 28 54)</span>
+                            <span>WhatsApp (@resenlegal)</span>
                           </a>
                         </div>
                       )}
