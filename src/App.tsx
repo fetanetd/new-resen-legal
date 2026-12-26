@@ -18,6 +18,7 @@ import TeamPage from './pages/TeamPage';
 import ServiceDetail from './pages/ServiceDetail';
 import BlogPage from './pages/BlogPage';
 import BlogPostDetail from './pages/BlogPostDetail';
+import ContactPage from './pages/ContactPage';
 
 // Keep AdminPortal lazy-loaded as it is large and private
 const AdminPortal = lazy(() => import('./pages/AdminPortal'));
@@ -109,6 +110,7 @@ export default function App() {
             <Route path="/resen-gate" element={<AdminPortal />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:id" element={<BlogPostDetail />} />
+            <Route path="/contact" element={<ContactPage />} />
           </Routes>
         </Suspense>
         <BackToTop />

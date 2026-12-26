@@ -80,6 +80,8 @@ export default function Navbar() {
         setActiveSection('/team/');
       } else if (path.startsWith('/blog')) {
         setActiveSection('/blog/');
+      } else if (path.startsWith('/contact')) {
+        setActiveSection('/contact/');
       } else {
         setActiveSection('');
       }
@@ -108,7 +110,7 @@ export default function Navbar() {
             else if (id === 'services') currentActive = '/services/';
             else if (id === 'team') currentActive = '/team/';
             else if (id === 'blog-preview') currentActive = '/blog/';
-            else if (id === 'contact') currentActive = '/#contact';
+            else if (id === 'contact') currentActive = '/contact/';
             break;
           }
         }
@@ -128,7 +130,7 @@ export default function Navbar() {
               else if (id === 'services') currentActive = '/services/';
               else if (id === 'team') currentActive = '/team/';
               else if (id === 'blog-preview') currentActive = '/blog/';
-              else if (id === 'contact') currentActive = '/#contact';
+              else if (id === 'contact') currentActive = '/contact/';
             }
           }
         }
@@ -170,7 +172,7 @@ export default function Navbar() {
     { name: t('nav.services'), href: '/services/' },
     { name: t('nav.team'), href: '/team/' },
     { name: t('nav.blog'), href: '/blog/' },
-    { name: t('nav.contact'), href: '/#contact' },
+    { name: t('nav.contact'), href: '/contact/' },
   ];
 
   return (
@@ -384,10 +386,8 @@ export default function Navbar() {
           </div>
 
           {/* CTA Button */}
-          <a
-            href="https://wa.me/905467962854"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/contact/"
             onClick={() => {
               setShowContactPrompt(false);
               setHasBeenDismissed(true);
@@ -396,7 +396,7 @@ export default function Navbar() {
           >
             <span>{t('common.promptCTA')}</span>
             <ArrowRight className="w-3.5 h-3.5 text-brand-gold transition-transform duration-300 group-hover/btn:translate-x-1" />
-          </a>
+          </Link>
         </motion.div>
       )}
     </AnimatePresence>

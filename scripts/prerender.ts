@@ -329,7 +329,7 @@ async function main() {
           <a href="/about/" class="hover:text-brand-gold transition-colors">About</a>
           <a href="/team/" class="hover:text-brand-gold transition-colors">Team</a>
           <a href="/blog/" class="hover:text-brand-gold transition-colors">Blog</a>
-          <a href="/#contact" class="hover:text-brand-gold transition-colors">Contact</a>
+          <a href="/contact/" class="hover:text-brand-gold transition-colors">Contact</a>
         </nav>
       </div>
     </header>
@@ -360,7 +360,7 @@ async function main() {
             <li><a href="/about/" class="hover:text-brand-gold transition-colors">About Us</a></li>
             <li><a href="/team/" class="hover:text-brand-gold transition-colors">Our Team</a></li>
             <li><a href="/blog/" class="hover:text-brand-gold transition-colors">Legal Insights</a></li>
-            <li><a href="/#contact" class="hover:text-brand-gold transition-colors">Contact</a></li>
+            <li><a href="/contact/" class="hover:text-brand-gold transition-colors">Contact</a></li>
           </ul>
         </div>
         <div>
@@ -1221,6 +1221,14 @@ async function main() {
       image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80",
     },
     {
+      path: "contact",
+      title: "Contact Us | Resen Legal & Consultancy",
+      description: "Contact Resen Legal & Consultancy in Istanbul and London to schedule a confidential legal consultation in immigration, corporate, real estate, and international law.",
+      keywords: "contact Resen Legal, legal consultation Turkey, Istanbul law firm contact, immigration lawyer Turkey consultation, Resen Legal phone email",
+      canonical: "https://resenlegal.com/contact/",
+      image: "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",
+    },
+    {
       path: "resen-gate",
       title: "Resen Gate | Resen Legal & Consultancy",
       description: "Secure administrator access panel for Resen Legal & Consultancy CMS.",
@@ -1427,6 +1435,27 @@ async function main() {
           }
         }
       };
+    } else if (page.path === "contact") {
+      staticStructuredData = {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "Contact Us | Resen Legal & Consultancy",
+        "url": "https://resenlegal.com/contact/",
+        "description": page.description,
+        "mainEntity": {
+          "@type": "LegalService",
+          "name": "Resen Legal & Consultancy",
+          "url": "https://resenlegal.com/",
+          "email": "info@resenlegal.com",
+          "telephone": "+905467962854",
+          "areaServed": ["Turkey", "United Kingdom", "European Union"]
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Resen Legal & Consultancy",
+          "url": "https://resenlegal.com/"
+        }
+      };
     }
 
     if (staticStructuredData) {
@@ -1548,7 +1577,7 @@ async function main() {
                 <p class="text-gray-600 font-light leading-relaxed mb-8">
                   Contact our senior advocates in Istanbul and London to discuss your commercial, citizenship, or private client matter confidentially.
                 </p>
-                <a href="/#contact" class="inline-block px-8 py-4 bg-brand-navy text-white text-xs uppercase tracking-widest font-bold rounded-sm hover:bg-brand-gold hover:text-brand-navy transition-all">
+                <a href="/contact/" class="inline-block px-8 py-4 bg-brand-navy text-white text-xs uppercase tracking-widest font-bold rounded-sm hover:bg-brand-gold hover:text-brand-navy transition-all">
                   Schedule an Initial Consultation
                 </a>
               </div>
@@ -1621,7 +1650,7 @@ async function main() {
                       Read Legal Insights →
                     </a>
                   </div>
-                  <a href="/#contact" class="px-6 py-3 bg-brand-navy text-white text-xs uppercase tracking-widest font-bold rounded-sm hover:bg-brand-navy/90 transition-all">
+                  <a href="/contact/" class="px-6 py-3 bg-brand-navy text-white text-xs uppercase tracking-widest font-bold rounded-sm hover:bg-brand-navy/90 transition-all">
                     Contact Our Advocates
                   </a>
                 </div>
@@ -1666,7 +1695,7 @@ async function main() {
                           <p class="text-xs text-brand-gold font-medium mb-4"><a href="mailto:${member.email}" class="hover:underline">${member.email}</a></p>
                         ` : ''}
                       </div>
-                      <a href="/#contact" class="text-xs uppercase tracking-widest font-black text-brand-navy hover:text-brand-gold transition-colors">
+                      <a href="/contact/" class="text-xs uppercase tracking-widest font-black text-brand-navy hover:text-brand-gold transition-colors">
                         Request Consultation →
                       </a>
                     </div>
@@ -1687,6 +1716,44 @@ async function main() {
                   <a href="/blog/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
                     Publications →
                   </a>
+                </div>
+              </div>
+            </section>
+          </main>
+          ${footerHtml}
+        </div>
+      `;
+    } else if (page.path === "contact") {
+      bodySkeleton = `
+        <div class="min-h-screen bg-bg-deep font-sans antialiased flex flex-col justify-between">
+          ${navHtml}
+          <main class="pt-20 flex-grow">
+            <section class="bg-brand-navy text-white py-20 px-6 lg:px-12 relative overflow-hidden">
+              <div class="max-w-4xl mx-auto text-center space-y-5">
+                <div class="text-[11px] uppercase tracking-[0.4em] text-brand-gold font-semibold">RESEN LEGAL & CONSULTANCY</div>
+                <h1 class="text-4xl md:text-6xl font-serif text-white">${headingText}</h1>
+                <div class="w-16 h-0.5 bg-brand-gold mx-auto"></div>
+                <p class="text-sm md:text-base text-white/80 max-w-2xl mx-auto font-light leading-relaxed">${page.description}</p>
+                <div class="max-w-2xl mx-auto pt-2">
+                  <p class="text-xs md:text-sm text-brand-gold/95 bg-white/5 border border-brand-gold/30 rounded-sm px-5 py-3.5 leading-relaxed">
+                    We charge for legal consultations. The scope and fee are confirmed in advance before your appointment.
+                  </p>
+                </div>
+              </div>
+            </section>
+            <section class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-white border border-brand-navy/10 rounded-sm">
+                  <div class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-2">Offices</div>
+                  <p class="text-brand-navy font-light">Istanbul | London</p>
+                </div>
+                <div class="p-6 bg-white border border-brand-navy/10 rounded-sm">
+                  <div class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-2">Email Correspondence</div>
+                  <p><a href="mailto:info@resenlegal.com" class="text-brand-navy hover:text-brand-gold">info@resenlegal.com</a></p>
+                </div>
+                <div class="p-6 bg-white border border-brand-navy/10 rounded-sm">
+                  <div class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-2">Quick Contact via WhatsApp</div>
+                  <p><a href="https://wa.me/905467962854" rel="noopener noreferrer" class="text-brand-navy hover:text-brand-gold">+90 546 796 28 54</a></p>
                 </div>
               </div>
             </section>
@@ -1780,7 +1847,8 @@ async function main() {
     "https://resenlegal.com/about/",
     "https://resenlegal.com/services/",
     "https://resenlegal.com/team/",
-    "https://resenlegal.com/blog/"
+    "https://resenlegal.com/blog/",
+    "https://resenlegal.com/contact/"
   ];
 
   const serviceUrls = [

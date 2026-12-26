@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
@@ -24,6 +24,7 @@ const SCROLL_KEYS = new Set([
 export default function Home() {
   const { t, i18n } = useTranslation();
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     let activeCleanup: (() => void) | null = null;
@@ -42,6 +43,11 @@ export default function Home() {
         targetId = decodeURIComponent(targetId);
       } catch {
         // Keep raw hash id if malformed URI component
+      }
+
+      if (targetId.trim().toLowerCase() === 'contact') {
+        navigate('/contact/', { replace: true });
+        return;
       }
 
       let cancelled = false;
@@ -135,7 +141,7 @@ export default function Home() {
         activeCleanup = null;
       }
     };
-  }, [location.hash]);
+  }, [location.hash, navigate]);
 
   const homeStructuredData = {
     "@context": "https://schema.org",
@@ -217,7 +223,7 @@ export default function Home() {
         <div className="h-24 bg-bg-deep" />
         <Team />
         <BlogCarousel />
-        <Contact />
+        <Contact showWhatsApp={false} />
       </main>
       <Footer />
     </div>
