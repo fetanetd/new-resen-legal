@@ -1651,41 +1651,63 @@ export default function BlogPostDetail() {
                   />
                 </div>
 
-                {author && (
-                  <div lang={postLang} className="mt-16 md:mt-20 pt-10 md:pt-12 border-t border-brand-navy/5">
-                    <div className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-gold mb-6 md:mb-8 italic">
-                      {isTurkishPost ? 'YAZAR HAKKINDA' : 'ABOUT THE AUTHOR'}
-                    </div>
-                    <div className="flex flex-col md:flex-row items-center gap-8">
-                      <div className="space-y-4 text-center md:text-left">
+                {author && (() => {
+                  const authorRoleText =
+                    typeof author.role === 'string'
+                      ? author.role
+                      : author.role?.[postLang] || author.role?.en || author.role?.tr || '';
+                  const authorBioText =
+                    typeof author.bio === 'string'
+                      ? author.bio
+                      : author.bio?.[postLang] || author.bio?.en || author.bio?.tr || '';
+
+                  return (
+                    <section
+                      lang={isTurkishPost ? 'tr' : 'en'}
+                      className="bg-[#faf9f5] border border-brand-navy/10 border-l-[3px] border-l-brand-gold rounded-[4px] p-6 sm:p-8 mt-10 text-left"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4 mb-4 border-b border-brand-navy/10">
                         <div>
-                          <h4 className="text-xl font-serif text-brand-navy">{author.name}</h4>
-                          <p className="text-[10px] uppercase tracking-widest font-bold text-brand-gold">
-                            {getTranslation(author.role, postLang)}
-                          </p>
+                          <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold mb-1.5 not-italic">
+                            {isTurkishPost ? 'YAZAR HAKKINDA' : 'ABOUT THE AUTHOR'}
+                          </div>
+                          <h4 className="font-serif text-[22px] font-semibold text-brand-navy leading-snug">
+                            {author.name}
+                          </h4>
+                          {authorRoleText && (
+                            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-navy/60 mt-1">
+                              {authorRoleText}
+                            </p>
+                          )}
                         </div>
-                        {author.bio && (
-                          <p className="text-sm text-brand-navy/65 font-light max-w-lg italic">
-                            "{getTranslation(author.bio, postLang)}"
-                          </p>
-                        )}
+                        <Link
+                          to="/team/"
+                          className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-navy hover:text-brand-gold border-b border-brand-gold/60 pb-0.5 transition-colors shrink-0"
+                        >
+                          {isTurkishPost ? 'EKİBİMİZİ TANIYIN →' : 'MEET OUR TEAM →'}
+                        </Link>
                       </div>
-                    </div>
-                  </div>
-                )}
+                      {authorBioText && (
+                        <p className="text-[14.5px] leading-[1.78] text-[#1B2220] not-italic w-full">
+                          {authorBioText}
+                        </p>
+                      )}
+                    </section>
+                  );
+                })()}
 
                 {/* Mobile-Only Share Box (hidden on lg) */}
-                <div lang={postLang} className="lg:hidden mt-10 pt-8 border-t border-brand-navy/5 blog-share-card">
+                <div lang={isTurkishPost ? 'tr' : 'en'} className="lg:hidden mt-10 pt-8 border-t border-brand-navy/5 blog-share-card">
                   <p className="text-[10px] uppercase tracking-widest font-black text-brand-navy/45 mb-4">
                     {isTurkishPost ? 'PAYLAŞ' : 'SHARE INSIGHTS'}
                   </p>
-                  <div className="flex flex-wrap gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <a 
                       href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-10 h-10 rounded-full border border-[#d1d5db] flex items-center justify-center text-brand-navy/60 hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-all"
-                      title="Share on LinkedIn"
+                      title={isTurkishPost ? "LinkedIn'de Paylaş" : 'Share on LinkedIn'}
                     >
                       <Linkedin className="w-4 h-4" />
                     </a>
@@ -1694,7 +1716,7 @@ export default function BlogPostDetail() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-10 h-10 rounded-full border border-[#d1d5db] flex items-center justify-center text-brand-navy/60 hover:bg-black hover:text-white hover:border-black transition-all"
-                      title="Share on X"
+                      title={isTurkishPost ? "X'te Paylaş" : 'Share on X'}
                     >
                       <X className="w-4 h-4" />
                     </a>
@@ -1703,7 +1725,7 @@ export default function BlogPostDetail() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-10 h-10 rounded-full border border-[#d1d5db] flex items-center justify-center text-brand-navy/60 hover:bg-[#1877f2] hover:text-white hover:border-[#1877f2] transition-all"
-                      title="Share on Facebook"
+                      title={isTurkishPost ? "Facebook'ta Paylaş" : 'Share on Facebook'}
                     >
                       <Facebook className="w-4 h-4" />
                     </a>
@@ -1713,10 +1735,19 @@ export default function BlogPostDetail() {
                         setShowCopyFeedback(true);
                         setTimeout(() => setShowCopyFeedback(false), 2000);
                       }}
-                      className="w-10 h-10 rounded-full border border-[#d1d5db] flex items-center justify-center text-brand-navy/60 hover:bg-brand-gold hover:text-white hover:border-brand-gold transition-all relative"
-                      title="Copy Link"
+                      className="h-10 px-4 rounded-full border border-[#d1d5db] inline-flex items-center gap-2 text-xs font-semibold text-brand-navy/75 hover:bg-brand-gold hover:text-white hover:border-brand-gold transition-all"
+                      title={
+                        showCopyFeedback
+                          ? (isTurkishPost ? 'Kopyalandı' : 'Copied')
+                          : (isTurkishPost ? 'Bağlantıyı Kopyala' : 'Copy Link')
+                      }
                     >
-                      {showCopyFeedback ? <Check className="w-4 h-4" /> : <LinkIcon className="w-4 h-4" />}
+                      {showCopyFeedback ? <Check className="w-3.5 h-3.5" /> : <LinkIcon className="w-3.5 h-3.5" />}
+                      <span>
+                        {showCopyFeedback
+                          ? (isTurkishPost ? 'Kopyalandı' : 'Copied')
+                          : (isTurkishPost ? 'Bağlantıyı Kopyala' : 'Copy Link')}
+                      </span>
                     </button>
                   </div>
                 </div>
@@ -1726,69 +1757,75 @@ export default function BlogPostDetail() {
 
           {/* Related Posts Section */}
           <div
-            lang={i18n.language?.startsWith('tr') ? 'tr' : 'en'}
+            lang={isTurkishPost ? 'tr' : 'en'}
             className="mt-20 md:mt-32 pt-14 md:pt-20 border-t border-brand-navy/5 blog-related-posts"
           >
             <div className="flex flex-col items-center text-center justify-center mb-16 gap-6 max-w-2xl mx-auto">
               <div className="flex flex-col items-center w-full">
                 <div className="text-[10px] uppercase tracking-[0.4em] font-medium text-brand-gold mb-4 text-center">
-                  {t('blogSection.continueReading')}
+                  {isTurkishPost ? 'OKUMAYA DEVAM EDİN' : 'CONTINUE READING'}
                 </div>
                 <h3 className="text-3xl md:text-5xl font-serif text-brand-navy text-center leading-tight">
-                  {t('blogSection.relatedInsights')}
+                  {isTurkishPost ? 'İlgili Makaleler' : 'Related Insights'}
                 </h3>
               </div>
               <Link 
                 to="/blog/"
-                className="text-[10px] uppercase tracking-widest font-black text-brand-gold border-b border-brand-gold/25 pb-2 hover:border-brand-gold transition-all inline-block tracking-[0.25em]"
+                className="text-[10px] uppercase font-black text-brand-gold border-b border-brand-gold/25 pb-2 hover:border-brand-gold transition-all inline-block tracking-[0.25em]"
               >
-                {t('blogSection.exploreAllPosts')}
+                {isTurkishPost ? 'Tüm Yazıları Gör' : 'Explore All Posts'}
               </Link>
             </div>
 
             {relatedPosts.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-                {relatedPosts.map((rPost) => (
-                  <motion.article
-                    key={rPost.id}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="group flex flex-col h-full bg-white/50 rounded-sm border border-transparent hover:border-brand-gold/20 transition-all duration-500 shadow-sm hover:shadow-xl hover:shadow-brand-navy/5"
-                  >
-                    <Link to={`/blog/${getPostSlug(rPost)}/`} className="flex flex-col h-full p-4">
-                      <div className="aspect-[16/9] bg-gray-100 rounded-sm overflow-hidden mb-6 relative shrink-0">
-                        <img 
-                          src={rPost.image || null} 
-                          alt={getTranslation(rPost.title, i18n.language, rPost.language)}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="space-y-4 flex flex-col flex-grow">
-                        <div className="text-brand-gold text-[10px] uppercase tracking-widest font-bold">
-                          {getCategoryTranslation(rPost.category, i18n.language, firestoreServices)}
+                {relatedPosts.map((rPost) => {
+                  const rPostLang: 'tr' | 'en' = rPost.language === 'tr' ? 'tr' : 'en';
+                  return (
+                    <motion.article
+                      key={rPost.id}
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      className="group flex flex-col h-full bg-white/50 rounded-sm border border-transparent hover:border-brand-gold/20 transition-all duration-500 shadow-sm hover:shadow-xl hover:shadow-brand-navy/5"
+                    >
+                      <Link to={`/blog/${getPostSlug(rPost)}/`} className="flex flex-col h-full p-4">
+                        <div className="aspect-[16/9] bg-gray-100 rounded-sm overflow-hidden mb-6 relative shrink-0">
+                          <img 
+                            src={rPost.image || null} 
+                            alt={getTranslation(rPost.title, postLang, rPost.language)}
+                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                            referrerPolicy="no-referrer"
+                          />
                         </div>
-                        <h4 className="text-2xl font-serif text-brand-navy group-hover:text-brand-gold transition-colors leading-tight">
-                          {getTranslation(rPost.title, i18n.language, rPost.language)}
-                        </h4>
-                        <div className="flex items-center justify-between pt-6 mt-auto border-t border-brand-navy/5">
-                          <div className="flex items-center gap-2 px-4 py-2 bg-brand-navy/5 group-hover:bg-brand-gold group-hover:text-white rounded-sm text-[10px] uppercase tracking-[0.2em] font-black text-brand-navy transition-all duration-300">
-                            {t('common.readArticle')} <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                        <div className="space-y-4 flex flex-col flex-grow">
+                          <div className="text-brand-gold text-[10px] uppercase tracking-widest font-bold">
+                            {getCategoryTranslation(rPost.category, postLang, firestoreServices)}
                           </div>
-                          {rPost.authorId && (
-                            <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
-                              <span className="opacity-50">{t('blogSection.by')}</span>
-                              <span className="text-brand-navy">
-                                {findTeamMember(rPost.authorId, teamMembers)?.name || 'Team Member'}
-                              </span>
+                          <h4
+                            lang={rPostLang}
+                            className="text-2xl font-serif text-brand-navy group-hover:text-brand-gold transition-colors leading-tight"
+                          >
+                            {getTranslation(rPost.title, postLang, rPost.language)}
+                          </h4>
+                          <div className="flex items-center justify-between pt-6 mt-auto border-t border-brand-navy/5">
+                            <div className="flex items-center gap-2 px-4 py-2 bg-brand-navy/5 group-hover:bg-brand-gold group-hover:text-white rounded-sm text-[10px] uppercase tracking-[0.2em] font-black text-brand-navy transition-all duration-300">
+                              {isTurkishPost ? 'Devamını Oku' : 'Continue Reading'} <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
                             </div>
-                          )}
+                            {rPost.authorId && (
+                              <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+                                <span className="opacity-50">{isTurkishPost ? 'YAZAR:' : 'BY'}</span>
+                                <span className="text-brand-navy">
+                                  {findTeamMember(rPost.authorId, teamMembers)?.name || 'Resen Legal'}
+                                </span>
+                              </div>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    </Link>
-                  </motion.article>
-                ))}
+                      </Link>
+                    </motion.article>
+                  );
+                })}
               </div>
             )}
           </div>
