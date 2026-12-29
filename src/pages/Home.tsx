@@ -167,7 +167,6 @@ export default function Home() {
         },
         "contactPoint": {
           "@type": "ContactPoint",
-          "telephone": "+90 546 796 28 54",
           "contactType": "customer service",
           "email": "info@resenlegal.com"
         },

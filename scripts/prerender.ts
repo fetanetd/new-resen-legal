@@ -366,8 +366,7 @@ async function main() {
         <div>
           <h5 class="text-xs uppercase tracking-[0.25em] font-bold text-brand-gold mb-4">Contact & Office</h5>
           <p class="text-sm text-brand-offwhite/70 mb-2">Istanbul & London</p>
-          <p class="text-sm text-brand-offwhite/70 mb-2"><a href="mailto:info@resenlegal.com" class="hover:text-brand-gold">info@resenlegal.com</a></p>
-          <p class="text-sm text-brand-offwhite/70"><a href="tel:+905467962854" class="hover:text-brand-gold">+90 546 796 28 54</a></p>
+          <p class="text-sm text-brand-offwhite/70"><a href="mailto:info@resenlegal.com" class="hover:text-brand-gold">info@resenlegal.com</a></p>
         </div>
       </div>
       <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-8 border-t border-white/10 text-xs text-brand-offwhite/40 flex flex-col sm:flex-row justify-between items-center gap-4">
@@ -731,7 +730,6 @@ async function main() {
           "@type": "ImageObject",
           "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png"
         },
-        "telephone": "+905467962854",
         "email": "info@resenlegal.com"
       }
     };
@@ -1151,7 +1149,6 @@ async function main() {
         "image": "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",
         "description": "Resen Legal & Consultancy is a premier boutique international law firm based in Istanbul and London, specializing in Turkish citizenship by investment, residency, corporate law, real estate, and cross-border commercial transactions.",
         "email": "info@resenlegal.com",
-        "telephone": "+905467962854",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Istanbul",
@@ -1447,7 +1444,6 @@ async function main() {
           "name": "Resen Legal & Consultancy",
           "url": "https://resenlegal.com/",
           "email": "info@resenlegal.com",
-          "telephone": "+905467962854",
           "areaServed": ["Turkey", "United Kingdom", "European Union"]
         },
         "isPartOf": {
@@ -1752,8 +1748,8 @@ async function main() {
                   <p><a href="mailto:info@resenlegal.com" class="text-brand-navy hover:text-brand-gold">info@resenlegal.com</a></p>
                 </div>
                 <div class="p-6 bg-white border border-brand-navy/10 rounded-sm">
-                  <div class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-2">Quick Contact via WhatsApp</div>
-                  <p><a href="https://wa.me/905467962854" rel="noopener noreferrer" class="text-brand-navy hover:text-brand-gold">+90 546 796 28 54</a></p>
+                  <div class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-2">WhatsApp Direct</div>
+                  <p><a href="https://wa.me/message/MB2KW3YUIOK5M1" target="_blank" rel="noopener noreferrer" class="text-brand-navy hover:text-brand-gold">@resenlegal</a></p>
                 </div>
               </div>
             </section>
