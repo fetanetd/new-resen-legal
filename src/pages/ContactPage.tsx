@@ -24,8 +24,8 @@ export default function ContactPage() {
     name: isTr ? 'İletişim | Resen Hukuk & Danışmanlık' : 'Contact Us | Resen Legal & Consultancy',
     url: 'https://resenlegal.com/contact/',
     description: isTr
-      ? 'Resen Hukuk & Danışmanlık ile iletişime geçin. İstanbul ve Londra bağlantılı Türk hukuku danışmanlığı, randevu ve hızlı iletişim kanalları.'
-      : 'Contact Resen Legal & Consultancy in Istanbul and London for confidential Turkish law advice and consultation inquiries.',
+      ? 'Türkiye merkezli Resen Hukuk & Danışmanlık ile iletişime geçin. İngiltere ve yurt dışındaki müvekkiller için Türk hukuku danışmanlığı ve temsili.'
+      : 'Based in Türkiye, advising and representing UK and overseas clients on Turkish law. Contact Resen Legal & Consultancy for confidential consultation inquiries.',
     isPartOf: {
       '@type': 'WebSite',
       name: 'Resen Legal & Consultancy',
@@ -39,13 +39,13 @@ export default function ContactPage() {
         title={isTr ? 'İletişim' : 'Contact Us'}
         description={
           isTr
-            ? 'İstanbul ve Londra bağlantılı Türk hukuku danışmanlığı için Resen Hukuk & Danışmanlık ile iletişime geçin. Danışmanlık kapsamı ve ücreti randevu öncesinde teyit edilir.'
-            : 'Contact Resen Legal & Consultancy in Istanbul and London for Turkish law consultations on citizenship, immigration, property, inheritance, and corporate matters.'
+            ? 'Türkiye merkezli Resen Hukuk & Danışmanlık ile iletişime geçin. İngiltere ve yurt dışından erişilebilir Türk hukuku danışmanlığı; kapsam ve ücret randevu öncesinde teyit edilir.'
+            : 'Based in Türkiye, advising and representing UK and overseas clients on Turkish law. Contact Resen Legal & Consultancy for consultations on citizenship, immigration, property, inheritance, and corporate matters.'
         }
         keywords={
           isTr
-            ? 'Resen Hukuk iletişim, hukuki danışmanlık randevu, İstanbul avukat, Londra Türk avukat, yabancılar hukuku danışmanlık'
-            : 'contact Resen Legal, Turkish lawyer consultation, Istanbul London law firm, Turkish law advice, book legal consultation Turkey'
+            ? 'Resen Hukuk iletişim, hukuki danışmanlık randevu, Türkiye avukat, yurt dışı müvekkil Türk hukuku, yabancılar hukuku danışmanlık'
+            : 'contact Resen Legal, Turkish lawyer consultation, Turkish law firm Türkiye, Turkish law advice UK clients, book legal consultation Turkey'
         }
         canonical="/contact/"
         lang={isTr ? 'tr' : 'en'}

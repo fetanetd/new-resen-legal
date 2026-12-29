@@ -341,7 +341,7 @@ async function main() {
         <div class="space-y-4">
           <h4 class="font-serif text-2xl text-white">Resen Legal & Consultancy</h4>
           <p class="text-sm text-brand-offwhite/60 font-light leading-relaxed">
-            Premier boutique international law firm based in Istanbul and London, delivering high-stakes legal solutions in Turkish citizenship, immigration, corporate structuring, and cross-border commercial transactions.
+            Based in Türkiye, advising and representing UK and overseas clients on Turkish law across citizenship, immigration, corporate structuring, real estate, and cross-border commercial transactions.
           </p>
         </div>
         <div>
@@ -364,8 +364,9 @@ async function main() {
           </ul>
         </div>
         <div>
-          <h5 class="text-xs uppercase tracking-[0.25em] font-bold text-brand-gold mb-4">Contact & Office</h5>
-          <p class="text-sm text-brand-offwhite/70 mb-2">Istanbul & London</p>
+          <h5 class="text-xs uppercase tracking-[0.25em] font-bold text-brand-gold mb-4">Contact & Location</h5>
+          <p class="text-sm text-brand-offwhite/70 mb-1">Türkiye</p>
+          <p class="text-xs text-brand-offwhite/50 mb-2">Accessible from the UK & abroad</p>
           <p class="text-sm text-brand-offwhite/70"><a href="mailto:info@resenlegal.com" class="hover:text-brand-gold">info@resenlegal.com</a></p>
         </div>
       </div>
@@ -938,7 +939,7 @@ async function main() {
                     We handle the matters that matter through a rigorous, four-stage process that combines in-depth research, multi-disciplinary consultation, and aggressive advocacy. Whether you are an enterprise seeking global stability or an individual navigating life-changing transitions, our counsel is direct, diligent, and future-proof.
                   </p>
                   <p class="text-gray-600 font-light leading-relaxed">
-                    Our multidisciplinary team in Istanbul and London coordinates closely to ensure full compliance with Turkish administrative law, international treaties, and financial regulatory frameworks.
+                    Based in Türkiye, advising and representing UK and overseas clients on Turkish law, our multidisciplinary team ensures full compliance with Turkish administrative law, international treaties, and regulatory frameworks.
                   </p>
                 </div>
 
@@ -992,7 +993,7 @@ async function main() {
                 We handle the matters that matter.
               </h1>
               <p class="text-lg md:text-xl text-gray-600 max-w-lg mb-10 leading-relaxed font-light">
-                Resen Legal & Consultancy is a premier boutique international law firm based in Istanbul and London, specializing in Turkish citizenship by investment, residency, corporate law, real estate, and cross-border commercial transactions.
+                Based in Türkiye, advising and representing UK and overseas clients on Turkish law, Resen Legal & Consultancy specializes in Turkish citizenship by investment, residency, corporate law, real estate, and cross-border commercial transactions.
               </p>
               <div class="flex flex-wrap gap-4">
                 <a href="/#contact" class="bg-brand-navy text-white px-8 py-4 rounded-sm font-medium tracking-wide shadow-xl shadow-brand-navy/10 hover:bg-brand-navy/90 transition-all text-center">
@@ -1064,7 +1065,7 @@ async function main() {
               <div class="text-xs uppercase tracking-[0.3em] font-medium text-brand-gold mb-3">The Firm</div>
               <h2 class="text-3xl md:text-5xl font-serif text-brand-navy mb-6">Crafting Legal Solutions With Precision & Integrity</h2>
               <p class="text-gray-600 font-light text-base leading-relaxed mb-6">
-                At Resen Legal & Consultancy, we bridge tradition and innovation. Based in Istanbul and London, our firm handles complex Turkish citizenship by investment, residency applications, corporate restructuring, real estate transactions, and high-stakes commercial disputes.
+                At Resen Legal & Consultancy, we bridge tradition and innovation. Based in Türkiye, advising and representing UK and overseas clients on Turkish law, our firm handles complex Turkish citizenship by investment, residency applications, corporate restructuring, real estate transactions, and high-stakes commercial disputes.
               </p>
               <div class="flex gap-4">
                 <a href="/about/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
@@ -1135,7 +1136,7 @@ async function main() {
         "@id": "https://resenlegal.com/#website",
         "url": "https://resenlegal.com/",
         "name": "Resen Legal & Consultancy",
-        "description": "Premier boutique international law firm in Istanbul and London."
+        "description": "Based in Türkiye, advising and representing UK and overseas clients on Turkish law."
       },
       {
         "@type": "LegalService",
@@ -1147,7 +1148,7 @@ async function main() {
           "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png"
         },
         "image": "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",
-        "description": "Resen Legal & Consultancy is a premier boutique international law firm based in Istanbul and London, specializing in Turkish citizenship by investment, residency, corporate law, real estate, and cross-border commercial transactions.",
+        "description": "Based in Türkiye, advising and representing UK and overseas clients on Turkish law across citizenship by investment, residency, corporate law, real estate, and cross-border commercial transactions.",
         "email": "info@resenlegal.com",
         "address": {
           "@type": "PostalAddress",
@@ -1220,8 +1221,8 @@ async function main() {
     {
       path: "contact",
       title: "Contact Us | Resen Legal & Consultancy",
-      description: "Contact Resen Legal & Consultancy in Istanbul and London to schedule a confidential legal consultation in immigration, corporate, real estate, and international law.",
-      keywords: "contact Resen Legal, legal consultation Turkey, Istanbul law firm contact, immigration lawyer Turkey consultation, Resen Legal phone email",
+      description: "Based in Türkiye, advising and representing UK and overseas clients on Turkish law. Contact Resen Legal & Consultancy to schedule a confidential legal consultation in immigration, corporate, real estate, and inheritance law.",
+      keywords: "contact Resen Legal, legal consultation Turkey, Turkish law firm Türkiye, immigration lawyer Turkey consultation, Resen Legal email",
       canonical: "https://resenlegal.com/contact/",
       image: "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",
     },
@@ -1571,7 +1572,7 @@ async function main() {
               <div class="max-w-4xl mx-auto px-6 text-center">
                 <h3 class="text-3xl font-serif text-brand-navy mb-4">Require Bespoke Legal Representation?</h3>
                 <p class="text-gray-600 font-light leading-relaxed mb-8">
-                  Contact our senior advocates in Istanbul and London to discuss your commercial, citizenship, or private client matter confidentially.
+                  Based in Türkiye, advising and representing UK and overseas clients on Turkish law—contact our senior advocates to discuss your commercial, citizenship, or private client matter confidentially.
                 </p>
                 <a href="/contact/" class="inline-block px-8 py-4 bg-brand-navy text-white text-xs uppercase tracking-widest font-bold rounded-sm hover:bg-brand-gold hover:text-brand-navy transition-all">
                   Schedule an Initial Consultation
@@ -1607,7 +1608,7 @@ async function main() {
                     Resen Legal & Consultancy was founded with a singular dedication: delivering uncompromised legal counsel across Turkish and international jurisdictions. Operating at the intersection of European commerce and Turkish jurisprudence, we guide corporations, investors, and high-net-worth families through their most critical legal milestones.
                   </p>
                   <p class="text-gray-600 font-light leading-relaxed">
-                    Our core focus encompasses Turkish citizenship by investment, cross-border corporate governance, real estate acquisition, private client inheritance, and commercial dispute resolution. With headquarters in Istanbul and liaison capabilities in London, we provide true cross-border accessibility.
+                    Our core focus encompasses Turkish citizenship by investment, cross-border corporate governance, real estate acquisition, private client inheritance, and commercial dispute resolution. Based in Türkiye, advising and representing UK and overseas clients on Turkish law, we provide structured cross-border accessibility.
                   </p>
                 </div>
 
@@ -1740,8 +1741,9 @@ async function main() {
             <section class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
               <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="p-6 bg-white border border-brand-navy/10 rounded-sm">
-                  <div class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-2">Offices</div>
-                  <p class="text-brand-navy font-light">Istanbul | London</p>
+                  <div class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-2">Location</div>
+                  <p class="text-brand-navy font-light">Türkiye</p>
+                  <p class="text-xs text-brand-navy/55 mt-1 font-light">Accessible from the UK & abroad</p>
                 </div>
                 <div class="p-6 bg-white border border-brand-navy/10 rounded-sm">
                   <div class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-2">Email Correspondence</div>
@@ -1998,7 +2000,7 @@ async function main() {
   const llmsLines: string[] = [
     "# Resen Legal & Consultancy",
     "",
-    "> Istanbul and London-connected boutique Turkish law firm advising and representing UK and overseas clients on Turkish law: inheritance & estate proceedings, real estate & Title Deed Due Diligence, Dissolution of Joint Ownership (İzale-i Şuyu), UK divorce recognition & enforcement, Blue Card (Mavi Kart — Law No. 5901), Turkish citizenship, residence permits, corporate law, and KVKK.",
+    "> Based in Türkiye, advising and representing UK and overseas clients on Turkish law: inheritance & estate proceedings, real estate & Title Deed Due Diligence, Dissolution of Joint Ownership (İzale-i Şuyu), UK divorce recognition & enforcement, Blue Card (Mavi Kart — Law No. 5901), Turkish citizenship, residence permits, corporate law, and KVKK.",
     "> Legal consultations are subject to a fee, confirmed in advance before scheduling. Content on this site is for general informational purposes only and does not constitute legal advice.",
     "",
     "## Main Pages",

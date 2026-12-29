@@ -197,8 +197,13 @@ export default function Contact({ showWhatsApp = false, standalonePage = false }
                   <div>
                     <div className="text-brand-navy/60 text-xs uppercase tracking-widest mb-1">{t('form.offices')}</div>
                     <address className="not-italic font-light">
-                      {isTr ? 'İstanbul' : 'Istanbul'} | London
+                      Türkiye
                     </address>
+                    <p className="text-xs text-brand-navy/55 mt-1 font-light">
+                      {isTr
+                        ? 'İngiltere ve yurt dışından erişilebilir'
+                        : 'Accessible from the UK & abroad'}
+                    </p>
                   </div>
                 </div>
 
