@@ -222,7 +222,7 @@ export default function Home() {
         <div className="h-24 bg-bg-deep" />
         <Team />
         <BlogCarousel />
-        <Contact showWhatsApp={false} />
+        <Contact showWhatsApp={true} />
       </main>
       <Footer />
     </div>

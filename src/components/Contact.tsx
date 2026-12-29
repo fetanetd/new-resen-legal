@@ -196,14 +196,15 @@ export default function Contact({ showWhatsApp = false, standalonePage = false }
                   </div>
                   <div>
                     <div className="text-brand-navy/60 text-xs uppercase tracking-widest mb-1">{t('form.offices')}</div>
-                    <address className="not-italic font-light">
+                    <address className="not-italic font-light leading-relaxed">
                       Türkiye
+                      <span className="text-brand-navy/45 mx-1.5">·</span>
+                      <span className="text-brand-navy/60 text-sm">
+                        {isTr
+                          ? 'İngiltere ve yurt dışından erişilebilir'
+                          : 'Accessible from the UK & abroad'}
+                      </span>
                     </address>
-                    <p className="text-xs text-brand-navy/55 mt-1 font-light">
-                      {isTr
-                        ? 'İngiltere ve yurt dışından erişilebilir'
-                        : 'Accessible from the UK & abroad'}
-                    </p>
                   </div>
                 </div>
 
