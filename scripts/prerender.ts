@@ -1954,6 +1954,81 @@ async function main() {
     // Non-critical if public is read-only
   }
   console.log("Sitemap.xml generated successfully in dist/ and public/ directories.");
+
+  // Generate dist/llms.txt for AI search engines (ChatGPT, Perplexity, Gemini, Bing Copilot)
+  console.log("Generating llms.txt at build-time...");
+  const cleanMdText = (val: string): string =>
+    (val || "")
+      .replace(/\s+/g, " ")
+      .replace(/\[/g, "(")
+      .replace(/\]/g, ")")
+      .trim();
+
+  const seenLlmsServiceIds = new Set<string>();
+  const llmsServiceLines: string[] = [];
+  for (const s of mergedServices) {
+    const sId = (s.id || "").toString().trim().toLowerCase();
+    if (!sId || seenLlmsServiceIds.has(sId)) continue;
+    seenLlmsServiceIds.add(sId);
+    const sTitle = cleanMdText(getServerTranslation(s.title, "en")) || sId;
+    llmsServiceLines.push(`- [${sTitle}](https://resenlegal.com/service/${sId}/)`);
+  }
+
+  const seenLlmsPostSlugs = new Set<string>();
+  const englishGuideLines: string[] = [];
+  const turkishGuideLines: string[] = [];
+
+  for (const post of publishedPosts) {
+    const slug = getPostSlug(post);
+    if (!slug || slug === "[slug]" || seenLlmsPostSlugs.has(slug)) continue;
+    seenLlmsPostSlugs.add(slug);
+
+    const rawLang = typeof post.language === "string" ? post.language.trim().toLowerCase() : "";
+    const isEnglish =
+      rawLang === "en" ||
+      rawLang.startsWith("en-") ||
+      (!rawLang && Boolean(post.title && typeof post.title === "object" && post.title.en && !post.title.tr));
+    const postLang = isEnglish ? "en" : "tr";
+    const postTitle = cleanMdText(getServerTranslation(post.title, postLang, post.language)) || slug;
+    const entry = `- [${postTitle}](https://resenlegal.com/blog/${slug}/)`;
+
+    if (postLang === "en") {
+      englishGuideLines.push(entry);
+    } else {
+      turkishGuideLines.push(entry);
+    }
+  }
+
+  const llmsLines: string[] = [
+    "# Resen Legal & Consultancy",
+    "",
+    "> Istanbul and London-connected boutique Turkish law firm advising and representing UK and overseas clients on Turkish law: inheritance & estate proceedings, real estate & Title Deed Due Diligence, Dissolution of Joint Ownership (İzale-i Şuyu), UK divorce recognition & enforcement, Blue Card (Mavi Kart — Law No. 5901), Turkish citizenship, residence permits, corporate law, and KVKK.",
+    "> Legal consultations are subject to a fee, confirmed in advance before scheduling. Content on this site is for general informational purposes only and does not constitute legal advice.",
+    "",
+    "## Main Pages",
+    "- [Home](https://resenlegal.com/)",
+    "- [About](https://resenlegal.com/about/)",
+    "- [Services](https://resenlegal.com/services/)",
+    "- [Team](https://resenlegal.com/team/)",
+    "- [Blog](https://resenlegal.com/blog/)",
+    "- [Contact](https://resenlegal.com/contact/)",
+    "",
+    "## Legal Services",
+    ...llmsServiceLines,
+    "",
+    "## English Legal Guides",
+    ...englishGuideLines,
+    "",
+    "## Turkish Legal Guides",
+    ...turkishGuideLines,
+    ""
+  ];
+
+  fs.writeFileSync(path.join(distPath, "llms.txt"), llmsLines.join("\n"), "utf-8");
+  console.log(
+    `llms.txt generated successfully in dist/ (${llmsServiceLines.length} services, ${englishGuideLines.length} EN guides, ${turkishGuideLines.length} TR guides).`
+  );
+
   console.log("Prerendering completed successfully!");
   process.exit(0);
 }
