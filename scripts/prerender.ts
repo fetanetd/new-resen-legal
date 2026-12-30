@@ -687,7 +687,7 @@ async function main() {
     const serviceKeywords = priorityDetail 
       ? `${serviceTitle}, ${priorityDetail.metaKeywords.join(', ')}`
       : `${serviceTitle}, legal services, expert counsel, Resen Legal, legal consultancy`;
-    const serviceImage = "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80";
+    const serviceImage = "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png";
     
     const siteName = "Resen Legal & Consultancy";
     const fullTitle = `${serviceTitle} | ${siteName}`;
@@ -1572,7 +1572,7 @@ async function main() {
               <div class="max-w-4xl mx-auto px-6 text-center">
                 <h3 class="text-3xl font-serif text-brand-navy mb-4">Require Bespoke Legal Representation?</h3>
                 <p class="text-gray-600 font-light leading-relaxed mb-8">
-                  Based in Türkiye, advising and representing UK and overseas clients on Turkish law—contact our senior advocates to discuss your commercial, citizenship, or private client matter confidentially.
+                  Based in Türkiye, advising and representing UK and overseas clients on Turkish law. Contact our senior advocates to discuss your commercial, citizenship, or private client matter confidentially.
                 </p>
                 <a href="/contact/" class="inline-block px-8 py-4 bg-brand-navy text-white text-xs uppercase tracking-widest font-bold rounded-sm hover:bg-brand-gold hover:text-brand-navy transition-all">
                   Schedule an Initial Consultation
@@ -2000,7 +2000,7 @@ async function main() {
   const llmsLines: string[] = [
     "# Resen Legal & Consultancy",
     "",
-    "> Based in Türkiye, advising and representing UK and overseas clients on Turkish law: inheritance & estate proceedings, real estate & Title Deed Due Diligence, Dissolution of Joint Ownership (İzale-i Şuyu), UK divorce recognition & enforcement, Blue Card (Mavi Kart — Law No. 5901), Turkish citizenship, residence permits, corporate law, and KVKK.",
+    "> Based in Türkiye, advising and representing UK and overseas clients on Turkish law: inheritance & estate proceedings, real estate & Title Deed Due Diligence, Dissolution of Joint Ownership (İzale-i Şuyu), UK divorce recognition & enforcement, Blue Card (Mavi Kart, Law No. 5901), Turkish citizenship, residence permits, corporate law, and KVKK.",
     "> Legal consultations are subject to a fee, confirmed in advance before scheduling. Content on this site is for general informational purposes only and does not constitute legal advice.",
     "",
     "## Main Pages",

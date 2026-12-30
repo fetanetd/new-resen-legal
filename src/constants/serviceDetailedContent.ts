@@ -217,9 +217,9 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           title: '4. Deportation Defence, Administrative Detention & Restriction Code (Ç, G, N, V) Removal',
           subtitle: 'Entry Ban Removal, Restriction Codes (Ç, G, N, V) & Removal Centre (GGM) Procedures',
           paragraphs: [
-            'Deportation orders (LFIP Art. 54) and administrative detention decisions (LFIP Art. 57) directly affect personal liberty and lawful stay. Resen Legal handles administrative and judicial applications for foreign nationals held at Removal Centres (Geri Gönderme Merkezleri — GGM) across Türkiye.',
+            'Deportation orders (LFIP Art. 54) and administrative detention decisions (LFIP Art. 57) directly affect personal liberty and lawful stay. Resen Legal handles administrative and judicial applications for foreign nationals held at Removal Centres (Geri Gönderme Merkezleri, GGM) across Türkiye.',
             'Filing an annulment lawsuit before the competent administrative court within 7 calendar days of deportation notification generally suspends removal proceedings by operation of law pending judicial resolution, subject to statutory criteria under LFIP Art. 53. For administrative detention, petitions are submitted to the competent Criminal Judgeship of Peace requesting release or alternative reporting obligations.',
-            'We handle administrative removal applications and annulment lawsuits for entry bans and Restriction Codes across all categories—including Ç codes (visa/residence violations and judicial matters such as Ç-113, Ç-114, Ç-141), G codes (public order and security such as G-87, G-82), N codes (prior entry permission codes such as N-82, N-99), and V codes (residence and address/permit restrictions such as V-68, V-71, V-84)—before the competent administrative courts. Review our publication: "Deportation Decisions & Administrative Detention in Turkey".'
+            'We handle administrative removal applications and annulment lawsuits for entry bans and Restriction Codes across all categories, including Ç codes (visa/residence violations and judicial matters such as Ç-113, Ç-114, Ç-141), G codes (public order and security such as G-87, G-82), N codes (prior entry permission codes such as N-82, N-99), and V codes (residence and address/permit restrictions such as V-68, V-71, V-84), before the competent administrative courts. Review our publication: "Deportation Decisions & Administrative Detention in Turkey".'
           ],
           calloutBox: {
             type: 'warning',
@@ -572,7 +572,7 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           title: '3. UK Corporate Mobility Coordination & Cross-Border Property Context',
           subtitle: 'UK Expansion Worker, Self-Sponsorship & Double Taxation Coordination',
           paragraphs: [
-            'For businesses operating between Türkiye and the United Kingdom, corporate mobility pathways—such as UK Expansion Worker transfers and Sponsor Licence models—require alignment between Turkish corporate documentation and UK immigration rules, coordinated with authorised UK immigration solicitors where UK legal representation is required.',
+            'For businesses operating between Türkiye and the United Kingdom, corporate mobility pathways, such as UK Expansion Worker transfers and Sponsor Licence models, require alignment between Turkish corporate documentation and UK immigration rules, coordinated with authorised UK immigration solicitors where UK legal representation is required.',
             'We also provide Turkish-side legal coordination for clients navigating UK company registration, Stamp Duty Land Tax (SDLT) considerations, consular powers of attorney, and the Türkiye–UK Double Taxation Avoidance Treaty. Review: "UK Company Formation & Corporate Mobility Roadmap" and "Can Turkish Nationals Acquire UK Property?".'
           ],
           calloutBox: {
@@ -593,7 +593,7 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           title: '5. Appeals Against Consular Visa Refusals & Administrative Review',
           subtitle: 'Schengen Refusal Grounds (Arts. 8–10), Administrative Review & Turkish Visa Procedures',
           paragraphs: [
-            'Consular visa refusals—such as Schengen refusal grounds relating to purpose of stay, intention to return, or supporting documentation—should be reviewed carefully before reapplying. Where a refusal stems from an evidentiary misunderstanding or procedural error, a formal administrative appeal (remonstrance) addressing the specific legal grounds is generally preferable to submitting an unchanged reapplication.',
+            'Consular visa refusals, such as Schengen refusal grounds relating to purpose of stay, intention to return, or supporting documentation, should be reviewed carefully before reapplying. Where a refusal stems from an evidentiary misunderstanding or procedural error, a formal administrative appeal (remonstrance) addressing the specific legal grounds is generally preferable to submitting an unchanged reapplication.',
             'For entry to Türkiye, we advise on consular visa categories, e-Visa eligibility, and administrative remedies where entry or visa applications are refused. Consult our publication: "How to Obtain a Turkish Visa".'
           ]
         },
@@ -601,7 +601,7 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           title: '6. Cross-Border Tax Residency & Double Taxation Treaties',
           subtitle: 'Portugal IFICI (NHR 2.0), UK FIG Regime & Treaty Analysis',
           paragraphs: [
-            'Obtaining a residence permit is only one element of international relocation; cross-border tax residency and the reporting of worldwide income require advance review. Legislative changes—such as Portugal’s IFICI framework and the UK’s 4-year Foreign Income and Gains (FIG) regime—affect cross-border planning.',
+            'Obtaining a residence permit is only one element of international relocation; cross-border tax residency and the reporting of worldwide income require advance review. Legislative changes, such as Portugal’s IFICI framework and the UK’s 4-year Foreign Income and Gains (FIG) regime, affect cross-border planning.',
             'We review Turkish tax residency rules alongside applicable Double Taxation Avoidance Treaties connecting Türkiye, the United Kingdom, and Portugal in coordination with qualified tax advisers.'
           ]
         }
@@ -890,7 +890,7 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           title: '4. Overseas Landlord Tenant Eviction, Rent Recovery & Tenancy Litigation',
           subtitle: 'Turkish Code of Obligations Arts. 344 & 350–352 & Mandatory Mediation (Law No. 7445)',
           paragraphs: [
-            'We represent landlords—including UK and overseas property owners holding residential or commercial real estate in Türkiye—in tenant eviction actions, rent arrears recovery through execution offices, and judicial Rent Determination Lawsuits (Kira Tespit Davası) under Article 344/3 of Law No. 6098 after 5 lease years.',
+            'We represent landlords, including UK and overseas property owners holding residential or commercial real estate in Türkiye, in tenant eviction actions, rent arrears recovery through execution offices, and judicial Rent Determination Lawsuits (Kira Tespit Davası) under Article 344/3 of Law No. 6098 after 5 lease years.',
             'Our litigation practice handles eviction proceedings based on written eviction undertakings (Tahliye Taahhütnamesi), genuine dwelling or workplace necessity (Art. 350), two justified default notices, and 10-year extension termination rules, all managed remotely under Power of Attorney.',
             'Most lease disputes require pre-litigation mandatory mediation under Law No. 7445, except non-judicial eviction proceedings pursued under the Enforcement and Bankruptcy Law. Executed mediation agreements carry the legal force of a court judgment. See our analysis: "Rent Determination Lawsuits under Turkish Tenancy Jurisprudence".'
           ],
@@ -1452,7 +1452,7 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           subtitle: 'Law No. 5718 (MÖHUK) Arts. 20 & 43, Notarial vs. Judicial Jurisdiction & Estate Clearance',
           paragraphs: [
             'When a deceased person leaves real estate, bank accounts, or company shares in Türkiye, heirs must obtain a Certificate of Inheritance (Veraset İlamı), submit inheritance and transfer tax declarations, and complete Land Registry (Tapu) and bank transfers. Turkish nationals abroad, Blue Card (Law No. 5901) holders, and foreign national heirs can complete these procedures remotely without travelling to Türkiye through a properly executed Power of Attorney.',
-            'Under Article 20 of Law No. 5718 (Turkish Private International Law — MÖHUK), succession is generally governed by the national law of the deceased, while immovable property located in Türkiye is strictly subject to Turkish succession law. Where any heir is a foreign national, where civil registry records require reconciliation with foreign documents, or where a foreign court record is involved, Turkish notaries cannot issue a Certificate of Inheritance and an application must be filed before the competent Civil Court of Peace (Sulh Hukuk Mahkemesi).'
+            'Under Article 20 of Law No. 5718 (Turkish Private International Law, MÖHUK), succession is generally governed by the national law of the deceased, while immovable property located in Türkiye is strictly subject to Turkish succession law. Where any heir is a foreign national, where civil registry records require reconciliation with foreign documents, or where a foreign court record is involved, Turkish notaries cannot issue a Certificate of Inheritance and an application must be filed before the competent Civil Court of Peace (Sulh Hukuk Mahkemesi).'
           ],
           bulletPoints: [
             {
@@ -1536,7 +1536,7 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           title: '4. Blue Card (Law No. 5901) Estate & Private Client Representation',
           subtitle: 'Blue Card Registry Alignment, Property Administration & Bank Asset Transfers',
           paragraphs: [
-            'Former Turkish citizens by birth who renounced Turkish citizenship with official exit permission—and their descendants up to the third degree—retain statutory inheritance, property ownership, and real estate acquisition rights equivalent to Turkish citizens under Article 28 of the Turkish Citizenship Law (Blue Card — Law No. 5901).',
+            'Former Turkish citizens by birth who renounced Turkish citizenship with official exit permission, along with their descendants up to the third degree, retain statutory inheritance, property ownership, and real estate acquisition rights equivalent to Turkish citizens under Article 28 of the Turkish Citizenship Law (Blue Card, Law No. 5901).',
             'In practice, heirs holding a Blue Card (Law No. 5901) frequently encounter administrative delays due to discrepancies between the Blue Card Registry (Mavi Kartlılar Kütüğü), historical civil records, or banking compliance checks. We coordinate registry updates, Land Registry transfers, asset sales, and lawful cross-border fund transfers on behalf of clients residing in the UK and internationally.'
           ],
           calloutBox: {
@@ -1807,7 +1807,7 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           subtitle: 'Applicable Law Under MÖHUK Arts. 14–15 & Asset Division Under the Turkish Civil Code',
           paragraphs: [
             'Where one or both spouses are foreign nationals or reside outside Türkiye, divorce filings in Turkish Family Courts require careful conflict-of-laws analysis under Articles 14 and 15 of Law No. 5718 (MÖHUK) to determine jurisdiction and applicable substantive law for both divorce grounds and matrimonial property division.',
-            'Under the statutory Turkish matrimonial property regime (Participation in Acquired Property — Edinilmiş Mallara Katılma Rejimi), spouses may assert participation claims over real estate, bank accounts, and corporate equity acquired during marriage. We handle contested and uncontested cross-border divorces, matrimonial property liquidation lawsuits, interim asset-freezing injunctions (ihtiyati tedbir), family home annotations (aile konutu şerhi), and prenuptial/postnuptial property agreements.'
+            'Under the statutory Turkish matrimonial property regime (Participation in Acquired Property, Edinilmiş Mallara Katılma Rejimi), spouses may assert participation claims over real estate, bank accounts, and corporate equity acquired during marriage. We handle contested and uncontested cross-border divorces, matrimonial property liquidation lawsuits, interim asset-freezing injunctions (ihtiyati tedbir), family home annotations (aile konutu şerhi), and prenuptial/postnuptial property agreements.'
           ],
           bulletPoints: [
             {
@@ -1826,7 +1826,7 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           title: '4. International Child Custody, Alimony & 1980 Hague Convention Return Proceedings',
           subtitle: 'Child Return Litigation Under Law No. 5717 & Cross-Border Maintenance Enforcement',
           paragraphs: [
-            'Cross-border family disputes involving children require prompt and methodical legal action grounded in the child’s best interests. Where a child has been wrongfully removed from their country of habitual residence to Türkiye—or wrongfully retained in Türkiye—proceedings for immediate return are governed by Law No. 5717 and the 1980 Hague Convention on the Civil Aspects of International Child Abduction.',
+            'Cross-border family disputes involving children require prompt and methodical legal action grounded in the child’s best interests. Where a child has been wrongfully removed from their country of habitual residence to Türkiye, or wrongfully retained in Türkiye, proceedings for immediate return are governed by Law No. 5717 and the 1980 Hague Convention on the Civil Aspects of International Child Abduction.',
             'We represent left-behind and responding parents before Turkish Family Courts and in coordination with the Turkish Central Authority (Ministry of Justice), as well as in international custody modification, cross-border visitation schedules, and foreign alimony enforcement proceedings.'
           ],
           bulletPoints: [
@@ -1941,7 +1941,7 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
     ],
     leadSummary: {
       tr: '6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve 7499 sayılı Kanunla yenilenen yurt dışına veri aktarımı rejimi kapsamında şirketlere uyum denetimleri, Standart Sözleşme bildirimleri, yabancı veri sorumlusu temsilciliği danışmanlığı, VERBİS kayıt süreçleri ve veri ihlali yönetimi alanlarında hukuki danışmanlık sunmaktayız.',
-      en: 'Based in Türkiye and advising clients internationally, we advise domestic and international businesses on Turkish Personal Data Protection Law (KVKK — Law No. 6698) compliance, the 2024 cross-border data transfer regime and Standard Contracts, foreign data controller VERBİS registration, privacy governance, and data breach defence.'
+      en: 'Based in Türkiye and advising clients internationally, we advise domestic and international businesses on Turkish Personal Data Protection Law (KVKK, Law No. 6698) compliance, the 2024 cross-border data transfer regime and Standard Contracts, foreign data controller VERBİS registration, privacy governance, and data breach defence.'
     },
     sections: {
       tr: [
@@ -2051,7 +2051,7 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           title: '1. Turkish Personal Data Protection Law (KVKK) Compliance Audits & Data Inventories',
           subtitle: 'Gap Assessments, Privacy Notices & Data Retention Frameworks Under Law No. 6698',
           paragraphs: [
-            'Companies operating in Türkiye—as well as foreign data controllers processing personal data of individuals located in Türkiye—must maintain structured legal and technical compliance under the Turkish Personal Data Protection Law (KVKK — Law No. 6698). Effective compliance requires aligning legal documentation with actual operational workflows across HR, sales, marketing, IT, and vendor ecosystems rather than relying on generic templates.',
+            'Companies operating in Türkiye, as well as foreign data controllers processing personal data of individuals located in Türkiye, must maintain structured legal and technical compliance under the Turkish Personal Data Protection Law (KVKK, Law No. 6698). Effective compliance requires aligning legal documentation with actual operational workflows across HR, sales, marketing, IT, and vendor ecosystems rather than relying on generic templates.',
             'We conduct end-to-end KVKK compliance programs including department-level Personal Data Processing Inventories (Kişisel Veri İşleme Envanteri), reclassification of special category personal data under the 2024 amendments (Law No. 7499), Privacy Notices (Aydınlatma Metinleri), explicit consent frameworks, cookie compliance, and Data Retention and Destruction Policies.'
           ],
           bulletPoints: [
@@ -2329,10 +2329,10 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
       ],
       en: [
         {
-          title: '1. Administrative Annulment Lawsuits & Stay of Execution Requests (Law No. 2577 — İYUK)',
+          title: '1. Administrative Annulment Lawsuits & Stay of Execution Requests (Law No. 2577, İYUK)',
           subtitle: 'Judicial Review of Public Authority Decisions & Urgent Interim Protection',
           paragraphs: [
-            'Individuals, investors, and corporations affected by unlawful decisions of Turkish ministries, governorates, immigration directorates, municipalities, tax offices, or regulatory agencies may challenge those acts through an Administrative Annulment Lawsuit (İptal Davası) under Administrative Procedure Law No. 2577 (İYUK). While the standard statutory filing deadline is 60 days from notification, shorter strict limitation periods apply in specialized fields—such as 7 days for deportation orders and 30 days for tax or expedited administrative disputes.',
+            'Individuals, investors, and corporations affected by unlawful decisions of Turkish ministries, governorates, immigration directorates, municipalities, tax offices, or regulatory agencies may challenge those acts through an Administrative Annulment Lawsuit (İptal Davası) under Administrative Procedure Law No. 2577 (İYUK). While the standard statutory filing deadline is 60 days from notification, shorter strict limitation periods apply in specialized fields, such as 7 days for deportation orders and 30 days for tax or expedited administrative disputes.',
             'Where an administrative act appears manifestly unlawful and its implementation would cause irreparable or difficult-to-remedy harm, we petition the court for a Stay of Execution (Yürütmenin Durdurulması) under Article 27 of İYUK to suspend enforcement pending final judgment.'
           ],
           bulletPoints: [
@@ -2407,7 +2407,7 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           title: '4. European Court of Human Rights (ECtHR) Filings & Communication Management',
           subtitle: 'Four-Month Deadline Under Protocol No. 15, Rule 47 Compliance & eComms Representation',
           paragraphs: [
-            'Following the exhaustion of all effective domestic remedies—including the Turkish Constitutional Court—applicants may bring complaints before the European Court of Human Rights (ECtHR) in Strasbourg for breaches of the ECHR and its Protocols. Under Protocol No. 15, applications must be lodged within four months of the final domestic decision.',
+            'Following the exhaustion of all effective domestic remedies, including the Turkish Constitutional Court, applicants may bring complaints before the European Court of Human Rights (ECtHR) in Strasbourg for breaches of the ECHR and its Protocols. Under Protocol No. 15, applications must be lodged within four months of the final domestic decision.',
             'Rule 47 of the Rules of Court enforces strict formal admissibility criteria; incomplete forms, missing supporting decisions, or unsigned authority sections result in immediate administrative rejection without suspending the four-month clock. We prepare Rule 47-compliant applications in English and represent applicants in communicated cases via the ECtHR eComms platform, including written observations and Article 41 just satisfaction claims.'
           ],
           bulletPoints: [
@@ -2692,7 +2692,7 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           title: '4. Overseas Retirement (Law No. 3201), Blue Card Social Security & SGK Service Determination',
           subtitle: 'Overseas Service Borrowing & Social Security Litigation Under Law No. 5510',
           paragraphs: [
-            'Turkish nationals residing in the UK and abroad—as well as Blue Card (Law No. 5901) holders who renounced Turkish citizenship with official exit permission—may qualify for Turkish pension entitlements by borrowing overseas employment or qualifying periods under Law No. 3201. We assist clients with eligibility assessments, bilateral social security treaty insurance start-date recognition (such as under the Türkiye–UK Social Security Convention), and Labour Court actions challenging rejected SGK pension applications.',
+            'Turkish nationals residing in the UK and abroad, as well as Blue Card (Law No. 5901) holders who renounced Turkish citizenship with official exit permission, may qualify for Turkish pension entitlements by borrowing overseas employment or qualifying periods under Law No. 3201. We assist clients with eligibility assessments, bilateral social security treaty insurance start-date recognition (such as under the Türkiye–UK Social Security Convention), and Labour Court actions challenging rejected SGK pension applications.',
             'We also represent employees in SGK Service Determination Lawsuits (Hizmet Tespiti Davaları) under Article 86 of Law No. 5510 to establish unreported employment periods or underdeclared salaries before the five-year statutory limitation period expires.'
           ],
           bulletPoints: [

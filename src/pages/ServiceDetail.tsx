@@ -105,7 +105,7 @@ export default function ServiceDetail() {
         title={title}
         description={priorityDetail ? priorityDetail.leadSummary[lang].slice(0, 160) : description}
         keywords={priorityDetail ? `${title}, ${priorityDetail.metaKeywords.join(', ')}` : `${title}, legal services, expert counsel, Resen Legal, ${i18n.language === 'tr' ? 'hukuki danışmanlık' : 'legal consultancy'}`}
-        image="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80"
+        image="https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png"
         canonical={`/service/${id}/`}
       />
       <Navbar />

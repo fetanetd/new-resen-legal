@@ -142,7 +142,7 @@ const resources = {
       about: {
         tagline: 'TURKISH LAW & CROSS-BORDER COUNSEL',
         title: 'Focused Turkish legal representation for clients in Turkey and abroad.',
-        subtitle: 'Resen Legal & Consultancy advises individuals, families, and businesses on matters governed by Turkish law—delivering direct lawyer-led counsel with clear scope, structured procedure, and practical cross-border execution.',
+        subtitle: 'Resen Legal & Consultancy advises individuals, families, and businesses on matters governed by Turkish law, delivering direct lawyer-led counsel with clear scope, structured procedure, and practical cross-border execution.',
         excellenceIntegrity: 'Excellence & Integrity',
         ourMission: 'Our Mission',
         missionText: 'To provide high-quality legal services with a focus on integrity, excellence, and client success. We strive to navigate the complexities of the law so our clients don\'t have to.',
@@ -156,7 +156,7 @@ const resources = {
         },
         mission: {
           title: 'Accessible from Abroad',
-          text: 'Structured representation for clients across England, the wider UK, and overseas—acting under consular or apostilled power of attorney wherever permitted.'
+          text: 'Structured representation for clients across England, the wider UK, and overseas, acting under consular or apostilled power of attorney wherever permitted.'
         },
         values: {
           title: 'Transparent Scope & Fees',
