@@ -158,16 +158,11 @@ export default function ServiceDetail() {
                 {priorityDetail ? (
                   <div className="space-y-12 text-left">
                     {priorityDetail.sections[lang].map((section, idx) => {
-                      const numMatch = section.title.match(/^(\d+)\.\s*/);
-                      const sectionNumber = String(numMatch ? Number(numMatch[1]) : idx + 1).padStart(2, '0');
                       const cleanTitle = section.title.replace(/^\d+\.\s*/, '');
 
                       return (
                       <section key={idx} className="bg-white p-7 sm:p-9 border border-brand-navy/5 rounded-sm shadow-xs space-y-6">
                         <div className="border-b border-brand-navy/10 pb-4">
-                          <p className="font-sans tabular-nums text-xs uppercase tracking-widest font-semibold text-[#8a6f30] mb-2">
-                            {section.subtitle ? `${sectionNumber} · ${section.subtitle}` : sectionNumber}
-                          </p>
                           <h2 className="text-2xl sm:text-3xl font-serif text-brand-navy font-medium leading-snug">
                             {cleanTitle}
                           </h2>
