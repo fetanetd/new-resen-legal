@@ -13,7 +13,7 @@ interface ContactProps {
   standalonePage?: boolean;
 }
 
-export default function Contact({ showWhatsApp = false, standalonePage = false }: ContactProps) {
+export default function Contact({ showWhatsApp = true, standalonePage = false }: ContactProps) {
   const { t, i18n } = useTranslation();
   const isTr = (i18n.language || 'tr').startsWith('tr');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -237,7 +237,7 @@ export default function Contact({ showWhatsApp = false, standalonePage = false }
                     </div>
                     <div>
                       <div className="text-brand-navy/60 text-xs uppercase tracking-widest mb-1 group-hover:text-brand-gold/70 transition-colors">
-                        {isTr ? 'WHATSAPP HATTI' : 'WHATSAPP DIRECT'}
+                        WHATSAPP
                       </div>
                       <div className="font-light inline-flex items-center gap-1.5 border-b border-transparent group-hover:border-brand-gold/30 transition-colors">
                         <span>@resenlegal</span>
