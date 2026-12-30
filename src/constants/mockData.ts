@@ -43,8 +43,8 @@ export const SERVICES: Service[] = [
       zh: '公民与移民法'
     },
     description: {
-      en: 'Citizenship applications, residence and work permits, foreigners law and deportation proceedings.',
-      tr: 'Gayrimenkul alımı yoluyla vatandaşlık, oturum izinleri ve idari süreçlerin takibi.',
+      en: 'Turkish citizenship applications, residence and work permits, deportation defence, and Restriction Code removal.',
+      tr: 'Türk vatandaşlığı başvuruları, ikamet ve çalışma izinleri, sınır dışı kararlarına itiraz ve tahdit kodu iptali.',
       ar: 'طلبات الجنسية وتصاريح الإقامة والعمل وقانون الأجانب وإجراءات الترحيل.',
       es: 'Solicitudes de ciudadanía, permisos de residencia y trabajo, ley de extranjería y procedimientos de deportación.',
       zh: '公民身份申请、居留和工作许可、外国人法和遣返程序。'
@@ -53,13 +53,13 @@ export const SERVICES: Service[] = [
       en: [
         'Citizenship by Investment',
         'Residence & Work Permits',
-        'Deportation Defense Procedures',
+        'Deportation Defence & Restriction Code Removal',
         'Foreigners Rights Representation'
       ],
       tr: [
         'Yatırım Yoluyla Vatandaşlık',
         'Oturum ve Çalışma İzinleri',
-        'Deport ve Sınır Dışı İşlemleri',
+        'Sınır Dışı Kararı ve Tahdit Kodu İptali',
         'Yabancı Hakları Temsili'
       ]
     },
@@ -75,21 +75,21 @@ export const SERVICES: Service[] = [
       zh: '房地产法'
     },
     description: {
-      en: 'Lease law, urban transformation, title deed transactions and condominium disputes.',
-      tr: 'Gayrimenkul alım-satım süreçlerinin hukuki denetimi (Due Diligence), tapu işlemleri ve taşınmaz kaynaklı uyuşmazlıklar.',
+      en: 'Title Deed Due Diligence, real estate transactions, lease law, urban transformation, and condominium disputes.',
+      tr: 'Gayrimenkul alım-satım süreçlerinde tapu incelemesi ve hukuki denetim, tapu tescil işlemleri ve taşınmaz kaynaklı uyuşmazlıklar.',
       ar: 'قانون الإيجار، والتحول الحضري، ومعاملات سندات الملكية، ونزاعات الوحدات السكنية.',
       es: 'Ley de arrendamiento, transformación urbana, transacciones de títulos de propiedad y disputas de condominios.',
       zh: '租赁法、城市转型、契约交易和公寓争议。'
     },
     bullets: {
       en: [
-        'Real Estate Due Diligence',
+        'Title Deed Due Diligence',
         'Title Deed & Land Registry Transactions',
         'Condominium & Lease Disputes',
         'Urban Transformation Projects'
       ],
       tr: [
-        'Gayrimenkul Hukuki Denetimi',
+        'Tapu İncelemesi ve Hukuki Denetim',
         'Tapu ve Sicil İşlemleri',
         'Kat Mülkiyeti ve Kira Uyuşmazlıkları',
         'Kentsel Dönüşüm Projeleri'
@@ -139,8 +139,8 @@ export const SERVICES: Service[] = [
       zh: '继承与私人客户服务'
     },
     description: {
-      en: 'Succession planning, inheritance disputes (İzale-i Şuyu), and legal representation for Turkish citizens abroad.',
-      tr: 'Emeklilik, askerlik, Mavi Kart, nüfus işlemleri ve Türkiye’deki hakların vekaleten takibi.',
+      en: 'Succession planning, inheritance proceedings, Dissolution of Joint Ownership (Partition Lawsuits), and legal representation for Turkish and overseas clients.',
+      tr: 'Miras intikali, ortaklığın giderilmesi (İzale-i Şuyu) davaları, Mavi Kart işlemleri ve yurt dışındaki müvekkillerin Türkiye’deki haklarının vekâleten takibi.',
       ar: 'تخطيط الخلافة ومنازعات الميراث والتمثيل القانوني للمواطنين الأتراك في الخارج.',
       es: 'Planificación de sucesiones, disputas de herencia y representación legal para ciudadanos turcos en el extranjero.',
       zh: '继任规划、继承纠纷以及土耳其公民在国外的法律代表。'
@@ -148,13 +148,13 @@ export const SERVICES: Service[] = [
     bullets: {
       en: [
         'Succession & Estate Planning',
-        'Inheritance Dispute Representation',
-        'Blue Card & Military Exemption',
+        'Dissolution of Joint Ownership (Partition Lawsuits)',
+        'Blue Card (Law No. 5901) & Military Exemption',
         'Overseas Citizen Pension Rights'
       ],
       tr: [
-        'Miras ve Veraset Planlaması',
-        'İzale-i Şuyu Davaları',
+        'Miras İntikali ve Veraset İşlemleri',
+        'Ortaklığın Giderilmesi (İzale-i Şuyu) Davaları',
         'Mavi Kart ve Askerlik İşlemleri',
         'Yurt Dışı Emeklilik Hakları'
       ]
@@ -171,7 +171,7 @@ export const SERVICES: Service[] = [
       zh: '家庭与婚姻法'
     },
     description: {
-      en: 'Divorce, custody, and recognition and enforcement of foreign court decrees (Tanıma-Tenfiz).',
+      en: 'Divorce, custody, and recognition and enforcement of foreign divorce decrees and court judgments (Tanıma & Tenfiz).',
       tr: 'Yurt dışı boşanma kararlarının Türk nüfus kayıtlarına işlenmesi ve hukuki geçerlilik süreçleri.',
       ar: 'الطلاق والحضانة والاعتراف بالأحكام القضائية الأجنبية وتنفيذها.',
       es: 'Divorcio, custodia y reconocimiento y ejecución de sentencias judiciales extranjeras.',
@@ -182,7 +182,7 @@ export const SERVICES: Service[] = [
         'Recognition of Foreign Divorce Decrees',
         'Enforcement of Custody & Alimony',
         'International Matrimonial Disputes',
-        'Civil Status Record Governance'
+        'Civil Status Record Registration'
       ],
       tr: [
         'Yurt Dışı Boşanma Tanıma İşlemleri',
@@ -203,10 +203,10 @@ export const SERVICES: Service[] = [
       zh: '数据保护法'
     },
     description: {
-      en: 'KVKK compliance processes for local and foreign companies, privacy notices, data breach notifications and Board applications.',
+      en: 'Turkish Personal Data Protection Law (KVKK) compliance for domestic and international companies, privacy notices, data breach notifications, and Board applications.',
       tr: 'Veri envanteri hazırlığı ve sınır ötesi veri aktarımı yönetimi.',
       ar: 'عمليات الامتثال لـ KVKK للشركات المحلية والأجنبية، وإشعارات الخصوصية، وإخطارات خرق البيانات وطلبات المجلس.',
-      es: 'Procesos de cumplimiento de KVKK para empresas locales y extranjeras, avisos de privacidad, notificaciones de violación de datos ve solicitudes de la Junta.',
+      es: 'Procesos de cumplimiento de KVKK para empresas locales y extranjeras, avisos de privacidad, notificaciones de violación de datos y solicitudes de la Junta.',
       zh: '本地和外国公司的 KVKK 合规流程、隐私声明、数据泄露通知和委员会申请。'
     },
     bullets: {
@@ -245,13 +245,13 @@ export const SERVICES: Service[] = [
       en: [
         'ECtHR Individual Applications',
         'Constitutional Court Procedures',
-        'Administrative Decision Annulments',
+        'Annulment Actions Against Administrative Acts',
         'Human Rights Violation Representation'
       ],
       tr: [
         'AİHM Bireysel Başvuruları',
         'Anayasa Mahkemesi Süreçleri',
-        'İdari İşlem İptal Davaları',
+        'İdari İşlemlerin İptali Davaları',
         'Hak İhlali Temsili'
       ]
     },
