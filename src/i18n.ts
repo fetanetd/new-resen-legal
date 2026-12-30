@@ -218,8 +218,8 @@ const resources = {
         discussMatter: 'Discuss Your Matter',
         relatedInsights: 'Related Insights',
         notFound: 'Service Not Found',
-        introText: 'At Resen Legal, we understand that jurisdictional complexities require not just legal knowledge, but strategic foresight. Our team specializes in the nuanced application of international law to ensure your interests are protected across borders.',
-        methodologyText: 'We handle the matters that matter through a rigorous, four-stage process that combines in-depth research, multi-disciplinary consultation, and aggressive advocacy. Whether you are an enterprise seeking global stability or an individual navigating life-changing transitions, our counsel is direct, diligent, and future-proof.'
+        introText: 'At Resen Legal, we understand that cross-border and domestic legal matters require careful statutory analysis and clear procedural planning. Based in Türkiye and advising clients internationally, we provide structured representation grounded in Turkish law and administrative practice.',
+        methodologyText: 'We approach each matter through a structured four-stage process combining legal research, document review, procedural strategy, and representation before Turkish courts and administrative authorities. Whether advising an enterprise or an individual, our counsel is clear, diligent, and grounded in applicable law.'
       }
     }
   },
@@ -439,8 +439,8 @@ const resources = {
         discussMatter: 'Meseleyi Görüşün',
         relatedInsights: 'İlgili İçerikler',
         notFound: 'Hizmet Bulunamadı',
-        introText: 'Resen Hukuk & Danışmanlık olarak, yetki alanı karmaşıklıklarının yalnızca hukuki bilgi değil, aynı zamanda stratejik öngörü gerektirdiğinin bilincindeyiz. Ekibimiz, çıkarlarınızın sınır ötesinde korunmasını sağlamak amacıyla uluslararası hukukun incelikli bir şekilde uygulanmasında uzmanlaşmıştır.',
-        methodologyText: 'Bize emanet edilen önemli hukuki meseleleri; derinlemesine araştırma, disiplinler arası danışmanlık ve kararlı savunuculuğu birleştiren titiz, dört aşamalı bir süreçle ele alıyoruz. İster küresel istikrar arayan bir kuruluş, ister hayat değiştiren dönüm noktalarında yol alan bir birey olun, danışmanlığımız doğrudan, özenli ve gelecek odaklıdır.'
+        introText: 'Resen Hukuk & Danışmanlık olarak, sınır ötesi ve yerel hukuki süreçlerin dikkatli bir mevzuat analizi ve planlı usul takibi gerektirdiğinin bilincindeyiz. Türkiye merkezli olarak uluslararası ölçekte danışmanlık sunuyor, Türk hukuku kapsamındaki süreçleri güncel mevzuat ve yargı içtihatları çerçevesinde yürütüyoruz.',
+        methodologyText: 'Her dosyayı; mevzuat araştırması, belge incelemesi, usuli yol haritası oluşturma ve Türk mahkemeleri ile idari merciler nezdinde temsil aşamalarından oluşan yapılandırılmış dört aşamalı bir metodoloji ile ele alıyoruz. Kurumsal ve bireysel müvekkillerimiz için şeffaf, özenli ve mevzuata dayalı hukuki danışmanlık sunuyoruz.'
       }
     }
   },

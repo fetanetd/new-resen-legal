@@ -51,7 +51,12 @@ export const PRIORITY_SERVICE_IDS = [
   'citizenship-immigration-law',
   'global-mobility-visa',
   'real-estate-property-law',
-  'commercial-corporate-law'
+  'commercial-corporate-law',
+  'inheritance-private-client',
+  'family-matrimonial-law',
+  'data-protection-law',
+  'human-rights-administrative',
+  'labor-employment-law'
 ] as const;
 
 export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceContent> = {
@@ -73,8 +78,8 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
       '18 yaşından sonra soybağı vatandaşlık'
     ],
     leadSummary: {
-      tr: 'Resen Hukuk & Danışmanlık olarak; 5901 sayılı Türk Vatandaşlığı Kanunu ve 6458 sayılı Yabancılar ve Uluslararası Koruma Kanunu (YUKK) çerçevesinde, Türkiye’de yabancı ülke vatandaşlarının haklarını, yatırıma dayalı vatandaşlık süreçlerini, ikamet ve çalışma izinlerini ile idari tahdit kodlarına karşı yargı yollarını uçtan uca temsil ediyoruz. Dosyalarımız; idari yargı içtihatları, Danıştay kararları ve güncel göç regülasyonları ışığında çok katmanlı risk analizi yapılarak yönetilir.',
-      en: 'Resen Legal provides premier legal representation under the Turkish Citizenship Law No. 5901 and the Law on Foreigners and International Protection No. 6458 (LFIP). We steer citizenship by investment acquisitions, residency and work permits, deportation defense, and administrative court litigation against entry bans. Every client matter is structured through rigorous regulatory compliance, Danıştay appellate jurisprudence, and proactive risk insulation.'
+      tr: 'Resen Hukuk & Danışmanlık; 5901 sayılı Türk Vatandaşlığı Kanunu ve 6458 sayılı Yabancılar ve Uluslararası Koruma Kanunu (YUKK) çerçevesinde, yatırım ve evlilik yoluyla vatandaşlık başvuruları, Mavi Kart (5901 sayılı Kanun) işlemleri, ikamet ve çalışma izinleri, ikamet izni reddine karşı iptal davaları ile sınır dışı kararları ve tahdit kodlarının (Ç, G, N, V) kaldırılması süreçlerinde hukuki danışmanlık ve temsil sunar.',
+      en: 'Based in Türkiye and advising clients internationally, Resen Legal provides structured legal representation under the Turkish Citizenship Law No. 5901 and the Law on Foreigners and International Protection No. 6458 (LFIP). Our scope covers citizenship by investment and marriage, Blue Card (Law No. 5901) advisory, residence and work permits, residence permit rejection annulment lawsuits, deportation defence, and Restriction Code (Ç, G, N, V) and entry ban removal.'
     },
     sections: {
       tr: [
@@ -122,34 +127,45 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           ]
         },
         {
-          title: '4. Sınır Dışı (Deport), İdari Gözetim ve Tahdit Kodlarının Kaldırılması',
-          subtitle: 'G-87, Ç-114, Ç-141 Kodları ve Geri Gönderme Merkezleri (GGM) Süreçleri',
+          title: '4. Sınır Dışı (Deport), İdari Gözetim ve Tahdit Kodlarının (Ç, G, N, V) Kaldırılması',
+          subtitle: 'Ç, G, N ve V Tahdit Kodları, Giriş Yasağının Kaldırılması ve Geri Gönderme Merkezi (GGM) Süreçleri',
           paragraphs: [
-            'Kamu düzeni veya güvenliği gerekçeleriyle verilen sınır dışı etme kararları (YUKK m.54) ve idari gözetim kararları (YUKK m.57), kişi hürriyetini doğrudan kısıtlayan en ağır idari işlemlerdir. Resen Hukuk ekibi, Çatalca, Tuzla ve Türkiye genelindeki GGM merkezlerinde tutulan yabancılar için ivedi hukuki müdahale sağlar.',
-            'Sınır dışı etme kararına karşı tebliğden itibaren **7 gün** içinde İdare Mahkemesinde dava açılması, sınır dışı işlemini mahkeme karar verene kadar kanunen kendiliğinden durdurur. İdari gözetim kararlarına karşı ise Sulh Ceza Hakimliğine itiraz edilerek yabancının derhal tahliyesi sağlanır.',
-            'İstihbari gerekçelerle konulan tahdit kodlarının (terör şüphesi G-87, kamu düzeni Ç-114, adli işlem Ç-141, sahte belge Ç-113 vb.) kaldırılması için Ankara İdare Mahkemelerinde iptal davaları açılır. Detaylar: "Sınır Dışı (Deport) Kararı ve İdari Gözetim Süreci".'
+            'Kamu düzeni veya güvenliği gerekçeleriyle verilen sınır dışı etme kararları (YUKK m.54) ve idari gözetim kararları (YUKK m.57), kişi hürriyetini doğrudan etkileyen idari işlemlerdir. Resen Hukuk, Geri Gönderme Merkezlerinde (GGM) tutulan yabancılar için idari ve yargısal başvuru süreçlerini yürütür.',
+            'Sınır dışı etme kararına karşı tebliğden itibaren 7 gün içinde yetkili İdare Mahkemesinde dava açılması, YUKK m.53/3 kapsamındaki yasal koşullar çerçevesinde mahkeme karar verene kadar sınır dışı işlemini durdurur. İdari gözetim kararlarına karşı ise Sulh Ceza Hakimliğine itiraz edilerek idari gözetime alternatif yükümlülükler talep edilir.',
+            'Türkiye’ye giriş yasağı doğuran Ç (vize/ikamet ihlali ve adli işlemler: Ç-113, Ç-114, Ç-141 vb.), G (genel güvenlik ve kamu düzeni: G-87, G-82 vb.), N (ön izin şartı: N-82, N-99) ve V (ikamet ve çalışma izni kısıtlamaları: V-68, V-71, V-84) kategorilerindeki tahdit kodlarının kaldırılması için idari başvurular ve İdare Mahkemesinde iptal davaları yürütülür. Detaylar: "Sınır Dışı (Deport) Kararı ve İdari Gözetim Süreci".'
           ],
           calloutBox: {
             type: 'warning',
             title: '7 Günlük Hak Düşürücü Süreye Dikkat Ediniz',
-            content: 'Sınır dışı (deport) kararlarında dava açma süresi genel 60 gün DEĞİL, yalnızca 7 gündür. Bu süre kaçırılırsa yabancının cebren menşe ülkeye gönderilme riski doğar.'
+            content: 'Sınır dışı (deport) kararlarında dava açma süresi genel 60 gün değil, yalnızca 7 gündür. Bu süre kaçırıldığında sınır dışı işleminin icrası gündeme gelebilir.'
           }
         },
         {
           title: '5. Aile Birleşimi ve İnsani İkamet İzni (YUKK m.34 & m.46)',
-          subtitle: 'Olağanüstü Koşullarda Koruma ve Aile Bütünlüğünün Hukuki Güvencesi',
+          subtitle: 'Aile Bütünlüğünün Korunması ve İnsani Gerekçelerle İkamet Başvuruları',
           paragraphs: [
-            'Türk vatandaşlarının veya ikamet izni sahiplerinin yabancı eş ve reşit olmayan çocukları için düzenlenen Aile İkamet İzni (YUKK m.34), aile birliğinin anayasal güvencesidir. Destekleyicinin asgari ücreti aşan geliri, sağlık sigortası ve adli sicil kaydı titizlikle dosyalanır.',
-            'Öte yandan; menşe ülkesinde işkence riski bulunan, seyahat etmesi tıbben hayati tehlike yaratan ya da sınır dışı kararı alınmış olsa dahi çıkışı imkansız olan yabancılar için YUKK m.46 kapsamında İnsani İkamet İzni devreye girer. Valilik teklifi ve Genel Müdürlük onayıyla verilen bu izin yabancıya yasal statü kazandırır.',
-            'Aile birleşimi ve insani ikamet konularını "Türkiye’de Aile Birleşimi İkamet İzni" ve "Türkiye’de İnsani İkamet İzni Nasıl Alınır" makalelerimizden inceleyebilirsiniz.'
+            'Türk vatandaşlarının veya ikamet izni sahiplerinin yabancı eş ve reşit olmayan çocukları için düzenlenen Aile İkamet İzni (YUKK m.34), aile birliğinin yasal çerçevede korunmasını sağlar. Destekleyicinin gelir, sağlık sigortası ve adli sicil belgeleri mevzuata uygun şekilde dosyalanır.',
+            'Menşe ülkesinde ciddi risk bulunan, seyahat etmesi tıbben mümkün olmayan veya sınır dışı kararı alınmış olsa dahi çıkışı fiilen imkânsız olan yabancılar için YUKK m.46 kapsamında İnsani İkamet İzni başvuruları hazırlanır. Detaylar: "Türkiye’de Aile Birleşimi İkamet İzni" ve "Türkiye’de İnsani İkamet İzni Nasıl Alınır".'
           ]
         },
         {
-          title: '6. Soybağı ile Türk Vatandaşlığının Tescili ve Çalışma İzinleri',
-          subtitle: '5901 Sayılı Kanun m.7 Doğumla Kazanılan Vatandaşlığın 18 Yaşından Sonra Tespiti',
+          title: '6. Evlilik ve Soybağı ile Türk Vatandaşlığı ve Mavi Kart (5901 Sayılı Kanun) Danışmanlığı',
+          subtitle: '5901 Sayılı Kanun m.7 (Soybağı), m.16 (Evlilik) ve m.28 (Mavi Kart) Süreçleri',
           paragraphs: [
-            'Türk vatandaşı anne veya babadan doğan kişilerin vatandaşlığı doğum anından itibaren tescil edilebilir. 18 yaşından sonra yapılan başvurularda DNA testi, arşiv araştırmaları ve tanık beyanları gibi delillerin doğru sunulması gereklidir. Detaylı rehberimiz: "18 Yaşından Sonra Soybağı ile Türk Vatandaşlığı Tescili".',
-            'Yabancı personeller ve şirket ortakları için 6735 sayılı Kanun kapsamında Çalışma Bakanlığı’ndan çalışma izni alınması süreçlerinde ise 5 Türk istihdamı kriteri ve sermaye şartları analiz edilerek kurumsal başvurular yönetilir. Çalışma izni onaylanan yabancı, ikamet izni alma zorunluluğundan muaftır.'
+            'Bir Türk vatandaşı ile en az 3 yıldır evli olan ve evliliği devam eden yabancılar, 5901 sayılı Kanun m.16 uyarınca aile birliği içinde yaşama ve kamu güvenliği kriterlerini sağlamaları hâlinde evlilik yoluyla Türk vatandaşlığına başvurabilir. Türk vatandaşı anne veya babadan doğan kişilerin 18 yaşından sonra soybağı ile vatandaşlık tescili ise m.7 çerçevesinde nüfus ve yargı süreçleriyle yürütülür.',
+            'Doğumla Türk vatandaşı olup çıkma izni almak suretiyle Türk vatandaşlığını kaybedenler ve kanunda belirtilen altsoyları için 5901 sayılı Kanun m.28 kapsamında düzenlenen Mavi Kart başvuruları, Mavi Kartlılar Kütüğü kayıtları ve Türkiye’deki ikamet, çalışma, taşınmaz ve miras haklarına ilişkin hukuki danışmanlık sağlanmaktadır.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Evlilik Yoluyla Türk Vatandaşlığı',
+              description: '3 yıllık evlilik süresi, fiili birlikte yaşam incelemesi, komisyon mülakatı ve ret kararlarına karşı yargı yolları.',
+              statuteRef: '5901 sayılı Kanun m.16'
+            },
+            {
+              title: 'Mavi Kart (5901 Sayılı Kanun m.28) Danışmanlığı',
+              description: 'Mavi Kart edinimi, altsoy tescili ve Mavi Kart sahiplerinin Türkiye’deki hukuki statüsüne ilişkin danışmanlık.',
+              statuteRef: '5901 sayılı Kanun m.28'
+            }
           ]
         }
       ],
@@ -198,34 +214,45 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           ]
         },
         {
-          title: '4. Deportation Defense, Administrative Detention & Removal of Entry Bans',
-          subtitle: 'Managing G-87, Ç-114, Ç-141 Restriction Codes and Removal Centers (GGM)',
+          title: '4. Deportation Defence, Administrative Detention & Restriction Code (Ç, G, N, V) Removal',
+          subtitle: 'Entry Ban Removal, Restriction Codes (Ç, G, N, V) & Removal Centre (GGM) Procedures',
           paragraphs: [
-            'Deportation orders (LFIP Art. 54) and administrative detention decisions (LFIP Art. 57) severely curtail physical freedom. Resen Legal delivers immediate emergency interventions across Removal Centers (Geri Gönderme Merkezleri - GGM) including Çatalca, Tuzla, and facilities nationwide.',
-            'Filing an annulment lawsuit before the competent administrative court within **7 calendar days** of deportation notification generally suspends removal proceedings by operation of law pending judicial resolution, subject to statutory criteria under LFIP Art. 53. For detention, we petition the competent Peace Criminal Judicature for release on supervisory reporting measures based on case-specific evaluation.',
-            'Restriction codes (such as terror suspicion G-87, public order Ç-114, judicial inquiry Ç-141, and document irregularities Ç-113) are challenged through specialized annulment lawsuits before the competent administrative court, frequently Ankara depending on the issuing authority and administrative record. Review our publication: "Deportation Decisions & Administrative Detention in Turkey".'
+            'Deportation orders (LFIP Art. 54) and administrative detention decisions (LFIP Art. 57) directly affect personal liberty and lawful stay. Resen Legal handles administrative and judicial applications for foreign nationals held at Removal Centres (Geri Gönderme Merkezleri — GGM) across Türkiye.',
+            'Filing an annulment lawsuit before the competent administrative court within 7 calendar days of deportation notification generally suspends removal proceedings by operation of law pending judicial resolution, subject to statutory criteria under LFIP Art. 53. For administrative detention, petitions are submitted to the competent Criminal Judgeship of Peace requesting release or alternative reporting obligations.',
+            'We handle administrative removal applications and annulment lawsuits for entry bans and Restriction Codes across all categories—including Ç codes (visa/residence violations and judicial matters such as Ç-113, Ç-114, Ç-141), G codes (public order and security such as G-87, G-82), N codes (prior entry permission codes such as N-82, N-99), and V codes (residence and address/permit restrictions such as V-68, V-71, V-84)—before the competent administrative courts. Review our publication: "Deportation Decisions & Administrative Detention in Turkey".'
           ],
           calloutBox: {
             type: 'warning',
             title: 'Critical 7-Day Deadline',
-            content: 'Deportation appeals must be filed within 7 days, unlike the standard 60-day window. Missing this timeframe renders deportation enforceable immediately.'
+            content: 'Deportation appeals must be filed within 7 days, unlike the standard 60-day administrative litigation window. Missing this statutory timeframe may allow enforcement of removal.'
           }
         },
         {
           title: '5. Family Reunification & Humanitarian Residence Permits (LFIP Arts. 34 & 46)',
-          subtitle: 'Preserving Core Family Integrity & Exceptional Protective Relief',
+          subtitle: 'Family Unity Protections & Humanitarian Residence Applications',
           paragraphs: [
-            'Family Residence Permits granted to foreign spouses and minor children of Turkish nationals or valid permit holders safeguard family integrity under constitutional and European conventions. Filings require substantiating comprehensive healthcare insurance and sufficient income surpassing statutory benchmarks.',
-            'Concurrently, foreigners who cannot be repatriated due to extraordinary armed conflicts, medical emergencies, or well-founded risks of inhuman treatment may be granted a Humanitarian Residence Permit under Article 46 of Law No. 6458 upon ministerial approval, providing full legal residency.',
-            'Explore our focused publications: "Family Reunification Residence Permits in Turkey" and "How to Obtain a Humanitarian Residence Permit in Turkey".'
+            'Family Residence Permits granted to foreign spouses and minor children of Turkish nationals or valid permit holders protect family unity under Turkish law. Filings require comprehensive health insurance, clean criminal records, and verifiable sponsor income meeting statutory thresholds.',
+            'Foreign nationals who cannot return to their country of origin due to serious humanitarian grounds, medical conditions, or non-refoulement protections may apply for a Humanitarian Residence Permit under Article 46 of Law No. 6458, subject to administrative approval. Explore our publications: "Family Reunification Residence Permits in Turkey" and "How to Obtain a Humanitarian Residence Permit in Turkey".'
           ]
         },
         {
-          title: '6. Lineage-Based Citizenship & Ministry of Labor Work Permits',
-          subtitle: 'Naturalization via Paternity/Maternity Registration under Law No. 5901 Art. 7',
+          title: '6. Citizenship by Marriage, Lineage Registration & Blue Card (Law No. 5901) Advisory',
+          subtitle: 'Law No. 5901 Art. 7 (Lineage), Art. 16 (Marriage) & Art. 28 (Blue Card)',
           paragraphs: [
-            'Individuals born to a Turkish mother or father retain the statutory right to establish citizenship retroactively from birth, including determinations finalized past 18 years of age. Filings require forensic DNA documentation, sworn archival records, and civil registry rectification lawsuits. Read our guide: "Registration of Turkish Citizenship by Paternity After Age 18".',
-            'For corporate personnel and shareholders, we coordinate Ministry of Labor and Social Security work permits under Law No. 6735, evaluating statutory capitalization thresholds, employee evaluation criteria, and applicable exemption grounds based on case-specific assessment. A valid work permit legally supersedes the necessity of a separate residence permit.'
+            'Foreign nationals who have been married to a Turkish citizen for at least 3 years in an ongoing marriage may apply for Turkish citizenship by marriage under Article 16 of Law No. 5901, subject to cohabitation, security review, and commission interview requirements. Individuals born to a Turkish parent may also seek lineage-based registration under Article 7, including after age 18.',
+            'We advise former Turkish citizens by birth who renounced citizenship with official exit permission, as well as their statutory descendants, on Blue Card (Law No. 5901 Art. 28) issuance, Blue Card Registry records, and associated residence, work, property, and inheritance rights in Türkiye.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Turkish Citizenship by Marriage',
+              description: '3-year marriage requirement, cohabitation verification, commission interview preparation, and judicial remedies against rejections.',
+              statuteRef: 'Law No. 5901 Art. 16'
+            },
+            {
+              title: 'Blue Card (Law No. 5901) Advisory',
+              description: 'Blue Card applications, descendant registration in the Blue Card Registry, and legal guidance on statutory rights in Türkiye.',
+              statuteRef: 'Law No. 5901 Art. 28'
+            }
           ]
         }
       ]
@@ -390,8 +417,8 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
       'çifte vergilendirmeyi önleme ÇVÖA'
     ],
     leadSummary: {
-      tr: 'Resen Hukuk & Danışmanlık, İstanbul ve Londra ekseninde küresel hareketlilik, Avrupa Birliği oturum programları, Birleşik Krallık şirketleşme ve sponsorluk modelleri ile vize retlerine karşı idari itiraz alanında uzmanlaşmış uluslararası bir hukuk kadrosuna sahiptir. Müvekkillerimizin sermaye, mesleki birikim ve aile hedeflerini; Portekiz (D7, D8, D2), Birleşik Krallık (Expansion Worker, Self-Sponsorship) ve Schengen coğrafyasındaki en sağlam yasal koruma kalkanıyla buluşturuyoruz. Süreçleri yalnızca vize formu doldurma düzeyinde değil; sınır ötesi vergi hukuku, şirketler hukuku ve mülkiyet haklarını gözeten bütüncül bir mimariyle yönetiyoruz.',
-      en: 'Operating seamlessly across Istanbul and London, Resen Legal delivers bespoke legal architectures for cross-border global mobility, European Union residency programs, UK corporate sponsorship pathways, and administrative appeals against consular visa rejections. We harmonize family wealth, enterprise capital, and professional careers with robust statutory residency pathways across Portugal (D7, D8, D2), the United Kingdom (Expansion, Self-Sponsorship), and the Schengen area. We design these matters not merely as bureaucratic filings, but as integrated fiscal, corporate, and private-client strategies.'
+      tr: 'Türkiye merkezli olarak uluslararası ölçekte danışmanlık sunan Resen Hukuk & Danışmanlık; 6735 sayılı Uluslararası İşgücü Kanunu kapsamındaki Türkiye çalışma izinleri ve muafiyetleri (ev hizmetleri/bakım, turizm ve konaklama, kilit personel/yatırımcı muafiyetleri ile 2527 sayılı Kanun kapsamındaki Türk soylu yabancılar) ile Portekiz (D7, D8, D2), Birleşik Krallık ve Schengen vize ve oturum süreçlerinde yapılandırılmış hukuki danışmanlık sunar.',
+      en: 'Based in Türkiye and advising clients internationally, Resen Legal provides structured legal advisory on Turkish work permits and exemptions under Law No. 6735 (domestic care, hospitality and tourism sectors, key personnel and investor exemptions, and Law No. 2527 Turkish-origin foreigner work rights), alongside European Union residency pathways (Portugal D7, D8, D2), UK corporate mobility coordination, and administrative appeals against consular visa refusals.'
     },
     sections: {
       tr: [
@@ -420,27 +447,47 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           ]
         },
         {
-          title: '2. Birleşik Krallık (İngiltere) Global Mobility & Şirket Üzerinden Oturum (Self-Sponsorship)',
-          subtitle: 'UK Expansion Worker, Innovator Founder ve Self-Sponsorship Modelleri',
+          title: '2. Türkiye Çalışma İzinleri, Sektörel Başvurular ve Çalışma İzni Muafiyetleri',
+          subtitle: '6735 Sayılı Uluslararası İşgücü Kanunu (m.16) ve 2527 Sayılı Kanun Kapsamında Hukuki Danışmanlık',
           paragraphs: [
-            'Birleşik Krallık ile Türkiye arasındaki ticari köprüler Brexit sonrasında yeni ve kurumsal göçmenlik modelleri üzerinden sürdürülmektedir. Türkiye’de faal bir ticari işletmeye sahip şirketler, İngiltere’de açacakları şube veya iştirak üzerinden "UK Expansion Worker" vizesiyle kilit yöneticilerini Londra’ya transfer edebilmektedir.',
-            'Ayrıca, sermaye sahibi profesyoneller için Birleşik Krallık’ta kurulan Ltd. şirketin Home Office nezdinde Sponsor Lisansı alması ve işletme kurucusuna Certificate of Sponsorship (CoS) tahsis etmesi esasına dayanan "Self-Sponsorship" mimarisi, ekibimizce hukuki ve operasyonel olarak yapılandırılmaktadır. Bu model, kurucuya 5 yıl sonunda süresiz oturum (ILR - Indefinite Leave to Remain) ve ardından İngiliz vatandaşlığı hakkı kazandırır.',
-            'İngiltere’de şirket kuruluşu, Companies House sicil tescili, kurumsal bankacılık hesaplarının açılması ve HMRC vergi kayıtları, göçmenlik dosyasının sağlamlığıyla doğrudan ilintilidir. Şirketin İngiltere pazarında gerçek ve sürdürülebilir bir ticari varlık göstereceğini kanıtlayan sözleşmeler, kira kontratları ve mali projeksiyonlar büromuzca hazırlanır. Detaylar: "İngiltere’de Şirket Kuruluşu ve Global Mobility Süreçleri".'
+            'Türkiye’de istihdam edilecek yabancı çalışanlar ve işverenler açısından 6735 sayılı Uluslararası İşgücü Kanunu kapsamındaki izin ve muafiyet süreçleri, sektöre ve başvuranın statüsüne göre farklı değerlendirme kriterlerine tabidir. Eksik veya hatalı başvurular idari para cezalarına ve çalışma hakkı kaybına yol açabilir.',
+            'Büromuz; ev hizmetlerinde yaşlı, hasta ve çocuk bakımı çalışma izinleri, konaklama/restoran ve turizm sektörü çalışma izinleri, 6735 sayılı Kanun m.16 kapsamındaki kilit personel, şirket ortağı ve yatırımcı çalışma izni muafiyetleri ile 2527 sayılı Kanun uyarınca Türk soylu yabancıların Türkiye’de meslek ve sanatlarını icra etmelerine ilişkin başvuru ve itiraz süreçlerini yürütür.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Ev Hizmetleri Çalışma İzinleri (Yaşlı, Hasta ve Çocuk Bakımı)',
+              description: 'Hane halkı işverenleri adına sağlık raporu, gelir ve bakım ihtiyacı belgelerinin hazırlanması ile yurt içi veya konsolosluk üzerinden çalışma izni başvuruları.',
+              statuteRef: '6735 sayılı Kanun'
+            },
+            {
+              title: 'Otelcilik, Restoran ve Turizm Sektörü Çalışma İzinleri',
+              description: 'Turizm işletme belgeli tesisler, yeme-içme işletmeleri ve sezonluk personel için sektörel istihdam kotaları ve istisna değerlendirmeleri.',
+              statuteRef: '6735 sayılı Kanun Uygulama Yönetmeliği'
+            },
+            {
+              title: 'Kilit Personel ve Yatırımcı Çalışma İzni Muafiyetleri',
+              description: 'Doğrudan yabancı yatırımlar, Türkiye’de ikamet etmeyen anonim şirket yönetim kurulu üyeleri ve belirli süreli uzman/teknik personel için muafiyet başvuruları.',
+              statuteRef: '6735 sayılı Kanun m.16'
+            },
+            {
+              title: 'Türk Soylu Yabancıların Çalışma Hakları',
+              description: 'Türk soylu yabancıların Türkiye’de çalışma izni süreçlerinde tabi olduğu özel mevzuat ve istisna başvuruları.',
+              statuteRef: '2527 sayılı Kanun'
+            }
+          ]
+        },
+        {
+          title: '3. Birleşik Krallık Kurumsal Hareketlilik ve Sınır Ötesi Koordinasyon',
+          subtitle: 'UK Expansion Worker, Self-Sponsorship ve İngiltere Gayrimenkul/Şirket Süreçleri',
+          paragraphs: [
+            'Birleşik Krallık ile Türkiye arasındaki ticari faaliyetlerde, Türkiye’de faal işletmelerin İngiltere’de iştirak kurarak kilit yöneticilerini transfer ettiği UK Expansion Worker ve sponsor lisansı temelli Self-Sponsorship modelleri, ilgili yetkili Birleşik Krallık hukukçuları ile koordineli olarak değerlendirilir.',
+            'Birleşik Krallık’ta şirket kuruluşu, HMRC kayıtları ve konut/ticari mülk alımında uygulanan Stamp Duty Land Tax (SDLT) kuralları ile Türkiye-Birleşik Krallık Çifte Vergilendirmeyi Önleme Anlaşması (ÇVÖA) etkileri hakkında ön bilgilendirme ve sınır ötesi dosya koordinasyonu sağlanır. Detaylar: "İngiltere’de Şirket Kuruluşu" ve "Türk Vatandaşları İngiltere’de Ev Alabilir mi?".'
           ],
           calloutBox: {
             type: 'strategy',
-            title: 'Sponsor Lisansı Denetimleri ve Uyum',
-            content: 'Home Office, sponsor lisansı alan şirketleri fiziki ve dijital denetimlere tabi tutmaktadır. Yöneticinin bordro ödemeleri, çalışma saatleri takibi ve şirket adresinin gerçekliği eksiksiz belgelenmelidir.'
+            title: 'Sponsor Lisansı Uyum ve Belgelendirme',
+            content: 'Home Office, sponsor lisansı sahiplerini fiziki ve dijital denetimlere tabi tutmaktadır. Bordro ödemeleri, çalışma kayıtları ve ticari faaliyetlerin belgelenmesi düzenli şekilde sürdürülmelidir.'
           }
-        },
-        {
-          title: '3. İngiltere’de Gayrimenkul Yatırımı, SDLT Vergisi ve Sınır Ötesi Varlık Mimarisi',
-          subtitle: 'Stamp Duty Land Tax, Konsolosluk Vekaletnamesi ve Mülkiyetin Hukuki Güvencesi',
-          paragraphs: [
-            'Birleşik Krallık’ta gayrimenkul edinimi tek başına doğrudan oturum izni sağlamasa da; kurulan şirket yapısıyla birleştirildiğinde güçlü bir ikamet ve finansal güvenilirlik profili inşa eder. Türk vatandaşlarının İngiltere’de konut veya ticari mülk satın almasında conveyancing (tapu devir) süreci, Türkiye’den tamamen farklı kurallara tabidir.',
-            'İngiltere’de yerleşik olmayan (non-resident) alıcılar için %2 ek Stamp Duty Land Tax (SDLT) ve ikinci mülk alımlarında %3 ila %5 ek vergi dilimleri devreye girmektedir. Satın alma fonlarının kaynağının Birleşik Krallık Kara Para Aklamayı Önleme (AML) mevzuatına uygun şekilde belgelenmesi, avukatlık denetiminin en hassas aşamasıdır.',
-            'Müvekkillerimizin Türkiye’den ayrılmadan, konsolosluk onaylı vekaletnameler ve lisanslı conveyancer ortaklarımız aracılığıyla Londra ve çevre şehirlerde güvenli mülk edinmesini sağlıyoruz. Konunun ayrıntıları için "Türk Vatandaşları İngiltere’de Ev Alabilir mi? Vergi ve Hukuk Rehberi" başlıklı makalemizi inceleyebilirsiniz.'
-          ]
         },
         {
           title: '4. İspanya ve Yunanistan Golden Visa Programları ile Schengen Dinamikleri',
@@ -469,74 +516,93 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
       ],
       en: [
         {
-          title: '1. Portuguese Residency Schemes: The Legal Architecture of D7, D8 & D2',
-          subtitle: 'AIMA Integration, Consular Frameworks, and the 5-Year Path to EU Citizenship',
+          title: '1. Portuguese Residency Schemes: D7, D8 & D2 Legal Framework',
+          subtitle: 'AIMA Integration, Consular Procedures & 5-Year Residency Pathways',
           paragraphs: [
-            'Portugal remains a premier gateway for cross-border investors due to its clear statutory route toward European citizenship within 5 years. Navigating this successfully mandates meticulous synchronization between the Portuguese Consulates abroad and AIMA (Agency for Integration, Migration and Asylum), the Tax Authority (Finanças), and banking institutions within Portugal.',
-            'Our cross-border practice handles NIF fiscal registrations, corporate/personal banking establishments, compliant lease acquisitions, and biometric representation across Lisbon, Porto, and Algarve. Depending on the income stream (such as corporate dividends, real estate lease yields, intellectual property royalties, remote tech salaries, or venture capital), we craft tailored evidentiary portfolios that satisfy consular thresholds on first submission.',
-            'Crucially, under recent Portuguese nationality law revisions, the statutory 5-year waiting period for European citizenship starts calculating from the exact date the residency visa application was filed, rather than the delayed issuance date of the physical card. This prevents administrative appointment backlogs from prejudicing foreign investors.',
-            'Consult our exhaustive guides for exact evidentiary requirements and consular protocols: "Portugal D7 Passive Income & Retirement Pathway", "Portugal D8 Digital Nomad Visa Compliance", and "Portugal D2 Visa: Entrepreneurial Incorporation".'
+            'Portugal is a widely considered European residency destination due to its statutory framework for legal residency and naturalisation eligibility after 5 years. Preparing a compliant file requires coordination between Portuguese Consulates, AIMA (Agency for Integration, Migration and Asylum), the Tax Authority (Finanças), and banking institutions.',
+            'We coordinate documentation covering NIF fiscal registrations, banking compliance, lease documentation, and consular filings tailored to the applicant’s income profile (passive income, remote employment, or business incorporation).',
+            'Under Portuguese nationality law revisions, the statutory 5-year residency calculation accounts for the initial visa application period, reducing the impact of administrative appointment delays. Consult our guides: "Portugal D7 Passive Income & Retirement Pathway", "Portugal D8 Digital Nomad Visa Compliance", and "Portugal D2 Visa: Entrepreneurial Incorporation".'
           ],
           bulletPoints: [
             {
               title: 'Portugal D7 Passive Income & Retiree Visa',
-              description: 'Tailored for individuals demonstrating steady recurring passive earnings (rentals, dividends, royalties, intellectual property, pensions) surpassing statutory thresholds.'
+              description: 'Designed for individuals with documented recurring passive income (pensions, rentals, dividends, royalties) meeting statutory minimums.'
             },
             {
               title: 'Portugal D8 Digital Nomad & Remote Worker Visa',
-              description: 'For remote employees and independent tech contractors servicing foreign corporations, requiring certified earnings at 4 times the Portuguese national minimum.'
+              description: 'For remote employees and independent contractors serving non-Portuguese entities with documented monthly earnings meeting statutory thresholds.'
             },
             {
               title: 'Portugal D2 Entrepreneurial & Commercial Setup Visa',
-              description: 'A dedicated commercial pathway requiring an approved economic business plan, Portuguese enterprise incorporation, and capital deployment.'
+              description: 'A commercial residency route supported by a viable business plan and Portuguese company formation.'
             }
           ]
         },
         {
-          title: '2. United Kingdom Global Mobility & Enterprise Sponsorship Models (Self-Sponsorship)',
-          subtitle: 'Navigating UK Expansion Worker, Innovator Founder, and Self-Sponsorship',
+          title: '2. Turkish Work Permits, Sectoral Filings & Work Permit Exemptions',
+          subtitle: 'Law No. 6735 on International Labour Force (Art. 16) & Law No. 2527',
           paragraphs: [
-            'Post-Brexit trade linkages between the UK and international markets necessitate sophisticated corporate mobility structures. Established international enterprises can establish UK wholly-owned subsidiaries and transfer pivotal corporate officers under the UK Expansion Worker mechanism.',
-            'For visionary entrepreneurs, our London-affiliated team devises "Self-Sponsorship" pathways: incorporating an English Limited Company, obtaining Home Office Sponsor Licence approval, and issuing intra-corporate Certificates of Sponsorship (CoS). This establishes a defined 5-year pathway toward Indefinite Leave to Remain (ILR) and British citizenship.',
-            'Corporate incorporation with Companies House, HMRC corporate tax integration, and compliant commercial premises leases form the evidentiary pillar of the UK immigration dossier. Our lawyers curate the commercial contracts, business plan projections, and corporate governance records required to clear Home Office scrutiny. Review: "UK Company Formation & Corporate Mobility Roadmap".'
+            'Foreign employment and work permit exemptions in Türkiye are governed by Law No. 6735 on International Labour Force and its implementing regulations. Eligibility criteria, employer workforce ratios, and documentation vary significantly by sector and applicant category.',
+            'Based in Türkiye and advising clients internationally, Resen Legal assists employers and foreign nationals with domestic care work permits, hospitality and tourism sector permits, key personnel and investor work permit exemptions under Law No. 6735 Art. 16, and work rights for foreign nationals of Turkish origin under Law No. 2527.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Domestic Care Work Permits (Elderly, Patient & Child Care)',
+              description: 'Preparing household employer files, medical or care-need documentation, and domestic or consular work permit applications.',
+              statuteRef: 'Law No. 6735'
+            },
+            {
+              title: 'Hospitality, Restaurant & Tourism Sector Work Permits',
+              description: 'Advising licensed hospitality, restaurant, and tourism businesses on sectoral criteria, quota exemptions, and seasonal or full-time staff permits.',
+              statuteRef: 'Law No. 6735 Implementing Regulation'
+            },
+            {
+              title: 'Key Personnel & Investor Work Permit Exemptions',
+              description: 'Work permit exemption applications for qualifying foreign direct investment personnel, non-resident joint stock board members, and short-term technical specialists.',
+              statuteRef: 'Law No. 6735 Art. 16'
+            },
+            {
+              title: 'Turkish-Origin Foreigner Work Rights',
+              description: 'Advisory on statutory exemptions and work permit procedures applicable to foreign nationals of Turkish descent under Law No. 2527.',
+              statuteRef: 'Law No. 2527'
+            }
+          ]
+        },
+        {
+          title: '3. UK Corporate Mobility Coordination & Cross-Border Property Context',
+          subtitle: 'UK Expansion Worker, Self-Sponsorship & Double Taxation Coordination',
+          paragraphs: [
+            'For businesses operating between Türkiye and the United Kingdom, corporate mobility pathways—such as UK Expansion Worker transfers and Sponsor Licence models—require alignment between Turkish corporate documentation and UK immigration rules, coordinated with authorised UK immigration solicitors where UK legal representation is required.',
+            'We also provide Turkish-side legal coordination for clients navigating UK company registration, Stamp Duty Land Tax (SDLT) considerations, consular powers of attorney, and the Türkiye–UK Double Taxation Avoidance Treaty. Review: "UK Company Formation & Corporate Mobility Roadmap" and "Can Turkish Nationals Acquire UK Property?".'
           ],
           calloutBox: {
             type: 'strategy',
             title: 'Sponsor Licence Audit Preparedness',
-            content: 'The Home Office conducts both unannounced physical inspections and digital compliance audits on sponsor licence holders. Real payroll disbursements, statutory HR tracking, and authentic commercial operations must be documented flawlessly.'
+            content: 'The UK Home Office conducts physical and digital compliance audits on sponsor licence holders. Payroll records, HR tracking, and commercial activity documentation must be maintained accurately and consistently.'
           }
         },
         {
-          title: '3. UK Real Estate Conveyancing, SDLT Tax & Cross-Border Wealth Architecture',
-          subtitle: 'Stamp Duty Land Tax Surcharges, Consular Powers of Attorney & AML Compliance',
+          title: '4. Comparative Analysis: Spain & Greece Golden Visa Frameworks',
+          subtitle: 'Evaluating Real Estate & Capital Pathways under EU Residency Rules',
           paragraphs: [
-            'While real estate purchases in England do not automatically convey residency rights, combining UK property acquisition with an active Limited company establishes an impeccable domicile profile for immigration scrutiny. Conveyancing under English property law requires stringent procedural compliance.',
-            'Overseas purchasers are subject to the 2% Non-Resident SDLT Surcharge, combined with additional property stamp duty surcharges ranging from 3% to 5%. Verifying the lawful source of acquisition capital under UK Anti-Money Laundering (AML) statutory rules represents the most sensitive phase of conveyancing.',
-            'Resen Legal enables overseas clients to execute property purchases in London and throughout the UK through consular powers of attorney and accredited solicitor partnerships without requiring physical presence. Explore our analysis: "Can Turkish Citizens Buy Real Estate in the UK? Tax and Legal Guide".'
+            'Southern European residency frameworks include Spain and Greece, where investment thresholds and eligible asset categories are subject to periodic legislative updates (including regional tier adjustments in Greece between EUR 250,000 and EUR 800,000).',
+            'We coordinate cross-border documentation, Turkish-side tax residency analysis, and double taxation treaty review alongside local counsel in the destination jurisdiction.'
           ]
         },
         {
-          title: '4. Comparative Analysis: Spain & Greece Golden Visas',
-          subtitle: 'Evaluating Real Estate vs. Capital Fund Structures under EU Free Movement',
+          title: '5. Appeals Against Consular Visa Refusals & Administrative Review',
+          subtitle: 'Schengen Refusal Grounds (Arts. 8–10), Administrative Review & Turkish Visa Procedures',
           paragraphs: [
-            'Southern European residency frameworks continue to appeal to high-net-worth families. Spain requires a EUR 500,000 real estate or equivalent capital investment without requiring physical residency minimums to maintain valid status. Meanwhile, Greece operates varying investment tiers (EUR 250,000 to EUR 800,000) depending on geographic zones, having increased thresholds across prime metropolitan areas such as Athens, Thessaloniki, Mykonos, and Santorini.',
-            'Resen Legal executes cross-border conveyancing due diligence, audits regulatory fund compliance, and structures cross-border tax liabilities to mitigate unexpected residency tax domicile traps.'
+            'Consular visa refusals—such as Schengen refusal grounds relating to purpose of stay, intention to return, or supporting documentation—should be reviewed carefully before reapplying. Where a refusal stems from an evidentiary misunderstanding or procedural error, a formal administrative appeal (remonstrance) addressing the specific legal grounds is generally preferable to submitting an unchanged reapplication.',
+            'For entry to Türkiye, we advise on consular visa categories, e-Visa eligibility, and administrative remedies where entry or visa applications are refused. Consult our publication: "How to Obtain a Turkish Visa".'
           ]
         },
         {
-          title: '5. Strategic Appeals Against Visa Refusals & Judicial Review',
-          subtitle: 'Schengen Clauses 8-10, UK Administrative Review & High Court Judicial Review',
+          title: '6. Cross-Border Tax Residency & Double Taxation Treaties',
+          subtitle: 'Portugal IFICI (NHR 2.0), UK FIG Regime & Treaty Analysis',
           paragraphs: [
-            'Unjustified visa denials (notably Schengen grounds 8 "justification of purpose", 9 "intention to return", and 10 "authenticity concerns") damage global credibility. Rather than submitting repetitive reapplications, applicants must lodge formal legal remonstrance petitions addressing specific legal misinterpretations.',
-            'For UK refusals, we initiate formal Administrative Reviews against case-worker errors, escalating to Judicial Review proceedings before the Upper Tribunal (Immigration and Asylum Chamber) to overturn unlawful Home Office determinations. Persuasive legal advocacy successfully dismantles speculative consular inferences. For entry protocols to Turkey, consult our publication: "How to Obtain a Turkish Visa".'
-          ]
-        },
-        {
-          title: '6. Cross-Border Tax Domicile & International Wealth Structuring',
-          subtitle: 'Portugal NHR 2.0 (IFICI), UK Foreign Income Regime & Treaty Compliance',
-          paragraphs: [
-            'Securing a residency permit represents merely the initial threshold of international relocation. The pivotal long-term legal exposure lies in cross-border tax residency and the global taxation of worldwide income and capital gains. In Portugal, the innovative IFICI (Tax Incentive for Scientific Research and Innovation / NHR 2.0) affords eligible executives and entrepreneurs a 20% flat tax rate alongside sweeping exemptions on qualified foreign-source dividends and capital appreciation.',
-            'Concurrently, the United Kingdom’s transition to a 4-year Foreign Income and Gains (FIG) regime radically restructures historic non-dom privileges. Our cross-border practice optimizes private client balance sheets under the Double Taxation Avoidance Treaties linking Turkey, the UK, and Portugal, ensuring lawful wealth protection across concurrent tax jurisdictions.'
+            'Obtaining a residence permit is only one element of international relocation; cross-border tax residency and the reporting of worldwide income require advance review. Legislative changes—such as Portugal’s IFICI framework and the UK’s 4-year Foreign Income and Gains (FIG) regime—affect cross-border planning.',
+            'We review Turkish tax residency rules alongside applicable Double Taxation Avoidance Treaties connecting Türkiye, the United Kingdom, and Portugal in coordination with qualified tax advisers.'
           ]
         }
       ]
@@ -676,8 +742,8 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
       'DAB döviz alım belgesi tapu'
     ],
     leadSummary: {
-      tr: 'Resen Hukuk & Danışmanlık, Türkiye genelinde ve uluslararası alanda gayrimenkul yatırımlarının hukuki risk denetimi (Due Diligence), tapu devirleri, yabancıların mülk edinimi, imar ve kentsel dönüşüm uyuşmazlıkları ile 6098 sayılı Türk Borçlar Kanunu kapsamındaki kira davalarında kurumsal ve bireysel müvekkillerine stratejik danışmanlık sunar. Taşınmaz edinimlerinin her aşaması, tapu kütüğünden belediye imar arşivlerine kadar titizlikle incelenerek sermaye güvenceye alınır.',
-      en: 'Resen Legal provides high-stakes real estate counsel spanning cross-border acquisitions, title deed due diligence, foreign ownership protocols, urban transformation disputes (Law No. 6306), and commercial/residential tenancy litigation under the Turkish Code of Obligations (Law No. 6098). We protect property capital from initial municipal archival screening to contested title deed cancellation disputes before the civil courts.'
+      tr: 'Resen Hukuk & Danışmanlık; Türkiye genelinde satın alma öncesi tapu incelemesi ve hukuki denetim (Title Deed Due Diligence), yabancı gerçek kişiler ve yabancı sermayeli şirketlerin taşınmaz edinimi (Tapu Kanunu m.35–36), vekâleten uzaktan kapanış ve sermaye/bedel transferi uyumu, kentsel dönüşüm (6306 sayılı Kanun) ve yurt dışındaki malikler adına tahliye ile kira alacağı takibi (6098 sayılı TBK) alanlarında hukuki danışmanlık ve temsil sunar.',
+      en: 'Based in Türkiye and advising clients internationally, Resen Legal provides structured real estate legal counsel covering pre-purchase Title Deed Due Diligence, foreign natural person and foreign-capital company acquisitions (Land Registry Law Arts. 35–36), remote closing and repatriation compliance, urban transformation disputes (Law No. 6306), and overseas landlord tenant eviction and rent recovery litigation under the Turkish Code of Obligations (Law No. 6098).'
     },
     sections: {
       tr: [
@@ -705,17 +771,17 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           ]
         },
         {
-          title: '2. Yabancıların Türkiye’de Mülk Edinimi ve Konsolosluk Vekaletnameleri',
-          subtitle: '2644 Sayılı Tapu Kanunu m.35, DAB ve Askeri Yasak Bölge Tahditleri',
+          title: '2. Yabancıların ve Yabancı Sermayeli Şirketlerin Mülk Edinimi, Uzaktan Kapanış ve Transfer Uyumu',
+          subtitle: '2644 Sayılı Tapu Kanunu m.35 & m.36, DAB, Konsolosluk Vekâletnamesi ve Bedel Transferi',
           paragraphs: [
-            'Yabancı gerçek kişilerin Türkiye’de gayrimenkul edinimi, 2644 sayılı Tapu Kanunu m.35 uyarınca karşılıklılık (mütekabiliyet) kısıtlamalarından muaf tutulan ülke vatandaşları için mümkündür. Ancak yabancılar için askeri yasak bölgeler ve güvenlik bölgeleri tahkikatı, toplam mülk ediniminin ilçe bazında %10’u, ülke genelinde kişi başı 30 hektarı geçememesi gibi yasal sınırlar mevcuttur.',
-            'Yurt dışındaki alıcıların Türkiye’ye fiziki olarak gelmeden mülk edinebilmesi için Türk Konsolosluklarında veya yabancı noterlerde düzenlenen vekaletnamelerin özel yetkili tapu ibarelerini, fotoğraf tasdikini ve apostil şerhini eksiksiz barındırması şarttır. Ayrıca gayrimenkul alım bedelinin Merkez Bankası’na bozdurularak Döviz Alım Belgesi’ne (DAB) bağlanması zorunluluğu büromuzca güvence altına alınır.',
-            'Yabancı yatırımcı adına taşınmaz alım sürecinde noter satış vaadi sözleşmelerinin tapu kütüğüne şerh edilmesi, satıcının aynı taşınmazı üçüncü şahıslara devretmesini engelleyen en güçlü yasal teminattır. Konuyla ilgili rehberlerimiz: "Vekaletname ile Türkiye’de Gayrimenkul Alımı" ve "Yurt Dışında Düzenlenen Vekaletnamelerin Türkiye’de Geçerliliği".'
+            'Yabancı gerçek kişilerin Türkiye’de gayrimenkul edinimi 2644 sayılı Tapu Kanunu m.35 kapsamında ilçe bazında %10 ve ülke genelinde kişi başı 30 hektar sınırı ile güvenlik bölgesi kontrollerine tabidir. Yabancı sermayeli Türk şirketlerinin taşınmaz ve sınırlı ayni hak edinimi ise Tapu Kanunu m.36 uyarınca valilik ön izni ve askeri/özel güvenlik bölgesi incelemesine tabi olabilmektedir.',
+            'Yurt dışındaki alıcıların Türkiye’ye gelmeden tapu devrini gerçekleştirebilmesi için Türk Konsolosluklarında veya apostil şerhli yabancı noterlerde düzenlenen özel yetkili vekâletnameler ile uzaktan kapanış süreçleri yürütülür. Alım bedelinin Merkez Bankası genelgeleri kapsamında Döviz Alım Belgesi’ne (DAB) bağlanması ile ileride satış sonrası satış bedelinin yurt dışına transferi (repatriation) için bankacılık ve vergi kayıtlarının uyumu planlanır.',
+            'Noter satış vaadi sözleşmelerinin tapu kütüğüne şerh edilmesi, satıcının aynı taşınmazı üçüncü kişilere devretmesine karşı önemli bir hukuki güvence sağlar. Rehberlerimiz: "Vekaletname ile Türkiye’de Gayrimenkul Alımı" ve "Yurt Dışında Düzenlenen Vekaletnamelerin Türkiye’de Geçerliliği".'
           ],
           calloutBox: {
             type: 'advisory',
-            title: 'Vekaletname Metinlerinde Özel Yetki Zorunluluğu',
-            content: 'Tapu müdürlükleri genel vekaletnameleri kabul etmez. Taşınmazın ada, parsel ve bağımsız bölüm bilgilerini içeren, fotoğraf yapıştırılmış ve açıkça "gayrimenkul satın almaya, ferağ takririni vermeye ve almaya" yetki veren özel vekaletname düzenlenmelidir.'
+            title: 'Vekâletname Metinlerinde Özel Yetki Zorunluluğu',
+            content: 'Tapu müdürlükleri genel vekâletnameleri kabul etmez. Taşınmazın ada, parsel ve bağımsız bölüm bilgilerini içeren, fotoğraf yapıştırılmış ve açıkça gayrimenkul alım/satım ile ferağ yetkisi veren özel vekâletname düzenlenmelidir.'
           }
         },
         {
@@ -766,103 +832,104 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           ]
         },
         {
-          title: '7. Sınır Ötesi Gayrimenkul Yatırımları ve Birleşik Krallık Mülk Alımı',
-          subtitle: 'İngiltere’de Gayrimenkul Alımı, SDLT Vergisi ve Uluslararası Portföy Yönetimi',
+          title: '7. Yurt Dışındaki Malikler İçin Kira Tahsilatı, Tahliye ve Sınır Ötesi Gayrimenkul Koordinasyonu',
+          subtitle: 'Yurt Dışından Kira Takibi, İcra ve Birleşik Krallık Mülk Süreçlerinde Koordinasyon',
           paragraphs: [
-            'Müvekkillerimizin yalnızca Türkiye’deki değil, Birleşik Krallık’taki mülk yatırımları da Londra bağlantılı hukuk ağımızla koordine edilmektedir. İngiltere’de ev veya ticari gayrimenkul alımında conveyancing denetimi, Stamp Duty Land Tax (SDLT) yabancı alıcı ek dilimleri ve kira gelirlerinin çifte vergilendirmeden korunması sağlanır. Detaylı rehberimiz: "Türk Vatandaşları İngiltere’de Ev Alabilir mi?".'
+            'Birleşik Krallık’ta veya yurt dışında yaşayan ve Türkiye’de kiracılı taşınmazı bulunan malikler adına kira alacağının tahsili, icra takibi, iki haklı ihtar veya ihtiyaç/tahliye taahhütnamesi sebebiyle tahliye davaları ile zorunlu arabuluculuk süreçleri vekâleten yürütülür.',
+            'Ayrıca Birleşik Krallık’ta gayrimenkul edinimi planlayan Türk müvekkiller için Türkiye-Birleşik Krallık çifte vergilendirme etkileri ve konsolosluk belge süreçleri, yetkili Birleşik Krallık conveyancing hukukçuları ile koordineli olarak değerlendirilir. İnceleme: "Türk Vatandaşları İngiltere’de Ev Alabilir mi?".'
           ]
         }
       ],
       en: [
         {
-          title: '1. Real Estate Legal Due Diligence & Pre-Acquisition Risk Audits',
-          subtitle: 'Land Registry Encumbrance Audits, Zoning Legitimacy & Habitation Permits',
+          title: '1. Pre-Purchase Title Deed Due Diligence & Risk Audits',
+          subtitle: 'Land Registry Encumbrance Checks, Zoning Compliance & Habitation Permits',
           paragraphs: [
-            'The principal hazards in commercial and luxury residential transactions stem from concealed encumbrances: hidden judicial mortgages, executive liens, interim injunctions, usufruct rights, family dwelling reservations, and zoning sanctions. Relying exclusively on surface-level title certificates exposes investors to substantial capital loss.',
-            'Resen Legal performs full-scope Title Deed Due Diligence: auditing the Land Registry registers, inspecting municipal zoning archives for certified architectural licenses and Habitation Permits (İskân), and confirming that physical units conform exactly to registered architectural blueprints.',
-            'In off-plan development projects, the construction agreement in return for land share signed between developer and landowner must be scrutinized. We authenticate completion milestones, escrow mechanisms, and structural delay penalties to guarantee that payments made prior to handover are backed by legally enforceable instruments.'
+            'Common legal risks in Turkish property transactions arise from concealed encumbrances: mortgages, execution liens, interim injunctions, usufruct rights, family residence annotations, and zoning or habitation permit discrepancies. Relying solely on a copy of the title deed without a full registry inspection can expose buyers to avoidable financial risk.',
+            'Resen Legal conducts pre-purchase Title Deed Due Diligence: examining Land Registry records, checking municipal archives for building licences and Habitation Permits (İskân), and verifying that the independent unit matches approved architectural plans.',
+            'For off-plan or ongoing developments, we review the construction agreement in return for land share between the developer and landowner, verifying completion milestones, escrow arrangements, and delay remedies so that pre-handover payments are supported by enforceable contractual terms.'
           ],
           bulletPoints: [
             {
-              title: 'Encumbrance & Lien Clearance',
-              description: 'Purging judicial attachments, mortgages, preliminary injunctions, and statutory rights of pre-emption to achieve clear title.'
+              title: 'Encumbrance & Lien Verification',
+              description: 'Reviewing judicial attachments, mortgages, injunctions, and statutory pre-emption annotations prior to transfer.'
             },
             {
-              title: 'Habitation Permit (İskân) Verification',
-              description: 'Cross-referencing building blueprints against municipal archives to ensure the structure carries zero unauthorized modifications.'
+              title: 'Habitation Permit (İskân) & Zoning Check',
+              description: 'Verifying municipal approvals and architectural blueprints to identify unauthorised modifications or zoning penalties.'
             },
             {
               title: 'Condominium Management Plan Review',
-              description: 'Scrutinizing common area rights, allocated storage/parking covenants, and maintenance fee apportionment.'
+              description: 'Examining common area allocations, parking/storage rights, and management fee obligations.'
             }
           ]
         },
         {
-          title: '2. Foreign Real Estate Acquisition & Consular Power of Attorney Protocols',
-          subtitle: 'Law No. 2644 Art. 35, Foreign Exchange Certificates (DAB) & Statutory Limits',
+          title: '2. Foreign & Foreign-Capital Company Acquisitions, Remote Closing & Repatriation Compliance',
+          subtitle: 'Land Registry Law Arts. 35 & 36, DAB Certification & Consular Power of Attorney',
           paragraphs: [
-            'Foreign natural persons may acquire Turkish real estate pursuant to Article 35 of the Land Registry Law No. 2644. Foreign acquisition remains subject to statutory restrictions, including district and national surface-area limits, security-zone controls, and country/person/region-based restrictions that may be imposed by the Presidency.',
-            'For overseas buyers completing purchases remotely, Powers of Attorney (PoA) drafted at Turkish Consulates or notarized with Apostille stamps abroad must contain explicit statutory authority, physical photographs, and precise parcel identifiers. We also ensure full compliance with Central Bank foreign exchange sales certificates (DAB) under applicable central bank circulars.',
-            'Annotating preliminary promise-to-sell deeds at the title registry creates statutory in rem protection, preventing the vendor from conveying title to conflicting third-party buyers, subject to case-specific assessment and statutory registration requirements. Explore our guides: "Executing Real Estate Purchases in Turkey via Power of Attorney" and "Cross-Border Recognition of Foreign Powers of Attorney".'
+            'Foreign natural persons may acquire Turkish real estate pursuant to Article 35 of the Land Registry Law No. 2644, subject to district and national area caps, security-zone checks, and statutory nationality rules. Foreign-capital Turkish companies acquiring property or limited real rights are governed by Article 36 of the Land Registry Law, which may require prior Provincial Governorship approval and military/security-zone clearance depending on foreign shareholding and control.',
+            'For overseas buyers completing remote closings without travelling to Türkiye, we prepare compliant Powers of Attorney executed at Turkish Consulates or notarised with Hague Apostille certification abroad. We also verify Central Bank Foreign Exchange Purchase Certificate (DAB) compliance and banking documentation to support lawful future sale proceeds repatriation under Turkish capital movement regulations.',
+            'Annotating notarised promise-to-sell contracts at the Land Registry provides statutory protection against conflicting transfers to third parties, subject to statutory conditions. Explore our guides: "Executing Real Estate Purchases in Turkey via Power of Attorney" and "Cross-Border Recognition of Foreign Powers of Attorney".'
           ],
           calloutBox: {
             type: 'advisory',
-            title: 'Mandatory Specific Authority Clauses in PoA',
-            content: 'Turkish land registry directorates summarily reject general powers of attorney. The instrument must explicitly describe parcel identifiers, bear an embossed photograph, and explicitly authorize purchasing and conveyance registration.'
+            title: 'Mandatory Specific Authority Clauses in Powers of Attorney',
+            content: 'Turkish Land Registry Directorates do not accept general powers of attorney for property conveyancing. The document must bear a photograph and explicitly authorise property purchase, sale, and title transfer registration.'
           }
         },
         {
           title: '3. Real Estate Investment for Citizenship: Registry Annotation Mechanics',
           subtitle: 'USD 400K Valuation Benchmark, DAB Certification & 3-Year Covenant',
           paragraphs: [
-            'For naturalization filings based on property acquisition, a statutory restrictive covenant is registered onto the title deed prohibiting sale or transfer for a duration of 3 continuous years pursuant to Article 20 of the Citizenship Enforcement Regulation.',
-            'The foreign currency valuation transcribed on the Central Bank DAB certificate, the purchase price declared on the official title deed, and the appraised market value certified by an SPK-licensed real estate valuer must demonstrate total mathematical alignment. Review: "Turkish Citizenship by Investment Legal Guide".'
+            'For naturalisation filings based on property acquisition, a statutory restrictive covenant is registered onto the title deed prohibiting sale or transfer for 3 continuous years pursuant to Article 20 of the Citizenship Enforcement Regulation.',
+            'The foreign currency amount on the Central Bank DAB certificate, the purchase price declared on the official title deed, and the appraised market value certified by an SPK-licensed valuer must align accurately. Review: "Turkish Citizenship by Investment Legal Guide".'
           ]
         },
         {
-          title: '4. Tenancy Disputes: Rent Determination & Eviction Litigation',
-          subtitle: 'Navigating Turkish Code of Obligations Arts. 344 & 350-352',
+          title: '4. Overseas Landlord Tenant Eviction, Rent Recovery & Tenancy Litigation',
+          subtitle: 'Turkish Code of Obligations Arts. 344 & 350–352 & Mandatory Mediation (Law No. 7445)',
           paragraphs: [
-            'Inflationary shifts have spurred widespread tenancy disputes across commercial and residential leases. Under Article 344/3 of Law No. 6098, leases exceeding 5 years are subject to judicial "Rent Determination Lawsuits" (Kira Tespit Davası) where courts evaluate prevailing market comparables in light of statutory criteria and equitable considerations.',
-            'Our litigation team monitors Court of Cassation (Yargıtay) precedents on lease claims, developing case-specific legal strategies. We also litigate written eviction commitments (Tahliye Taahhütnamesi), personal dwelling necessity evictions (Art. 350), and the 10-year statutory lease extension rule.',
-            'Most lease-related disputes are subject to mandatory mediation before litigation under Law No. 7445, except for eviction proceedings pursued through the specific non-judicial enforcement route under the Enforcement and Bankruptcy Law. An executed mediation accord constitutes an enforceable title equivalent to a court decree, bypassing prolonged judicial calendars. See our analysis: "Rent Determination Lawsuits under Turkish Tenancy Jurisprudence".'
+            'We represent landlords—including UK and overseas property owners holding residential or commercial real estate in Türkiye—in tenant eviction actions, rent arrears recovery through execution offices, and judicial Rent Determination Lawsuits (Kira Tespit Davası) under Article 344/3 of Law No. 6098 after 5 lease years.',
+            'Our litigation practice handles eviction proceedings based on written eviction undertakings (Tahliye Taahhütnamesi), genuine dwelling or workplace necessity (Art. 350), two justified default notices, and 10-year extension termination rules, all managed remotely under Power of Attorney.',
+            'Most lease disputes require pre-litigation mandatory mediation under Law No. 7445, except non-judicial eviction proceedings pursued under the Enforcement and Bankruptcy Law. Executed mediation agreements carry the legal force of a court judgment. See our analysis: "Rent Determination Lawsuits under Turkish Tenancy Jurisprudence".'
           ],
           bulletPoints: [
             {
+              title: 'Overseas Landlord Eviction & Rent Recovery',
+              description: 'Remote enforcement proceedings for unpaid rent, statutory default notices, and eviction lawsuits managed under Power of Attorney.'
+            },
+            {
               title: 'Mandatory Mediation (Law No. 7445)',
-              description: 'Most lease-related disputes require pre-litigation mediation, with statutory exceptions such as non-judicial eviction proceedings under the Enforcement and Bankruptcy Law.'
+              description: 'Mandatory pre-litigation mediation for lease disputes, with statutory exceptions for non-judicial eviction execution routes.'
             },
             {
-              title: 'Dwelling Necessity Evictions (Art. 350)',
-              description: 'Demanding eviction requires substantiating genuine, sincere, and mandatory housing necessity for the landlord or first-degree relatives.'
-            },
-            {
-              title: 'Eviction Commitments Scrutiny',
-              description: 'Scrutinizing date of execution vs. date of delivery to uphold or challenge eviction enforcement proceedings.'
+              title: 'Eviction Undertakings & Necessity Evictions (Art. 350)',
+              description: 'Assessing validity of eviction commitments and substantiating genuine housing or business necessity requirements.'
             }
           ]
         },
         {
           title: '5. Urban Transformation Law & Construction Agreements in Return for Land Share',
-          subtitle: 'Law No. 6306 Legislative Reforms, Simple Majority Decision Framework & Contractor Default',
+          subtitle: 'Law No. 6306 Legislative Framework, Ownership Share Majority & Contractor Default',
           paragraphs: [
-            'Under Law No. 6306, certain redevelopment decisions may be adopted by a simple majority calculated according to ownership shares / land share ratios, rather than unanimity. While accelerating urban regeneration projects, this underscores the necessity of a case-specific assessment to protect equitable property valuations and minority owners\' statutory rights.',
-            'We negotiate Construction Agreements in Return for Land Share (Kat Karşılığı İnşaat Sözleşmeleri), structuring completion guarantees, delayed delivery penalty clauses, share correction lawsuits, and title remedies against contractor insolvency under current legislation and administrative practice.'
+            'Under Law No. 6306, certain redevelopment decisions may be adopted by a simple majority calculated according to ownership shares / land share ratios rather than unanimity. This makes early legal review important to protect equitable valuations and minority owners’ statutory rights.',
+            'We review and negotiate Construction Agreements in Return for Land Share (Kat Karşılığı İnşaat Sözleşmeleri), addressing completion securities, delay penalty clauses, land-share correction actions, and remedies in the event of contractor default.'
           ]
         },
         {
-          title: '6. Title Deed Annulment Lawsuits & Fiduciary Pre-Emption Litigation',
-          subtitle: 'Sham Conveyance (Muris Muvazaası), Breach of PoA, Statutory Pre-Emption & Mortgages',
+          title: '6. Title Deed Annulment Lawsuits & Co-Ownership Property Litigation',
+          subtitle: 'Collusive Conveyances (Muris Muvazaası), Breach of PoA, Statutory Pre-Emption & Mortgages',
           paragraphs: [
-            'The most contested property disputes involve Title Deed Annulment and Registration Lawsuits (Tapu İptal ve Tescil Davaları). These arise when properties are transferred through fraudulent collusive transactions designed to disinherit legal heirs (Muris Muvazaası), or where attorneys-in-fact exceed their fiduciary authority under executed powers of attorney.',
-            'Furthermore, we enforce statutory pre-emption rights (Şufa Davası) among shared tenancy co-owners, file eviction actions coupled with mesne profit damages (Ecrimisil) against wrongful possessors, and initiate court proceedings to release obsolete or expired mortgages and lis pendens annotations.'
+            'We represent clients in Title Deed Annulment and Registration Lawsuits (Tapu İptal ve Tescil Davaları), including claims involving collusive conveyances intended to deprive heirs (Muris Muvazaası) and transactions where an attorney-in-fact exceeded authority.',
+            'Our practice also handles statutory pre-emption actions (Şufa Davası), unlawful occupation claims with mesne profits (Ecrimisil), and lawsuits to release expired or satisfied mortgages.'
           ]
         },
         {
-          title: '7. Cross-Border Property Investments: Acquiring UK Real Estate',
-          subtitle: 'Conveyancing in England, SDLT Surcharges & Portfolio Wealth Coordination',
+          title: '7. Cross-Border Property Context & UK Acquisition Coordination',
+          subtitle: 'Cross-Border Documentation & Double Taxation Coordination',
           paragraphs: [
-            'Our cross-border real estate practice assists international investors acquiring property in London and across England. We navigate conveyancing searches, non-resident Stamp Duty Land Tax (SDLT) surcharges, and cross-border rental income tax mitigation. Read our guide: "Can Turkish Nationals Acquire UK Property?".'
+            'For Turkish nationals acquiring property in England and across the United Kingdom, we coordinate Turkish-side consular powers of attorney, source-of-funds documentation, and Türkiye–UK Double Taxation Treaty considerations alongside licensed UK conveyancing professionals. Read our guide: "Can Turkish Nationals Acquire UK Property?".'
           ]
         }
       ]
@@ -990,8 +1057,8 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
       'yabancı çalışma izni şirket ortağı'
     ],
     leadSummary: {
-      tr: 'Resen Hukuk & Danışmanlık, 6102 sayılı Türk Ticaret Kanunu (TTK), 4875 sayılı Doğrudan Yabancı Yatırımlar Kanunu ve sınır ötesi kurumsal düzenlemeler tahtında yerli ve uluslararası şirketlere komple hukuki mimarlık sunar. Şirket kuruluşlarından birleşme ve devralmalara (M&A), yatırım teşvik belgelerinden hissedarlar sözleşmelerine (SHA) ve yönetim kurulu sorumluluklarına kadar tüm kurumsal süreçleri ticari hedeflerle uyumlu bir risk kalkanıyla yönetiyoruz.',
-      en: 'Resen Legal delivers premier corporate and commercial counsel under the Turkish Commercial Code No. 6102 (TCC), the Foreign Direct Investment Law No. 4875, and cross-border commercial frameworks. From entity incorporation and investment incentives to cross-border M&A transactions, Shareholder Agreements (SHA), and executive fiduciary compliance, we safeguard multi-market enterprise capital.'
+      tr: 'Resen Hukuk & Danışmanlık; 6102 sayılı Türk Ticaret Kanunu (TTK) ve 4875 sayılı Doğrudan Yabancı Yatırımlar Kanunu kapsamında şirket kuruluşları, sürekli kurumsal hukuk danışmanlığı, sınır ötesi ticari sözleşmeler, Serbest Bölge ve Organize Sanayi Bölgesi (OSB) yapılanmaları, ortaklar arası uyuşmazlıklar (TTK m.445, 531, 636), birleşme-devralmalar (M&A) ile uluslararası alacak tahsilatı ve yabancı mahkeme/tahkim kararlarının tenfizi alanlarında hizmet sunar.',
+      en: 'Based in Türkiye and advising clients internationally, Resen Legal provides structured corporate and commercial legal counsel under the Turkish Commercial Code No. 6102 (TCC) and Foreign Direct Investment Law No. 4875. Our advisory scope encompasses entity formation, ongoing corporate legal advisory (retainer), cross-border commercial contracts, Free Zone and OIZ structuring, shareholder disputes (TCC Arts. 445, 531, 636), M&A transactions, and international debt collection and enforcement of foreign judgments (Tenfiz).'
     },
     sections: {
       tr: [
@@ -1019,65 +1086,67 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           ]
         },
         {
-          title: '2. Sanayi ve Teknoloji Bakanlığı Yatırım Teşvik Sistemi ve Muafiyetler',
-          subtitle: 'KDV Muafiyeti, Gümrük Vergisi İstisnası ve Kurumlar Vergisi İndirimi',
+          title: '2. Yatırım Teşvik Sistemi, Serbest Bölgeler ve Organize Sanayi Bölgeleri (OSB) Yapılanması',
+          subtitle: 'Yatırım Teşvik Belgesi, Serbest Bölge Faaliyet Ruhsatı ve OSB Kurumsal Yapılanması',
           paragraphs: [
-            'Türkiye’de sermaye yatırımı gerçekleştiren şirketler; Sanayi ve Teknoloji Bakanlığı tarafından verilen Yatırım Teşvik Belgeleri (YTB) ile devasa mali avantajlar elde edebilir. Teşvik sistemi; genel, bölgesel, öncelikli ve stratejik yatırımlar olmak üzere 4 temel kategoride yapılandırılmıştır.',
-            'Bölgesel teşvik uygulamalarında Türkiye 6 yatırım bölgesine ayrılmış olup, yatırımın yapıldığı bölgeye göre KDV istisnası, makine-teçhizat ithalatında gümrük vergisi muafiyeti, vergi indirimi (indirimli kurumlar vergisi), sigorta primi işveren hissesi desteği ve faiz/kâr payı desteği sağlanır. Büromuz, teşvik belgesi fizibilite raporlarının hazırlanmasından belgenin kapatılması ve tamamlama vizesine kadar tüm idari süreci koordine eder.'
+            'Türkiye’de sermaye yatırımı gerçekleştiren şirketler; Sanayi ve Teknoloji Bakanlığı tarafından verilen Yatırım Teşvik Belgeleri (YTB) ile genel, bölgesel, öncelikli ve stratejik kategorilerde KDV istisnası, gümrük vergisi muafiyeti, indirimli kurumlar vergisi ve sigorta primi işveren hissesi desteğinden yararlanabilmektedir.',
+            'İhracat odaklı üretim, yazılım ve ticaret şirketleri için 3218 sayılı Serbest Bölgeler Kanunu kapsamındaki Serbest Bölge faaliyet ruhsatı süreçleri ile 4562 sayılı Organize Sanayi Bölgeleri Kanunu çerçevesindeki OSB parsel tahsisi, fabrika kuruluşu ve işletme izinlerine ilişkin hukuki danışmanlık sağlanır.'
           ]
         },
         {
-          title: '3. Hissedarlar Sözleşmesi (SHA) ve Ortaklar Arası Uyuşmazlıkların Önlenmesi',
-          subtitle: 'Tag-Along, Drag-Along, Deadlock (Kilitlenme) ve Veto Hakları Mimarisi',
+          title: '3. Sürekli Kurumsal Hukuk Danışmanlığı, Sınır Ötesi Ticari Sözleşmeler ve Hissedarlar Sözleşmesi (SHA)',
+          subtitle: 'Aylık Kurumsal Danışmanlık, Uluslararası Ticari Sözleşmeler ve Ortaklık Kuralları',
           paragraphs: [
-            'Ticaret siciline tescil edilen Şirket Esas Sözleşmesi kamuya açık genel hükümleri içerirken, ortaklar arasındaki asıl ticari güç dengesini ve yönetim kurallarını belirleyen metin "Hissedarlar Sözleşmesi"dir (Shareholders Agreement - SHA). Türk Borçlar Kanunu kapsamında geçerli bir SHA, ortaklar arasındaki pay devir kısıtlamalarını ve veto haklarını bağlayıcı kılar.',
-            'Hukuk ekibimiz; azınlık pay sahiplerini koruyan Birlikte Satma Hakkı (Tag-Along), çoğunluk pay sahiplerine şirketin tamamını satma yetkisi veren Birlikte Satışa Zorlama Hakkı (Drag-Along) ve %50-%50 ortaklıklarda karar alınamadığında devreye giren Kilitlenme Çözüm Mekanizmalarını (Russian Roulette, Texas Shootout vb.) tanzim eder.',
-            'Esas sözleşmeye yansıtılamayan özel borç ilişkileri, cezai şartlar, rekabet etmeme taahhütleri ve uyuşmazlık durumunda İstanbul Tahkim Merkezi (ISTAC) veya Londra Uluslararası Tahkim Mahkemesi (LCIA) yetkisi SHA bünyesinde güvenceye alınır.'
+            'Yerli ve yabancı sermayeli işletmeler için sürekli kurumsal hukuk danışmanlığı kapsamında genel kurul ve yönetim kurulu kararları, ticaret sicili tescilleri, mevzuat uyumu ve günlük ticari sözleşme incelemeleri düzenli olarak yürütülür. Uluslararası mal alım-satım, distribütörlük, acentelik, lisans, tedarik ve hizmet sözleşmeleri CISG ve Türk Borçlar Kanunu hükümleriyle uyumlu olarak hazırlanır.',
+            'Ortaklar arasındaki yönetim dengesini ve çıkış kurallarını belirleyen Hissedarlar Sözleşmelerinde (SHA) Birlikte Satma (Tag-Along), Birlikte Satışa Zorlama (Drag-Along), ön alım hakları, veto nisapları, kilitlenme (deadlock) çözümleri ile İstanbul Tahkim Merkezi (ISTAC) veya Londra Uluslararası Tahkim Mahkemesi (LCIA) yetki kayıtları yapılandırılır.'
           ],
           calloutBox: {
             type: 'strategy',
             title: 'Yönetim Kurulu ve Genel Kurul Karar Yeter Sayıları',
-            content: 'Önemli sermaye artırımları, borçlanma limitleri, taşınmaz alım-satımı ve üst düzey yönetici atamaları gibi stratejik konularda Esas Sözleşme ile ağırlaştırılmış karar nisapları belirlenmeli ve bu kurallar SHA ile tahkim şartına bağlanmalıdır.'
+            content: 'Sermaye artırımları, borçlanma limitleri, taşınmaz devirleri ve üst düzey yönetici atamaları gibi önemli konularda Esas Sözleşme ve SHA hükümlerinin birbiriyle uyumlu düzenlenmesi ortaklar arası ihtilaf riskini azaltır.'
           }
         },
         {
           title: '4. Birleşme ve Devralmalar (M&A) ile Kurumsal Hukuki Due Diligence',
           subtitle: 'Hisse Alım Sözleşmesi (SPA), Varlık Devirleri ve Rekabet Kurumu İzinleri',
           paragraphs: [
-            'Şirket alım-satım ve devralma süreçleri, kapsamlı bir Hukuki Durum Tespiti (Legal Due Diligence) ile başlar. Şirketin geçmiş dönem vergi riskleri, iş hukuku ihtilafları, devam eden davaları, fikri mülkiyet haklarının aidiyeti ve üçüncü kişilerle yapılan sözleşmelerdeki kontrol değişikliği (Change of Control) maddeleri taranarak risk matrisi çıkarılır.',
-            'Due Diligence sonrasında düzenlenen Hisse Alım Sözleşmesi (Share Purchase Agreement - SPA) ve Varlık Devir Sözleşmeleri ile satıcının beyan ve tekeffülleri (Reps & Warranties), tazminat limitleri (Cap/Basket) ve emanet hesap (Escrow) mekanizmaları düzenlenerek alıcının ve satıcının sermaye güvenliği sağlanır. Rekabet Kurulu tebliğlerindeki ciro eşiklerini aşan devirlerde izin başvuruları yürütülür.'
+            'Şirket alım-satım ve devralma süreçleri, kapsamlı bir Hukuki Durum Tespiti (Legal Due Diligence) ile başlar. Şirketin vergi riskleri, iş hukuku ihtilafları, devam eden davaları, fikri mülkiyet kayıtları ve ticari sözleşmelerdeki kontrol değişikliği (Change of Control) hükümleri incelenerek risk raporu hazırlanır.',
+            'Due Diligence sonrasında Hisse Alım Sözleşmesi (SPA) ve Varlık Devir Sözleşmeleri ile satıcının beyan ve tekeffülleri, tazminat sınırları ve emanet hesap (Escrow) mekanizmaları düzenlenir; ciro eşiklerini aşan devirlerde Rekabet Kurumu bildirimleri yürütülür.'
           ]
         },
         {
-          title: '5. Sınır Ötesi Şirket Yapılanması ve İngiltere (UK) - Türkiye Ticari Köprüsü',
-          subtitle: 'İngiltere’de LTD Kuruluşu, Holding Mimarisi ve Çifte Vergilendirmeyi Önleme',
+          title: '5. Sınır Ötesi Şirket Yapılanması ve Birleşik Krallık – Türkiye Ticari Koordinasyonu',
+          subtitle: 'UK Limited Yapılanması, Holding Koordinasyonu ve Çifte Vergilendirmeyi Önleme',
           paragraphs: [
-            'Uluslararası pazarlara açılan şirketler için İngiltere (Companies House) merkezli bir Ltd. şirket kuruluşu, küresel ödeme altyapılarına (Stripe, PayPal) erişim ve uluslararası prestij açısından büyük avantaj sunar. Türkiye ve Birleşik Krallık arasındaki Çifte Vergilendirmeyi Önleme Anlaşması (ÇVÖA) çerçevesinde temettü dağıtımları, stopaj oranları ve transfer fiyatlandırması kuralları uyumlu hale getirilir.',
-            'Resen Hukuk, kurucuların Türkiye’deki operasyonları ile Londra’daki ana holding yapılarını uluslararası mevzuat standartlarında koordine ederek hem vergi hem de fikri haklar açısından korumalı bir küresel yapı tesis eder. Detaylı analiz için "İngiltere’de Şirket Kuruluşu: Süreç, Vergi ve Hukuk Rehberi" çalışmamızı okuyabilirsiniz.'
+            'Uluslararası pazarlarda faaliyet gösteren şirketler için Türkiye ve Birleşik Krallık arasındaki Çifte Vergilendirmeyi Önleme Anlaşması (ÇVÖA) çerçevesinde temettü dağıtımları, stopaj oranları ve sınır ötesi sözleşme yapıları değerlendirilir.',
+            'Resen Hukuk, Türkiye merkezli operasyonlar ile Birleşik Krallık’taki holding yapıları arasındaki hukuki ve sözleşmesel uyumu ilgili yetkili yerel hukukçularla koordineli şekilde yürütür. İnceleme: "İngiltere’de Şirket Kuruluşu: Süreç, Vergi ve Hukuk Rehberi".'
           ]
         },
         {
-          title: '6. Dijital Çağda Kurumsal Yönetim, Uyum ve Yönetim Kurulu Sorumlulukları',
-          subtitle: 'TTK m.553 Yönetim Kurulu Hukuki Sorumluluğu, İbra ve EGKS Sistemleri',
+          title: '6. Kurumsal Yönetim, Uyum ve Yönetim Kurulu Sorumlulukları',
+          subtitle: 'TTK m.553 Yönetim Kurulu Hukuki Sorumluluğu, İç Yönerge ve EGKS',
           paragraphs: [
-            'Yönetim kurulu üyelerinin TTK m.553 uyarınca özen ve sadakat borçlarına aykırı eylemlerinden doğan şahsi sorumlulukları, şirket içi yetki devri yönergeleri (İç Yönerge) ve genel kurul ibra kararları ile hukuki denetim altına alınmalıdır. Elektronik Genel Kurul Sistemi (EGKS) ve Yönetim Kurulu Karar Defteri süreçlerinin dijitalleştirilmesi kurumsal güvenliği pekiştirir.',
-            'Ayrıca şirketlerin istihdam ettiği kilit yöneticiler için rekabet yasağı taahhütnameleri, gizlilik sözleşmeleri (NDA) ve kişisel verilerin korunması (KVKK/GDPR) uyum projeleri büromuzca tanzim edilir. İnceleme: "Dijital Çağda Kurumsal Yönetim, Uyum ve Şirketler Hukuku".'
+            'Yönetim kurulu üyelerinin TTK m.553 kapsamındaki özen ve sadakat yükümlülüklerinden doğan sorumlulukları, yetki devri iç yönergeleri ve genel kurul ibra süreçleriyle çerçevelenir. Elektronik Genel Kurul Sistemi (EGKS), gizlilik sözleşmeleri (NDA), rekabet yasağı taahhütleri ve KVKK/GDPR uyum belgeleri hazırlanır. İnceleme: "Dijital Çağda Kurumsal Yönetim, Uyum ve Şirketler Hukuku".'
           ]
         },
         {
-          title: '7. Yabancı Şirket Ortakları ve Kilit Personel İçin Çalışma İzinleri',
-          subtitle: 'Uluslararası İşgücü Kanunu, 5 Türk İstihdam Kriteri ve Sermaye Muafiyetleri',
+          title: '7. Ortaklar Arası Uyuşmazlıklar, Uluslararası Alacak Tahsilatı ve Yabancı Kararların Tenfizi',
+          subtitle: 'TTK m.445, m.531, m.636 Davaları, Sermaye Kaybı (TTK m.376) ve Tenfiz Süreçleri',
           paragraphs: [
-            'Şirket ortağı olan yabancıların ve yönetim kurulu üyesi yabancı yöneticilerin Türkiye’de yasal olarak imza atabilmesi ve faaliyette bulunabilmesi için Çalışma ve Sosyal Güvenlik Bakanlığı’ndan çalışma izni alınması şarttır.',
-            'Uygulamada her bir yabancı çalışan için 5 Türk vatandaşı istihdam edilmesi kuralı bulunmakla birlikte, yabancı sermayeli şirket ortakları için sermaye payı (en az 40.000 TL veya ödenmiş sermaye baremleri) ve doğrudan yabancı yatırım kriterleri kapsamında muafiyetler mevcuttur. Büromuz tüm izin süreçlerini Çalışma Bakanlığı portalı üzerinden sonuçlandırır. Ayrıntılar: "Yabancı Şirket Ortakları ve Personel Çalışma İzni Süreci".'
-          ]
-        },
-        {
-          title: '8. Ticari Uyuşmazlıklar, Tahkim ve Sermaye Kaybı Yönetimi (TTK m.376)',
-          subtitle: 'Teknik İflas Tedbirleri, Genel Kurul İptal Davaları ve ISTAC Tahkimi',
-          paragraphs: [
-            'Döviz kurlarındaki dalgalanmalar nedeniyle şirket bilançolarında sermaye ve kanuni yedek akçelerin karşılıksız kalması (TTK m.376 - Borca Batıklık ve Sermaye Kaybı), yönetim kuruluna derhal genel kurulu toplantıya çağırma ve sermaye tamamlama veya azaltım tedbirlerini alma yükümlülüğü yükler.',
-            'Büromuz, teknik iflas durumundaki şirketlerin sermaye restorasyonunu yönetir; hukuka aykırı genel kurul kararlarının iptali davalarında (TTK m.445) ve uluslararası ticari sözleşmelerden doğan alacak uyuşmazlıklarında İstanbul Tahkim Merkezi (ISTAC) ve ICC nezdinde şirketleri temsil eder.'
+            'Ortaklar arasında doğan uyuşmazlıklarda; hukuka aykırı genel kurul kararlarının iptali (TTK m.445), haklı sebeple anonim şirketin feshi veya pay bedeli karşılığı ortaklıktan çıkarma (TTK m.531), limited şirketlerde haklı sebeple çıkma ve fesih (TTK m.636) ile sermaye kaybı ve borca batıklık tedbirleri (TTK m.376) kapsamında dava ve uzlaşma süreçleri yürütülür.',
+            'Ayrıca yabancı şirket ve alacaklılar adına Türkiye’de uluslararası ticari alacak tahsilatı, icra takipleri, ihtiyati haciz başvuruları ve 5718 sayılı MÖHUK ile New York Sözleşmesi kapsamında yabancı mahkeme ve tahkim kararlarının Türkiye’de tanıma ve tenfizi süreçleri temsil edilmektedir.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Ortaklar Arası Davalar ve Genel Kurul İptali',
+              description: 'Genel kurul kararlarının iptali, azınlık haklarının korunması ve haklı sebeple fesih/çıkma davaları.',
+              statuteRef: '6102 sayılı TTK m.445, 531, 636'
+            },
+            {
+              title: 'Uluslararası Alacak Tahsilatı ve Tenfiz',
+              description: 'Yabancı alacaklılar adına icra takibi, ihtiyati haciz ve yabancı mahkeme veya tahkim kararlarının Türkiye’de tenfizi.',
+              statuteRef: '5718 sayılı MÖHUK m.50–62'
+            }
           ]
         }
       ],
@@ -1106,65 +1175,66 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
           ]
         },
         {
-          title: '2. Ministry of Industry & Technology Investment Incentive Schemes',
-          subtitle: 'VAT Exemptions, Customs Duty Waivers & Corporate Income Tax Relief',
+          title: '2. Investment Incentives, Free Zones & Organised Industrial Zones (OIZ) Structuring',
+          subtitle: 'Investment Incentive Certificates, Free Zone Operating Licences & OIZ Compliance',
           paragraphs: [
-            'Corporations deploying capital in Turkey can secure immense fiscal advantages via Investment Incentive Certificates (YTB) granted by the Ministry of Industry and Technology. The system spans general, regional, priority, and strategic investment frameworks.',
-            'Under regional schemes, Turkey is mapped into 6 incentive zones. Depending on location, investments qualify for VAT exemptions, customs duty waivers on machinery imports, substantial corporate income tax reductions, employer social security premium subsidies, and interest/profit-share support. Our firm handles technical feasibility drafting through final completion audits.'
+            'Corporations deploying capital in Türkiye may qualify for statutory fiscal incentives through Investment Incentive Certificates (YTB) issued by the Ministry of Industry and Technology across general, regional, priority, and strategic categories, including VAT exemptions, customs duty waivers on machinery, corporate tax reductions, and employer social security support.',
+            'For export-oriented manufacturing, software, and trading enterprises, we advise on Free Zone establishment and operating licences under Law No. 3218 as well as Organised Industrial Zone (OIZ) parcel allocation, lease, and operational compliance under Law No. 4562.'
           ]
         },
         {
-          title: '3. Shareholder Agreements (SHA) & Corporate Governance Control Mechanisms',
-          subtitle: 'Structuring Tag-Along, Drag-Along, Deadlock Solutions & Pre-Emption Rights',
+          title: '3. Ongoing Corporate Legal Advisory (Retainer), Cross-Border Commercial Contracts & SHAs',
+          subtitle: 'Retainer Corporate Counsel, International Commercial Agreements & Shareholder Governance',
           paragraphs: [
-            'While registered Articles of Association govern public-facing statutory affairs, the private Shareholder Agreement (SHA) dictates actual commercial power distribution, veto thresholds, and exit covenants. Under Turkish corporate law, an expertly crafted SHA establishes legally enforceable transfer restrictions and operational covenants.',
-            'Our lawyers structure robust Tag-Along minority protection clauses, Drag-Along liquidity enforcement rights, pre-emptive option rights, and Deadlock resolution mechanisms (e.g., Russian Roulette, Texas Shootout, or valuation-based call options).',
-            'Confidential governance stipulations, including liquidated damages covenants, non-solicitation undertakings, and international arbitration provisions under the Istanbul Arbitration Centre (ISTAC) or London Court of International Arbitration (LCIA), are preserved inside the SHA.'
+            'We provide ongoing corporate legal advisory (retainer) for Turkish and foreign-owned entities, covering annual general assemblies, board resolutions, trade registry filings, regulatory compliance, and day-to-day commercial contract review. Cross-border supply, distribution, agency, licensing, SaaS, and manufacturing agreements are drafted and reviewed under the Turkish Code of Obligations and CISG.',
+            'For multi-shareholder ventures, we draft Shareholders Agreements (SHA) incorporating Tag-Along and Drag-Along rights, pre-emption clauses, reserved matters, deadlock mechanisms, and arbitration clauses (ISTAC, LCIA, or ICC).'
           ],
           calloutBox: {
             type: 'strategy',
-            title: 'Super-Majority Governance Thresholds',
-            content: 'Strategic operational decisions, including capital restructuring, significant indebtedness, real estate conveyancing, and C-level executive removals, must require super-majority voting quotas coupled with arbitration clauses.'
+            title: 'Alignment of Articles of Association and SHA',
+            content: 'Aligning quorum and voting thresholds for capital changes, borrowing limits, property transfers, and executive appointments across both the Articles of Association and the SHA reduces the risk of corporate governance disputes.'
           }
         },
         {
-          title: '4. Mergers & Acquisitions (M&A) and Legal Due Diligence Audits',
-          subtitle: 'Share Purchase Agreements (SPA), Asset Deals, and Regulatory Clearances',
+          title: '4. Mergers & Acquisitions (M&A) and Legal Due Diligence',
+          subtitle: 'Share Purchase Agreements (SPA), Asset Transfers & Competition Authority Clearances',
           paragraphs: [
-            'Corporate acquisitions mandate comprehensive Legal Due Diligence to expose retroactive liabilities: historical corporate tax exposures, labor litigations, intellectual property ownership chains, and change-of-control covenants across commercial agreements.',
-            'Following the due diligence assessment, we draft customized Share Purchase Agreements (SPA) and Asset Transfer Deeds, integrating balanced Representations & Warranties, indemnity caps, de minimis thresholds, and escrow retention mechanisms. We also file formal clearance notifications before the Turkish Competition Authority when mandatory turnover thresholds are triggered.'
+            'Corporate acquisitions require structured Legal Due Diligence examining historical tax compliance, employment disputes, pending litigation, intellectual property ownership, and change-of-control clauses in material commercial contracts.',
+            'Following due diligence, we draft and negotiate Share Purchase Agreements (SPA) and Asset Transfer Agreements addressing representations and warranties, indemnity caps, escrow mechanics, and Competition Authority merger control notifications where turnover thresholds are met.'
           ]
         },
         {
-          title: '5. Cross-Border Corporate Structuring & The UK-Turkey Commercial Corridor',
-          subtitle: 'UK Limited Formations, International Holding Structuring & Double Tax Treaties',
+          title: '5. Cross-Border Corporate Structuring & UK–Türkiye Commercial Coordination',
+          subtitle: 'International Holding Coordination & Double Taxation Treaty Review',
           paragraphs: [
-            'For enterprises expanding across European and global markets, establishing an English Limited Company registered with Companies House unlocks international payment gateways and corporate stature. We align corporate architectures under the UK-Turkey Double Taxation Avoidance Treaty, harmonizing dividend withholding taxes and transfer pricing compliance.',
-            'Resen Legal unifies Turkish headquarters operations with London-based holding structures, safeguarding intellectual assets and operating cashflows under international commercial standards. Review: "UK Company Formation: Strategic Tax & Legal Guidance".'
+            'For enterprises operating across Türkiye and the United Kingdom, we coordinate Turkish corporate documentation, intercompany agreements, dividend withholding rules, and Türkiye–UK Double Taxation Avoidance Treaty compliance alongside qualified UK corporate and tax professionals. Review: "UK Company Formation: Strategic Tax & Legal Guidance".'
           ]
         },
         {
-          title: '6. Corporate Governance, Compliance & Executive Fiduciary Liabilities',
-          subtitle: 'Director Liability under TCC Art. 553, Internal Guidelines & Electronic General Assemblies',
+          title: '6. Corporate Governance, Compliance & Director Liability',
+          subtitle: 'Director Fiduciary Duties (TCC Art. 553), Internal Directives & Electronic General Assemblies',
           paragraphs: [
-            'Corporate directors face personal fiduciary liability under Article 553 of the TCC for breaches of duty and care. We insulate executive boards through internal governance guidelines (İç Yönerge) and structured General Assembly release resolutions (İbra). Implementing Electronic General Assembly (EGKS) protocols solidifies digital governance integrity.',
-            'In tandem, we structure non-compete covenants, non-disclosure agreements (NDA), and corporate personal data protection compliance (KVKK/GDPR) to shield enterprises from regulatory fines and litigation. See our brief: "Corporate Governance in the Digital Era: Fiduciary Compliance".'
+            'Board members face statutory liability under Article 553 of the TCC for breaches of statutory and fiduciary duties. We assist companies in adopting internal authority-delegation directives (İç Yönerge), Electronic General Assembly (EGKS) procedures, NDAs, non-compete clauses, and KVKK/GDPR compliance frameworks. See our brief: "Corporate Governance in the Digital Era: Fiduciary Compliance".'
           ]
         },
         {
-          title: '7. Work Permits for Foreign Corporate Shareholders & Executive Personnel',
-          subtitle: 'International Labor Force Law, Ministry Evaluation Criteria & Exemption Frameworks',
+          title: '7. Shareholder Disputes, International Debt Collection & Enforcement of Foreign Judgments (Tenfiz)',
+          subtitle: 'TCC Arts. 445, 531 & 636 Litigation, Capital Impairment (Art. 376) & Cross-Border Enforcement',
           paragraphs: [
-            'Foreign shareholders and directors must be assessed according to their role and residence status. A limited company shareholder-manager or a shareholder board member of a joint stock company may require a work permit to actively work in Turkey, while non-resident board members of joint stock companies and non-manager shareholders may fall within work permit exemption categories.',
-            'As a general evaluation criterion, work permit applications often require at least five Turkish citizen employees for each foreign employee. However, exemptions and sector-specific criteria may apply depending on investment quality, turnover, technology sector status, the foreigner’s prior lawful stay in Turkey, and Ministry practice. Our corporate team formulates the appropriate legal strategy and coordinates applications through competent authority portals, subject to current legislation and administrative practice. Consult: "Work Permits for Foreign Shareholders & Key Personnel in Turkey".'
-          ]
-        },
-        {
-          title: '8. Commercial Dispute Resolution, Arbitration & Corporate Restructuring',
-          subtitle: 'Capital Impairment Measures (TCC Art. 376), Annulment Lawsuits & ISTAC Arbitration',
-          paragraphs: [
-            'Fluctuations in foreign exchange parity frequently precipitate equity deficits where capital and statutory legal reserves become impaired under Article 376 of the TCC (Technical Insolvency). In such instances, executive boards must convene extraordinary general assemblies to execute capital replenishment or debt-to-equity debt conversions.',
-            'Resen Legal counsels corporate clients through equity restorations, represents shareholders in General Assembly decision annulment actions (TCC Art. 445), and represents parties in cross-border commercial disputes before the Istanbul Arbitration Centre (ISTAC), LCIA, and ICC tribunals, tailoring legal strategies to jurisdictional requirements.'
+            'We represent shareholders and companies in corporate litigation including annulment of unlawful General Assembly resolutions (TCC Art. 445), just-cause dissolution or buyout actions in joint stock companies (TCC Art. 531), withdrawal and dissolution proceedings in limited liability companies (TCC Art. 636), and capital impairment / technical insolvency restructuring (TCC Art. 376).',
+            'For foreign creditors and international trading partners, we conduct commercial debt collection in Türkiye through execution proceedings, preliminary attachments (İhtiyati Haciz), commercial litigation, and recognition and enforcement (Tenfiz) of foreign court judgments and international arbitral awards under Law No. 5718 (MÖHUK) and the 1958 New York Convention.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Shareholder Disputes & Corporate Litigation',
+              description: 'Annulment of General Assembly resolutions, minority rights protection, and just-cause buyout or dissolution lawsuits.',
+              statuteRef: 'TCC Arts. 445, 531 & 636'
+            },
+            {
+              title: 'International Debt Collection & Foreign Judgment Enforcement (Tenfiz)',
+              description: 'Commercial execution proceedings, interim attachments, and enforcement of foreign judgments and arbitral awards in Türkiye.',
+              statuteRef: 'Law No. 5718 (MÖHUK) Arts. 50–62'
+            }
           ]
         }
       ]
@@ -1261,5 +1331,1462 @@ export const PRIORITY_SERVICES_DETAILED_CONTENT: Record<string, DetailedServiceC
         }
       ]
     }
+  },
+
+  'inheritance-private-client': {
+    id: 'inheritance-private-client',
+    wordCountTarget: '2,200+ words',
+    metaKeywords: [
+      'Turkish Inheritance Law', 'Miras Hukuku', 'Dissolution of Joint Ownership', 'Partition Lawsuit',
+      'İzale-i Şuyu', 'Veraset İlamı', 'Certificate of Inheritance Turkey', 'Blue Card Law No 5901',
+      'Mavi Kart Miras', 'Muris Muvazaası', 'MÖHUK Art 20', 'Estate Transfer Turkey'
+    ],
+    leadSummary: {
+      tr: 'Miras intikali, yabancı unsurlu terekelerin tasfiyesi, ortaklığın giderilmesi (İzale-i Şuyu) davaları, resmi vasiyetname düzenlenmesi ve Mavi Kart (5901 sayılı Kanun) sahiplerinin Türkiye’deki miras haklarının yurt dışından vekâleten yürütülmesi konusunda hukuki danışmanlık ve dava takibi sunmaktayız.',
+      en: 'Based in Türkiye and advising clients internationally, we provide legal representation and advisory services in Turkish succession proceedings, remote estate transfers, Dissolution of Joint Ownership (Partition Lawsuits), cross-border wills, and Blue Card (Law No. 5901) inheritance matters.'
+    },
+    sections: {
+      tr: [
+        {
+          title: '1. Yurt Dışından Vekâleten Miras İntikali ve Veraset İlamı Süreçleri',
+          subtitle: '5718 Sayılı MÖHUK m. 20 ve 43, Noterlik ve Sulh Hukuk Mahkemesi Yetki Ayrımı',
+          paragraphs: [
+            'Mirasbırakanın Türkiye’de taşınmazı, banka mevduatı veya şirket hissesi bulunması halinde mirasçıların yasal haklarını kullanabilmesi için öncelikle Veraset İlamı (Mirasçılık Belgesi) alınması ve ardından veraset ve intikal vergisi beyanlarının tamamlanarak tapu ve banka intikallerinin gerçekleştirilmesi gerekir. Yurt dışında yaşayan Türk vatandaşları, Mavi Kart sahipleri ve yabancı uyruklu mirasçılar bu süreçlerin tamamını Türkiye’ye seyahat etmeden, konsolosluk veya Apostilli vekâletname aracılığıyla takip ettirebilir.',
+            '5718 sayılı Milletlerarası Özel Hukuk ve Usul Hukuku Hakkında Kanun (MÖHUK) m. 20 uyarınca miras, ölenin millî hukukuna tabi olmakla birlikte; Türkiye’de bulunan taşınmazlar hakkında kesin olarak Türk Hukuku uygulanır. Mirasçılar arasında yabancı uyruklu kişi bulunması, nüfus kayıtlarında yurt dışı bağlantılı eksiklikler olması veya yabancı mahkeme kararlarının tanınması gerektiğinde noterler veraset ilamı düzenleyemez; bu durumda yetkili Sulh Hukuk Mahkemesi nezdinde dava açılması gerekir.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Yabancı Unsurlu Veraset İlamı Davaları',
+              description: 'Yabancı uyruklu mirasçılar veya yabancı resmi kayıtlar içeren terekelerde Sulh Hukuk Mahkemesi’nden mirasçılık belgesi temini ve nüfus kayıtlarının uyumlu hale getirilmesi.',
+              statuteRef: '5718 sayılı MÖHUK m. 20 & m. 43; TMK m. 598'
+            },
+            {
+              title: 'Veraset ve İntikal Vergisi Beyanı ve İlişik Kesme',
+              description: '7338 sayılı Kanun kapsamında süresinde veraset ve intikal vergisi beyannamesinin verilmesi, vergi dairesinden ilişik kesme belgesi alınması ve tapu/banka intikal işlemlerinin sonuçlandırılması.',
+              statuteRef: '7338 sayılı Veraset ve İntikal Vergisi Kanunu'
+            },
+            {
+              title: 'Yabancı Mirasçıların Taşınmaz İktisabı ve Tasfiyesi',
+              description: '2644 sayılı Tapu Kanunu m. 35 kapsamındaki ülke bazlı edinim sınırlamalarının incelenmesi; miras yoluyla edinilen ancak kanunen elde tutulamayan taşınmazların yasal süre içinde tasfiyesi veya bedele çevrilmesi.',
+              statuteRef: '2644 sayılı Tapu Kanunu m. 35'
+            }
+          ],
+          calloutBox: {
+            type: 'advisory',
+            title: 'Yurt Dışından Verilen Vekâletnamelerde Şekil Şartları',
+            content: 'Taşınmaz intikali, satış veya miras davalarında kullanılacak vekâletnamelerin Türk konsolosluklarında düzenlenmesi ya da yabancı noter huzurunda düzenlenip Lahey Apostil şerhi ve yeminli Türkçe tercüme ile onaylanması gerekir. Gayrimenkul yetkisi içeren vekâletnamelerde güncel fotoğraf ve açık yetki ibareleri aranır.'
+          }
+        },
+        {
+          title: '2. Ortaklığın Giderilmesi (İzale-i Şuyu) Davaları ve Zorunlu Arabuluculuk',
+          subtitle: '6325 Sayılı Kanun m. 18/B Uyarınca Dava Şartı Arabuluculuk ve Paylaştırma Süreci',
+          paragraphs: [
+            'Miras yoluyla birden fazla mirasçıya intikal eden taşınmazlarda elbirliği mülkiyetinin (iştirak halinde mülkiyet) paylı mülkiyete çevrilmesi veya ortaklığın tamamen sonlandırılması sıklıkla uyuşmazlık konusu olmaktadır. Mirasçıların taşınmazın kullanımı, kiralanması veya satışı konusunda anlaşamaması halinde herhangi bir paydaş, Ortaklığın Giderilmesi (İzale-i Şuyu) davası açarak aynen taksim veya satış suretiyle ortaklığın sona erdirilmesini talep edebilir.',
+            '1 Eylül 2023 tarihinden itibaren yürürlüğe giren 6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu m. 18/B uyarınca, taşınır ve taşınmazların paylaştırılmasına ve ortaklığın giderilmesine ilişkin uyuşmazlıklarda dava açmadan önce arabuluculuğa başvurulması zorunlu dava şartıdır. Arabuluculuk aşamasında uzlaşma sağlanamaması halinde Sulh Hukuk Mahkemesi’nde dava açılır ve kıymet takdiri sonrası açık artırma (ihale) süreci yürütülür.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Dava Şartı Arabuluculuk ve Rızai Paylaşım Sözleşmeleri',
+              description: 'Dava açılmadan önce zorunlu arabuluculuk sürecinin yönetilmesi; mirasçılar arasında noter onaylı veya arabuluculuk icra edilebilirlik şerhli paylaşım protokollerinin hazırlanması.',
+              statuteRef: '6325 sayılı Kanun m. 18/B'
+            },
+            {
+              title: 'Aynen Taksim ve Satış Suretiyle İzale-i Şuyu Takibi',
+              description: 'Taşınmazın fiilen bölünebilirliğinin bilirkişi raporuyla değerlendirilmesi, kıymet takdirine itirazlar ve satış memurluğu nezdinde açık artırma işlemlerinin takibi.',
+              statuteRef: '4721 sayılı TMK m. 698–699'
+            },
+            {
+              title: 'Muhdesatın Aidiyeti ve Ecrimisil (Haksız İşgal Tazminatı)',
+              description: 'Miras konusu taşınmaz üzerindeki yapıların kime ait olduğunun tespiti ve taşınmazı tek başına kullanan mirasçılara karşı intifadan men sonrası ecrimisil talepleri.',
+              statuteRef: '4721 sayılı TMK m. 683 & m. 995'
+            }
+          ]
+        },
+        {
+          title: '3. Muris Muvazaası, Tenkis, Vasiyetname ve Tereke Tespiti Davaları',
+          subtitle: 'Saklı Payın Korunması, Mirasçılıktan Çıkarma ve Mirasın Reddi (Reddi Miras)',
+          paragraphs: [
+            'Mirasbırakanın sağlığında mal kaçırma amacıyla taşınmazlarını gerçekte bağış olmasına rağmen tapuda satış gibi göstererek devretmesi halinde, miras hakları zedelenen mirasçılar Muris Muvazaasına dayalı tapu iptali ve tescil davası açabilir. Bu dava zamanaşımına tabi olmayıp mirasbırakanın vefatından sonra her zaman ikame edilebilir.',
+            'Türk Medeni Kanunu kapsamında altsoy (çocuklar ve torunlar) ile sağ kalan eşin kanunen korunan saklı payları bulunmaktadır. Saklı payları ihlal eden vasiyetnameler veya sağlararası kazandırmalara karşı Tenkis Davası açılabileceği gibi, borca batık terekelerde mirasçıların kişisel sorumluluktan kurtulması için 3 aylık hak düşürücü süre içinde Mirasın Reddi (Reddi Miras) başvurusu yapılmalıdır.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Muris Muvazaası Nedeniyle Tapu İptali ve Tescil',
+              description: 'Mirasçılardan mal kaçırma kastıyla yapılan muvazaalı tapu devirlerinin iptali ve taşınmazların terekeye veya mirasçı payları oranında tescili.',
+              statuteRef: '01.04.1974 Tarihli 1/2 Sayılı YİBK; TBK m. 19'
+            },
+            {
+              title: 'Saklı Payın Korunması (Tenkis) ve Vasiyetnamenin İptali',
+              description: 'Vasiyetnamenin şekil, ehliyet veya irade sakatlığı nedeniyle iptali davaları ile saklı pay ihlallerine karşı tenkis taleplerinin takibi.',
+              statuteRef: '4721 sayılı TMK m. 505–571'
+            },
+            {
+              title: 'Resmi Vasiyetname ve Uluslararası Miras Planlaması',
+              description: 'Türkiye’de ve yurt dışında malvarlığı bulunan bireyler için çifte hukuk sistemine uyumlu resmi vasiyetname ve miras sözleşmesi hazırlığı.',
+              statuteRef: '4721 sayılı TMK m. 532–545'
+            },
+            {
+              title: 'Tereke Tespiti ve Mirasın Reddi (Reddi Miras)',
+              description: 'Mirasbırakanın aktif ve pasif malvarlığının mahkeme kanalıyla tespiti ile borca batık terekelerde 3 aylık süre içinde gerçek veya hükmen ret davaları.',
+              statuteRef: '4721 sayılı TMK m. 589–618'
+            }
+          ]
+        },
+        {
+          title: '4. Mavi Kart (5901 Sayılı Kanun) Sahiplerinin Miras ve Malvarlığı Hakları',
+          subtitle: 'Mavi Kartlılar Kütüğü, Banka ve Tapu İşlemleri ile Yurt Dışı Temsil',
+          paragraphs: [
+            'Doğumla Türk vatandaşı olup da çıkma izni almak suretiyle Türk vatandaşlığını kaybedenler ve üçüncü dereceye kadar altsoyları, 5901 sayılı Türk Vatandaşlığı Kanunu m. 28 uyarınca Mavi Kart kapsamında Türk vatandaşlarına tanınan miras, mülkiyet ve taşınmaz edinimi haklarından yararlanmaya devam eder. Uygulamada Mavi Kartlılar Kütüğü’ndeki kayıt uyumsuzlukları, eski nüfus kayıtlarıyla eşleştirme sorunları veya banka/tapu idarelerinin ek belge talepleri nedeniyle süreçler uzayabilmektedir.',
+            'Mavi Kart sahipleri ile yurt dışında yerleşik Türk vatandaşlarının Türkiye’deki gayrimenkul yönetimi, banka hesaplarının intikali, kira ve satış bedellerinin yasal transferi ve miras uyuşmazlıklarının çözümünde tüm idari ve yargısal aşamaları koordine etmekteyiz.'
+          ],
+          calloutBox: {
+            type: 'warning',
+            title: 'Mirasın Reddi İçin 3 Aylık Hak Düşürücü Süre',
+            content: 'Mirasbırakanın borçlarının malvarlığından fazla olması durumunda mirasçıların kişisel malvarlıklarıyla sorumlu olmamaları için ölümü öğrendikleri tarihten itibaren 3 ay içinde Sulh Hukuk Mahkemesi’ne başvurarak mirası reddetmeleri gerekir. Bu sürenin kaçırılması halinde yalnızca terekenin açıkça borca batık olduğunun ispatlandığı hükmen ret yoluna başvurulabilir.'
+          }
+        }
+      ],
+      en: [
+        {
+          title: '1. Remote Inheritance Transfers & Certificates of Inheritance (Veraset İlamı)',
+          subtitle: 'Law No. 5718 (MÖHUK) Arts. 20 & 43, Notarial vs. Judicial Jurisdiction & Estate Clearance',
+          paragraphs: [
+            'When a deceased person leaves real estate, bank accounts, or company shares in Türkiye, heirs must obtain a Certificate of Inheritance (Veraset İlamı), submit inheritance and transfer tax declarations, and complete Land Registry (Tapu) and bank transfers. Turkish nationals abroad, Blue Card (Law No. 5901) holders, and foreign national heirs can complete these procedures remotely without travelling to Türkiye through a properly executed Power of Attorney.',
+            'Under Article 20 of Law No. 5718 (Turkish Private International Law — MÖHUK), succession is generally governed by the national law of the deceased, while immovable property located in Türkiye is strictly subject to Turkish succession law. Where any heir is a foreign national, where civil registry records require reconciliation with foreign documents, or where a foreign court record is involved, Turkish notaries cannot issue a Certificate of Inheritance and an application must be filed before the competent Civil Court of Peace (Sulh Hukuk Mahkemesi).'
+          ],
+          bulletPoints: [
+            {
+              title: 'Court-Issued Certificates of Inheritance for Foreign & Cross-Border Heirs',
+              description: 'Filing judicial inheritance certificate applications before the Civil Court of Peace, authenticating foreign civil status documents, and aligning population records.',
+              statuteRef: 'Law No. 5718 (MÖHUK) Arts. 20 & 43; TCC Art. 598'
+            },
+            {
+              title: 'Inheritance & Transfer Tax Declarations & Tax Clearance',
+              description: 'Preparing and filing statutory declarations under Law No. 7338, obtaining tax clearance certificates, and completing Land Registry and bank releases.',
+              statuteRef: 'Inheritance & Transfer Tax Law No. 7338'
+            },
+            {
+              title: 'Foreign Heir Property Acquisition & Statutory Liquidation Rules',
+              description: 'Reviewing country-specific acquisition limits under Article 35 of Land Registry Law No. 2644 and managing compliant transfer or liquidation where statutory restrictions apply.',
+              statuteRef: 'Land Registry Law No. 2644 Art. 35'
+            }
+          ],
+          calloutBox: {
+            type: 'advisory',
+            title: 'Executing a Valid Power of Attorney from Abroad',
+            content: 'Powers of Attorney for Turkish inheritance transfers, property sales, or litigation may be executed at a Turkish Consulate abroad or before a local notary public followed by a Hague Apostille and sworn Turkish translation. Real estate authority requires passport photographs and explicit statutory authorization wording.'
+          }
+        },
+        {
+          title: '2. Dissolution of Joint Ownership (Partition Lawsuits) & Mandatory Mediation',
+          subtitle: 'Pre-Litigation Mediation Under Law No. 6325 Art. 18/B & Judicial Partition / Sale',
+          paragraphs: [
+            'Inherited real estate in Türkiye initially passes into joint ownership (elbirliği mülkiyeti) among all heirs. Where co-heirs cannot reach agreement on using, leasing, or selling inherited land or residential units, any co-owner is entitled to initiate a Dissolution of Joint Ownership (Partition Lawsuit) (Ortaklığın Giderilmesi / İzale-i Şuyu) to terminate co-ownership either through physical division (aynen taksim) or public judicial auction (satış suretiyle).',
+            'Effective September 1, 2023, under Article 18/B of Mediation Law No. 6325, mandatory pre-litigation mediation is a statutory precondition before filing a Dissolution of Joint Ownership (Partition Lawsuit). We represent overseas and domestic co-heirs during mandatory mediation negotiations and, where settlement is not reached, throughout Civil Court of Peace litigation, court appraisal reviews, and judicial auction proceedings.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Mandatory Pre-Litigation Mediation & Amicable Partition Agreements',
+              description: 'Representing co-heirs in compulsory mediation sessions and drafting enforceable settlement or voluntary partition agreements to avoid auction value erosion.',
+              statuteRef: 'Mediation Law No. 6325 Art. 18/B'
+            },
+            {
+              title: 'Dissolution of Joint Ownership (Partition Lawsuit) Representation',
+              description: 'Handling judicial filings, contesting undervalued court appraisals, and representing heirs through judicial sale and proceeds distribution.',
+              statuteRef: 'Turkish Civil Code (Law No. 4721) Arts. 698–699'
+            },
+            {
+              title: 'Occupancy Compensation (Ecrimisil) & Structure Ownership Claims',
+              description: 'Pursuing compensation claims where one co-heir exclusively occupies inherited property without consent, and resolving disputes over buildings constructed on shared land.',
+              statuteRef: 'Turkish Civil Code Arts. 683 & 995'
+            }
+          ]
+        },
+        {
+          title: '3. Estate Litigation, Wills & Cross-Border Succession Planning',
+          subtitle: 'Collusive Transfers (Muris Muvazaası), Reserved Share (Tenkis) & Estate Renunciation',
+          paragraphs: [
+            'Turkish succession law establishes statutory reserved shares (saklı pay) protecting descendants and the surviving spouse. If the deceased transferred real estate during their lifetime under the guise of a sham sale to deprive certain heirs of their inheritance rights, disadvantaged heirs may bring a Collusive Transfer (Muris Muvazaası) title deed cancellation and registration lawsuit, which is not subject to a statute of limitations after the deceased’s passing.',
+            'We also advise international families holding assets in both Türkiye and overseas jurisdictions on drafting Official Wills (Resmi Vasiyetname) compliant with Turkish Civil Code formalities, as well as handling estate determination (tereke tespiti), reserved share reduction (tenkis) lawsuits, and estate renunciation (reddi miras) where an estate is burdened with debt.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Collusive Transfer (Muris Muvazaası) Title Deed Cancellation',
+              description: 'Litigating against disguised lifetime property transfers made with the intent to circumvent statutory heirs.',
+              statuteRef: 'Supreme Court Unification Decision 1974/1–2; TCO Art. 19'
+            },
+            {
+              title: 'Reserved Share (Tenkis) & Will Annulment Lawsuits',
+              description: 'Challenging wills or lifetime dispositions that infringe forced heirship quotas or fail statutory execution formalities.',
+              statuteRef: 'Turkish Civil Code Arts. 505–571'
+            },
+            {
+              title: 'Official Wills & Cross-Border Estate Structuring',
+              description: 'Drafting Turkish notarial wills coordinated with foreign estate plans to prevent conflict-of-laws friction between Türkiye and UK/overseas estates.',
+              statuteRef: 'Turkish Civil Code Arts. 532–545'
+            },
+            {
+              title: 'Estate Inventory Determination & Renunciation (Reddi Miras)',
+              description: 'Court-ordered asset and liability identification and filing timely estate renunciation petitions within the statutory three-month period for insolvent estates.',
+              statuteRef: 'Turkish Civil Code Arts. 589–618'
+            }
+          ]
+        },
+        {
+          title: '4. Blue Card (Law No. 5901) Estate & Private Client Representation',
+          subtitle: 'Blue Card Registry Alignment, Property Administration & Bank Asset Transfers',
+          paragraphs: [
+            'Former Turkish citizens by birth who renounced Turkish citizenship with official exit permission—and their descendants up to the third degree—retain statutory inheritance, property ownership, and real estate acquisition rights equivalent to Turkish citizens under Article 28 of the Turkish Citizenship Law (Blue Card — Law No. 5901).',
+            'In practice, heirs holding a Blue Card (Law No. 5901) frequently encounter administrative delays due to discrepancies between the Blue Card Registry (Mavi Kartlılar Kütüğü), historical civil records, or banking compliance checks. We coordinate registry updates, Land Registry transfers, asset sales, and lawful cross-border fund transfers on behalf of clients residing in the UK and internationally.'
+          ],
+          calloutBox: {
+            type: 'warning',
+            title: 'Three-Month Statutory Deadline for Estate Renunciation',
+            content: 'Under Article 606 of the Turkish Civil Code, heirs who wish to renounce an indebted estate must file a formal declaration before the Civil Court of Peace within three months of learning of the deceased’s death. Missing this deadline can expose heirs to personal liability for estate debts unless statutory insolvency conditions are judicially proven.'
+          }
+        }
+      ]
+    },
+    relatedArticles: {
+      tr: [
+        {
+          slug: 'mavi-kart-miras-calisma-sosyal-guvenlik-haklari',
+          title: 'Mavi Kart Sahiplerinin Miras, Çalışma ve Sosyal Güvenlik Hakları',
+          badge: 'Mavi Kart & Miras',
+          description: '5901 sayılı Kanun m. 28 kapsamında miras intikali, taşınmaz edinimi ve sosyal güvenlik hakları.'
+        },
+        {
+          slug: 'mavi-kart-nedir-basvuru-sureci-haklar',
+          title: 'Mavi Kart Nedir? Başvuru Süreci ve Hukuki Haklar',
+          badge: 'Mavi Kart',
+          description: 'Mavi Kart kütüğü kayıt işlemleri, altsoy hakları ve Türkiye’deki resmi işlemlerin takibi.'
+        },
+        {
+          slug: 'mavi-kart-sahipleri-turkiyede-hangi-haklara-sahip',
+          title: 'Mavi Kart Sahipleri Türkiye’de Hangi Haklara Sahip?',
+          badge: 'Özel Hukuk',
+          description: 'Taşınmaz mülkiyeti, bankacılık işlemleri ve miras hukukunda Mavi Kart uygulaması.'
+        },
+        {
+          slug: 'yurt-disinda-duzenlenmis-vekletnamelerin-turkiyede-kullanimi',
+          title: 'Yurt Dışında Düzenlenmiş Vekâletnamelerin Türkiye’de Kullanımı',
+          badge: 'Vekâletname',
+          description: 'Konsolosluk, Apostil şerhi, noter onayı ve taşınmaz/miras işlemlerinde geçerlilik şartları.'
+        }
+      ],
+      en: [
+        {
+          slug: 'mavi-kart-miras-calisma-sosyal-guvenlik-haklari',
+          title: 'Blue Card Inheritance, Work & Social Security Rights in Türkiye',
+          badge: 'Blue Card & Estates',
+          description: 'Overview of succession, property ownership, and statutory rights under Law No. 5901 Art. 28.'
+        },
+        {
+          slug: 'mavi-kart-nedir-basvuru-sureci-haklar',
+          title: 'What Is the Blue Card? Application Process & Legal Rights',
+          badge: 'Blue Card',
+          description: 'Registry procedures, descendant eligibility, and practical administration in Türkiye.'
+        },
+        {
+          slug: 'mavi-kart-sahipleri-turkiyede-hangi-haklara-sahip',
+          title: 'Key Rights of Blue Card Holders in Türkiye',
+          badge: 'Private Client',
+          description: 'Property ownership, banking administration, and inheritance rules for Blue Card holders.'
+        },
+        {
+          slug: 'yurt-disinda-duzenlenmis-vekletnamelerin-turkiyede-kullanimi',
+          title: 'Using Foreign Powers of Attorney in Türkiye',
+          badge: 'Power of Attorney',
+          description: 'Consular execution, Hague Apostille rules, and validity requirements for property and estate filings.'
+        }
+      ]
+    },
+    faqList: {
+      tr: [
+        {
+          question: 'Yurt dışında yaşıyorum; Türkiye’ye gelmeden miras intikali ve satış işlemi yapabilir miyim?',
+          answer: 'Evet. Bulunduğunuz ülkedeki Türk Konsolosluğu’nda veya yerel noter huzurunda Apostil şerhi alınarak düzenlenecek özel yetkili vekâletname ile veraset ilamı, vergi beyanı, tapu intikali, banka hesaplarının çözülmesi ve satış işlemleri Türkiye’ye gelmeden yürütülebilir.'
+        },
+        {
+          question: 'Miras kalan taşınmazda diğer mirasçılar satışa yanaşmıyorsa ne yapılabilir?',
+          answer: '6325 sayılı Kanun m. 18/B gereğince önce zorunlu arabuluculuğa başvurulur. Arabuluculukta uzlaşma sağlanamazsa Sulh Hukuk Mahkemesi’nde Ortaklığın Giderilmesi (İzale-i Şuyu) davası açılarak taşınmazın aynen taksimi veya açık artırma yoluyla satılarak bedelinin paylaştırılması talep edilebilir.'
+        },
+        {
+          question: 'Yabancı uyruklu eş veya çocuklar Türkiye’deki taşınmazlara mirasçı olabilir mi?',
+          answer: 'Evet. Türkiye’deki taşınmazlar bakımından Türk miras hukuku uygulanır ve yasal mirasçılık sıfatı vatandaşlığa göre ortadan kalkmaz. Ancak 2644 sayılı Tapu Kanunu m. 35 kapsamındaki ülke sınırlamalarına tabi bir uyruk söz konusuysa, taşınmazın yasal süre içinde tasfiye edilerek bedelinin mirasçıya ödenmesi gerekir.'
+        },
+        {
+          question: 'Mavi Kart (5901 sayılı Kanun) sahipleri miras işlemlerinde yabancı sayılır mı?',
+          answer: 'Hayır. 5901 sayılı Kanun m. 28 uyarınca Mavi Kart sahipleri miras, mülkiyet ve taşınmaz edinimi konularında Türk vatandaşlarına tanınan haklardan yararlanır. Yalnızca Mavi Kartlılar Kütüğü kayıtlarının güncel ve eksiksiz olması önem taşır.'
+        }
+      ],
+      en: [
+        {
+          question: 'Can I complete an inheritance transfer or property sale in Türkiye without travelling there?',
+          answer: 'Yes. Through a Power of Attorney issued at a Turkish Consulate or notarized locally with a Hague Apostille, an attorney in Türkiye can obtain the Certificate of Inheritance, file tax declarations, transfer title deeds, release bank balances, and represent you in court or sales proceedings.'
+        },
+        {
+          question: 'What can I do if co-heirs refuse to cooperate on selling an inherited Turkish property?',
+          answer: 'Under Law No. 6325 Art. 18/B, you must first initiate mandatory pre-litigation mediation. If no agreement is reached, any co-heir can file a Dissolution of Joint Ownership (Partition Lawsuit) before the Civil Court of Peace for physical partition or judicial sale and distribution of proceeds.'
+        },
+        {
+          question: 'Can foreign national spouses or children inherit real estate in Türkiye?',
+          answer: 'Yes. Immovable property in Türkiye is governed by Turkish succession law regardless of nationality. Where the foreign heir’s country of nationality is subject to acquisition restrictions under Article 35 of Land Registry Law No. 2644, the property must be liquidated within the statutory period and the proceeds paid to the heir.'
+        },
+        {
+          question: 'Are Blue Card (Law No. 5901) holders treated as foreign nationals in Turkish inheritance matters?',
+          answer: 'No. Under Article 28 of Law No. 5901, Blue Card holders retain statutory rights equivalent to Turkish citizens in inheritance and property ownership, provided their Blue Card Registry records are properly maintained.'
+        }
+      ]
+    }
+  },
+
+  'family-matrimonial-law': {
+    id: 'family-matrimonial-law',
+    wordCountTarget: '2,200+ words',
+    metaKeywords: [
+      'Turkish Family Law', 'Aile Hukuku', 'Recognition Enforcement Foreign Divorce Turkey',
+      'Tanıma ve Tenfiz', 'MÖHUK Art 50', 'Law No 5490 Art 27/A', 'Cross-Border Divorce Turkey',
+      'Hague Convention Child Abduction Turkey', 'Mal Rejimi Tasfiyesi', 'UK Divorce Recognition Turkey'
+    ],
+    leadSummary: {
+      tr: 'Yabancı mahkemelerden alınan boşanma kararlarının Türkiye’de tanınması ve tenfizi, 5490 sayılı Kanun m. 27/A kapsamında konsolosluk ve idari boşanma tescili, yabancılık unsurlu boşanma ve mal rejimi tasfiyesi ile uluslararası velayet ve nafaka süreçlerinde hukuki temsil sağlamaktayız.',
+      en: 'Based in Türkiye and advising clients internationally, we represent clients in the recognition and enforcement of foreign divorce decrees (Tanıma ve Tenfiz), consular and administrative divorce registration under Law No. 5490 Art. 27/A, cross-border divorce and property division, international custody and alimony, and Hague Convention return proceedings.'
+    },
+    sections: {
+      tr: [
+        {
+          title: '1. Yabancı Boşanma Kararlarının Türkiye’de Tanınması ve Tenfizi',
+          subtitle: '5718 Sayılı MÖHUK m. 50–58 Kapsamında Aile Mahkemesi Süreci',
+          paragraphs: [
+            'İngiltere, Avrupa Birliği ülkeleri, ABD veya başka bir yabancı ülkede verilen boşanma kararları, Türkiye’deki nüfus kayıtlarına kendiliğinden yansımaz. Yabancı mahkeme kararının Türkiye’de hukuki sonuç doğurabilmesi, tarafların Türk nüfus kütüğünde boşanmış görünmesi ve yeniden evlenme, miras veya mal rejimi haklarının netleşmesi için kararın Türkiye’de tanınması veya icra edilebilirlik içeren hükümler (nafaka, velayet, tazminat) açısından tenfiz edilmesi gerekir.',
+            'Tanıma ve tenfiz davalarında Türk Aile Mahkemesi yabancı kararın esasına girmez; ancak 5718 sayılı MÖHUK m. 50–58 uyarınca kararın kesinleşmiş olması, yetkili makamca verilmiş bulunması, Türk kamu düzenine açıkça aykırı olmaması ve davalının savunma hakkının ihlal edilmemiş olması şartlarını denetler. Özellikle diğer eşin iş birliği yapmadığı veya nafaka/velayet icrası gerektiren dosyalarda dava yolu zorunludur.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Kesinleşme Şerhi, Apostil ve Yeminli Tercüme Kontrolü',
+              description: 'Yabancı boşanma kararının (örneğin İngiltere Final Order / Decree Absolute) kesinleşme belgesinin, Lahey Apostil onayının ve noter tasdikli Türkçe tercümesinin eksiksiz hazırlanması.',
+              statuteRef: '5718 sayılı MÖHUK m. 53'
+            },
+            {
+              title: 'Tek Taraflı Tanıma ve Tenfiz Davaları',
+              description: 'Eski eşin Türkiye’de vekâletname vermediği veya ulaşılamadığı durumlarda yurt dışı tebligat (Lahey Tebligat Sözleşmesi) süreçlerinin yürütülerek kararın Türkiye’de tescil edilmesi.',
+              statuteRef: '5718 sayılı MÖHUK m. 50–58'
+            },
+            {
+              title: 'Nafaka, Velayet ve Tazminat Hükümlerinin Tenfizi',
+              description: 'Yabancı kararda yer alan icrai nitelikteki çocuk/eş nafakası ve velayet hükümlerinin Türkiye’de icra edilebilir hale getirilmesi.',
+              statuteRef: '5718 sayılı MÖHUK m. 50 & m. 54'
+            }
+          ],
+          calloutBox: {
+            type: 'advisory',
+            title: 'İngiltere Boşanma Kararlarında Final Order / Decree Absolute Gerekliliği',
+            content: 'İngiltere ve Galler mahkemelerince verilen Conditional Order (eski Decree Nisi) kesinleşmiş boşanma hükmü değildir. Türkiye’de tanıma veya idari tescil yapılabilmesi için mahkeme mühürlü Final Order (veya Decree Absolute) belgesinin Apostil şerhiyle birlikte sunulması gerekir.'
+          }
+        },
+        {
+          title: '2. 5490 Sayılı Kanun m. 27/A Kapsamında İdari ve Konsolosluk Tescili',
+          subtitle: 'Dava Açmaksızın Nüfus Müdürlükleri ve Dış Temsilcilikler Nezdinde Tescil',
+          paragraphs: [
+            '5490 sayılı Nüfus Hizmetleri Kanunu’na eklenen m. 27/A hükmü uyarınca, yabancı ülke adli veya idari makamlarınca verilen boşanma, evliliğin butlanı, iptali veya mevcut olup olmadığının tespitine ilişkin kesinleşmiş kararlar, kanuni şartların sağlanması halinde mahkemede tanıma davası açılmaksızın doğrudan nüfus kütüğüne tescil edilebilmektedir.',
+            'İdari tescil yolu, kural olarak tarafların bizzat veya vekilleri aracılığıyla birlikte başvurmaları (veya kanunda öngörülen tek taraflı başvuru istisnalarının varlığı) halinde ve yalnızca evliliğin sona erdirilmesi hükmü bakımından geçerlidir. Velayet, nafaka, tazminat veya mal paylaşımına dair icrai hükümler içeren kararlar için idari tescil yeterli olmayıp Aile Mahkemesi’nde tenfiz davası açılması gerekir.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Birlikte veya Vekâleten İdari Başvuru Yönetimi',
+              description: 'Türk konsoloslukları veya Türkiye’deki yetkili Nüfus Müdürlükleri nezdinde yapılacak m. 27/A başvurularında belge kontrolü ve vekâleten başvuru takibi.',
+              statuteRef: '5490 sayılı Kanun m. 27/A'
+            },
+            {
+              title: 'İdari Tescil ve Yargısal Tenfiz Arasında Doğru Usul Seçimi',
+              description: 'Kararda velayet, nafaka veya mal paylaşımı hükmü bulunup bulunmadığına göre hak kaybı oluşmaması için idari tescil ile Aile Mahkemesi davası arasındaki kapsam değerlendirmesi.',
+              statuteRef: '5490 sayılı Kanun m. 27/A; MÖHUK m. 50'
+            }
+          ]
+        },
+        {
+          title: '3. Yabancılık Unsurlu Boşanma ve Mal Rejiminin Tasfiyesi Davaları',
+          subtitle: '4721 Sayılı TMK ve MÖHUK m. 14–15 Kapsamında Uygulanacak Hukuk ve Mal Paylaşımı',
+          paragraphs: [
+            'Eşlerden birinin veya her ikisinin yabancı uyruklu olması ya da tarafların yurt dışında ikamet etmesi halinde, Türkiye’de açılacak anlaşmalı veya çekişmeli boşanma davalarında hem yetkili mahkeme hem de uygulanacak maddi hukuk MÖHUK m. 14 uyarınca belirlenir. Evlilik mallarının paylaşımında ise MÖHUK m. 15 gereğince eşlerin hukuk seçimi yapıp yapmadığı, ortak millî hukukları veya Türkiye’deki taşınmazlar bakımından Türk hukukunun uygulama alanı titizlikle değerlendirilir.',
+            'Türk hukukunda yasal mal rejimi olan Edinilmiş Mallara Katılma Rejimi kapsamında evlilik birliği içinde edinilen Türkiye’deki taşınmazlar, banka mevduatları ve şirket hisseleri üzerinde katılma alacağı ve değer artış payı davaları yürütmekte, yargılama süresince mal kaçırmayı önlemek amacıyla ihtiyati tedbir ve aile konutu şerhi taleplerinde bulunmaktayız.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Anlaşmalı ve Çekişmeli Uluslararası Boşanma Davaları',
+              description: 'Evlilik birliğinin temelinden sarsılması veya özel boşanma sebeplerine dayalı davalar ile tarafların uzlaşması halinde protokol hazırlanması ve dava takibi.',
+              statuteRef: '4721 sayılı TMK m. 161–166; MÖHUK m. 14'
+            },
+            {
+              title: 'Mal Rejiminin Tasfiyesi, İhtiyati Tedbir ve Aile Konutu Şerhi',
+              description: 'Katılma alacağı, değer artış payı hesaplamaları, Türkiye’deki taşınmaz ve banka varlıklarına yönelik koruyucu tedbir talepleri ile evlilik öncesi/sonrası mal rejimi sözleşmeleri.',
+              statuteRef: '4721 sayılı TMK m. 202–241; MÖHUK m. 15'
+            }
+          ]
+        },
+        {
+          title: '4. Uluslararası Velayet, Nafaka İcrası ve 1980 Lahey Çocuk Kaçırma Sözleşmesi',
+          subtitle: '5717 Sayılı Kanun Kapsamında Çocuğun Mutat Meskenine İadesi ve Kişisel İlişki Hakları',
+          paragraphs: [
+            'Sınır aşan aile uyuşmazlıklarında çocuğun üstün yararının korunması temel hukuki ilkedir. Bir ebeveynin çocuğunu diğer ebeveynin velayet veya iştirak hakkını ihlal ederek yurt dışından Türkiye’ye getirmesi veya Türkiye’de alıkoyması durumunda, 5717 sayılı Uluslararası Çocuk Kaçırmanın Hukuki Yön ve Kapsamına Dair Kanun ve 1980 Lahey Sözleşmesi kapsamında çocuğun mutat meskenine iadesi davaları ivedilikle yürütülür.',
+            'Bunun yanı sıra uluslararası kişisel ilişki (çocukla görüşme) düzenlemeleri, yurt dışında hükmedilen nafakaların 2007 Lahey Nafaka Sözleşmesi veya MÖHUK tenfiz yoluyla Türkiye’de tahsili ve velayetin değiştirilmesi davalarında temsil hizmeti vermekteyiz.'
+          ],
+          bulletPoints: [
+            {
+              title: '1980 Lahey Sözleşmesi Kapsamında İade Davaları',
+              description: 'Merkezi Makam (Adalet Bakanlığı) koordinasyonu, Aile Mahkemesi iade yargılamaları, yurt dışına çıkış yasağı tedbirleri ve istisna (m. 13) savunmaları.',
+              statuteRef: '5717 sayılı Kanun; 1980 Lahey Sözleşmesi'
+            },
+            {
+              title: 'Uluslararası Nafaka ve Velayet Kararlarının Uygulanması',
+              description: 'Yabancı nafaka kararlarının Türkiye’de tanınması, tenfizi ve icra takibi ile sınır ötesi kişisel ilişki takviminin yargısal düzenlenmesi.',
+              statuteRef: 'MÖHUK m. 50–58; 4721 sayılı TMK m. 323–337'
+            }
+          ],
+          calloutBox: {
+            type: 'warning',
+            title: '1980 Lahey Sözleşmesinde 1 Yıllık Süre Kriteri',
+            content: 'Çocuğun haksız olarak götürülmesinden veya alıkonulmasından itibaren 1 yıl içinde iade davasının açılması, Sözleşme m. 12 uyarınca çocuğun yeni çevresine alıştığı savunmasının ileri sürülmesini engellemek bakımından kritik önem taşır.'
+          }
+        }
+      ],
+      en: [
+        {
+          title: '1. Recognition & Enforcement of Foreign Divorce Decrees (Tanıma ve Tenfiz)',
+          subtitle: 'Turkish Family Court Proceedings Under Law No. 5718 (MÖHUK) Arts. 50–58',
+          paragraphs: [
+            'Divorce decrees issued by courts in the United Kingdom, European Union, United States, or other foreign jurisdictions do not automatically take effect in Turkish civil registry records. Until recognized in Türkiye, Turkish citizens remain registered as married in the Turkish Population Registry, which directly impacts remarriage, statutory inheritance rights, and matrimonial property claims.',
+            'In recognition (Tanıma) and enforcement (Tenfiz) proceedings under Articles 50–58 of Law No. 5718 (MÖHUK), the Turkish Family Court does not retry the underlying merits of the divorce. Instead, it verifies that the foreign decree is final and binding, was issued by a competent authority, does not manifestly violate Turkish public policy, and respected the respondent’s right to proper notice and defence. Judicial filings remain essential where one spouse does not cooperate or where ancillary orders such as alimony or custody require enforcement in Türkiye.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Finality Certification, Apostille & Sworn Translation Compliance',
+              description: 'Verifying court-sealed finality certificates (such as UK Final Orders or Decree Absolutes), Hague Apostilles, and notarized Turkish translations prior to filing.',
+              statuteRef: 'Law No. 5718 (MÖHUK) Art. 53'
+            },
+            {
+              title: 'Unilateral Recognition & Cross-Border Service of Process',
+              description: 'Managing Hague Service Convention notifications and Turkish Family Court proceedings where the former spouse resides abroad or declines to participate.',
+              statuteRef: 'Law No. 5718 (MÖHUK) Arts. 50–58'
+            },
+            {
+              title: 'Enforcement (Tenfiz) of Financial & Custody Provisions',
+              description: 'Rendering foreign spousal support, child maintenance, and custody orders legally enforceable before Turkish execution offices and authorities.',
+              statuteRef: 'Law No. 5718 (MÖHUK) Arts. 50 & 54'
+            }
+          ],
+          calloutBox: {
+            type: 'advisory',
+            title: 'UK Divorce Decrees: Final Order vs. Conditional Order',
+            content: 'In England and Wales, a Conditional Order (formerly Decree Nisi) does not finalize a divorce. Turkish courts and consulates strictly require the court-sealed Final Order (or Decree Absolute) accompanied by a UK Foreign, Commonwealth & Development Office (FCDO) Apostille.'
+          }
+        },
+        {
+          title: '2. Consular & Administrative Divorce Registration (Law No. 5490 Art. 27/A)',
+          subtitle: 'Non-Judicial Civil Registry Registration via Turkish Consulates or Population Directorates',
+          paragraphs: [
+            'Under Article 27/A of Population Services Law No. 5490, final divorce or annulment decisions issued by foreign judicial or administrative authorities may be recorded directly in the Turkish civil registry without filing a court lawsuit, provided statutory requirements are satisfied.',
+            'Administrative registration generally applies where both former spouses apply jointly (in person or through Turkish attorneys holding specific powers of attorney) before a Turkish Consulate abroad or a designated Population Directorate in Türkiye, or under statutory unilateral application provisions where applicable. Because administrative registration records only the dissolution of marriage, court enforcement (Tenfiz) remains necessary for child custody, alimony, or property orders.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Consular & Domestic Population Directorate Filings',
+              description: 'Preparing application dossiers, verifying foreign registry records, and submitting Article 27/A registrations in Türkiye on behalf of overseas clients.',
+              statuteRef: 'Population Services Law No. 5490 Art. 27/A'
+            },
+            {
+              title: 'Choosing Between Administrative Registration and Judicial Tenfiz',
+              description: 'Assessing whether administrative registration suffices or whether a Family Court Tenfiz action is required to protect custody, maintenance, or property entitlements.',
+              statuteRef: 'Law No. 5490 Art. 27/A; MÖHUK Art. 50'
+            }
+          ]
+        },
+        {
+          title: '3. Cross-Border Divorce & Matrimonial Property Regimes',
+          subtitle: 'Applicable Law Under MÖHUK Arts. 14–15 & Asset Division Under the Turkish Civil Code',
+          paragraphs: [
+            'Where one or both spouses are foreign nationals or reside outside Türkiye, divorce filings in Turkish Family Courts require careful conflict-of-laws analysis under Articles 14 and 15 of Law No. 5718 (MÖHUK) to determine jurisdiction and applicable substantive law for both divorce grounds and matrimonial property division.',
+            'Under the statutory Turkish matrimonial property regime (Participation in Acquired Property — Edinilmiş Mallara Katılma Rejimi), spouses may assert participation claims over real estate, bank accounts, and corporate equity acquired during marriage. We handle contested and uncontested cross-border divorces, matrimonial property liquidation lawsuits, interim asset-freezing injunctions (ihtiyati tedbir), family home annotations (aile konutu şerhi), and prenuptial/postnuptial property agreements.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Contested & Uncontested International Divorce Litigation',
+              description: 'Filing and defending divorce actions in Türkiye, drafting bilingual settlement protocols for uncontested divorces, and coordinating parallel overseas proceedings.',
+              statuteRef: 'Turkish Civil Code Arts. 161–166; MÖHUK Art. 14'
+            },
+            {
+              title: 'Matrimonial Property Liquidation & Asset Preservation',
+              description: 'Pursuing participation and value-increase claims over Turkish real estate and financial assets, supported by interim injunctions and family residence annotations.',
+              statuteRef: 'Turkish Civil Code Arts. 202–241; MÖHUK Art. 15'
+            }
+          ]
+        },
+        {
+          title: '4. International Child Custody, Alimony & 1980 Hague Convention Return Proceedings',
+          subtitle: 'Child Return Litigation Under Law No. 5717 & Cross-Border Maintenance Enforcement',
+          paragraphs: [
+            'Cross-border family disputes involving children require prompt and methodical legal action grounded in the child’s best interests. Where a child has been wrongfully removed from their country of habitual residence to Türkiye—or wrongfully retained in Türkiye—proceedings for immediate return are governed by Law No. 5717 and the 1980 Hague Convention on the Civil Aspects of International Child Abduction.',
+            'We represent left-behind and responding parents before Turkish Family Courts and in coordination with the Turkish Central Authority (Ministry of Justice), as well as in international custody modification, cross-border visitation schedules, and foreign alimony enforcement proceedings.'
+          ],
+          bulletPoints: [
+            {
+              title: '1980 Hague Child Abduction Convention Proceedings',
+              description: 'Filing urgent return petitions, requesting border travel restriction measures, and presenting statutory return claims or Article 13 exception defences.',
+              statuteRef: 'Law No. 5717; 1980 Hague Convention'
+            },
+            {
+              title: 'Cross-Border Child Custody, Visitation & Maintenance Enforcement',
+              description: 'Enforcing foreign maintenance decrees in Türkiye and establishing structured international contact arrangements for parents living abroad.',
+              statuteRef: 'MÖHUK Arts. 50–58; Turkish Civil Code Arts. 323–337'
+            }
+          ],
+          calloutBox: {
+            type: 'warning',
+            title: 'The One-Year Threshold Under the 1980 Hague Convention',
+            content: 'Under Article 12 of the 1980 Hague Convention, initiating return proceedings within one year of wrongful removal or retention is critical. Beyond one year, a court may decline return if it is demonstrated that the child has become settled in their new environment.'
+          }
+        }
+      ]
+    },
+    relatedArticles: {
+      tr: [
+        {
+          slug: 'ingilterede-alinan-bosanma-kararlarinin-turkiyede-gecerliligi',
+          title: 'İngiltere’de Alınan Boşanma Kararlarının Türkiye’de Geçerliliği',
+          badge: 'Tanıma & Tenfiz',
+          description: 'Final Order belgesi, Apostil şartları, 5490 sayılı Kanun m. 27/A tescili ve Aile Mahkemesi süreci.'
+        },
+        {
+          slug: 'yurt-disinda-duzenlenmis-vekletnamelerin-turkiyede-kullanimi',
+          title: 'Yurt Dışında Düzenlenmiş Vekâletnamelerin Türkiye’de Kullanımı',
+          badge: 'Vekâletname',
+          description: 'Boşanma, tanıma-tenfiz ve konsolosluk başvurularında geçerli vekâletname düzenleme esasları.'
+        },
+        {
+          slug: 'evlilik-yoluyla-turk-vatandasligi-kazanma-sartlari-ve-basvuru',
+          title: 'Evlilik Yoluyla Türk Vatandaşlığı Kazanma Şartları ve Başvuru',
+          badge: 'Aile & Vatandaşlık',
+          description: '5901 sayılı Kanun m. 16 kapsamında 3 yıllık evlilik şartı ve aile birliği incelemesi.'
+        }
+      ],
+      en: [
+        {
+          slug: 'ingilterede-alinan-bosanma-kararlarinin-turkiyede-gecerliligi',
+          title: 'Validity & Recognition of UK Divorce Decrees in Türkiye',
+          badge: 'Divorce Recognition',
+          description: 'Final Order requirements, Apostille rules, Law No. 5490 Art. 27/A registration, and Family Court filings.'
+        },
+        {
+          slug: 'yurt-disinda-duzenlenmis-vekletnamelerin-turkiyede-kullanimi',
+          title: 'Using Foreign Powers of Attorney in Türkiye',
+          badge: 'Power of Attorney',
+          description: 'Formalities for executing divorce, recognition, and family law powers of attorney from abroad.'
+        },
+        {
+          slug: 'turkish-citizenship-by-marriage-requirements-and-application',
+          title: 'Turkish Citizenship by Marriage: Requirements & Application',
+          badge: 'Family & Citizenship',
+          description: 'Eligibility criteria, three-year marriage rule, and administrative procedure under Law No. 5901 Art. 16.'
+        }
+      ]
+    },
+    faqList: {
+      tr: [
+        {
+          question: 'Yurt dışında boşandım; eski eşim iş birliği yapmadan Türkiye’de tanıma yaptırabilir miyim?',
+          answer: 'Evet. Eski eşin konsolosluk veya nüfus müdürlüğü başvurusuna katılmaması halinde, Türkiye’deki yetkili Aile Mahkemesi’nde tek taraflı tanıma davası açılabilir. Usulüne uygun yurt dışı tebligat tamamlandıktan sonra mahkeme tanıma kararı verir.'
+        },
+        {
+          question: 'Yabancı boşanma kararının tanınması için Türkiye’ye gelmem gerekiyor mu?',
+          answer: 'Hayır. Türk konsolosluğunda veya Apostilli yerel noter vekâletnamesiyle Türkiye’de bir avukata özel yetki (boşanma/tanıma-tenfiz yetkisi ve fotoğraflı vekâletname) verilerek sürecin tamamı Türkiye’ye gelmeden yürütülebilir.'
+        },
+        {
+          question: 'Konsolosluktan yapılan m. 27/A tescili ile Aile Mahkemesi tenfiz davası arasındaki fark nedir?',
+          answer: '5490 sayılı Kanun m. 27/A kapsamındaki idari tescil yalnızca evliliğin sona erdiğinin nüfusa işlenmesini sağlar. Yabancı mahkeme kararındaki velayet, nafaka veya tazminat hükümlerinin Türkiye’de icra edilebilmesi için Aile Mahkemesi’nde tenfiz davası açılması gerekir.'
+        },
+        {
+          question: 'Yurt dışındaki boşanma sırasında Türkiye’deki gayrimenkuller paylaşılabilir mi?',
+          answer: 'Yabancı mahkemenin Türkiye’deki taşınmazların mülkiyet devrine doğrudan hükmetmesi Türk kamu düzeni ve münhasır yetki kuralları nedeniyle Türkiye’de icra edilemeyebilir. Türkiye’deki taşınmazlara ilişkin mal rejimi tasfiyesi ve katılma alacağı taleplerinin Türk Aile Mahkemeleri nezdinde yürütülmesi gerekir.'
+        }
+      ],
+      en: [
+        {
+          question: 'Can I register my foreign divorce in Türkiye if my former spouse refuses to cooperate?',
+          answer: 'Yes. If your former spouse declines to join an administrative registration under Law No. 5490 Art. 27/A, you may file a unilateral recognition (Tanıma) lawsuit before a Turkish Family Court. Once proper cross-border service is completed, the court can recognize the decree.'
+        },
+        {
+          question: 'Do I need to travel to Türkiye to recognize my UK or foreign divorce decree?',
+          answer: 'No. By granting a specific divorce/recognition Power of Attorney (with passport photographs) at a Turkish Consulate or via an Apostilled local notary, your Turkish counsel can handle all court or administrative filings remotely.'
+        },
+        {
+          question: 'What is the difference between administrative registration (Art. 27/A) and a Tenfiz lawsuit?',
+          answer: 'Administrative registration under Law No. 5490 Art. 27/A only updates marital status in the Turkish Population Registry. If you need to enforce child custody, spousal maintenance, child support, or financial orders in Türkiye, a judicial Tenfiz action before the Family Court is required.'
+        },
+        {
+          question: 'Can a foreign court directly transfer title to real estate located in Türkiye during a divorce?',
+          answer: 'Turkish courts hold exclusive jurisdiction over title transfers of immovable property located in Türkiye. While foreign divorce status can be recognized, matrimonial property participation claims involving Turkish real estate must generally be pursued before Turkish Family Courts.'
+        }
+      ]
+    }
+  },
+
+  'data-protection-law': {
+    id: 'data-protection-law',
+    wordCountTarget: '2,100+ words',
+    metaKeywords: [
+      'Turkish Personal Data Protection Law KVKK', '6698 Sayılı KVKK', 'KVKK Uyum Süreci',
+      'Standard Contracts KVKK', 'Standart Sözleşmeler', 'Law No 7499 KVKK', 'VERBİS Kayıt',
+      'Foreign Data Controller Representative Turkey', 'Veri Sorumlusu Temsilcisi', 'GDPR KVKK Compliance'
+    ],
+    leadSummary: {
+      tr: '6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve 7499 sayılı Kanunla yenilenen yurt dışına veri aktarımı rejimi kapsamında şirketlere uyum denetimleri, Standart Sözleşme bildirimleri, yabancı veri sorumlusu temsilciliği danışmanlığı, VERBİS kayıt süreçleri ve veri ihlali yönetimi alanlarında hukuki danışmanlık sunmaktayız.',
+      en: 'Based in Türkiye and advising clients internationally, we advise domestic and international businesses on Turkish Personal Data Protection Law (KVKK — Law No. 6698) compliance, the 2024 cross-border data transfer regime and Standard Contracts, foreign data controller VERBİS registration, privacy governance, and data breach defence.'
+    },
+    sections: {
+      tr: [
+        {
+          title: '1. 6698 Sayılı KVKK Uyum Projeleri ve Veri İşleme Envanteri',
+          subtitle: 'Hukuki Boşluk Analizi, Aydınlatma Metinleri ve Saklama-İmha Politikaları',
+          paragraphs: [
+            'Türkiye’de faaliyet gösteren şirketler ile Türkiye’deki ilgili kişilerin kişisel verilerini işleyen yurt dışı yerleşik veri sorumluları, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve ikincil mevzuat uyarınca kapsamlı idari ve teknik tedbirler almakla yükümlüdür. Uyum sürecinin yalnızca şablon metinlerle sınırlı kalmaması; şirketin insan kaynakları, satış, pazarlama, BT ve tedarik süreçlerindeki fiili veri akışlarına göre yapılandırılması gerekir.',
+            'Kurumsal uyum projelerimizde departman bazlı Kişisel Veri İşleme Envanteri oluşturulması, özel nitelikli kişisel verilerin 7499 sayılı Kanunla güncellenen m. 6 şartlarına göre ayrıştırılması, Aydınlatma Metinleri, Açık Rıza kurguları, Çerez (Cookie) Politikaları ve Kişisel Veri Saklama ve İmha Politikalarının hazırlanması süreçlerini uçtan uca yürütmekteyiz.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Kişisel Veri İşleme Envanteri ve Hukuki Boşluk Analizi',
+              description: 'Tüm departmanlardaki veri kategorileri, işleme amaçları, hukuki sebepler, aktarım alıcıları ve saklama sürelerinin haritalanması.',
+              statuteRef: '6698 sayılı KVKK m. 4–6 & m. 12'
+            },
+            {
+              title: 'Aydınlatma Metinleri, Açık Rıza ve Çerez Uyumu',
+              description: 'Web siteleri, mobil uygulamalar, çalışan dosyaları, müşteri/tedarikçi sözleşmeleri ve ticari elektronik ileti (İYS) süreçleri için mevzuata uyumlu metin ve onay mimarisi.',
+              statuteRef: '6698 sayılı KVKK m. 10; Aydınlatma Tebliği'
+            },
+            {
+              title: 'Özel Nitelikli Kişisel Verilerin İşlenme Şartları (2024 Değişikliği)',
+              description: '7499 sayılı Kanunla genişletilen sağlık ve diğer özel nitelikli veri işleme sebeplerinin İK, iş sağlığı güvenliği ve müşteri süreçlerine uyarlanması.',
+              statuteRef: '6698 sayılı KVKK m. 6 (7499 sayılı Kanun ile değişik)'
+            }
+          ]
+        },
+        {
+          title: '2. Yurt Dışına Veri Aktarımı ve Standart Sözleşmeler (2024 KVKK m. 9 Reformu)',
+          subtitle: 'Yeterlilik Kararı, Uygun Güvenceler ve 5 İş Günü İçinde Kuruma Bildirim Yükümlülüğü',
+          paragraphs: [
+            '7499 sayılı Kanun ile 6698 sayılı KVKK’nın 9. maddesinde yapılan ve 1 Eylül 2024 itibarıyla tam olarak yürürlüğe giren değişiklikler, yurt dışına kişisel veri aktarımında açık rızaya dayalı genel aktarım modelini sona erdirmiştir. Bulut hizmetleri, yurt dışı merkezli grup şirketleri, CRM/ERP sistemleri veya uluslararası e-posta altyapıları kullanan tüm şirketlerin yeni üç kademeli aktarım rejimine uyum sağlaması zorunludur.',
+            'Yeterlilik kararı bulunmayan ülkelere yapılan düzenli veri aktarımlarında en yaygın hukuki araç, Kişisel Verileri Koruma Kurulu tarafından yayımlanan Standart Sözleşmeler’dir (veri sorumlusundan veri sorumlusuna, veri sorumlusundan veri işleyene vb.). İmzalanan Standart Sözleşmelerin, imzalanmasından itibaren 5 iş günü içinde fiziki olarak, KEP üzerinden veya Kurumun Standart Sözleşme Bildirim Modülü aracılığıyla Kişisel Verileri Koruma Kurumu’na bildirilmesi kanuni zorunluluktur.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Standart Sözleşmelerin Hazırlanması ve 5 İş Günlük Bildirim Takibi',
+              description: 'Veri aktarımı yapan tarafların sıfatına uygun Standart Sözleşme modülünün seçilmesi, ek teknik/idari tedbir tablolarının doldurulması ve 5 iş günü içinde Kuruma bildirilmesi.',
+              statuteRef: '6698 sayılı KVKK m. 9/4(c) & m. 9/5'
+            },
+            {
+              title: 'Bağlayıcı Şirket Kuralları (BCR) ve Arızi Aktarım İstisnaları',
+              description: 'Çok uluslu şirket grupları için Bağlayıcı Şirket Kuralları başvuru hazırlığı ve yalnızca tek seferlik/arızi aktarımlarda uygulanabilecek istisna şartlarının değerlendirilmesi.',
+              statuteRef: '6698 sayılı KVKK m. 9/4(b) & m. 9/6'
+            },
+            {
+              title: 'Veri İşleyen Sözleşmeleri ve Uluslararası Tedarikçi Uyumu',
+              description: 'SaaS sağlayıcıları, bulut altyapı şirketleri ve yurt dışı grup iştirakleriyle yapılan veri işleme eklerinin (DPA) hem KVKK hem GDPR standartlarıyla uyumlu hale getirilmesi.',
+              statuteRef: '6698 sayılı KVKK m. 9 & m. 12'
+            }
+          ],
+          calloutBox: {
+            type: 'warning',
+            title: 'Standart Sözleşme Bildiriminde 5 İş Günü Süresi ve İdari Para Cezası',
+            content: 'KVKK m. 18/1(d) uyarınca, yurt dışına veri aktarımına dayanak oluşturan Standart Sözleşmelerin imzalanmasından itibaren 5 iş günü içinde Kişisel Verileri Koruma Kurumu’na bildirilmemesi, hem veri sorumlusu hem de veri işleyen bakımından ayrıca idari para cezası yaptırımına tabidir.'
+          }
+        },
+        {
+          title: '3. Yurt Dışında Yerleşik Veri Sorumluları, Temsilci Ataması ve VERBİS',
+          subtitle: 'Yabancı Şirketlerin Türkiye’deki Temsilcilik ve Sicil Kayıt Yükümlülükleri',
+          paragraphs: [
+            'Türkiye’de yerleşik olmayan ancak Türkiye’deki kullanıcılara, tüketicilere veya çalışanlara yönelik ürün, hizmet ya da dijital platform sunarak kişisel veri işleyen yabancı şirketler, yıllık çalışan sayısı veya mali bilanço eşiklerinden bağımsız olarak Veri Sorumluları Sicil Bilgi Sistemi’ne (VERBİS) kayıt yükümlülüğüne tabidir.',
+            'Yabancı veri sorumlularının VERBİS kaydını gerçekleştirebilmesi için Türkiye’de yerleşik bir tüzel kişi veya Türkiye Cumhuriyeti vatandaşı bir gerçek kişiyi Veri Sorumlusu Temsilcisi olarak ataması gerekir. Yabancı teknoloji, e-ticaret, seyahat ve finans şirketlerine VERBİS kayıt kurgusu, temsilci yetkilendirme kararlarının Apostilli hazırlanması ve Kurum nezdindeki yazışmaların yönetimi konularında destek sağlamaktayız.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Yabancı Veri Sorumlusu Temsilcisi Atama ve VERBİS Kaydı',
+              description: 'Yurt dışı yönetim kurulu temsilci atama kararlarının KVKK Sicil Yönetmeliği’ne uygun hazırlanması, Apostil/tercüme koordinasyonu ve VERBİS envanter bildirimi.',
+              statuteRef: '6698 sayılı KVKK m. 16; Sicil Yönetmeliği m. 11'
+            },
+            {
+              title: 'Yerli Şirketler İçin VERBİS Eşik Analizi ve Güncelleme',
+              description: 'Çalışan sayısı, mali bilanço veya ana faaliyet konusu özel nitelikli veri işleme kriterlerine göre kayıt yükümlülüğünün tespiti ve değişikliklerin 7 gün içinde güncellenmesi.',
+              statuteRef: '6698 sayılı KVKK m. 16'
+            }
+          ]
+        },
+        {
+          title: '4. Veri İhlali Yönetimi, İlgili Kişi Başvuruları ve İdari Yargı İtirazları',
+          subtitle: '72 Saatlik İhlal Bildirimi, Kurul Savunmaları ve İdare Mahkemesi İptal Davaları',
+          paragraphs: [
+            'Siber saldırı, yetkisiz erişim veya veri sızıntısı yaşanması halinde veri sorumlusunun ihlali öğrendiği tarihten itibaren en geç 72 saat içinde Kişisel Verileri Koruma Kurulu’na ve makul en kısa sürede etkilenen ilgili kişilere bildirimde bulunması zorunludur. İhlalin hukuki nitelendirilmesi, bildirim metinlerinin hazırlanması ve teknik kayıtların belgelenmesi idari yaptırım riskinin yönetimi açısından belirleyicidir.',
+            '7499 sayılı Kanun ile 1 Haziran 2024 tarihinden itibaren Kişisel Verileri Koruma Kurulu tarafından verilen idari para cezalarına karşı başvuru yolu Sulh Ceza Hâkimliklerinden alınarak İdare Mahkemelerine devredilmiştir. Kurul incelemelerinde yazılı savunmaların hazırlanması, ilgili kişi başvurularının 30 günlük yasal sürede yanıtlanması ve haksız yaptırımlara karşı idari yargıda iptal davalarının takibi hizmetlerimiz arasındadır.'
+          ],
+          bulletPoints: [
+            {
+              title: '72 Saatlik Veri İhlali Bildirimi ve Kriz Koordinasyonu',
+              description: 'KVKK Veri İhlali Bildirim Formu’nun hazırlanması, ilgili kişilere yapılacak duyuruların hukuki metinlerinin yazılması ve Kurul bilgi taleplerine yanıt verilmesi.',
+              statuteRef: '6698 sayılı KVKK m. 12/5'
+            },
+            {
+              title: 'KVKK Kurulu İdari Para Cezalarına Karşı İdare Mahkemesi Davaları',
+              description: 'Kurul kararlarına karşı 60 günlük yasal sürede İdare Mahkemesi nezdinde iptal davası açılması ve yürütmenin durdurulması taleplerinin takibi.',
+              statuteRef: '6698 sayılı KVKK m. 18/3 (7499 sayılı Kanun); İYUK m. 7'
+            }
+          ],
+          calloutBox: {
+            type: 'strategy',
+            title: 'GDPR ve KVKK Çift Uyum Mimarisi',
+            content: 'Avrupa Birliği, Birleşik Krallık (UK GDPR) ve Türkiye arasında faaliyet gösteren şirketler için tek bir veri işleme haritası üzerinde her iki mevzuatın ortak ve ayrışan noktalarını (örneğin VERBİS, 5 iş günlük Standart Sözleşme bildirimi ve açık rıza sınırları) birleştiren pratik uyum yapıları oluşturmaktayız.'
+          }
+        }
+      ],
+      en: [
+        {
+          title: '1. Turkish Personal Data Protection Law (KVKK) Compliance Audits & Data Inventories',
+          subtitle: 'Gap Assessments, Privacy Notices & Data Retention Frameworks Under Law No. 6698',
+          paragraphs: [
+            'Companies operating in Türkiye—as well as foreign data controllers processing personal data of individuals located in Türkiye—must maintain structured legal and technical compliance under the Turkish Personal Data Protection Law (KVKK — Law No. 6698). Effective compliance requires aligning legal documentation with actual operational workflows across HR, sales, marketing, IT, and vendor ecosystems rather than relying on generic templates.',
+            'We conduct end-to-end KVKK compliance programs including department-level Personal Data Processing Inventories (Kişisel Veri İşleme Envanteri), reclassification of special category personal data under the 2024 amendments (Law No. 7499), Privacy Notices (Aydınlatma Metinleri), explicit consent frameworks, cookie compliance, and Data Retention and Destruction Policies.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Data Mapping & Personal Data Processing Inventory',
+              description: 'Documenting data categories, processing purposes, statutory legal bases, recipient groups, retention periods, and technical/organizational safeguards.',
+              statuteRef: 'KVKK (Law No. 6698) Arts. 4–6 & 12'
+            },
+            {
+              title: 'Privacy Notices, Explicit Consent & Cookie Governance',
+              description: 'Drafting bilingual privacy notices, consent mechanisms, employee data notices, website/app cookie banners, and commercial electronic communication (İYS) workflows.',
+              statuteRef: 'KVKK Art. 10; Communiqué on Obligation to Inform'
+            },
+            {
+              title: 'Special Category Personal Data Compliance (2024 Amendment)',
+              description: 'Updating health, biometric, and sensitive data processing procedures in line with the expanded statutory legal bases introduced by Law No. 7499.',
+              statuteRef: 'KVKK Art. 6 (as amended by Law No. 7499)'
+            }
+          ]
+        },
+        {
+          title: '2. Cross-Border Data Transfers & Standard Contracts (2024 KVKK Art. 9 Reform)',
+          subtitle: 'Adequacy Decisions, Standard Contracts & Mandatory 5-Business-Day Authority Notification',
+          paragraphs: [
+            'Amendments enacted under Law No. 7499 overhauled Article 9 of the Turkish Personal Data Protection Law (KVKK), phasing out general reliance on explicit consent for recurring international data transfers as of September 1, 2024. Businesses relying on overseas cloud providers, foreign parent group systems, SaaS platforms, or international email servers must implement one of the statutory transfer mechanisms.',
+            'In the absence of an adequacy decision, the primary mechanism for ongoing transfers is executing the Standard Contracts (Standart Sözleşmeler) published by the Turkish Data Protection Board (covering controller-to-controller, controller-to-processor, processor-to-processor, and processor-to-controller transfers). Executed Standard Contracts must be formally notified to the Turkish Personal Data Protection Authority within 5 business days of signing.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Standard Contracts Execution & 5-Business-Day Notification',
+              description: 'Selecting the applicable KVKK Standard Contract module, completing technical/organizational safeguard annexes, and filing mandatory notifications within 5 business days.',
+              statuteRef: 'KVKK Art. 9/4(c) & Art. 9/5'
+            },
+            {
+              title: 'Binding Corporate Rules (BCR) & Incidental Transfer Derogations',
+              description: 'Advising multinational groups on BCR applications and assessing strict statutory criteria for non-repetitive, incidental transfers.',
+              statuteRef: 'KVKK Art. 9/4(b) & Art. 9/6'
+            },
+            {
+              title: 'Data Processing Agreements (DPAs) & Vendor Harmonization',
+              description: 'Aligning cloud, software, and intra-group DPAs to satisfy both Turkish KVKK mandates and UK/EU GDPR obligations without conflicting clauses.',
+              statuteRef: 'KVKK Arts. 9 & 12'
+            }
+          ],
+          calloutBox: {
+            type: 'warning',
+            title: 'Mandatory 5-Business-Day Notification Rule for Standard Contracts',
+            content: 'Under Article 18/1(d) of the Turkish Personal Data Protection Law (KVKK), failure to notify the Data Protection Authority within 5 business days after executing a Standard Contract exposes both the data controller and data processor to separate statutory administrative fines.'
+          }
+        },
+        {
+          title: '3. Foreign Data Controller Representative & VERBİS Registration Advisory',
+          subtitle: 'Extraterritorial Scope of KVKK & Data Controllers Registry Requirements',
+          paragraphs: [
+            'Foreign legal entities not established in Türkiye that process personal data of data subjects in Türkiye (such as international e-commerce platforms, SaaS providers, hospitality groups, or global employers) are subject to mandatory registration with the Turkish Data Controllers Registry Information System (VERBİS), regardless of headcount or balance sheet thresholds applicable to local entities.',
+            'To register with VERBİS, a foreign data controller must appoint a Data Controller Representative (Veri Sorumlusu Temsilcisi) resident in Türkiye (either a Turkish legal entity or a Turkish citizen). We advise foreign controllers on appointment board resolutions, Apostille formalities, VERBİS inventory disclosures, and regulatory correspondence.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Foreign Data Controller Representative & VERBİS Filing Support',
+              description: 'Preparing compliant board appointment resolutions, coordinating Apostille and notarized translations, and structuring accurate VERBİS category submissions.',
+              statuteRef: 'KVKK Art. 16; VERBİS Regulation Art. 11'
+            },
+            {
+              title: 'Domestic VERBİS Threshold Assessment & Ongoing Updates',
+              description: 'Determining registration obligations for Turkish subsidiaries and updating registry entries within 7 days of material processing changes.',
+              statuteRef: 'KVKK Art. 16'
+            }
+          ]
+        },
+        {
+          title: '4. Data Breach Response, Data Subject Requests & KVKK Board Defence',
+          subtitle: '72-Hour Breach Notification & Administrative Court Appeals Under Law No. 7499',
+          paragraphs: [
+            'In the event of unauthorized access, ransomware, or accidental disclosure of personal data, data controllers must notify the Turkish Data Protection Board within 72 hours of becoming aware of the breach and inform affected individuals within the shortest reasonable time. Structured legal assessment and thorough documentation are vital to mitigating regulatory exposure.',
+            'Following the 2024 Law No. 7499 reforms, administrative fines imposed by the Data Protection Board are appealed before Turkish Administrative Courts rather than Criminal Judgeships of Peace. We represent organizations in responding to 30-day data subject requests, submitting written defences during Board investigations, and litigating annulment lawsuits against administrative sanctions.'
+          ],
+          bulletPoints: [
+            {
+              title: '72-Hour Data Breach Notification & Incident Advisory',
+              description: 'Drafting KVKK breach notification forms, coordinating affected-person communications, and managing follow-up inquiries from the Authority.',
+              statuteRef: 'KVKK Art. 12/5'
+            },
+            {
+              title: 'Board Investigation Defence & Administrative Court Appeals',
+              description: 'Preparing legal defences in complaint or ex officio investigations and filing annulment actions against administrative fines before Administrative Courts within 60 days.',
+              statuteRef: 'KVKK Art. 18/3 (as amended by Law No. 7499); İYUK Art. 7'
+            }
+          ],
+          calloutBox: {
+            type: 'strategy',
+            title: 'Coordinated UK GDPR / EU GDPR & Turkish KVKK Governance',
+            content: 'For international companies operating across the UK, Europe, and Türkiye, we structure unified compliance frameworks that bridge GDPR documentation with Türkiye-specific statutory duties such as VERBİS registration, 5-business-day Standard Contract notifications, and local privacy notice formalities.'
+          }
+        }
+      ]
+    },
+    relatedArticles: {
+      tr: [
+        {
+          slug: 'corporate-governance-in-the-digital-age',
+          title: 'Dijital Çağda Kurumsal Yönetim, Uyum ve Şirketler Hukuku',
+          badge: 'Kurumsal Uyum',
+          description: 'Yönetim kurulu sorumlulukları, dijital uyum politikaları ve veri yönetişimi çerçevesi.'
+        },
+        {
+          slug: 'foreign-investors-guide-company-formation-investment-incentives-turkiye',
+          title: 'Yabancı Yatırımcılar İçin Şirket Kuruluşu ve Yatırım Teşvikleri Rehberi',
+          badge: 'Yatırım & Uyum',
+          description: 'Türkiye’de şirket kuran yabancı yatırımcıların kuruluş sonrası yasal uyum yükümlülükleri.'
+        }
+      ],
+      en: [
+        {
+          slug: 'corporate-governance-in-the-digital-age',
+          title: 'Corporate Governance in the Digital Era: Fiduciary Compliance',
+          badge: 'Governance & Compliance',
+          description: 'Board oversight, digital compliance policies, and regulatory risk governance in Türkiye.'
+        },
+        {
+          slug: 'foreign-investors-guide-company-formation-investment-incentives-turkiye',
+          title: 'Foreign Investors Guide: Company Formation & Investment Incentives in Türkiye',
+          badge: 'Corporate Setup',
+          description: 'Post-incorporation compliance obligations for foreign-owned companies operating in Türkiye.'
+        }
+      ]
+    },
+    faqList: {
+      tr: [
+        {
+          question: 'GDPR uyumlu bir yabancı şirket, Türkiye’de ayrıca KVKK uyumu sağlamak zorunda mıdır?',
+          answer: 'Evet. KVKK ile GDPR pek çok temel ilkede benzerlik taşısa da Türkiye’de VERBİS kayıt yükümlülüğü, yabancı veri sorumlusu temsilcisi ataması, aydınlatma metni şekil şartları ve 5 iş günü içinde Kuruma Standart Sözleşme bildirimi gibi kendine özgü zorunluluklar bulunmaktadır.'
+        },
+        {
+          question: 'Yurt dışı sunuculu bulut veya e-posta hizmetleri kullanıyorsak ne yapmalıyız?',
+          answer: '1 Eylül 2024 sonrası yürürlüğe giren KVKK m. 9 rejimi gereğince açık rıza ile düzenli yurt dışı veri aktarımı sona ermiştir. İlgili hizmet sağlayıcı ile Kurul tarafından yayımlanan Standart Sözleşme’nin imzalanması ve 5 iş günü içinde Kişisel Verileri Koruma Kurumu’na bildirilmesi gerekir.'
+        },
+        {
+          question: 'KVKK Kurulu tarafından verilen idari para cezalarına nasıl itiraz edilir?',
+          answer: '7499 sayılı Kanun değişikliği uyarınca 1 Haziran 2024 tarihinden itibaren KVKK Kurulu’nun idari para cezalarına karşı tebliğ tarihinden itibaren 60 gün içinde yetkili İdare Mahkemesi’nde iptal davası açılabilir.'
+        }
+      ],
+      en: [
+        {
+          question: 'If our company is already UK/EU GDPR compliant, do we still need KVKK compliance in Türkiye?',
+          answer: 'Yes. While KVKK shares core principles with the GDPR, Türkiye imposes distinct statutory duties including VERBİS registration, appointment of a local Data Controller Representative for foreign controllers, specific Turkish privacy notice rules, and mandatory 5-business-day filing of Standard Contracts with the Authority.'
+        },
+        {
+          question: 'What is required when using overseas cloud hosting, CRM, or group email servers from Türkiye?',
+          answer: 'Under the amended Article 9 of the Turkish Personal Data Protection Law (KVKK) effective September 1, 2024, ongoing cross-border transfers can no longer rely on general explicit consent. Companies must execute the official KVKK Standard Contracts with the recipient and notify the Authority within 5 business days.'
+        },
+        {
+          question: 'How can a company challenge an administrative fine issued by the Turkish Data Protection Board?',
+          answer: 'Following the Law No. 7499 reforms effective June 1, 2024, administrative fines issued by the Data Protection Board may be appealed by filing an annulment lawsuit before the competent Turkish Administrative Court within 60 days of notification.'
+        }
+      ]
+    }
+  },
+
+  'human-rights-administrative': {
+    id: 'human-rights-administrative',
+    wordCountTarget: '2,200+ words',
+    metaKeywords: [
+      'Turkish Administrative Law', 'İdare Hukuku', 'İptal Davası', 'Yürütmenin Durdurulması',
+      'Constitutional Court Individual Application Turkey', 'AYM Bireysel Başvuru',
+      'European Court of Human Rights ECtHR', 'AİHM Başvurusu', 'İYUK Law No 2577',
+      'Tam Yargı Davası', 'Restriction Code Cancellation', 'Administrative Fine Appeal Turkey'
+    ],
+    leadSummary: {
+      tr: '2577 sayılı İdari Yargılama Usulü Kanunu (İYUK) kapsamında idari işlemlerin iptali ve yürütmenin durdurulması davaları, idari para cezalarına itirazlar, tam yargı (tazminat) davaları ile 6216 sayılı Kanun uyarınca Anayasa Mahkemesi (AYM) ve Avrupa İnsan Hakları Mahkemesi (AİHM) bireysel başvuru süreçlerinde hukuki temsil sağlamaktayız.',
+      en: 'Based in Türkiye and advising clients internationally, we represent individuals and companies in administrative annulment lawsuits and stay of execution requests under Law No. 2577 (İYUK), regulatory fine challenges, full remedy compensation claims, Constitutional Court (AYM) individual applications, and European Court of Human Rights (ECtHR) filings.'
+    },
+    sections: {
+      tr: [
+        {
+          title: '1. İdari İşlemlerin İptali ve Yürütmenin Durdurulması Davaları (İYUK)',
+          subtitle: 'Yetki, Şekil, Sebep, Konu ve Maksat Unsurları ile Acil Koruma Tedbirleri',
+          paragraphs: [
+            'Bakanlıklar, valilikler, göç idareleri, belediyeler, vergi daireleri veya bağımsız düzenleyici kurumlar tarafından tesis edilen ve hukuka aykırı olduğu değerlendirilen bireysel veya düzenleyici idari işlemlere karşı 2577 sayılı İdari Yargılama Usulü Kanunu (İYUK) uyarınca İdare Mahkemesi ve Danıştay nezdinde iptal davası açılabilir. İdari yargıda dava açma süreleri kural olarak 60 gün olmakla birlikte, yabancıların sınır dışı edilmesi (7 gün) veya vergi/gümrük uyuşmazlıkları (30 gün) gibi özel kanunlarda çok daha kısa hak düşürücü süreler öngörülmüştür.',
+            'Hukuka açıkça aykırı olan ve uygulanması halinde telafisi güç veya imkânsız zararlar doğuracak idari işlemlerde, davanın esasının sonuçlanmasını beklemeden işlemin etkisini geçici olarak askıya almak amacıyla İYUK m. 27 kapsamında Yürütmenin Durdurulması (YD) talep edilmektedir.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Yabancılar, Vatandaşlık ve Tahdit Kodu İptal Davaları',
+              description: 'İkamet ve çalışma izni retleri, vatandaşlık başvurusunun reddi veya vatandaşlığın iptali, sınır dışı kararları ile Ç, G, N ve V serisi Tahdit Kodlarının (Restriction Code) iptali davaları.',
+              statuteRef: '2577 sayılı İYUK m. 2 & m. 27; 6458 sayılı YUKK'
+            },
+            {
+              title: 'Ruhsat, İmar, Ticari Lisans ve İdare İşlemlerinin İptali',
+              description: 'Belediye ve bakanlık kararları, imar planı değişiklikleri, işyeri açma ve çalışma ruhsatı iptalleri ile kamu ihale/yasaklama kararlarına karşı idari yargı takibi.',
+              statuteRef: '2577 sayılı İYUK m. 7 & m. 27'
+            },
+            {
+              title: 'İdari Para Cezaları ve Düzenleyici Yaptırımlara İtiraz',
+              description: 'Bakanlıklar, belediyeler, KVKK, SGK, Ticaret Bakanlığı ve gümrük idarelerince kesilen idari para cezalarına karşı yetkili İdare Mahkemesi veya Sulh Ceza Hâkimliği nezdinde itiraz ve iptal süreçleri.',
+              statuteRef: '5326 sayılı Kabahatler Kanunu; 2577 sayılı İYUK'
+            }
+          ],
+          calloutBox: {
+            type: 'warning',
+            title: 'İdari Yargıda Kısa ve Hak Düşürücü Dava Açma Süreleri',
+            content: 'İdari yargıda genel dava açma süresi tebliğden itibaren 60 gündür; ancak sınır dışı kararlarında 7 gün, kabahatler kanunu itirazlarında 15 gün ve vergi/ivedi yargılama kapsamındaki bazı işlemlerde 30 gün gibi kesin süreler geçerlidir. Sürelerin aşılması davanın esasına girilmeden reddine yol açar.'
+          }
+        },
+        {
+          title: '2. Tam Yargı Davaları ve İdarenin Mali Sorumluluğu',
+          subtitle: 'Hizmet Kusuru, Kusursuz Sorumluluk ve Kamulaştırmasız El Atma Tazminatı',
+          paragraphs: [
+            'İdarenin hukuka aykırı bir işlemi veya hizmet kusuru niteliğindeki eylemi sonucunda maddi ya da manevi zarara uğrayan gerçek ve tüzel kişiler, İYUK m. 12 ve m. 13 uyarınca Tam Yargı (tazminat) davası açabilir. İdari eylemden doğan zararlarda doğrudan dava açılmadan önce, eylemin öğrenilmesinden itibaren 1 yıl ve her halde 5 yıl içinde ilgili idareye yazılı ön başvuru yapılması kanuni zorunluluktur.',
+            'Taşınmazlara hukuki dayanak olmaksızın fiilen veya imar kısıtlılıklarıyla hukuken el atılması hallerinde kamulaştırmasız el atma tazminatı ve ecrimisil talepleri de idari ve adli yargı ayrımı gözetilerek takip edilmektedir.'
+          ],
+          bulletPoints: [
+            {
+              title: 'İdari İşlem ve Eylemlerden Doğan Maddi-Manevi Tazminat',
+              description: 'Hukuka aykırılığı tespit edilen idari işlemler veya idari hizmet kusuru nedeniyle oluşan ticari ve şahsi zararların tazmini.',
+              statuteRef: '2577 sayılı İYUK m. 12 & m. 13; Anayasa m. 125'
+            },
+            {
+              title: 'Kamulaştırma ve Hukuki El Atma Uyuşmazlıkları',
+              description: 'İmar planlarında uzun süre kamu hizmetine ayrılan ancak kamulaştırılmayan taşınmazlara ilişkin tazminat ve iptal davaları.',
+              statuteRef: '2942 sayılı Kamulaştırma Kanunu; İYUK m. 2'
+            }
+          ]
+        },
+        {
+          title: '3. Anayasa Mahkemesi (AYM) Bireysel Başvuru Süreci',
+          subtitle: '6216 Sayılı Kanun Kapsamında 30 Günlük Süre, Kabul Edilebilirlik ve Hak İhlali İddiaları',
+          paragraphs: [
+            'Anayasa’da güvence altına alınmış temel hak ve özgürlüklerinden Avrupa İnsan Hakları Sözleşmesi (AİHS) kapsamındaki herhangi birinin kamu gücü tarafından ihlal edildiğini düşünen herkes, olağan kanun yollarının tüketilmesinin ardından 6216 sayılı Kanun uyarınca Anayasa Mahkemesi’ne (AYM) bireysel başvuruda bulunabilir.',
+            'Bireysel başvurunun, son yargı kararının öğrenilmesinden (genellikle UYAP/tebligat tarihinden) itibaren 30 gün içinde usulüne uygun form, kronolojik olay özeti ve içtihat temelli ihlal gerekçeleriyle sunulması gerekir. Mülkiyet hakkı, adil yargılanma hakkı, kişi hürriyeti ve güvenliği, özel hayata ve aile hayatına saygı hakkı ile yabancıların sınır dışı edilmesi süreçlerinde tedbir talepli (İçtüzük m. 73) başvurular yürütmekteyiz.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Kabul Edilebilirlik İncelemesi ve Bireysel Başvuru Dilekçesi',
+              description: 'Olağan kanun yollarının tüketildiğinin belgelenmesi, 30 günlük sürenin denetlenmesi ve AYM içtihatlarına uygun ihlal analizinin hazırlanması.',
+              statuteRef: '6216 sayılı Kanun m. 45–51'
+            },
+            {
+              title: 'AYM İçtüzük m. 73 Kapsamında Acil Tedbir Talepleri',
+              description: 'Yaşam hakkı, kötü muamele yasağı veya maddi/manevi bütünlüğe yönelik ciddi risk barındıran hallerde (örneğin acil sınır dışı dosyaları) geçici tedbir başvurusu.',
+              statuteRef: 'AYM İçtüzüğü m. 73'
+            },
+            {
+              title: 'Yeniden Yargılama ve Tazminat Kararlarının İcrası',
+              description: 'AYM tarafından hak ihlali kararı verilmesinin ardından yerel mahkemelerde yeniden yargılama süreçlerinin ve tazminat ödemelerinin takibi.',
+              statuteRef: '6216 sayılı Kanun m. 50'
+            }
+          ]
+        },
+        {
+          title: '4. Avrupa İnsan Hakları Mahkemesi (AİHM) Başvuruları ve eComms Süreci',
+          subtitle: '15 No’lu Protokol Uyarınca 4 Aylık Süre, İçtüzük m. 47 ve Hükümet Görüşlerine Cevap',
+          paragraphs: [
+            'Türkiye’de Anayasa Mahkemesi dahil tüm etkili iç hukuk yollarının tüketilmesinin ardından, AİHS ve Ek Protokollerle korunan hakların ihlali iddiasıyla Avrupa İnsan Hakları Mahkemesi’ne (AİHM / ECtHR) başvurulabilir. 15 No’lu Protokol uyarınca başvuru süresi, nihai iç hukuk kararının tebliğinden itibaren 4 aydır.',
+            'AİHM başvurularında Mahkeme İçtüzüğü’nün 47. maddesi son derece katı şekil kuralları öngörmekte olup; eksik sayfa, imzasız yetki belgesi veya belgesiz özet nedeniyle başvurular idari aşamada reddedilebilmektedir. Başvurunun Strazburg’a usulüne uygun iletilmesinin yanı sıra, Hükümete bildirilen (komünike edilen) dosyalarda eComms sisteminin kurulumu, İngilizce/Fransızca beyanların hazırlanması ve adil tazmin (m. 41) taleplerinin sunulması süreçlerini yönetmekteyiz.'
+          ],
+          bulletPoints: [
+            {
+              title: 'İçtüzük m. 47 Uyumlu AİHM Başvuru Dosyası Hazırlığı',
+              description: '4 aylık süre içinde eksiksiz resmi başvuru formunun, ek belgelerin ve AİHS maddeleri ile Strazburg içtihadına dayalı hukuki argümanların hazırlanması.',
+              statuteRef: 'AİHS m. 34–35; AİHM İçtüzüğü m. 47'
+            },
+            {
+              title: 'Komünikasyon (eComms), Hükümet Görüşüne Cevap ve Adil Tazmin',
+              description: 'Mahkemece Hükümete bildirilen başvurularda eComms hesap yönetimi, İngilizce gözlem dilekçelerinin (observations) hazırlanması ve m. 41 adil tazmin hesaplamaları.',
+              statuteRef: 'AİHS m. 41; AİHM İçtüzüğü m. 54–60'
+            }
+          ],
+          calloutBox: {
+            type: 'advisory',
+            title: 'AİHM Başvurusunda 4 Aylık Kesin Süre ve Şekil Şartı',
+            content: '1 Şubat 2022 tarihinden itibaren geçerli olan 15 No’lu Protokol uyarınca AİHM başvuru süresi 6 aydan 4 aya indirilmiştir. Eksik belge veya hatalı form ile yapılan gönderimler süreyi kesmez; başvurunun tüm ekleriyle birlikte süresi içinde postaya verilmesi şarttır.'
+          }
+        }
+      ],
+      en: [
+        {
+          title: '1. Administrative Annulment Lawsuits & Stay of Execution Requests (Law No. 2577 — İYUK)',
+          subtitle: 'Judicial Review of Public Authority Decisions & Urgent Interim Protection',
+          paragraphs: [
+            'Individuals, investors, and corporations affected by unlawful decisions of Turkish ministries, governorates, immigration directorates, municipalities, tax offices, or regulatory agencies may challenge those acts through an Administrative Annulment Lawsuit (İptal Davası) under Administrative Procedure Law No. 2577 (İYUK). While the standard statutory filing deadline is 60 days from notification, shorter strict limitation periods apply in specialized fields—such as 7 days for deportation orders and 30 days for tax or expedited administrative disputes.',
+            'Where an administrative act appears manifestly unlawful and its implementation would cause irreparable or difficult-to-remedy harm, we petition the court for a Stay of Execution (Yürütmenin Durdurulması) under Article 27 of İYUK to suspend enforcement pending final judgment.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Immigration, Citizenship & Restriction Code Annulment Litigation',
+              description: 'Challenging residence or work permit denials, citizenship application refusals or revocations, deportation orders, and Ç, G, N, and V-series Restriction Codes.',
+              statuteRef: 'Law No. 2577 (İYUK) Arts. 2 & 27; Law No. 6458'
+            },
+            {
+              title: 'Licensing, Zoning, Municipal & Regulatory Act Challenges',
+              description: 'Judicial review of revoked operating permits, municipal zoning amendments, public tender exclusions, and ministerial regulatory actions.',
+              statuteRef: 'Law No. 2577 (İYUK) Arts. 7 & 27'
+            },
+            {
+              title: 'Objections to Administrative Fines & Regulatory Penalties',
+              description: 'Contesting fines imposed by ministries, municipalities, customs offices, KVKK, or social security authorities before Administrative Courts or Criminal Judgeships of Peace.',
+              statuteRef: 'Misdemeanors Law No. 5326; Law No. 2577 (İYUK)'
+            }
+          ],
+          calloutBox: {
+            type: 'warning',
+            title: 'Strict Statutory Deadlines in Turkish Administrative Litigation',
+            content: 'Administrative filing deadlines are statutory and non-extendable: generally 60 days from notification, 30 days for tax/expedited proceedings, 15 days for Misdemeanors Law objections, and 7 days for deportation orders. Late filings are dismissed on procedural grounds without review of the merits.'
+          }
+        },
+        {
+          title: '2. Full Remedy Actions (Tam Yargı Davaları) & State Financial Liability',
+          subtitle: 'Compensation for Administrative Service Fault & Expropriation Disputes',
+          paragraphs: [
+            'Where a public authority’s unlawful administrative decision or operational service fault (hizmet kusuru) causes pecuniary or non-pecuniary loss, injured parties may file a Full Remedy Action (Tam Yargı Davası) under Articles 12 and 13 of İYUK. For damages resulting from administrative actions (rather than written acts), a preliminary written compensation application to the relevant authority within 1 year of learning of the act (and in any event within 5 years) is a mandatory precondition before litigation.',
+            'We also represent property owners in compensation and annulment claims arising from expropriation disputes and de facto or regulatory confiscation through prolonged zoning restrictions.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Pecuniary & Non-Pecuniary Compensation Against Public Authorities',
+              description: 'Preparing mandatory pre-litigation administrative claims and pursuing full remedy damages for commercial or personal loss caused by unlawful state acts.',
+              statuteRef: 'Law No. 2577 (İYUK) Arts. 12 & 13; Constitution Art. 125'
+            },
+            {
+              title: 'Expropriation & Prolonged Zoning Restriction Claims',
+              description: 'Pursuing fair compensation or annulment where private land is designated for public use over extended periods without formal expropriation.',
+              statuteRef: 'Expropriation Law No. 2942; İYUK Art. 2'
+            }
+          ]
+        },
+        {
+          title: '3. Constitutional Court (AYM) Individual Applications (Law No. 6216)',
+          subtitle: '30-Day Filing Period, Admissibility Screening & Fundamental Rights Litigation',
+          paragraphs: [
+            'Any natural or legal person claiming that a public authority has violated a fundamental right protected by both the Turkish Constitution and the European Convention on Human Rights (ECHR) may submit an Individual Application to the Constitutional Court of Türkiye (AYM) under Law No. 6216 after exhausting ordinary domestic judicial remedies.',
+            'Applications must be submitted within 30 days of notification or knowledge of the final domestic decision, strictly conforming to statutory form and evidentiary standards. We handle individual applications involving property rights, the right to a fair trial, liberty and security, respect for private and family life, and urgent interim measure petitions under Rule 73 of the AYM Rules of Procedure.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Admissibility Assessment & Constitutional Petition Drafting',
+              description: 'Verifying exhaustion of domestic remedies, calculating the 30-day limitation period, and drafting structured petitions anchored in AYM and ECtHR jurisprudence.',
+              statuteRef: 'Law No. 6216 Arts. 45–51'
+            },
+            {
+              title: 'Urgent Interim Measure Applications (Rule 73)',
+              description: 'Petitioning the Constitutional Court for interim protective measures where imminent threats to life, bodily integrity, or non-refoulement exist.',
+              statuteRef: 'AYM Rules of Procedure Rule 73'
+            },
+            {
+              title: 'Retrial & Enforcement Following Violation Judgments',
+              description: 'Following up on Constitutional Court violation rulings through domestic retrial proceedings and statutory compensation enforcement.',
+              statuteRef: 'Law No. 6216 Art. 50'
+            }
+          ]
+        },
+        {
+          title: '4. European Court of Human Rights (ECtHR) Filings & Communication Management',
+          subtitle: 'Four-Month Deadline Under Protocol No. 15, Rule 47 Compliance & eComms Representation',
+          paragraphs: [
+            'Following the exhaustion of all effective domestic remedies—including the Turkish Constitutional Court—applicants may bring complaints before the European Court of Human Rights (ECtHR) in Strasbourg for breaches of the ECHR and its Protocols. Under Protocol No. 15, applications must be lodged within four months of the final domestic decision.',
+            'Rule 47 of the Rules of Court enforces strict formal admissibility criteria; incomplete forms, missing supporting decisions, or unsigned authority sections result in immediate administrative rejection without suspending the four-month clock. We prepare Rule 47-compliant applications in English and represent applicants in communicated cases via the ECtHR eComms platform, including written observations and Article 41 just satisfaction claims.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Rule 47 Compliant Strasbourg Application Filings',
+              description: 'Drafting English-language ECtHR application forms, organizing indexed evidentiary annexes, and aligning Convention arguments with Strasbourg case law.',
+              statuteRef: 'ECHR Arts. 34–35; ECtHR Rule 47'
+            },
+            {
+              title: 'eComms Management, Written Observations & Article 41 Just Satisfaction',
+              description: 'Managing ECtHR eComms electronic communications, responding to Government observations, and substantiating pecuniary/non-pecuniary just satisfaction claims.',
+              statuteRef: 'ECHR Art. 41; ECtHR Rules 54–60'
+            }
+          ],
+          calloutBox: {
+            type: 'advisory',
+            title: 'Four-Month Strict Deadline & Rule 47 Formalities at the ECtHR',
+            content: 'Under Protocol No. 15, the ECtHR filing period is four months from the final domestic ruling. An incomplete application that fails to satisfy Rule 47 does not interrupt the four-month deadline, making precise preparation before dispatch essential.'
+          }
+        }
+      ]
+    },
+    relatedArticles: {
+      tr: [
+        {
+          slug: 'aym-bireysel-basvuru-sure-sartlar-surec',
+          title: 'Anayasa Mahkemesi (AYM) Bireysel Başvuru: Süre, Şartlar ve Süreç',
+          badge: 'AYM Başvuru',
+          description: '30 günlük başvuru süresi, iç hukuk yollarının tüketilmesi, kabul edilebilirlik ve tedbir talepleri.'
+        },
+        {
+          slug: 'aihm-basvurusu-echr-tebligat-hesap-acim',
+          title: 'AİHM Başvurusu, eComms Hesap Açımı ve Tebligat Süreci',
+          badge: 'AİHM / ECtHR',
+          description: 'Strazburg başvuru kuralları, 4 aylık süre, komünikasyon aşaması ve eComms sistemi.'
+        },
+        {
+          slug: 'yatirim-yoluyla-kazanilan-turk-vatandasliginin-iptali-ve-geri-alinmasi',
+          title: 'Yatırım Yoluyla Kazanılan Türk Vatandaşlığının İptali ve Geri Alınması',
+          badge: 'İdari Dava',
+          description: '5901 sayılı Kanun m. 31 kapsamındaki iptal işlemlerine karşı yürütmenin durdurulması ve iptal davaları.'
+        },
+        {
+          slug: 'turkiyede-sinir-disi-karari-ve-idari-gozetim-sureci',
+          title: 'Türkiye’de Sınır Dışı Kararı ve İdari Gözetim Süreci',
+          badge: 'İdare & Yabancılar',
+          description: '7 günlük iptal davası süresi, idari gözetime itiraz ve tahdit kodlarının kaldırılması.'
+        }
+      ],
+      en: [
+        {
+          slug: 'aym-bireysel-basvuru-sure-sartlar-surec',
+          title: 'Constitutional Court (AYM) Individual Applications: Deadlines & Procedure',
+          badge: 'AYM Application',
+          description: '30-day statutory deadline, exhaustion of domestic remedies, admissibility, and interim measures.'
+        },
+        {
+          slug: 'aihm-basvurusu-echr-tebligat-hesap-acim',
+          title: 'ECtHR Applications, eComms Setup & Communication Stage Guide',
+          badge: 'ECtHR / Strasbourg',
+          description: 'Four-month filing period, Rule 47 compliance, eComms account management, and written observations.'
+        },
+        {
+          slug: 'yatirim-yoluyla-kazanilan-turk-vatandasliginin-iptali-ve-geri-alinmasi',
+          title: 'Revocation & Cancellation of Turkish Citizenship by Investment',
+          badge: 'Administrative Litigation',
+          description: 'Challenging citizenship cancellation decrees under Law No. 5901 Art. 31 before Administrative Courts.'
+        },
+        {
+          slug: 'turkiyede-sinir-disi-karari-ve-idari-gozetim-sureci',
+          title: 'Deportation Orders & Administrative Detention in Türkiye',
+          badge: 'Public Law',
+          description: '7-day annulment lawsuits, detention appeals, and Restriction Code cancellation remedies.'
+        }
+      ]
+    },
+    faqList: {
+      tr: [
+        {
+          question: 'İdare Mahkemesi’nde dava açmak işlemin uygulanmasını kendiliğinden durdurur mu?',
+          answer: 'Genel kural olarak hayır. Sınır dışı kararlarına karşı açılan davalar gibi özel kanun istisnaları dışında, iptal davası açılması idari işlemin yürütmesini otomatik olarak durdurmaz; bunun için ayrıca İYUK m. 27 uyarınca Yürütmenin Durdurulması talep edilmesi ve mahkemenin bu yönde karar vermesi gerekir.'
+        },
+        {
+          question: 'Anayasa Mahkemesi’ne bireysel başvuru yapmadan doğrudan AİHM’e gidilebilir mi?',
+          answer: 'Kural olarak hayır. AİHM içtihatlarına göre Türkiye’de Anayasa Mahkemesi’ne bireysel başvuru etkili bir iç hukuk yoludur. Dolayısıyla AYM başvuru yolu tüketilmeden doğrudan Strazburg’a yapılan başvurular iç hukuk yollarının tüketilmemesi gerekçesiyle kabul edilemez bulunur.'
+        },
+        {
+          question: 'Yurt dışında yaşayan yabancı uyruklular Türkiye’deki idari işlemlere karşı dava açabilir mi?',
+          answer: 'Evet. Türkiye’de menfaati ihlal edilen yabancı gerçek ve tüzel kişiler (örneğin vize/ikamet reddi, tahdit kodu, vatandaşlık iptali veya idari para cezası muhatapları) Türk mahkemelerinde vekil aracılığıyla iptal davası, AYM ve AİHM başvurusu yapabilir.'
+        }
+      ],
+      en: [
+        {
+          question: 'Does filing an administrative annulment lawsuit automatically pause enforcement of the decision?',
+          answer: 'Generally no. Aside from specific statutory exceptions such as deportation lawsuits, filing an annulment action does not automatically suspend the administrative act. You must request a Stay of Execution (Yürütmenin Durdurulması) under İYUK Art. 27 and obtain a court order.'
+        },
+        {
+          question: 'Can an applicant apply directly to the ECtHR without first applying to the Turkish Constitutional Court?',
+          answer: 'Generally no. The ECtHR recognizes the Turkish Constitutional Court individual application as an effective domestic remedy that must be exhausted before lodging an application in Strasbourg.'
+        },
+        {
+          question: 'Can foreign nationals residing abroad challenge Turkish administrative decisions?',
+          answer: 'Yes. Foreign individuals and companies whose legal interests are affected by Turkish public authority acts (such as Restriction Codes, permit denials, citizenship cancellations, or regulatory fines) may file administrative lawsuits and constitutional/ECtHR applications through Turkish counsel.'
+        }
+      ]
+    }
+  },
+
+  'labor-employment-law': {
+    id: 'labor-employment-law',
+    wordCountTarget: '2,100+ words',
+    metaKeywords: [
+      'Turkish Labor Employment Law', 'İş Hukuku', 'İş Kanunu 4857', 'Foreign Employee Rights Turkey',
+      'Law No 6735 Art 23 Fines', 'Mandatory Mediation Labor Turkey', '7036 Sayılı Kanun',
+      'Law No 3201 Overseas Retirement Turkey', 'Yurtdışı Borçlanma', 'Blue Card Social Security',
+      'SGK Service Determination Lawsuit', 'Hizmet Tespiti Davası'
+    ],
+    leadSummary: {
+      tr: '4857 sayılı İş Kanunu, 6735 sayılı Uluslararası İşgücü Kanunu, 7036 sayılı İş Mahkemeleri Kanunu ve 3201 sayılı Yurtdışı Borçlanma Kanunu kapsamında işverenlere ve çalışanlara iş sözleşmeleri, yabancı çalışan hakları, çalışma izni/SGK idari para cezası savunmaları, zorunlu arabuluculuk, iş davaları ve yurt dışı emeklilik süreçlerinde hukuki hizmet sunmaktayız.',
+      en: 'Based in Türkiye and advising clients internationally, we advise employers and employees on Turkish employment contracts and HR compliance under Labour Law No. 4857, foreign employee rights, employer defences against work permit and SGK administrative fines (Law No. 6735 Art. 23), mandatory mediation and labour litigation, and overseas retirement under Law No. 3201.'
+    },
+    sections: {
+      tr: [
+        {
+          title: '1. İş Sözleşmeleri, İK Uyumu ve Fesih Süreçleri Danışmanlığı',
+          subtitle: '4857 Sayılı İş Kanunu Kapsamında Önleyici İşveren ve Yönetici Danışmanlığı',
+          paragraphs: [
+            'Türkiye’de faaliyet gösteren yerli ve yabancı sermayeli şirketlerin iş uyuşmazlıklarından ve yüksek tazminat risklerinden korunması için iş ilişkilerinin başlangıcından sona ermesine kadar 4857 sayılı İş Kanunu ve Yargıtay içtihatlarına uygun belgelenmesi esastır. Özellikle yabancı uyruklu üst düzey yöneticiler, uzaktan (remote) çalışan personel ve belirli/belirsiz süreli iş sözleşmelerinde çift dilli ve mevzuata tam uyumlu sözleşme kurguları büyük önem taşır.',
+            'Şirket içi disiplin yönetmelikleri, uzaktan çalışma sözleşmeleri, gizlilik ve rekabet yasağı (TBK m. 444–447) taahhütnameleri, performans değerlendirme ve savunma alma prosedürleri ile ikale (karşılıklı sonlandırma) sözleşmelerinin hukuka uygun hazırlanması süreçlerinde danışmanlık sunmaktayız.'
+          ],
+          bulletPoints: [
+            {
+              title: 'İş Sözleşmeleri, Uzaktan Çalışma ve Rekabet Yasağı Kurgusu',
+              description: 'Belirli/belirsiz süreli iş sözleşmeleri, hibrit/uzaktan çalışma protokolleri, prim/bonus esasları ile geçerli yer, süre ve konu sınırlı rekabet yasağı hükümleri.',
+              statuteRef: '4857 sayılı İş Kanunu m. 8–14; TBK m. 444–447'
+            },
+            {
+              title: 'Geçerli ve Haklı Nedenle Fesih ile İkale Sözleşmeleri',
+              description: 'İş güvencesi kapsamındaki çalışanlarda savunma alma, yazılı fesih bildirimi, makul yarar kriterine uygun ikale protokolleri ve toplu işten çıkarma prosedürleri.',
+              statuteRef: '4857 sayılı İş Kanunu m. 18–25 & m. 29'
+            }
+          ]
+        },
+        {
+          title: '2. Yabancı Çalışan Hakları, Kayıt Dışı Çalışma ve 6735 Sayılı Kanun Cezalarına Savunma',
+          subtitle: 'Çalışma İzni İhlalleri, 6735 Sayılı Kanun m. 23 ve 5510 Sayılı Kanun SGK Yaptırımları',
+          paragraphs: [
+            'Türkiye’de çalışan yabancı uyrukluların çalışma izni ve SGK bildirimlerinin usulüne uygun yapılmaması halinde hem işverenler hem de yabancı çalışanlar bakımından ağır idari yaptırımlar doğmaktadır. 6735 sayılı Uluslararası İşgücü Kanunu m. 23 uyarınca çalışma izni olmaksızın yabancı çalıştıran işverenlere her bir yabancı için yüksek tutarlı idari para cezası kesilmekte; ayrıca yabancının ve varsa ailesinin sınır dışı (konaklama, dönüş ve sağlık) masrafları işverenden tahsil edilmektedir.',
+            'Diğer yandan, Yargıtay’ın yerleşik içtihatları uyarınca çalışma izni bulunmadan çalıştırılan bir yabancı çalışanın iş sözleşmesinin geçersizliği, fiilen çalışılmış dönemlere ilişkin ücret, fazla mesai, kıdem/ihbar tazminatı ve iş kazası haklarını talep etmesine engel teşkil etmez. Hem hakları ihlal edilen yabancı çalışanların tazminat taleplerinde hem de haksız veya usulsüz tespitlerle 6735 sayılı Kanun m. 23 veya SGK (5510 sayılı Kanun) idari para cezasına maruz kalan işverenlerin itiraz ve iptal davalarında hukuki temsil sunmaktayız.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Yabancı Çalışanların Ücret, Tazminat ve İş Kazası Hakları',
+              description: 'Çalışma izinli veya kayıt dışı çalıştırılmış yabancı işçilerin ödenmeyen maaş, fazla çalışma, yıllık izin, kıdem/ihbar tazminatı ve iş kazası alacaklarının takibi.',
+              statuteRef: '4857 sayılı İş Kanunu; 5510 sayılı Kanun'
+            },
+            {
+              title: '6735 Sayılı Kanun m. 23 ve SGK İdari Para Cezalarına İtiraz',
+              description: 'Çalışma izinsiz çalıştırma tutanaklarına, SGK sigortasız işçi tespitlerine ve idari para cezalarına karşı süresinde idari itiraz ve mahkeme iptal davalarının yürütülmesi.',
+              statuteRef: '6735 sayılı Kanun m. 23; 5510 sayılı Kanun m. 102'
+            }
+          ],
+          calloutBox: {
+            type: 'warning',
+            title: '6735 Sayılı Kanun Kapsamında Tekrar Eden İhlallerde Katlanan Yaptırımlar',
+            content: 'Çalışma izni olmaksızın yabancı çalıştırılması fiilinin tekrarı halinde 6735 sayılı Kanun m. 23 uyarınca idari para cezaları bir kat artırılarak uygulanır ve işverenin gelecekteki yabancı personel çalışma izni başvuruları olumsuz etkilenebilir.'
+          }
+        },
+        {
+          title: '3. Zorunlu Arabuluculuk (7036 Sayılı Kanun) ve İş Mahkemesi Davaları',
+          subtitle: 'İşe İade, Kıdem-İhbar Tazminatı, Fazla Mesai ve İş Kazası Davaları',
+          paragraphs: [
+            '7036 sayılı İş Mahkemeleri Kanunu m. 3 uyarınca kanuna, bireysel veya toplu iş sözleşmesine dayanan işçi veya işveren alacakları ile işe iade taleplerinde dava açılmadan önce arabulucuya başvurulması zorunlu dava şartıdır. İşe iade taleplerinde fesih bildiriminin tebliğinden itibaren 1 aylık hak düşürücü süre içinde arabulucuya başvurulması gerekir.',
+            'Zorunlu arabuluculuk toplantılarında hem işverenleri hem de çalışanları temsil etmekte; uzlaşma sağlanamaması halinde İş Mahkemeleri nezdinde işe iade, kıdem ve ihbar tazminatı, fazla çalışma, UBGT, yıllık izin ücreti ve iş kazasından doğan maddi-manevi tazminat davalarını yürütmekteyiz.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Dava Şartı Arabuluculuk ve Sulh Protokolleri',
+              description: 'Alacak kalemlerinin mevzuata göre hesaplanması, arabuluculuk müzakerelerinin yürütülmesi ve icra edilebilir nitelikte son tutanakların düzenlenmesi.',
+              statuteRef: '7036 sayılı İş Mahkemeleri Kanunu m. 3'
+            },
+            {
+              title: 'İşe İade, İşçilik Alacakları ve İş Kazası Davaları',
+              description: 'Geçersiz feshe karşı işe iade davaları, kıdem-ihbar-fazla mesai alacak davaları ile iş kazası ve meslek hastalığı kaynaklı tazminat yargılamaları.',
+              statuteRef: '4857 sayılı İş Kanunu m. 20–21; 6098 sayılı TBK m. 417'
+            }
+          ]
+        },
+        {
+          title: '4. Yurt Dışı Borçlanma ile Emeklilik (3201 Sayılı Kanun) ve SGK Hizmet Tespiti',
+          subtitle: 'Yurt Dışındaki Türk Vatandaşları ve Mavi Kart (5901 Sayılı Kanun) Sahiplerinin Sosyal Güvenlik Hakları',
+          paragraphs: [
+            'İngiltere ve diğer ülkelerde yaşayan Türk vatandaşları ile doğumla Türk vatandaşı olup çıkma izniyle vatandaşlıktan ayrılan Mavi Kart (5901 sayılı Kanun) sahipleri, 3201 sayılı Kanun kapsamında yurt dışında geçen çalışma ve ev kadınlığı sürelerini borçlanarak Türkiye’den emekli olma imkânına sahiptir. Özellikle Mavi Kart sahiplerinin Türk vatandaşı olarak geçirdikleri dönemlerin borçlanılması, ikili sosyal güvenlik sözleşmeleri kapsamındaki sigorta başlangıç tarihinin tespiti ve reddedilen başvurulara karşı İş Mahkemesi davaları uygulamada teknik hukuki takip gerektirir.',
+            'Ayrıca Türkiye’de fiilen çalıştığı halde SGK’ya hiç bildirilmeyen veya gerçek ücretinden düşük bildirilen çalışanlar adına 5510 sayılı Kanun m. 86 uyarınca 5 yıllık hak düşürücü süre içinde Hizmet Tespiti Davaları yürütmekteyiz.'
+          ],
+          bulletPoints: [
+            {
+              title: '3201 Sayılı Kanun Yurt Dışı Borçlanma ve Sigorta Başlangıç Davaları',
+              description: 'Yurt dışındaki çalışma sürelerinin borçlanılması, Türkiye–İngiltere ve Avrupa ikili sosyal güvenlik sözleşmelerine dayalı sigorta başlangıcı tespiti ve Mavi Kartlıların emeklilik davaları.',
+              statuteRef: '3201 sayılı Kanun; 5901 sayılı Kanun m. 28'
+            },
+            {
+              title: 'SGK Hizmet Tespiti ve Prim Eksikliği Davaları',
+              description: 'Sigortasız çalıştırılan veya maaşı eksik bildirilen çalışanların gerçek hizmet süreleri ile prime esas kazançlarının yargı kararıyla tespiti.',
+              statuteRef: '5510 sayılı Kanun m. 86/9'
+            }
+          ],
+          calloutBox: {
+            type: 'advisory',
+            title: 'İşe İade ve Hizmet Tespiti Davalarında Hak Düşürücü Süreler',
+            content: 'İşe iade talebinde fesih bildiriminin tebliğinden itibaren 1 ay içinde arabulucuya, anlaşmama tutanağından itibaren 2 hafta içinde İş Mahkemesi’ne başvurulmalıdır. Hizmet tespiti davaları ise kural olarak hizmetin geçtiği yılın sonundan itibaren 5 yıl içinde açılabilir.'
+          }
+        }
+      ],
+      en: [
+        {
+          title: '1. Employment Contracts, HR Policies & Termination Advisory',
+          subtitle: 'Preventive Employer & Executive Advisory Under Labour Law No. 4857',
+          paragraphs: [
+            'To manage legal risk and prevent costly disputes in Türkiye, domestic and foreign-owned employers must document employment relationships from onboarding through termination in strict accordance with Labour Law No. 4857 and Turkish Court of Cassation jurisprudence. Bilingual, legally compliant structures are particularly important for expatriate executives, remote or hybrid employees, and multinational subsidiaries.',
+            'We draft and audit fixed-term and indefinite-term employment agreements, remote work addenda, confidentiality and post-termination non-compete covenants (TCO Arts. 444–447), workplace disciplinary policies, written defence and valid-cause termination notices, and mutual termination agreements (ikale).'
+          ],
+          bulletPoints: [
+            {
+              title: 'Employment Agreements, Remote Work & Non-Compete Covenants',
+              description: 'Drafting bilingual employment contracts, remote/hybrid work arrangements, bonus policies, and enforceable time/geography-limited non-compete clauses.',
+              statuteRef: 'Labour Law No. 4857 Arts. 8–14; TCO Arts. 444–447'
+            },
+            {
+              title: 'Compliant Terminations & Mutual Separation Agreements (İkale)',
+              description: 'Guiding employers through written defence procedures, valid or just-cause dismissals, reasonable-benefit mutual termination packages, and collective redundancy notifications.',
+              statuteRef: 'Labour Law No. 4857 Arts. 18–25 & 29'
+            }
+          ]
+        },
+        {
+          title: '2. Foreign Employee Rights & Employer Defence Against Work Permit / SGK Fines',
+          subtitle: 'Compliance & Remedies Under International Labour Force Law No. 6735 Art. 23 & Law No. 5510',
+          paragraphs: [
+            'Employing foreign nationals in Türkiye without a valid work permit or proper Social Security Institution (SGK) registration exposes both employers and foreign workers to severe regulatory consequences. Under Article 23 of Law No. 6735 on International Labour Force, employers face substantial per-employee administrative fines, escalated penalties for repeat violations, and statutory liability for the foreign worker’s deportation, accommodation, and medical costs.',
+            'At the same time, established Turkish case law confirms that the absence of a work permit does not extinguish a foreign worker’s right to claim earned wages, overtime, severance/notice compensation, or workplace accident damages for actual work performed. We represent foreign employees pursuing unpaid entitlements and defend employers challenging unlawful or procedurally flawed Law No. 6735 Art. 23 and SGK (Law No. 5510) administrative fines.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Foreign Employee Entitlements & Unregistered Work Claims',
+              description: 'Pursuing unpaid salary, overtime, annual leave, severance/notice pay, and occupational injury claims for permitted or unregistered foreign workers.',
+              statuteRef: 'Labour Law No. 4857; Law No. 5510'
+            },
+            {
+              title: 'Employer Defence Against Law No. 6735 Art. 23 & SGK Fines',
+              description: 'Filing administrative objections and judicial appeals against unauthorized foreign employment fines, SGK inspection reports, and social security premium assessments.',
+              statuteRef: 'Law No. 6735 Art. 23; Law No. 5510 Art. 102'
+            }
+          ],
+          calloutBox: {
+            type: 'warning',
+            title: 'Escalating Employer Sanctions Under Law No. 6735 Art. 23',
+            content: 'Repeat breaches of unauthorized foreign employment rules under Law No. 6735 Art. 23 double the statutory administrative fine per worker and can jeopardize future work permit applications submitted by the company.'
+          }
+        },
+        {
+          title: '3. Mandatory Mediation (Law No. 7036) & Labour Court Litigation',
+          subtitle: 'Reinstatement Lawsuits, Severance/Overtime Claims & Occupational Accident Disputes',
+          paragraphs: [
+            'Under Article 3 of Labour Courts Law No. 7036, mandatory pre-litigation mediation is a statutory condition precedent before filing lawsuits for statutory or contractual employment receivables and reinstatement (işe iade) claims. For reinstatement claims, the employee must apply for mediation within one month of receiving the termination notice.',
+            'We represent both employers and employees during mandatory mediation sessions and, where settlement is not reached, before Turkish Labour Courts in reinstatement lawsuits, severance and notice pay disputes, overtime and annual leave claims, and workplace accident compensation proceedings.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Mandatory Pre-Litigation Mediation Representation',
+              description: 'Auditing statutory entitlement calculations, negotiating enforceable settlement minutes, and protecting clients against invalid waiver defects.',
+              statuteRef: 'Labour Courts Law No. 7036 Art. 3'
+            },
+            {
+              title: 'Reinstatement, Employment Receivables & Workplace Accident Litigation',
+              description: 'Handling invalid dismissal reinstatement actions, severance/notice/overtime lawsuits, and employer/employee claims arising from occupational injuries.',
+              statuteRef: 'Labour Law No. 4857 Arts. 20–21; TCO Art. 417'
+            }
+          ]
+        },
+        {
+          title: '4. Overseas Retirement (Law No. 3201), Blue Card Social Security & SGK Service Determination',
+          subtitle: 'Overseas Service Borrowing & Social Security Litigation Under Law No. 5510',
+          paragraphs: [
+            'Turkish nationals residing in the UK and abroad—as well as Blue Card (Law No. 5901) holders who renounced Turkish citizenship with official exit permission—may qualify for Turkish pension entitlements by borrowing overseas employment or qualifying periods under Law No. 3201. We assist clients with eligibility assessments, bilateral social security treaty insurance start-date recognition (such as under the Türkiye–UK Social Security Convention), and Labour Court actions challenging rejected SGK pension applications.',
+            'We also represent employees in SGK Service Determination Lawsuits (Hizmet Tespiti Davaları) under Article 86 of Law No. 5510 to establish unreported employment periods or underdeclared salaries before the five-year statutory limitation period expires.'
+          ],
+          bulletPoints: [
+            {
+              title: 'Overseas Borrowing & Blue Card Retirement Proceedings (Law No. 3201)',
+              description: 'Advising overseas Turkish citizens and Blue Card (Law No. 5901) holders on Law No. 3201 borrowing calculations, bilateral treaty start-date recognition, and SGK pension litigation.',
+              statuteRef: 'Law No. 3201; Law No. 5901 Art. 28'
+            },
+            {
+              title: 'SGK Service Determination & Underdeclared Wage Lawsuits',
+              description: 'Litigating before Turkish Labour Courts to record unannounced employment periods and true gross salaries for social security and pension purposes.',
+              statuteRef: 'Social Security Law No. 5510 Art. 86/9'
+            }
+          ],
+          calloutBox: {
+            type: 'advisory',
+            title: 'Key Statutory Deadlines in Turkish Labour & SGK Disputes',
+            content: 'Reinstatement mediation must be initiated within 1 month of termination notice (followed by a 2-week court filing window if unresolved). SGK Service Determination lawsuits must generally be filed within 5 years from the end of the calendar year in which the unreported service occurred.'
+          }
+        }
+      ]
+    },
+    relatedArticles: {
+      tr: [
+        {
+          slug: 'turkiyede-calisma-izni-basvurusu-nasil-yapilir',
+          title: 'Türkiye’de Çalışma İzni Başvurusu Nasıl Yapılır?',
+          badge: 'Çalışma İzni',
+          description: '6735 sayılı Kanun kriterleri, işveren yükümlülükleri, SGK kaydı ve idari yaptırımlar.'
+        },
+        {
+          slug: 'mavi-kart-miras-calisma-sosyal-guvenlik-haklari',
+          title: 'Mavi Kart Sahiplerinin Miras, Çalışma ve Sosyal Güvenlik Hakları',
+          badge: 'Mavi Kart & SGK',
+          description: 'Mavi Kart sahiplerinin çalışma izni muafiyeti, 3201 sayılı Kanun ve yurt dışı emeklilik hakları.'
+        },
+        {
+          slug: 'corporate-governance-in-the-digital-age',
+          title: 'Dijital Çağda Kurumsal Yönetim, Uyum ve Şirketler Hukuku',
+          badge: 'Kurumsal Uyum',
+          description: 'Şirket yöneticilerinin yasal sorumlulukları ve kurumsal iş/İK uyum politikaları.'
+        }
+      ],
+      en: [
+        {
+          slug: 'turkiyede-calisma-izni-basvurusu-nasil-yapilir',
+          title: 'How to Apply for a Turkish Work Permit: Employer & Employee Guide',
+          badge: 'Work Permits',
+          description: 'Law No. 6735 eligibility criteria, employer quotas, SGK registration, and compliance penalties.'
+        },
+        {
+          slug: 'mavi-kart-miras-calisma-sosyal-guvenlik-haklari',
+          title: 'Blue Card Inheritance, Work & Social Security Rights in Türkiye',
+          badge: 'Blue Card & SGK',
+          description: 'Work permit exemptions and overseas retirement entitlements for Blue Card (Law No. 5901) holders.'
+        },
+        {
+          slug: 'corporate-governance-in-the-digital-age',
+          title: 'Corporate Governance in the Digital Era: Fiduciary Compliance',
+          badge: 'Corporate HR',
+          description: 'Director liability, internal directives, and employment compliance frameworks in Türkiye.'
+        }
+      ]
+    },
+    faqList: {
+      tr: [
+        {
+          question: 'Çalışma izni olmadan çalıştırılan yabancı işçi ödenmeyen ücretini ve tazminatını talep edebilir mi?',
+          answer: 'Evet. Yargıtay uygulamasına göre çalışma izninin bulunmaması işverenin idari yaptırım sorumluluğunu doğurur; ancak yabancı işçinin fiilen çalıştığı dönemlere ait ücret, fazla mesai ve tazminat haklarını talep etmesine engel değildir.'
+        },
+        {
+          question: 'İşten çıkarılan bir çalışan işe iade davasını ne kadar sürede açmalıdır?',
+          answer: 'İş güvencesi şartlarını (en az 30 işçi çalıştıran işyeri ve en az 6 ay kıdem) sağlayan çalışan, fesih bildiriminin tebliğinden itibaren 1 ay içinde zorunlu arabulucuya başvurmalıdır. Arabuluculukta anlaşma sağlanamazsa son tutanağın düzenlendiği tarihten itibaren 2 hafta içinde İş Mahkemesi’nde dava açılabilir.'
+        },
+        {
+          question: 'Mavi Kart (5901 sayılı Kanun) sahipleri 3201 sayılı Kanun kapsamında Türkiye’den emekli olabilir mi?',
+          answer: 'Mavi Kart sahipleri, Türk vatandaşı olarak yurt dışında geçirdikleri çalışma ve kanunen borçlanılabilecek süreleri 3201 sayılı Kanun çerçevesinde borçlanarak Türkiye’den emeklilik haklarını kullanabilir; SGK tarafından reddedilen veya sigorta başlangıcı kabul edilmeyen dosyalarda İş Mahkemesi nezdinde dava açılabilir.'
+        }
+      ],
+      en: [
+        {
+          question: 'Can a foreign worker employed without a work permit claim unpaid wages and severance in Türkiye?',
+          answer: 'Yes. Under established Turkish Court of Cassation jurisprudence, lack of a work permit triggers administrative penalties against the employer under Law No. 6735, but does not prevent the foreign worker from claiming unpaid salary, overtime, and statutory employment compensation for work actually performed.'
+        },
+        {
+          question: 'What is the deadline for filing a reinstatement (işe iade) claim after dismissal in Türkiye?',
+          answer: 'Employees covered by job security provisions (workplaces with 30+ employees and at least 6 months of tenure) must apply for mandatory mediation within 1 month of receiving the termination notice. If mediation does not settle, the lawsuit must be filed within 2 weeks of the final mediation minutes.'
+        },
+        {
+          question: 'Can Blue Card (Law No. 5901) holders qualify for Turkish retirement under Law No. 3201?',
+          answer: 'Yes. Blue Card holders may borrow qualifying overseas periods spent while holding Turkish citizenship under Law No. 3201 and rely on applicable bilateral social security treaties. Where SGK rejects an application or treaty start date, judicial review is available before Turkish Labour Courts.'
+        }
+      ]
+    }
   }
 };
+

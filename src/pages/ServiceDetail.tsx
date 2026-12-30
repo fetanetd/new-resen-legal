@@ -142,10 +142,10 @@ export default function ServiceDetail() {
                 {/* Core Practice Highlights */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
                   {(service.bullets?.[i18n.language] || service.bullets?.['en'] || [
-                    'Strategic Case Assessment',
-                    'Regulatory Compliance Audit',
-                    'High-Stakes Representation',
-                    'Cross-Border Legal Architecture'
+                    'Legal Assessment & Document Review',
+                    'Regulatory Compliance Advisory',
+                    'Court & Administrative Representation',
+                    'Cross-Border Procedural Coordination'
                   ]).map((feature) => (
                     <div key={feature} className="flex items-center gap-3 p-4 bg-white border border-brand-navy/5 rounded-sm shadow-2xs">
                       <CheckCircle2 className="w-5 h-5 text-brand-gold shrink-0" />
@@ -321,8 +321,8 @@ export default function ServiceDetail() {
                   </p>
                   <p className="text-xs text-brand-navy/55 font-light leading-relaxed">
                     {lang === 'tr' 
-                      ? 'Resen Hukuk, her müvekkil dosyasında çok dilli uzman kadrosu ile mevzuatın ötesine geçerek yargı içtihatlarını ve idari dinamikleri lehe sonuç alacak şekilde koordine eder.' 
-                      : 'Resen Legal coordinates judicial jurisprudence and administrative enforcement with cross-border precision to achieve decisive client outcomes.'}
+                      ? 'Resen Hukuk, her dosyada yürürlükteki mevzuatı, yerleşik yargı içtihatlarını ve idari usulleri birlikte değerlendirerek şeffaf ve yapılandırılmış hukuki danışmanlık sunar.' 
+                      : 'Resen Legal reviews applicable Turkish legislation, judicial precedent, and administrative procedure in each matter to provide clear, structured legal counsel.'}
                   </p>
                 </div>
 
@@ -378,7 +378,7 @@ export default function ServiceDetail() {
                   {t('serviceDetail.consultationSubtext', { service: title })}
                 </p>
                 <Link 
-                  to="/#contact" 
+                  to="/contact/" 
                   className="w-full bg-brand-gold text-white font-bold uppercase tracking-widest text-xs py-4 px-6 flex items-center justify-center gap-2 hover:bg-brand-gold/90 transition-all rounded-xs shadow-sm hover:shadow-md"
                 >
                   {t('serviceDetail.discussMatter')} <ChevronRight className="w-4 h-4" />
