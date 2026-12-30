@@ -113,9 +113,9 @@ export default function ServiceDetail() {
       <main className="pt-32 pb-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           {/* Breadcrumbs / Back button */}
-          <Link to="/" className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-gray-400 hover:text-brand-navy transition-colors mb-12">
+          <Link to="/services/" className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-gray-400 hover:text-brand-navy transition-colors mb-12">
             <ArrowLeft className="w-4 h-4" />
-            {t('serviceDetail.backToHome')}
+            {lang === 'tr' ? 'HİZMETLERE DÖN' : 'BACK TO SERVICES'}
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
