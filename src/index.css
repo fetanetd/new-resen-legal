@@ -35,6 +35,12 @@
   }
 }
 
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
 .rtl {
   direction: rtl;
 }
+
