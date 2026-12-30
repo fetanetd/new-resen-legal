@@ -289,7 +289,7 @@ export default function Blog() {
                     {getTranslation(post.title, i18n.language, post.language)}
                   </h3>
 
-                  <p className="text-sm text-brand-navy/60 font-light leading-relaxed line-clamp-3 mb-4 flex-grow text-justify rtl:text-right">
+                  <p className="text-sm text-brand-navy/60 font-light leading-relaxed line-clamp-3 mb-4 flex-grow text-left rtl:text-right">
                     {getTranslation(post.excerpt, i18n.language, post.language)}
                   </p>
 
