@@ -936,7 +936,7 @@ async function main() {
                 <div class="mt-12 bg-white p-8 border border-brand-navy/5 rounded-sm shadow-sm">
                   <h3 class="text-2xl font-serif text-brand-navy mb-4">Our Methodology</h3>
                   <p class="text-gray-600 font-light leading-relaxed mb-4">
-                    We handle the matters that matter through a rigorous, four-stage process that combines in-depth research, multi-disciplinary consultation, and aggressive advocacy. Whether you are an enterprise seeking global stability or an individual navigating life-changing transitions, our counsel is direct, diligent, and future-proof.
+                    We handle the matters that matter through a rigorous, four-stage process that combines in-depth research, multi-disciplinary consultation, and diligent advocacy. Whether you are an enterprise seeking global stability or an individual navigating life-changing transitions, our counsel is direct, diligent, and future-proof.
                   </p>
                   <p class="text-gray-600 font-light leading-relaxed">
                     Based in Türkiye, advising and representing UK and overseas clients on Turkish law, our multidisciplinary team ensures full compliance with Turkish administrative law, international treaties, and regulatory frameworks.
