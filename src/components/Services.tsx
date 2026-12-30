@@ -8,7 +8,11 @@ import { getTranslation } from '../lib/utils';
 import { useFirestoreCollectionOnce } from '../hooks/useFirestoreData';
 import { Service } from '../types';
 
-export default function Services() {
+interface ServicesProps {
+  hideHeader?: boolean;
+}
+
+export default function Services({ hideHeader = false }: ServicesProps) {
   const { t, i18n } = useTranslation();
   const { data: firestoreServices, loading } = useFirestoreCollectionOnce<Service>('services');
 
@@ -23,14 +27,16 @@ export default function Services() {
   }, [firestoreServices]);
 
   return (
-    <section id="services" className="py-24 bg-bg-deep transition-colors duration-300">
+    <section id="services" className={hideHeader ? "py-16 md:py-20 bg-bg-deep transition-colors duration-300" : "py-24 bg-bg-deep transition-colors duration-300"}>
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-serif text-brand-navy mb-4">
-            {t('nav.services')}
-          </h2>
-          <div className="w-12 h-1 bg-brand-gold mx-auto" />
-        </div>
+        {!hideHeader && (
+          <div className="text-center mb-20">
+            <h2 className="text-4xl md:text-5xl font-serif text-brand-navy mb-4">
+              {t('nav.services')}
+            </h2>
+            <div className="w-12 h-1 bg-brand-gold mx-auto" />
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {services.map((service, index) => {

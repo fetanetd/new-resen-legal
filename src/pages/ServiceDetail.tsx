@@ -125,7 +125,7 @@ export default function ServiceDetail() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="text-brand-gold text-xs uppercase tracking-[0.4em] font-medium mb-4">
+                <div className="text-[#8a6f30] text-xs uppercase tracking-[0.4em] font-semibold mb-4">
                   {t('serviceDetail.expertPracticeArea')}
                 </div>
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif text-brand-navy mb-8 leading-tight">
@@ -157,25 +157,30 @@ export default function ServiceDetail() {
                 {/* Priority In-Depth Extended Sections (900-1,500 words) */}
                 {priorityDetail ? (
                   <div className="space-y-12 text-left">
-                    {priorityDetail.sections[lang].map((section, idx) => (
+                    {priorityDetail.sections[lang].map((section, idx) => {
+                      const numMatch = section.title.match(/^(\d+)\.\s*/);
+                      const sectionNumber = String(numMatch ? Number(numMatch[1]) : idx + 1).padStart(2, '0');
+                      const cleanTitle = section.title.replace(/^\d+\.\s*/, '');
+
+                      return (
                       <section key={idx} className="bg-white p-7 sm:p-9 border border-brand-navy/5 rounded-sm shadow-xs space-y-6">
                         <div className="border-b border-brand-navy/10 pb-4">
-                          <h2 className="text-2xl sm:text-3xl font-serif text-brand-navy font-bold tracking-tight">
-                            {section.title}
+                          <p className="font-sans tabular-nums text-xs uppercase tracking-widest font-semibold text-[#8a6f30] mb-2">
+                            {section.subtitle ? `${sectionNumber} · ${section.subtitle}` : sectionNumber}
+                          </p>
+                          <h2 className="text-2xl sm:text-3xl font-serif text-brand-navy font-medium leading-snug">
+                            {cleanTitle}
                           </h2>
-                          {section.subtitle && (
-                            <p className="text-xs uppercase tracking-widest font-semibold text-brand-gold mt-1.5">
-                              {section.subtitle}
-                            </p>
-                          )}
                         </div>
 
-                        <div className="space-y-4 text-brand-navy/85 font-light text-[15px] sm:text-[16px] leading-relaxed">
-                          {section.paragraphs.map((p, pIdx) => (
-                            <p key={pIdx} className="m-0">
-                              {p}
-                            </p>
-                          ))}
+                        <div className="text-[#1B2220] font-normal text-[15px] sm:text-[15.5px] leading-[1.75]">
+                          {section.paragraphs
+                            .flatMap((p) => p.split(/\n+/).map((part) => part.trim()).filter(Boolean))
+                            .map((paragraph, pIdx) => (
+                              <p key={pIdx} className="mb-4 last:mb-0">
+                                {paragraph}
+                              </p>
+                            ))}
                         </div>
 
                         {section.calloutBox && (
@@ -192,14 +197,14 @@ export default function ServiceDetail() {
                               ) : section.calloutBox.type === 'strategy' ? (
                                 <ShieldCheck className="w-5 h-5 text-blue-600" />
                               ) : (
-                                <Lightbulb className="w-5 h-5 text-brand-gold" />
+                                <Lightbulb className="w-5 h-5 text-[#8a6f30]" />
                               )}
                             </div>
                             <div>
-                              <h5 className="text-xs font-bold uppercase tracking-wider mb-1">
+                              <h5 className="text-xs sm:text-[13px] font-semibold uppercase tracking-wider mb-1.5">
                                 {section.calloutBox.title}
                               </h5>
-                              <p className="text-xs sm:text-sm leading-relaxed opacity-90 m-0">
+                              <p className="text-[14px] font-normal text-[#1B2220]/85 leading-[1.7] m-0">
                                 {section.calloutBox.content}
                               </p>
                             </div>
@@ -207,20 +212,22 @@ export default function ServiceDetail() {
                         )}
 
                         {section.bulletPoints && section.bulletPoints.length > 0 && (
-                          <div className="grid grid-cols-1 gap-3 pt-2">
+                          <div className="grid grid-cols-1 gap-3.5 pt-2">
                             {section.bulletPoints.map((bp, bpIdx) => (
-                              <div key={bpIdx} className="p-3.5 bg-brand-offwhite/50 border border-brand-navy/5 rounded-sm flex items-start gap-3">
-                                <span className="text-brand-gold font-bold text-sm mt-0.5">▪</span>
-                                <div>
-                                  <div className="text-xs font-bold text-brand-navy flex items-center gap-2">
-                                    <span>{bp.title}</span>
+                              <div key={bpIdx} className="p-4 bg-brand-offwhite/50 border border-brand-navy/5 rounded-sm flex items-start gap-3">
+                                <span className="text-[#8a6f30] font-bold text-sm mt-0.5 shrink-0">▪</span>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5">
+                                    <span className="text-[14px] sm:text-[15px] font-semibold text-brand-navy leading-snug">
+                                      {bp.title}
+                                    </span>
                                     {bp.statuteRef && (
-                                      <span className="text-[9px] font-mono font-normal text-brand-gold bg-brand-gold/10 px-1.5 py-0.5 rounded-xs">
+                                      <span className="inline-block self-start shrink-0 text-[11px] font-mono font-medium text-[#8a6f30] bg-[#8a6f30]/10 px-2 py-0.5 rounded-xs">
                                         {bp.statuteRef}
                                       </span>
                                     )}
                                   </div>
-                                  <p className="text-xs text-brand-navy/70 leading-relaxed mt-1 m-0">
+                                  <p className="text-[14px] font-normal text-[#1B2220]/85 leading-relaxed mt-1.5 m-0">
                                     {bp.description}
                                   </p>
                                 </div>
@@ -229,23 +236,24 @@ export default function ServiceDetail() {
                           </div>
                         )}
                       </section>
-                    ))}
+                      );
+                    })}
 
                     {/* Curated Service-Specific Related Research Articles */}
                     {priorityDetail.relatedArticles[lang].length > 0 && (
                       <div className="mt-14 pt-10 border-t border-brand-navy/10">
-                        <div className="flex items-start justify-between mb-6">
+                        <div className="flex items-start justify-between mb-6 gap-4">
                           <div>
-                            <div className="text-brand-gold text-[10px] uppercase tracking-widest font-extrabold mb-1">
+                            <div className="text-[#8a6f30] text-[11px] uppercase tracking-widest font-bold mb-1">
                               {lang === 'tr' ? 'HUKUKİ REHBERLER & MAKALELER' : 'CONNECTED LEGAL RESEARCH'}
                             </div>
-                            <h3 className="text-2xl font-serif text-brand-navy font-bold">
+                            <h3 className="text-2xl font-serif text-brand-navy font-medium leading-snug">
                               {lang === 'tr' ? 'Bu Alanla İlgili Derinlemesine İncelemelerimiz' : 'Specialized Publications & Guides for this Practice'}
                             </h3>
                           </div>
                           <Link 
                             to="/blog/"
-                            className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-brand-gold hover:text-brand-navy transition-colors shrink-0 mt-0.5"
+                            className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#8a6f30] hover:text-brand-navy transition-colors shrink-0 mt-0.5"
                           >
                             <span>{lang === 'tr' ? 'Tüm Makaleler' : 'All Articles'}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -259,16 +267,16 @@ export default function ServiceDetail() {
                               to={`/blog/${art.slug}/`}
                               className="group block p-6 bg-white border border-brand-navy/10 rounded-sm shadow-xs hover:border-brand-gold hover:shadow-md transition-all duration-300"
                             >
-                              <span className="inline-block px-2.5 py-0.5 text-[9px] uppercase tracking-wider font-extrabold text-brand-gold bg-brand-gold/10 rounded-xs mb-3">
+                              <span className="inline-block px-2.5 py-0.5 text-[11px] uppercase tracking-wider font-semibold text-[#8a6f30] bg-[#8a6f30]/10 rounded-xs mb-3">
                                 {art.badge}
                               </span>
-                              <h4 className="text-base font-serif font-bold text-brand-navy group-hover:text-brand-gold transition-colors leading-snug mb-2">
+                              <h4 className="text-base font-serif font-semibold text-brand-navy group-hover:text-[#8a6f30] transition-colors leading-snug mb-2">
                                 {art.title}
                               </h4>
-                              <p className="text-xs text-brand-navy/60 font-light leading-relaxed mb-4 line-clamp-2">
+                              <p className="text-[14px] text-[#1B2220]/80 font-normal leading-relaxed mb-4 line-clamp-2">
                                 {art.description}
                               </p>
-                              <span className="text-[10px] uppercase tracking-widest font-bold text-brand-gold flex items-center gap-1">
+                              <span className="text-[11px] uppercase tracking-widest font-bold text-[#8a6f30] flex items-center gap-1">
                                 {lang === 'tr' ? 'Makaleyi İncele' : 'Read Article'} →
                               </span>
                             </Link>
@@ -280,20 +288,20 @@ export default function ServiceDetail() {
                     {/* Frequently Addressed Legal Questions */}
                     {priorityDetail.faqList[lang].length > 0 && (
                       <div className="mt-14 pt-10 border-t border-brand-navy/10">
-                        <div className="text-brand-gold text-[10px] uppercase tracking-widest font-extrabold mb-1">
+                        <div className="text-[#8a6f30] text-[11px] uppercase tracking-widest font-bold mb-1">
                           {lang === 'tr' ? 'HUKUKİ SSS' : 'LEGAL FAQ'}
                         </div>
-                        <h3 className="text-2xl font-serif text-brand-navy font-bold mb-6">
+                        <h3 className="text-2xl font-serif text-brand-navy font-medium leading-snug mb-6">
                           {lang === 'tr' ? 'Sıkça Sorulan Hukuki Sorular' : 'Frequently Addressed Matters'}
                         </h3>
                         <div className="space-y-4">
                           {priorityDetail.faqList[lang].map((faq, fIdx) => (
                             <div key={fIdx} className="p-6 bg-white border border-brand-navy/10 rounded-sm shadow-2xs">
-                              <h4 className="text-sm sm:text-base font-bold text-brand-navy flex items-start gap-2.5 mb-2">
-                                <HelpCircle className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
+                              <h4 className="text-[15px] sm:text-base font-semibold text-brand-navy flex items-start gap-2.5 mb-2 leading-snug">
+                                <HelpCircle className="w-4 h-4 text-[#8a6f30] shrink-0 mt-1" />
                                 <span>{faq.question}</span>
                               </h4>
-                              <p className="text-xs sm:text-sm text-brand-navy/70 leading-relaxed font-light pl-6.5 m-0">
+                              <p className="text-[14px] font-normal text-[#1B2220]/85 leading-[1.7] pl-6.5 m-0">
                                 {faq.answer}
                               </p>
                             </div>
@@ -304,22 +312,22 @@ export default function ServiceDetail() {
                   </div>
                 ) : (
                   /* Standard fallback layout for general services */
-                  <div className="prose prose-lg text-gray-600 font-light leading-relaxed max-w-none text-left">
-                    <p className="mb-6 text-base">{t('serviceDetail.introText')}</p>
-                    <h3 className="text-3xl font-serif text-brand-navy mt-12 mb-6">{t('serviceDetail.ourMethodology')}</h3>
-                    <p className="text-base">{t('serviceDetail.methodologyText')}</p>
+                  <div className="text-[#1B2220] font-normal text-[15px] sm:text-[15.5px] leading-[1.75] max-w-none text-left">
+                    <p className="mb-4">{t('serviceDetail.introText')}</p>
+                    <h3 className="text-2xl sm:text-3xl font-serif font-medium leading-snug text-brand-navy mt-10 mb-4">{t('serviceDetail.ourMethodology')}</h3>
+                    <p className="mb-0">{t('serviceDetail.methodologyText')}</p>
                   </div>
                 )}
 
                 {/* Methodology Box */}
                 <div className="mt-14 bg-white p-8 border border-brand-navy/10 rounded-sm shadow-xs text-left">
-                  <h3 className="text-2xl font-serif text-brand-navy mb-4 font-bold">
+                  <h3 className="text-2xl font-serif text-brand-navy mb-4 font-medium leading-snug">
                     {t('serviceDetail.ourMethodology')}
                   </h3>
-                  <p className="text-sm sm:text-base text-brand-navy/75 font-light leading-relaxed mb-4">
+                  <p className="text-[15px] sm:text-[15.5px] text-[#1B2220] font-normal leading-[1.75] mb-4">
                     {t('serviceDetail.methodologyText')}
                   </p>
-                  <p className="text-xs text-brand-navy/55 font-light leading-relaxed">
+                  <p className="text-[14px] text-[#1B2220]/85 font-normal leading-[1.7] mb-0">
                     {lang === 'tr' 
                       ? 'Resen Hukuk, her dosyada yürürlükteki mevzuatı, yerleşik yargı içtihatlarını ve idari usulleri birlikte değerlendirerek şeffaf ve yapılandırılmış hukuki danışmanlık sunar.' 
                       : 'Resen Legal reviews applicable Turkish legislation, judicial precedent, and administrative procedure in each matter to provide clear, structured legal counsel.'}
@@ -371,10 +379,10 @@ export default function ServiceDetail() {
                 <div className="text-[10px] uppercase tracking-[0.25em] text-brand-gold font-black mb-3">
                   {lang === 'tr' ? 'DOĞRUDAN DANIŞMANLIK' : 'DIRECT COUNSEL'}
                 </div>
-                <h3 className="text-2xl font-serif mb-4 font-bold">
+                <h3 className="text-2xl font-serif mb-4 font-medium leading-snug">
                   {t('serviceDetail.beginConsultation')}
                 </h3>
-                <p className="text-white/70 text-xs sm:text-sm font-light mb-8 leading-relaxed">
+                <p className="text-white/80 text-[14px] font-normal mb-8 leading-relaxed">
                   {t('serviceDetail.consultationSubtext', { service: title })}
                 </p>
                 <Link 
@@ -388,9 +396,9 @@ export default function ServiceDetail() {
               {/* Related Blog Posts Sidebar */}
               {relatedPosts.length > 0 && (
                 <div className="bg-white p-6 sm:p-8 border border-brand-navy/10 rounded-sm shadow-xs">
-                  <div className="flex items-center gap-2 text-brand-gold mb-4 pb-3 border-b border-brand-navy/5">
+                  <div className="flex items-center gap-2 text-[#8a6f30] mb-4 pb-3 border-b border-brand-navy/5">
                     <BookOpen className="w-4 h-4" />
-                    <h3 className="text-xs uppercase tracking-widest font-black text-brand-navy">
+                    <h3 className="text-xs uppercase tracking-widest font-bold text-brand-navy">
                       {t('serviceDetail.relatedInsights')}
                     </h3>
                   </div>
@@ -399,13 +407,13 @@ export default function ServiceDetail() {
                       const postSlug = (post as any).slug || post.id;
                       return (
                         <Link key={post.id} to={`/blog/${postSlug}/`} className="group block">
-                          <div className="text-brand-gold text-[9px] uppercase tracking-widest font-bold mb-1">
+                          <div className="text-[#8a6f30] text-[11px] uppercase tracking-widest font-semibold mb-1">
                             {getCategoryTranslation(post.category, i18n.language, firestoreServices)}
                           </div>
-                          <h4 className="text-sm font-serif font-bold text-brand-navy group-hover:text-brand-gold transition-colors leading-snug">
+                          <h4 className="text-sm font-serif font-semibold text-brand-navy group-hover:text-[#8a6f30] transition-colors leading-snug">
                             {getTranslation(post.title, i18n.language, post.language)}
                           </h4>
-                          <span className="text-[10px] text-gray-400 font-mono mt-1 block">
+                          <span className="text-[11px] text-gray-500 font-mono mt-1 block">
                             {post.date}
                           </span>
                         </Link>
@@ -417,10 +425,10 @@ export default function ServiceDetail() {
 
               {/* Other Practice Areas List */}
               <div className="bg-white p-6 sm:p-8 border border-brand-navy/10 rounded-sm shadow-xs">
-                <div className="text-[10px] uppercase tracking-[0.2em] text-brand-gold font-bold mb-4">
+                <div className="text-[11px] uppercase tracking-[0.2em] text-[#8a6f30] font-bold mb-4">
                   {lang === 'tr' ? 'DİĞER UZMANLIK ALANLARIMIZ' : 'OTHER PRACTICE AREAS'}
                 </div>
-                <ul className="space-y-3 text-xs sm:text-sm">
+                <ul className="space-y-3 text-sm">
                   {services
                     .filter(s => s.id !== id)
                     .slice(0, 6)
@@ -428,10 +436,10 @@ export default function ServiceDetail() {
                       <li key={s.id}>
                         <Link 
                           to={`/service/${s.id}/`}
-                          className="text-brand-navy/80 hover:text-brand-gold font-medium transition-colors flex items-center justify-between py-1 border-b border-brand-navy/5"
+                          className="text-brand-navy/85 hover:text-[#8a6f30] font-medium transition-colors flex items-center justify-between py-1 border-b border-brand-navy/5"
                         >
                           <span>{getTranslation(s.title, i18n.language)}</span>
-                          <span className="text-brand-gold text-xs">→</span>
+                          <span className="text-[#8a6f30] text-xs">→</span>
                         </Link>
                       </li>
                     ))}

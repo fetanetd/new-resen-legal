@@ -69,7 +69,7 @@ export default function ServicesPage() {
           </div>
         </div>
 
-        <Services />
+        <Services hideHeader />
         
         <div className="max-w-7xl mx-auto px-6 lg:px-12 pb-24">
           <div className="bg-brand-navy p-12 rounded-sm text-center relative overflow-hidden group">
