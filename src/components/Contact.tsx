@@ -32,6 +32,12 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
 
   const whatsappUrl = 'https://wa.me/message/MB2KW3YUIOK5M1';
 
+  const handleWhatsAppClick = () => {
+    (window as any).gtag?.('event', 'whatsapp_click', {
+      page_path: window.location.pathname
+    });
+  };
+
   const validateEmail = (email: string) => {
     return /^[^@]+@[^@]+\.[^@]+$/.test(email);
   };
@@ -120,6 +126,10 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
         .catch((err) => {
           console.warn('Web3Forms notification failed (Firestore archive succeeded):', err);
         });
+
+      (window as any).gtag?.('event', 'contact_form_submit', {
+        page_path: window.location.pathname
+      });
 
       setSuccessMessage(t('form.success'));
 
@@ -230,6 +240,7 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={handleWhatsAppClick}
                     className="group flex items-start gap-6 hover:text-brand-gold transition-colors duration-300"
                   >
                     <div className="w-12 h-12 rounded-sm border border-theme-border flex items-center justify-center text-brand-gold bg-bg-deep group-hover:border-brand-gold/50 group-hover:bg-brand-gold/5 transition-all shrink-0">
@@ -309,6 +320,7 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
                             href={whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={handleWhatsAppClick}
                             className="inline-flex items-center gap-1.5 font-semibold text-brand-navy hover:text-brand-gold underline underline-offset-2 transition-colors"
                           >
                             <MessageCircle className="w-3.5 h-3.5 text-brand-gold" />

@@ -297,16 +297,33 @@ async function checkAndPublishScheduledPosts(env: Env): Promise<{
 
   const firestoreBase = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/${databaseId}/documents`;
 
-  const listUrl = `${firestoreBase}/blog?key=${apiKey}&pageSize=300`;
-  const res = await fetch(listUrl);
+  // Query only scheduled posts instead of scanning the entire blog collection on every cron run
+  const runQueryUrl = `${firestoreBase}:runQuery?key=${apiKey}`;
+  const res = await fetch(runQueryUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: "blog" }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath: "status" },
+            op: "EQUAL",
+            value: { stringValue: "scheduled" }
+          }
+        },
+        limit: 50
+      }
+    })
+  });
   if (!res.ok) {
     const errText = await res.text().catch(() => "");
-    console.error(`Failed to list blog documents: ${res.status} ${errText}`);
+    console.error(`Failed to query scheduled blog documents: ${res.status} ${errText}`);
     return { publishedCount: 0, publishedIds: [], triggeredDeploy: false };
   }
 
-  const data = (await res.json()) as any;
-  const docs = data.documents || [];
+  const rows = (await res.json()) as any[];
+  const docs = Array.isArray(rows) ? rows.map((row) => row?.document).filter(Boolean) : [];
   const nowTime = Date.now();
   const publishedIds: string[] = [];
 

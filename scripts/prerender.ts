@@ -270,6 +270,7 @@ async function main() {
       const db = getFirestore(app, config.firestoreDatabaseId);
       
       console.log("Fetching blog posts from Firestore...");
+      let quotaExhausted = false;
       try {
         const blogCol = collection(db, "blog");
         const blogSnapshot = await withTimeout(getDocs(blogCol));
@@ -279,39 +280,52 @@ async function main() {
         fetchedBlogsFromFirestore = firestorePosts.length > 0;
         console.log(`Fetched ${firestorePosts.length} blog posts from Firestore.`);
       } catch (blogErr: any) {
-        console.warn("Could not fetch blog posts from Firestore (quota/network error), checking public/blogs.json fallback:", blogErr?.message || blogErr);
+        const msg = String(blogErr?.message || blogErr || "");
+        quotaExhausted = blogErr?.code === "resource-exhausted" || /quota/i.test(msg);
+        console.log(
+          quotaExhausted
+            ? "Firestore daily read quota reached during build; using public/ JSON fallbacks and bundled defaults."
+            : `Skipping Firestore blog fetch (${msg}); using public/blogs.json fallback.`
+        );
       }
       
-      console.log("Fetching services from Firestore...");
-      try {
-        const servicesCol = collection(db, "services");
-        const servicesSnapshot = await withTimeout(getDocs(servicesCol), 3000);
-        servicesSnapshot.forEach((doc) => {
-          firestoreServices.push({ id: doc.id, ...doc.data() });
-        });
-        fetchedServicesFromFirestore = firestoreServices.length > 0;
-        console.log(`Fetched ${firestoreServices.length} services from Firestore.`);
-      } catch (serviceErr: any) {
-        console.warn("Could not fetch services from Firestore, checking public/services.json fallback:", serviceErr?.message || serviceErr);
+      if (!quotaExhausted) {
+        console.log("Fetching services from Firestore...");
+        try {
+          const servicesCol = collection(db, "services");
+          const servicesSnapshot = await withTimeout(getDocs(servicesCol), 3000);
+          servicesSnapshot.forEach((doc) => {
+            firestoreServices.push({ id: doc.id, ...doc.data() });
+          });
+          fetchedServicesFromFirestore = firestoreServices.length > 0;
+          console.log(`Fetched ${firestoreServices.length} services from Firestore.`);
+        } catch (serviceErr: any) {
+          const msg = String(serviceErr?.message || serviceErr || "");
+          quotaExhausted = serviceErr?.code === "resource-exhausted" || /quota/i.test(msg);
+          console.log(`Skipping Firestore services fetch (${msg}); using public/services.json fallback.`);
+        }
       }
 
-      console.log("Fetching team from Firestore...");
-      try {
-        const teamCol = collection(db, "team");
-        const teamSnapshot = await withTimeout(getDocs(teamCol), 3000);
-        teamSnapshot.forEach((doc) => {
-          firestoreTeam.push({ id: doc.id, ...doc.data() });
-        });
-        fetchedTeamFromFirestore = firestoreTeam.length > 0;
-        console.log(`Fetched ${firestoreTeam.length} team members from Firestore.`);
-      } catch (teamErr: any) {
-        console.warn("Could not fetch team from Firestore, checking public/team.json fallback:", teamErr?.message || teamErr);
+      if (!quotaExhausted) {
+        console.log("Fetching team from Firestore...");
+        try {
+          const teamCol = collection(db, "team");
+          const teamSnapshot = await withTimeout(getDocs(teamCol), 3000);
+          teamSnapshot.forEach((doc) => {
+            firestoreTeam.push({ id: doc.id, ...doc.data() });
+          });
+          fetchedTeamFromFirestore = firestoreTeam.length > 0;
+          console.log(`Fetched ${firestoreTeam.length} team members from Firestore.`);
+        } catch (teamErr: any) {
+          const msg = String(teamErr?.message || teamErr || "");
+          console.log(`Skipping Firestore team fetch (${msg}); using public/team.json fallback.`);
+        }
       }
     } else {
-      console.warn("firebase-applet-config.json not found, checking public/ JSON fallbacks and mock data.");
+      console.log("firebase-applet-config.json not found, checking public/ JSON fallbacks and mock data.");
     }
   } catch (err: any) {
-    console.warn("Firebase initialization failed or timed out, checking public/ JSON fallbacks:", err?.message || err);
+    console.log("Firebase initialization skipped during build, checking public/ JSON fallbacks:", err?.message || err);
   }
 
   // If Firestore blog fetch failed or returned empty, preserve existing public/blogs.json fallback

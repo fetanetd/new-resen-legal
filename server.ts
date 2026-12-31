@@ -5,8 +5,28 @@ import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from "dotenv";
 import { initializeApp } from "firebase/app";
-import { getFirestore, collection, getDocs, addDoc, updateDoc, doc } from "firebase/firestore";
+import { getFirestore, collection, getDocs, addDoc, updateDoc, doc, query, where, limit } from "firebase/firestore";
 import { BLOG_POSTS as MOCK_BLOG } from "./src/constants/mockData.js";
+
+function readCachedBlogsJson(): any[] | null {
+  const candidates = [
+    path.join(process.cwd(), "dist", "blogs.json"),
+    path.join(process.cwd(), "public", "blogs.json"),
+  ];
+  for (const filePath of candidates) {
+    try {
+      if (fs.existsSync(filePath)) {
+        const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
+    } catch {
+      // Ignore malformed cache file
+    }
+  }
+  return null;
+}
 
 dotenv.config();
 
@@ -299,7 +319,12 @@ async function startServer() {
     }
 
     try {
-      const snap = await getDocs(collection(firebaseDb, "blog"));
+      const scheduledQuery = query(
+        collection(firebaseDb, "blog"),
+        where("status", "==", "scheduled"),
+        limit(50)
+      );
+      const snap = await getDocs(scheduledQuery);
       const nowTime = Date.now();
       const publishedIds: string[] = [];
 
@@ -342,41 +367,6 @@ async function startServer() {
       res.status(500).json({ error: err.message });
     }
   });
-
-  // Background interval check for scheduled posts
-  if (firebaseDb) {
-    setInterval(async () => {
-      try {
-        const snap = await getDocs(collection(firebaseDb, "blog"));
-        const nowTime = Date.now();
-        const publishedIds: string[] = [];
-
-        for (const docSnap of snap.docs) {
-          const data = docSnap.data();
-          if (data.status === "scheduled" && data.publishAt) {
-            const pubTime = new Date(data.publishAt).getTime();
-            if (!isNaN(pubTime) && pubTime <= nowTime) {
-              await updateDoc(doc(firebaseDb, "blog", docSnap.id), {
-                status: "published",
-                updatedAt: new Date().toISOString()
-              });
-              publishedIds.push(docSnap.id);
-              console.log(`[Scheduled Background] Published article ${docSnap.id}`);
-            }
-          }
-        }
-
-        if (publishedIds.length > 0) {
-          const deployHook = process.env.CLOUDFLARE_DEPLOY_HOOK_URL || process.env.VITE_DEPLOY_HOOK_URL;
-          if (deployHook) {
-            fetch(deployHook, { method: "POST" }).catch(e => console.error("Deploy hook err:", e));
-          }
-        }
-      } catch (err) {
-        console.error("Background scheduled check error:", err);
-      }
-    }, 5 * 60 * 1000);
-  }
 
   app.post("/api/ai/summarize", async (req, res) => {
     if (!checkApiKey(res)) return;
@@ -633,9 +623,9 @@ async function startServer() {
         "https://resenlegal.com/service/labor-employment-law/"
       ];
 
-      // Fetch dynamic posts from Firestore
-      let firestorePosts: any[] = [];
-      if (firebaseDb) {
+      // Prefer static blogs.json cache to avoid Firestore reads on sitemap requests
+      let firestorePosts: any[] = readCachedBlogsJson() || [];
+      if (firestorePosts.length === 0 && firebaseDb) {
         try {
           const blogCol = collection(firebaseDb, "blog");
           const snapshot = await getDocs(blogCol);
@@ -797,11 +787,15 @@ async function startServer() {
       if (match) {
         const targetSlug = match[1].trim().toLowerCase();
         try {
-          // 1. Fetch dynamic posts from Firestore
-          let firestorePosts: any[] = [];
-          if (firebaseDb) {
-            const blogCol = collection(firebaseDb, "blog");
-            const snapshot = await getDocs(blogCol);
+          // 1. Prefer static blogs.json cache; only query Firestore by slug as fallback
+          let firestorePosts: any[] = readCachedBlogsJson() || [];
+          if (firestorePosts.length === 0 && firebaseDb) {
+            const slugQuery = query(
+              collection(firebaseDb, "blog"),
+              where("slug", "==", targetSlug),
+              limit(1)
+            );
+            const snapshot = await getDocs(slugQuery);
             snapshot.forEach((doc) => {
               firestorePosts.push({ id: doc.id, ...doc.data() });
             });
