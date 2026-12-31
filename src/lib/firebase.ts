@@ -56,4 +56,7 @@ async function testConnection() {
     }
   }
 }
-testConnection();
+
+if (typeof window !== 'undefined' && window.location.pathname.startsWith('/resen-gate')) {
+  testConnection();
+}

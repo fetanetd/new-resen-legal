@@ -212,9 +212,55 @@ const withTimeout = <T>(promise: Promise<T>, ms: number = 15000): Promise<T> => 
   });
 };
 
+function sanitizeForJson(value: any): any {
+  if (value === null || value === undefined) return value;
+  if (typeof value === "object") {
+    if (typeof value.toDate === "function") {
+      try {
+        return value.toDate().toISOString();
+      } catch {
+        return null;
+      }
+    }
+    if ("seconds" in value && "nanoseconds" in value && typeof value.seconds === "number") {
+      return new Date(value.seconds * 1000).toISOString();
+    }
+    if (Array.isArray(value)) {
+      return value.map(sanitizeForJson);
+    }
+    const cleanObj: Record<string, any> = {};
+    for (const [k, v] of Object.entries(value)) {
+      if (v !== undefined) {
+        cleanObj[k] = sanitizeForJson(v);
+      }
+    }
+    return cleanObj;
+  }
+  return value;
+}
+
+function readPublicJsonFallback(fileName: string): any[] | null {
+  try {
+    const filePath = path.join(process.cwd(), "public", fileName);
+    if (fs.existsSync(filePath)) {
+      const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    }
+  } catch (err: any) {
+    console.warn(`Could not read public/${fileName} fallback:`, err?.message || err);
+  }
+  return null;
+}
+
 async function main() {
   let firestorePosts: any[] = [];
   let firestoreServices: any[] = [];
+  let firestoreTeam: any[] = [];
+  let fetchedBlogsFromFirestore = false;
+  let fetchedServicesFromFirestore = false;
+  let fetchedTeamFromFirestore = false;
   
   try {
     const configPath = path.join(process.cwd(), "firebase-applet-config.json");
@@ -224,12 +270,17 @@ async function main() {
       const db = getFirestore(app, config.firestoreDatabaseId);
       
       console.log("Fetching blog posts from Firestore...");
-      const blogCol = collection(db, "blog");
-      const blogSnapshot = await withTimeout(getDocs(blogCol));
-      blogSnapshot.forEach((doc) => {
-        firestorePosts.push({ id: doc.id, ...doc.data() });
-      });
-      console.log(`Fetched ${firestorePosts.length} blog posts from Firestore.`);
+      try {
+        const blogCol = collection(db, "blog");
+        const blogSnapshot = await withTimeout(getDocs(blogCol));
+        blogSnapshot.forEach((doc) => {
+          firestorePosts.push({ id: doc.id, ...doc.data() });
+        });
+        fetchedBlogsFromFirestore = firestorePosts.length > 0;
+        console.log(`Fetched ${firestorePosts.length} blog posts from Firestore.`);
+      } catch (blogErr: any) {
+        console.warn("Could not fetch blog posts from Firestore (quota/network error), checking public/blogs.json fallback:", blogErr?.message || blogErr);
+      }
       
       console.log("Fetching services from Firestore...");
       try {
@@ -238,15 +289,54 @@ async function main() {
         servicesSnapshot.forEach((doc) => {
           firestoreServices.push({ id: doc.id, ...doc.data() });
         });
+        fetchedServicesFromFirestore = firestoreServices.length > 0;
         console.log(`Fetched ${firestoreServices.length} services from Firestore.`);
       } catch (serviceErr: any) {
-        console.warn("Could not fetch services from Firestore, using only mock services:", serviceErr.message);
+        console.warn("Could not fetch services from Firestore, checking public/services.json fallback:", serviceErr?.message || serviceErr);
+      }
+
+      console.log("Fetching team from Firestore...");
+      try {
+        const teamCol = collection(db, "team");
+        const teamSnapshot = await withTimeout(getDocs(teamCol), 3000);
+        teamSnapshot.forEach((doc) => {
+          firestoreTeam.push({ id: doc.id, ...doc.data() });
+        });
+        fetchedTeamFromFirestore = firestoreTeam.length > 0;
+        console.log(`Fetched ${firestoreTeam.length} team members from Firestore.`);
+      } catch (teamErr: any) {
+        console.warn("Could not fetch team from Firestore, checking public/team.json fallback:", teamErr?.message || teamErr);
       }
     } else {
-      console.warn("firebase-applet-config.json not found, using only offline mock data.");
+      console.warn("firebase-applet-config.json not found, checking public/ JSON fallbacks and mock data.");
     }
   } catch (err: any) {
-    console.warn("Firebase fetch failed or timed out, falling back to offline mock data:", err.message);
+    console.warn("Firebase initialization failed or timed out, checking public/ JSON fallbacks:", err?.message || err);
+  }
+
+  // If Firestore blog fetch failed or returned empty, preserve existing public/blogs.json fallback
+  if (!fetchedBlogsFromFirestore) {
+    const fallbackBlogs = readPublicJsonFallback("blogs.json");
+    if (fallbackBlogs) {
+      firestorePosts = fallbackBlogs;
+      console.log(`Loaded ${firestorePosts.length} blog posts from public/blogs.json fallback.`);
+    }
+  }
+
+  if (!fetchedServicesFromFirestore) {
+    const fallbackServices = readPublicJsonFallback("services.json");
+    if (fallbackServices) {
+      firestoreServices = fallbackServices;
+      console.log(`Loaded ${firestoreServices.length} services from public/services.json fallback.`);
+    }
+  }
+
+  if (!fetchedTeamFromFirestore) {
+    const fallbackTeam = readPublicJsonFallback("team.json");
+    if (fallbackTeam) {
+      firestoreTeam = fallbackTeam;
+      console.log(`Loaded ${firestoreTeam.length} team members from public/team.json fallback.`);
+    }
   }
 
   // Merge blogs
@@ -262,6 +352,23 @@ async function main() {
   MOCK_SERVICES.forEach((mockService) => {
     if (!mergedServices.find((s) => s.id === mockService.id)) {
       mergedServices.push(mockService);
+    }
+  });
+
+  // Merge team
+  const mergedTeam = [...firestoreTeam];
+  MOCK_TEAM.forEach((mockMember) => {
+    const idx = mergedTeam.findIndex(
+      (m) => m.id === mockMember.id || (m.name && m.name.toLowerCase() === mockMember.name.toLowerCase())
+    );
+    if (idx === -1) {
+      mergedTeam.push(mockMember);
+    } else if (mockMember.id === "1" || mockMember.name.toLowerCase().includes("fetanet")) {
+      mergedTeam[idx] = {
+        ...mergedTeam[idx],
+        bio: mockMember.bio,
+        role: mockMember.role || mergedTeam[idx].role,
+      };
     }
   });
 
@@ -386,6 +493,50 @@ async function main() {
   const publishedPosts = mergedPosts
     .filter((post) => isPostPublishedPrerender(post))
     .sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime());
+
+  // Write static CDN cache files (dist/blogs.json, dist/services.json, dist/team.json)
+  // so public visitors load from Cloudflare CDN with zero Firestore reads.
+  const serializedPublishedPosts = publishedPosts.map((post) => {
+    const cleanPost = sanitizeForJson(post);
+    const computedSlug = getPostSlug(cleanPost);
+    return {
+      ...cleanPost,
+      slug: cleanPost.slug || computedSlug,
+    };
+  });
+
+  const blogsJsonStr = JSON.stringify(serializedPublishedPosts);
+  fs.writeFileSync(path.join(distPath, "blogs.json"), blogsJsonStr, "utf-8");
+  if (fetchedBlogsFromFirestore && serializedPublishedPosts.length > 0) {
+    try {
+      fs.writeFileSync(path.join(process.cwd(), "public", "blogs.json"), blogsJsonStr, "utf-8");
+    } catch {
+      // Non-critical if public directory is read-only
+    }
+  }
+  console.log(`Static cache dist/blogs.json generated (${serializedPublishedPosts.length} published posts).`);
+
+  const serializedServices = sanitizeForJson(mergedServices);
+  const servicesJsonStr = JSON.stringify(serializedServices);
+  fs.writeFileSync(path.join(distPath, "services.json"), servicesJsonStr, "utf-8");
+  if (fetchedServicesFromFirestore || !fs.existsSync(path.join(process.cwd(), "public", "services.json"))) {
+    try {
+      fs.writeFileSync(path.join(process.cwd(), "public", "services.json"), servicesJsonStr, "utf-8");
+    } catch {
+      // Non-critical if public directory is read-only
+    }
+  }
+
+  const serializedTeam = sanitizeForJson(mergedTeam);
+  const teamJsonStr = JSON.stringify(serializedTeam);
+  fs.writeFileSync(path.join(distPath, "team.json"), teamJsonStr, "utf-8");
+  if (fetchedTeamFromFirestore || !fs.existsSync(path.join(process.cwd(), "public", "team.json"))) {
+    try {
+      fs.writeFileSync(path.join(process.cwd(), "public", "team.json"), teamJsonStr, "utf-8");
+    } catch {
+      // Non-critical if public directory is read-only
+    }
+  }
   
   const successfullyGeneratedBlogPosts: any[] = [];
   const generatedBlogDetailSlugs = new Set<string>();

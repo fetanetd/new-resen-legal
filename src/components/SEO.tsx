@@ -92,6 +92,9 @@ const SEO: React.FC<SEOProps> = ({
   const [dynamicSettings, setDynamicSettings] = useState<any>(null);
 
   useEffect(() => {
+    if (typeof window === 'undefined' || !window.location.pathname.startsWith('/resen-gate')) {
+      return;
+    }
     const fetchSettings = async () => {
       try {
         const snap = await getDoc(doc(db, 'settings', 'global'));

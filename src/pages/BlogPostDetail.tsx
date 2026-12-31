@@ -11,7 +11,7 @@ import { isAdminEmail } from '../constants/auth';
 import { BlogPost, TeamMember } from '../types';
 import { BLOG_POSTS as MOCK_BLOG, TEAM as MOCK_TEAM } from '../constants/mockData';
 import { getTranslation, getCategoryTranslation, getPostSlug, findTeamMember, isPostPublished, formatDateNumeric } from '../lib/utils';
-import { useFirestoreCollection } from '../hooks/useFirestoreData';
+import { useFirestoreCollection, hasStaticCacheLoaded } from '../hooks/useFirestoreData';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
@@ -182,8 +182,13 @@ export default function BlogPostDetail() {
           }
         }
 
-        // 2. If not found in the preloaded list, try direct active Firestore query by slug attribute
-        if (!postData) {
+        const isUserAdmin = isAdminEmail(auth.currentUser?.email || currentUser?.email);
+        const isAdminPreview = typeof window !== 'undefined' && window.location.search.includes('admin=true');
+        const staticBlogsReady = hasStaticCacheLoaded('blog');
+        const allowDirectFirestoreFallback = !staticBlogsReady || isUserAdmin || isAdminPreview;
+
+        // 2. If not found in the preloaded list, only query Firestore directly if static JSON failed or user is an admin
+        if (!postData && allowDirectFirestoreFallback) {
           try {
             const q = query(collection(db, 'blog'), where('slug', '==', id));
             const querySnapshot = await getDocs(q);
@@ -197,8 +202,8 @@ export default function BlogPostDetail() {
           }
         }
 
-        // 3. Fallback direct document ID fetch from active Firestore
-        if (!postData) {
+        // 3. Fallback direct document ID fetch from active Firestore (only if static JSON failed or admin)
+        if (!postData && allowDirectFirestoreFallback) {
           try {
             const postDoc = await getDoc(doc(db, 'blog', id));
             if (postDoc.exists()) {
@@ -224,7 +229,6 @@ export default function BlogPostDetail() {
         if (postData) {
           // If the post is not published (draft or scheduled for future), hide it from public visitors
           const isPublished = isPostPublished(postData);
-          const isUserAdmin = isAdminEmail(auth.currentUser?.email || currentUser?.email);
 
           if (!isPublished && !isUserAdmin) {
             setPost(null);
@@ -243,9 +247,8 @@ export default function BlogPostDetail() {
             navigate(`/blog/${canonicalSlug}/`, { replace: true });
           }
 
-          // Increment view count in Firebase Firestore if stored there
-          const isMock = MOCK_BLOG.some(p => p.id === postData?.id) && !firestoreBlog.some(p => p.id === postData?.id);
-          if (!isMock && postData.id) {
+          // Skip Firestore view counter writes on public static-cache reads to preserve Firestore quota
+          if (!staticBlogsReady && isUserAdmin && postData.id) {
             try {
               const viewedKey = `viewed_post_${postData.id}`;
               if (!sessionStorage.getItem(viewedKey)) {
