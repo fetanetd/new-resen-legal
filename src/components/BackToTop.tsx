@@ -40,7 +40,7 @@ const BackToTop: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed bottom-4 right-3 md:bottom-8 md:right-8 z-50 flex flex-col gap-2 md:gap-3.5 items-center pointer-events-none blog-back-to-top">
+    <div className="fixed bottom-4 right-3 md:bottom-6 md:right-6 z-50 flex flex-col gap-2 md:gap-3 items-center pointer-events-none blog-back-to-top">
       <AnimatePresence>
         {showTop && (
           <motion.button
@@ -49,11 +49,11 @@ const BackToTop: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 15 }}
             onClick={scrollToTop}
-            className="pointer-events-auto w-10 h-10 md:w-12 md:h-12 flex items-center justify-center bg-brand-navy/75 md:bg-brand-navy/90 backdrop-blur-md border border-brand-gold/25 text-brand-offwhite rounded-full shadow-lg md:shadow-2xl hover:bg-brand-gold hover:text-brand-navy transition-all duration-300 group"
+            className="pointer-events-auto w-9 h-9 lg:w-10 lg:h-10 flex items-center justify-center bg-brand-navy/85 md:bg-brand-navy/90 backdrop-blur-md border border-brand-gold/25 text-brand-offwhite rounded-full shadow-lg md:shadow-xl hover:bg-brand-gold hover:text-brand-navy transition-all duration-300 group"
             aria-label="Back to Top"
             title="En Üste Dön / Scroll to Top"
           >
-            <ChevronUp className="w-4 h-4 md:w-5 md:h-5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+            <ChevronUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform duration-300" />
           </motion.button>
         )}
       </AnimatePresence>
@@ -66,11 +66,11 @@ const BackToTop: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 15 }}
             onClick={scrollToBottom}
-            className="pointer-events-auto w-10 h-10 md:w-12 md:h-12 flex items-center justify-center bg-brand-navy/75 md:bg-brand-navy/90 backdrop-blur-md border border-brand-gold/25 text-brand-offwhite rounded-full shadow-lg md:shadow-2xl hover:bg-brand-gold hover:text-brand-navy transition-all duration-300 group"
+            className="pointer-events-auto hidden md:flex w-9 h-9 lg:w-10 lg:h-10 items-center justify-center bg-brand-navy/90 backdrop-blur-md border border-brand-gold/25 text-brand-offwhite rounded-full shadow-xl hover:bg-brand-gold hover:text-brand-navy transition-all duration-300 group"
             aria-label="Back to Bottom"
             title="En Alta İnin / Scroll to Bottom"
           >
-            <ChevronDown className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-y-0.5 transition-transform duration-300" />
+            <ChevronDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform duration-300" />
           </motion.button>
         )}
       </AnimatePresence>

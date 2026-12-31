@@ -33,10 +33,14 @@ export default function Navbar() {
   }, [location.pathname]);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 10);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [location.pathname]);
+
+  const isInnerPage = location.pathname !== '/';
+  const useSolidNavbar = isScrolled || isInnerPage || isOpen;
 
   useEffect(() => {
     const isBlogPage = location.pathname.startsWith('/blog');
@@ -188,8 +192,10 @@ export default function Navbar() {
       <nav
         lang={i18n.language?.startsWith('tr') ? 'tr' : 'en'}
         className={cn(
-          "fixed top-0 w-full z-50 transition-all duration-500 py-6 px-6 lg:px-12",
-          isScrolled ? "bg-white border-b border-gray-200/80 shadow-sm py-4" : "bg-transparent"
+          "fixed top-0 left-0 right-0 w-full z-50 transition-[padding,box-shadow] duration-300 px-6 lg:px-12",
+          useSolidNavbar
+            ? cn("bg-white border-b border-gray-200/80 shadow-sm", isScrolled ? "py-4" : "py-5")
+            : "bg-transparent py-6"
         )}
       >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -356,7 +362,7 @@ export default function Navbar() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
           transition={{ duration: 0.4, ease: 'easeOut' }}
-          className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-[100] max-w-sm w-[calc(100vw-2rem)] bg-white border border-brand-navy/10 rounded-xl shadow-2xl p-5 md:p-6 flex flex-col gap-4 text-left"
+          className="fixed bottom-4 left-4 right-16 sm:left-auto sm:right-16 md:bottom-6 md:right-20 z-[100] sm:max-w-sm sm:w-[calc(100vw-5rem)] bg-white border border-brand-navy/10 rounded-xl shadow-2xl p-4 sm:p-5 md:p-6 flex flex-col gap-4 text-left"
         >
           {/* Close Button */}
           <button 

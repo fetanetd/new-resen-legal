@@ -66,7 +66,7 @@ export default function Team() {
                    className="w-full h-full object-cover object-top grayscale group-hover:scale-105 transition-all duration-700"
                 />
               </div>
-              <div className="p-8 md:w-1/2 flex flex-col flex-1">
+              <div className="p-8 md:w-1/2 flex flex-col flex-1 min-w-0">
                 <div className="flex-grow">
                   <h3 className="text-3xl font-serif text-brand-navy mb-1">
                     {member.name}
@@ -96,10 +96,10 @@ export default function Team() {
                     {member.email && (
                       <a
                         href={`mailto:${member.email}`}
-                        className="inline-flex items-center gap-2 text-xs tracking-wider text-brand-navy/70 hover:text-brand-gold transition-colors duration-300 font-light"
+                        className="inline-flex items-start gap-2 text-xs lg:text-sm tracking-normal lg:tracking-wider text-brand-navy/70 hover:text-brand-gold transition-colors duration-300 font-light break-all min-w-0"
                       >
-                        <Mail className="w-3.5 h-3.5 text-brand-gold" />
-                        {member.email}
+                        <Mail className="w-3.5 h-3.5 text-brand-gold shrink-0 mt-0.5" />
+                        <span className="break-all">{member.email}</span>
                       </a>
                     )}
                     <span className="text-[10px] uppercase tracking-tighter opacity-40">Resen Legal & Consultancy</span>
