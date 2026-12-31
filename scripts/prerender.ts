@@ -1396,7 +1396,7 @@ async function main() {
     {
       path: "glossary",
       title: "Turkish–English Legal Glossary | Resen Legal & Consultancy",
-      description: "Search 2,072 Turkish to English legal terms covering citizenship, immigration, real estate, inheritance, corporate, and KVKK data protection terminology in Türkiye.",
+      description: "Search 2,067 Turkish to English legal terms covering citizenship, immigration, real estate, inheritance, corporate, and KVKK data protection terminology in Türkiye.",
       keywords: "Turkish English legal glossary, Turkish legal dictionary, hukuk sözlüğü, İzale-i Şuyu English, Tahdit Kodu meaning, Mavi Kart Law 5901, Veraset İlamı English, Tapu İncelemesi, KVKK",
       canonical: "https://resenlegal.com/glossary/",
       image: "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",

@@ -116,13 +116,13 @@ function normalizeForSearch(value: string): string {
 }
 
 function getLetterKey(trTerm: string): string {
-  const trimmed = (trTerm || '').trim();
+  const trimmed = (trTerm || '').trim().replace(/^\(+/, '').trim();
   if (!trimmed) return '0-9';
   const firstChar = trimmed.charAt(0).toLocaleUpperCase('tr-TR');
   if (firstChar === 'Â') return 'A';
   if (firstChar === 'Î') return 'İ';
   if (firstChar === 'Û') return 'U';
-  if (/^[0-9(]/.test(firstChar)) return '0-9';
+  if (/^[0-9]/.test(firstChar)) return '0-9';
   if ((ALPHABET_FILTERS as readonly string[]).includes(firstChar)) {
     return firstChar;
   }
@@ -138,6 +138,11 @@ const INDEXED_GLOSSARY: IndexedGlossaryEntry[] = (rawGlossaryData as GlossaryEnt
     enNorm: normalizeForSearch(entry.en),
     letterKey: getLetterKey(entry.tr),
   })
+);
+
+const HAS_NUMERIC_ENTRIES = INDEXED_GLOSSARY.some((entry) => entry.letterKey === '0-9');
+const VISIBLE_ALPHABET_FILTERS = ALPHABET_FILTERS.filter(
+  (letter) => letter !== '0-9' || HAS_NUMERIC_ENTRIES
 );
 
 export default function LegalGlossary() {
@@ -225,8 +230,8 @@ export default function LegalGlossary() {
         ? 'Türkçe–İngilizce Hukuk Sözlüğü | Resen Hukuk & Danışmanlık'
         : 'Turkish–English Legal Glossary | Resen Legal & Consultancy',
       description: isTr
-        ? 'Türk hukuk terminolojisinde yer alan 2.072 terimin Türkçe ve İngilizce karşılıklarını içeren hukuk sözlüğü.'
-        : 'Reference Turkish to English legal glossary featuring 2,072 official legal terms across Turkish civil, commercial, real estate, inheritance, immigration, and data protection law.',
+        ? `Türk hukuk terminolojisinde yer alan ${formattedTotal} terimin Türkçe ve İngilizce karşılıklarını içeren hukuk sözlüğü.`
+        : `Reference Turkish to English legal glossary featuring ${formattedTotal} official legal terms across Turkish civil, commercial, real estate, inheritance, immigration, and data protection law.`,
       url: 'https://resenlegal.com/glossary/',
       inLanguage: ['tr', 'en'],
       publisher: {
@@ -236,7 +241,7 @@ export default function LegalGlossary() {
       },
       hasDefinedTerm: [...coreDefinedTerms, ...additionalDefinedTerms],
     };
-  }, [isTr]);
+  }, [isTr, formattedTotal]);
 
   return (
     <div className="min-h-screen bg-[#fdfcfb] text-[#1B2220] flex flex-col" lang={isTr ? 'tr' : 'en'}>
@@ -244,8 +249,8 @@ export default function LegalGlossary() {
         title={isTr ? 'Türkçe–İngilizce Hukuk Sözlüğü' : 'Turkish–English Legal Glossary'}
         description={
           isTr
-            ? 'Türk hukuk terminolojisindeki 2.072 terimin İngilizce karşılıklarını anında arayın. Gayrimenkul, vatandaşlık, miras, ticaret ve KVKK hukuku terimleri.'
-            : 'Search 2,072 Turkish to English legal terms covering citizenship, immigration, real estate, inheritance, corporate, and KVKK data protection terminology in Türkiye.'
+            ? `Türk hukuk terminolojisindeki ${formattedTotal} terimin İngilizce karşılıklarını anında arayın. Gayrimenkul, vatandaşlık, miras, ticaret ve KVKK hukuku terimleri.`
+            : `Search ${formattedTotal} Turkish to English legal terms covering citizenship, immigration, real estate, inheritance, corporate, and KVKK data protection terminology in Türkiye.`
         }
         keywords={
           isTr
@@ -409,7 +414,7 @@ export default function LegalGlossary() {
               aria-label={isTr ? 'Harfe göre filtrele' : 'Filter by starting letter'}
               className="flex flex-wrap gap-1.5"
             >
-              {ALPHABET_FILTERS.map((letter) => {
+              {VISIBLE_ALPHABET_FILTERS.map((letter) => {
                 const isActive = activeLetter === letter;
                 const label = letter === 'ALL' ? (isTr ? 'Tümü' : 'All') : letter;
                 return (
@@ -464,8 +469,8 @@ export default function LegalGlossary() {
                 </p>
                 <p className="text-[14px] font-normal text-[#1B2220]/70 max-w-md mx-auto leading-relaxed">
                   {isTr
-                    ? 'Farklı bir yazım deneyebilir veya aktif harf filtresini temizleyerek tüm 2.072 terim içinde arama yapabilirsiniz.'
-                    : 'Try a different keyword or clear the active letter filter to search across all 2,072 glossary entries.'}
+                    ? `Farklı bir yazım deneyebilir veya aktif harf filtresini temizleyerek tüm ${formattedTotal} terim içinde arama yapabilirsiniz.`
+                    : `Try a different keyword or clear the active letter filter to search across all ${formattedTotal} glossary entries.`}
                 </p>
                 {hasActiveFilters && (
                   <button
