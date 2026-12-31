@@ -32,8 +32,8 @@ const Footer: React.FC = () => {
         className="bg-bg-deep pt-8 pb-20 lg:pb-10 border-t border-theme-border transition-colors duration-300"
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          {/* Top Section: Logo */}
-          <div className="flex justify-center md:justify-start mb-2">
+          {/* Top Section: Logo & Legal Glossary Link */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-2">
             <Link 
               to="/" 
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -42,6 +42,13 @@ const Footer: React.FC = () => {
               <span className="text-xl font-serif font-bold tracking-tighter text-brand-navy">
                 RESEN <span className="font-normal text-brand-gold">LEGAL</span>
               </span>
+            </Link>
+
+            <Link
+              to="/glossary/"
+              className="text-[11px] leading-none uppercase tracking-[0.16em] font-medium text-[#8a6f30] hover:text-brand-navy border border-[#d8ccb2]/80 bg-[#faf7f0] px-2.5 py-1 rounded transition-colors whitespace-nowrap shrink-0"
+            >
+              {i18n.language?.startsWith('tr') ? 'HUKUK SÖZLÜĞÜ →' : 'LEGAL GLOSSARY →'}
             </Link>
           </div>
           

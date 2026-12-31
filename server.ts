@@ -608,7 +608,9 @@ async function startServer() {
         "https://resenlegal.com/about/",
         "https://resenlegal.com/services/",
         "https://resenlegal.com/team/",
-        "https://resenlegal.com/blog/"
+        "https://resenlegal.com/blog/",
+        "https://resenlegal.com/glossary/",
+        "https://resenlegal.com/contact/"
       ];
 
       const serviceUrls = [

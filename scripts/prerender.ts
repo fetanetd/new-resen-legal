@@ -481,6 +481,7 @@ async function main() {
             <li><a href="/about/" class="hover:text-brand-gold transition-colors">About Us</a></li>
             <li><a href="/team/" class="hover:text-brand-gold transition-colors">Our Team</a></li>
             <li><a href="/blog/" class="hover:text-brand-gold transition-colors">Legal Insights</a></li>
+            <li><a href="/glossary/" class="hover:text-brand-gold transition-colors">Legal Glossary</a></li>
             <li><a href="/contact/" class="hover:text-brand-gold transition-colors">Contact</a></li>
           </ul>
         </div>
@@ -496,6 +497,7 @@ async function main() {
         <div class="flex gap-6">
           <a href="/services/" class="hover:text-brand-gold">Services</a>
           <a href="/blog/" class="hover:text-brand-gold">Insights</a>
+          <a href="/glossary/" class="hover:text-brand-gold">Glossary</a>
           <a href="/about/" class="hover:text-brand-gold">About</a>
         </div>
       </div>
@@ -1392,6 +1394,14 @@ async function main() {
       image: "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",
     },
     {
+      path: "glossary",
+      title: "Turkish–English Legal Glossary | Resen Legal & Consultancy",
+      description: "Search 2,072 Turkish to English legal terms covering citizenship, immigration, real estate, inheritance, corporate, and KVKK data protection terminology in Türkiye.",
+      keywords: "Turkish English legal glossary, Turkish legal dictionary, hukuk sözlüğü, İzale-i Şuyu English, Tahdit Kodu meaning, Mavi Kart Law 5901, Veraset İlamı English, Tapu İncelemesi, KVKK",
+      canonical: "https://resenlegal.com/glossary/",
+      image: "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png",
+    },
+    {
       path: "resen-gate",
       title: "Resen Gate | Resen Legal & Consultancy",
       description: "Secure administrator access panel for Resen Legal & Consultancy CMS.",
@@ -1401,6 +1411,20 @@ async function main() {
       robots: "noindex, nofollow",
     }
   ];
+
+  // Load static legal glossary JSON for /glossary/ prerendering and DefinedTermSet schema
+  let glossaryEntries: Array<{ tr: string; en: string }> = [];
+  try {
+    const glossaryPath = path.join(process.cwd(), "src", "data", "legalGlossary.json");
+    if (fs.existsSync(glossaryPath)) {
+      const parsedGlossary = JSON.parse(fs.readFileSync(glossaryPath, "utf-8"));
+      if (Array.isArray(parsedGlossary)) {
+        glossaryEntries = parsedGlossary;
+      }
+    }
+  } catch (glossaryErr: any) {
+    console.log("Could not read src/data/legalGlossary.json during prerender:", glossaryErr?.message || glossaryErr);
+  }
 
   for (const page of staticPages) {
     let html = htmlTemplate;
@@ -1617,6 +1641,39 @@ async function main() {
           "name": "Resen Legal & Consultancy",
           "url": "https://resenlegal.com/"
         }
+      };
+    } else if (page.path === "glossary") {
+      const coreGlossaryTerms = [
+        { tr: "İzale-i Şuyu", en: "Dissolution of Joint Ownership (Partition Lawsuit)" },
+        { tr: "Tahdit Kodu", en: "Restriction Code" },
+        { tr: "Mavi Kart", en: "Blue Card (Law No. 5901)" },
+        { tr: "Veraset İlamı", en: "Certificate of Inheritance" },
+        { tr: "Tapu İncelemesi", en: "Title Deed Due Diligence" },
+        { tr: "KVKK", en: "Turkish Personal Data Protection Law (KVKK)" }
+      ];
+      const schemaTerms = [
+        ...coreGlossaryTerms,
+        ...glossaryEntries.slice(5, 30)
+      ].map((item) => ({
+        "@type": "DefinedTerm",
+        "name": item.tr,
+        "alternateName": item.en,
+        "inDefinedTermSet": "https://resenlegal.com/glossary/"
+      }));
+
+      staticStructuredData = {
+        "@context": "https://schema.org",
+        "@type": "DefinedTermSet",
+        "name": "Turkish–English Legal Glossary | Resen Legal & Consultancy",
+        "description": page.description,
+        "url": "https://resenlegal.com/glossary/",
+        "inLanguage": ["tr", "en"],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Resen Legal & Consultancy",
+          "url": "https://resenlegal.com/"
+        },
+        "hasDefinedTerm": schemaTerms
       };
     }
 
@@ -1924,6 +1981,76 @@ async function main() {
           ${footerHtml}
         </div>
       `;
+    } else if (page.path === "glossary") {
+      const escapeGlossaryHtml = (str: string) =>
+        (str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+
+      const coreCards = [
+        { tr: "İzale-i Şuyu", en: "Dissolution of Joint Ownership (Partition Lawsuit)", href: "/service/real-estate-property-law/", label: "Real Estate & Property Law" },
+        { tr: "Tahdit Kodu", en: "Restriction Code", href: "/service/citizenship-immigration-law/", label: "Citizenship & Immigration Law" },
+        { tr: "Mavi Kart", en: "Blue Card (Law No. 5901)", href: "/service/citizenship-immigration-law/", label: "Citizenship & Immigration Law" },
+        { tr: "Veraset İlamı", en: "Certificate of Inheritance", href: "/service/inheritance-private-client/", label: "Inheritance & Private Client" },
+        { tr: "Tapu İncelemesi", en: "Title Deed Due Diligence", href: "/service/real-estate-property-law/", label: "Real Estate & Property Law" },
+        { tr: "KVKK", en: "Turkish Personal Data Protection Law (KVKK)", href: "/service/data-protection-law/", label: "Data Protection & KVKK" }
+      ];
+
+      const previewRowsHtml = glossaryEntries
+        .slice(0, 50)
+        .map(
+          (item) => `
+            <tr class="border-b border-gray-200">
+              <td class="py-3 pr-4 font-medium text-[#064e3b]">${escapeGlossaryHtml(item.tr)}</td>
+              <td class="py-3 text-[#1B2220]">${escapeGlossaryHtml(item.en)}</td>
+            </tr>`
+        )
+        .join("");
+
+      bodySkeleton = `
+        <div class="min-h-screen bg-[#fdfcfb] text-[#1B2220] font-sans antialiased">
+          ${navHtml}
+          <main class="pt-24">
+            <section class="border-b border-[#e8e1d3] bg-[#faf8f4] py-14 px-6 lg:px-12">
+              <div class="max-w-6xl mx-auto">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-[#8a6f30] font-medium mb-3">RESEN LEGAL REFERENCE</p>
+                <h1 class="text-4xl md:text-5xl font-serif font-medium text-[#064e3b] mb-4">Turkish–English Legal Glossary</h1>
+                <p class="text-base text-[#1B2220]/85 max-w-2xl leading-relaxed">${escapeGlossaryHtml(page.description)}</p>
+              </div>
+            </section>
+            <section class="max-w-6xl mx-auto px-6 lg:px-12 py-12">
+              <h2 class="text-2xl font-serif font-medium text-[#064e3b] mb-6">Featured 6 Core Terms</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+                ${coreCards
+                  .map(
+                    (c) => `
+                  <div class="bg-white border border-[#e8e1d3] rounded-sm p-5">
+                    <h3 class="font-serif font-medium text-[#064e3b]">${escapeGlossaryHtml(c.tr)}</h3>
+                    <p class="text-sm text-[#1B2220]/85 mt-1">${escapeGlossaryHtml(c.en)}</p>
+                    <a href="${c.href}" class="inline-block mt-3 text-xs font-medium text-[#8a6f30]">${escapeGlossaryHtml(c.label)}</a>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#e8e1d3]">
+                    <th class="py-3 pr-4 text-xs uppercase tracking-wider text-[#8a6f30]">Türkçe Terim</th>
+                    <th class="py-3 text-xs uppercase tracking-wider text-[#8a6f30]">English Legal Equivalent</th>
+                  </tr>
+                </thead>
+                <tbody>${previewRowsHtml}</tbody>
+              </table>
+              <div class="mt-10 pt-6 border-t border-[#e8e1d3]">
+                <p class="text-sm text-[#1B2220]/80">Provided for general informational purposes only. <a href="/contact/" class="text-[#064e3b] underline">Contact Us</a> for tailored legal advice.</p>
+              </div>
+            </section>
+          </main>
+          ${footerHtml}
+        </div>
+      `;
     } else {
       // Fallback for private or utility static pages (e.g. resen-gate)
       bodySkeleton = `
@@ -2011,6 +2138,7 @@ async function main() {
     "https://resenlegal.com/services/",
     "https://resenlegal.com/team/",
     "https://resenlegal.com/blog/",
+    "https://resenlegal.com/glossary/",
     "https://resenlegal.com/contact/"
   ];
 
@@ -2174,6 +2302,7 @@ async function main() {
     "- [Services](https://resenlegal.com/services/)",
     "- [Team](https://resenlegal.com/team/)",
     "- [Blog](https://resenlegal.com/blog/)",
+    "- [Turkish–English Legal Glossary](https://resenlegal.com/glossary/)",
     "- [Contact](https://resenlegal.com/contact/)",
     "",
     "## Legal Services",

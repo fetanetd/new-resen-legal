@@ -20,8 +20,9 @@ import BlogPage from './pages/BlogPage';
 import BlogPostDetail from './pages/BlogPostDetail';
 import ContactPage from './pages/ContactPage';
 
-// Keep AdminPortal lazy-loaded as it is large and private
+// Keep AdminPortal and LegalGlossary (2,072 static entries) lazy-loaded so the main bundle stays lean
 const AdminPortal = lazy(() => import('./pages/AdminPortal'));
+const LegalGlossary = lazy(() => import('./pages/LegalGlossary'));
 
 function PageLoader() {
   return (
@@ -111,6 +112,7 @@ export default function App() {
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:id" element={<BlogPostDetail />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/glossary" element={<LegalGlossary />} />
           </Routes>
         </Suspense>
         <BackToTop />
