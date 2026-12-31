@@ -29,7 +29,7 @@ const Footer: React.FC = () => {
     <>
       <footer
         lang={i18n.language?.startsWith('tr') ? 'tr' : 'en'}
-        className="bg-bg-deep pt-8 pb-4 border-t border-theme-border transition-colors duration-300"
+        className="bg-bg-deep pt-8 pb-20 sm:pb-10 border-t border-theme-border transition-colors duration-300"
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           {/* Top Section: Logo */}
