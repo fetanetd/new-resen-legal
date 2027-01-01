@@ -66,7 +66,7 @@ const BackToTop: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 15 }}
             onClick={scrollToBottom}
-            className="pointer-events-auto hidden md:flex w-9 h-9 lg:w-10 lg:h-10 items-center justify-center bg-brand-navy/90 backdrop-blur-md border border-brand-gold/25 text-brand-offwhite rounded-full shadow-xl hover:bg-brand-gold hover:text-brand-navy transition-all duration-300 group"
+            className="pointer-events-auto flex w-9 h-9 lg:w-10 lg:h-10 items-center justify-center bg-brand-navy/85 md:bg-brand-navy/90 backdrop-blur-md border border-brand-gold/25 text-brand-offwhite rounded-full shadow-lg md:shadow-xl hover:bg-brand-gold hover:text-brand-navy transition-all duration-300 group"
             aria-label="Back to Bottom"
             title="En Alta İnin / Scroll to Bottom"
           >
