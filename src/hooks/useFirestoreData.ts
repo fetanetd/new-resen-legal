@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { collection, onSnapshot, getDocs, query, orderBy, QueryConstraint } from 'firebase/firestore';
-import { db, auth, handleFirestoreError, OperationType } from '../lib/firebase';
+import type { QueryConstraint } from 'firebase/firestore';
 
 const STATIC_COLLECTION_ENDPOINTS: Record<string, string> = {
   blog: '/blogs.json',
@@ -94,6 +93,11 @@ async function fetchFromFirestoreOnce<T>(
   orderByField?: string,
   orderDirection: 'asc' | 'desc' = 'desc'
 ): Promise<T[]> {
+  const [{ collection, getDocs, query, orderBy }, { db }] = await Promise.all([
+    import('firebase/firestore'),
+    import('../lib/firebase'),
+  ]);
+
   const constraints: QueryConstraint[] = [];
   if (orderByField) {
     constraints.push(orderBy(orderByField, orderDirection));
@@ -125,7 +129,7 @@ function fetchCollectionOnce<T>(
 
   const fetchPromise = (async () => {
     try {
-      // On public routes, load from static CDN JSON first to avoid Firestore reads
+      // On public routes, load from static CDN JSON first to avoid Firestore reads & SDK download
       if (!forceFirestore && STATIC_COLLECTION_ENDPOINTS[collectionName]) {
         const staticItems = await fetchFromStaticJson<T>(collectionName);
         if (staticItems !== null) {
@@ -146,6 +150,7 @@ function fetchCollectionOnce<T>(
       collectionCache.delete(key);
       if (err?.code !== 'permission-denied' && err?.code !== 'resource-exhausted') {
         try {
+          const { handleFirestoreError, OperationType } = await import('../lib/firebase');
           handleFirestoreError(err, OperationType.LIST, collectionName);
         } catch {
           // Swallow rethrow so callers always resolve loading cleanly
@@ -172,11 +177,38 @@ export function useFirestoreCollection<T>(
   const [data, setData] = useState<T[]>(initialCached || []);
   const [loading, setLoading] = useState<boolean>(!initialCached);
   const [error, setError] = useState<string | null>(null);
+  const [adminAuthUid, setAdminAuthUid] = useState<string | null>(null);
+
+  // Track auth UID changes ONLY in admin mode so public visitors never load firebase/auth
+  useEffect(() => {
+    if (!adminMode) return;
+    let cancelled = false;
+    let unsubscribeAuth: (() => void) | undefined;
+
+    Promise.all([import('firebase/auth'), import('../lib/firebase')])
+      .then(([{ onAuthStateChanged }, { auth }]) => {
+        if (cancelled) return;
+        setAdminAuthUid(auth.currentUser?.uid ?? null);
+        unsubscribeAuth = onAuthStateChanged(auth, (u) => {
+          if (!cancelled) {
+            setAdminAuthUid(u?.uid ?? null);
+          }
+        });
+      })
+      .catch(() => {
+        // Ignore auth listener initialization error
+      });
+
+    return () => {
+      cancelled = true;
+      if (unsubscribeAuth) unsubscribeAuth();
+    };
+  }, [adminMode]);
 
   useEffect(() => {
     let isMounted = true;
 
-    // On public routes, serve from static CDN JSON (with one-time Firestore fallback if JSON fails)
+    // On public routes, serve from static CDN JSON (with lazy Firestore fallback only if JSON fails)
     if (useStaticPublic) {
       if (collectionCache.has(cacheKey)) {
         setData(collectionCache.get(cacheKey) as T[]);
@@ -207,47 +239,60 @@ export function useFirestoreCollection<T>(
       };
     }
 
-    // On Admin Portal (/resen-gate/) or admin preview sessions, use live Firestore listener
+    // On Admin Portal (/resen-gate/) or admin preview sessions, lazily attach live Firestore listener
     setLoading(true);
     setError(null);
 
-    const constraints: QueryConstraint[] = [];
-    if (orderByField) {
-      constraints.push(orderBy(orderByField, orderDirection));
-    }
+    let unsubscribeSnapshot: (() => void) | undefined;
 
-    const q = query(collection(db, collectionName), ...constraints);
+    Promise.all([import('firebase/firestore'), import('../lib/firebase')])
+      .then(([{ collection, onSnapshot, query, orderBy }, { db, handleFirestoreError, OperationType }]) => {
+        if (!isMounted) return;
 
-    const unsubscribe = onSnapshot(
-      q,
-      (snapshot) => {
-        if (!isMounted) return;
-        const items = snapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        })) as T[];
-        setData(items);
-        setLoading(false);
-      },
-      (err) => {
-        if (!isMounted) return;
-        if (err.code !== 'permission-denied' && err.code !== 'resource-exhausted') {
-          try {
-            handleFirestoreError(err, OperationType.LIST, collectionName);
-          } catch {
-            // Avoid unhandled exception inside onSnapshot callback
-          }
+        const constraints: QueryConstraint[] = [];
+        if (orderByField) {
+          constraints.push(orderBy(orderByField, orderDirection));
         }
-        setError(err.message);
-        setLoading(false);
-      }
-    );
+
+        const q = query(collection(db, collectionName), ...constraints);
+
+        unsubscribeSnapshot = onSnapshot(
+          q,
+          (snapshot) => {
+            if (!isMounted) return;
+            const items = snapshot.docs.map((doc) => ({
+              id: doc.id,
+              ...doc.data(),
+            })) as T[];
+            setData(items);
+            setLoading(false);
+          },
+          (err) => {
+            if (!isMounted) return;
+            if (err.code !== 'permission-denied' && err.code !== 'resource-exhausted') {
+              try {
+                handleFirestoreError(err, OperationType.LIST, collectionName);
+              } catch {
+                // Avoid unhandled exception inside onSnapshot callback
+              }
+            }
+            setError(err.message);
+            setLoading(false);
+          }
+        );
+      })
+      .catch((err) => {
+        if (isMounted) {
+          setError(err?.message || 'Failed to load Firestore module');
+          setLoading(false);
+        }
+      });
 
     return () => {
       isMounted = false;
-      unsubscribe();
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
     };
-  }, [collectionName, orderByField, orderDirection, useStaticPublic, cacheKey, adminMode ? auth.currentUser?.uid : null]);
+  }, [collectionName, orderByField, orderDirection, useStaticPublic, cacheKey, adminMode ? adminAuthUid : null]);
 
   return { data, loading, error };
 }

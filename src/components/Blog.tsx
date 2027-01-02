@@ -1,19 +1,18 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, Calendar, Plus, Pencil, Trash2, Filter, ChevronDown, SortAsc, X, ChevronLeft, ChevronRight, LayoutDashboard, Shield } from 'lucide-react';
-import { auth, db, handleFirestoreError, OperationType } from '../lib/firebase';
-import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
-import { doc, deleteDoc } from 'firebase/firestore';
-import { isAdminEmail } from '../constants/auth';
+import type { User as FirebaseUser } from 'firebase/auth';
+import { isAdminEmail, hasAdminSessionHint, setAdminSessionHint } from '../constants/auth';
 import { BLOG_POSTS as MOCK_BLOG, TEAM as MOCK_TEAM } from '../constants/mockData';
 import { getTranslation, getCategoryTranslation, getPostSlug, findTeamMember, isPostPublished, formatDateNumeric } from '../lib/utils';
 import { useFirestoreCollection } from '../hooks/useFirestoreData';
 import { BlogPost, TeamMember } from '../types';
-import BlogForm from './BlogForm';
 import { useSearchParams, useLocation } from 'react-router-dom';
 import { isTrPath } from '../lib/localeRoutes';
+
+const BlogForm = lazy(() => import('./BlogForm'));
 
 type SortOption = 'newest' | 'oldest' | 'category' | 'language';
 type LanguageFilterOption = 'all' | 'tr' | 'en';
@@ -68,9 +67,28 @@ export default function Blog() {
   }, [selectedCategories, sortBy, languageFilter, location.pathname]);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (u) => setUser(u));
-    return () => unsubscribe();
-  }, []);
+    if (!isAdminSession && !hasAdminSessionHint()) return;
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
+    Promise.all([import('firebase/auth'), import('../lib/firebase')])
+      .then(([{ onAuthStateChanged }, { auth }]) => {
+        if (cancelled) return;
+        unsubscribe = onAuthStateChanged(auth, (u) => {
+          if (cancelled) return;
+          setUser(u);
+          if (!u) setAdminSessionHint(false);
+        });
+      })
+      .catch(() => {
+        // Ignore auth check failures on public blog page
+      });
+
+    return () => {
+      cancelled = true;
+      if (unsubscribe) unsubscribe();
+    };
+  }, [isAdminSession]);
 
   const isAdmin = isAdminEmail(user?.email);
   
@@ -137,8 +155,13 @@ export default function Blog() {
     if (!window.confirm(t('blogSection.deleteConfirm'))) return;
 
     try {
+      const [{ doc, deleteDoc }, { db }] = await Promise.all([
+        import('firebase/firestore'),
+        import('../lib/firebase'),
+      ]);
       await deleteDoc(doc(db, 'blog', postId));
     } catch (err) {
+      const { handleFirestoreError, OperationType } = await import('../lib/firebase');
       handleFirestoreError(err, OperationType.DELETE, `blog/${postId}`);
     }
   };
@@ -411,11 +434,15 @@ export default function Blog() {
           </div>
         )}
       </div>
-      <BlogForm 
-        isOpen={isFormOpen} 
-        onClose={() => setIsFormOpen(false)} 
-        initialData={editingPost}
-      />
+      {isFormOpen && (
+        <Suspense fallback={null}>
+          <BlogForm 
+            isOpen={isFormOpen} 
+            onClose={() => setIsFormOpen(false)} 
+            initialData={editingPost}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

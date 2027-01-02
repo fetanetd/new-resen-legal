@@ -2,9 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
-import { auth } from '../lib/firebase';
-import { signOut, onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
-import { isAdminEmail } from '../constants/auth';
+import type { User as FirebaseUser } from 'firebase/auth';
+import { isAdminEmail, hasAdminSessionHint, setAdminSessionHint } from '../constants/auth';
 import LegalModal from './LegalModal';
 import { localizedPath } from '../lib/localeRoutes';
 
@@ -14,11 +13,43 @@ const Footer: React.FC = () => {
   const [user, setUser] = useState<FirebaseUser | null>(null);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (u) => setUser(u));
-    return () => unsubscribe();
+    if (!hasAdminSessionHint()) return;
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
+    Promise.all([import('firebase/auth'), import('../lib/firebase')])
+      .then(([{ onAuthStateChanged }, { auth }]) => {
+        if (cancelled) return;
+        unsubscribe = onAuthStateChanged(auth, (u) => {
+          if (cancelled) return;
+          setUser(u);
+          if (!u) {
+            setAdminSessionHint(false);
+          }
+        });
+      })
+      .catch(() => {
+        // Ignore auth check failures on public pages
+      });
+
+    return () => {
+      cancelled = true;
+      if (unsubscribe) unsubscribe();
+    };
   }, []);
 
-  const handleLogout = () => signOut(auth);
+  const handleLogout = async () => {
+    try {
+      const [{ signOut }, { auth }] = await Promise.all([
+        import('firebase/auth'),
+        import('../lib/firebase'),
+      ]);
+      await signOut(auth);
+      setAdminSessionHint(false);
+    } catch {
+      // Ignore logout failure
+    }
+  };
 
   const isAdmin = isAdminEmail(user?.email);
 

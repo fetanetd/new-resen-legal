@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Mail, MapPin, Send, CheckCircle, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { SERVICES } from '../constants/mockData';
 import { getTranslation } from '../lib/utils';
 import LegalModal from './LegalModal';
@@ -86,6 +84,11 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
           ? `${metaParts.join(' ')}\n\n${trimmedMessage}`
           : trimmedMessage;
 
+      const [{ collection, addDoc, serverTimestamp }, { db }] = await Promise.all([
+        import('firebase/firestore'),
+        import('../lib/firebase'),
+      ]);
+
       const path = 'contactMessages';
       await addDoc(collection(db, path), {
         name: trimmedName,
@@ -163,6 +166,7 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
       }
 
       try {
+        const { handleFirestoreError, OperationType } = await import('../lib/firebase');
         handleFirestoreError(error, OperationType.CREATE, 'contactMessages');
       } catch (e) {
         // Logged but not re-thrown to avoid crashing UI

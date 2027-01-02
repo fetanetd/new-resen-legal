@@ -4,10 +4,8 @@ import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
 import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
 import { ArrowLeft, Calendar, User, Tag, Share2, Clock, ArrowRight, Facebook, Linkedin, X, Link as LinkIcon, Check, BookOpen, Layers, MapPin, ChevronDown, Type, Globe } from 'lucide-react';
-import { doc, getDoc, collection, query, where, getDocs, updateDoc, increment } from 'firebase/firestore';
-import { db, auth } from '../lib/firebase';
-import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
-import { isAdminEmail } from '../constants/auth';
+import type { User as FirebaseUser } from 'firebase/auth';
+import { isAdminEmail, hasAdminSessionHint, setAdminSessionHint } from '../constants/auth';
 import { BlogPost, TeamMember } from '../types';
 import { BLOG_POSTS as MOCK_BLOG, TEAM as MOCK_TEAM } from '../constants/mockData';
 import { getTranslation, getCategoryTranslation, getPostSlug, findTeamMember, isPostPublished, formatDateNumeric } from '../lib/utils';
@@ -28,11 +26,31 @@ export default function BlogPostDetail() {
   const [showCopyFeedback, setShowCopyFeedback] = useState(false);
   const [isMobileTocOpen, setIsMobileTocOpen] = useState(false);
   const [instantClose, setInstantClose] = useState(false);
-  const [currentUser, setCurrentUser] = useState<FirebaseUser | null>(auth.currentUser);
+  const [currentUser, setCurrentUser] = useState<FirebaseUser | null>(null);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (u) => setCurrentUser(u));
-    return () => unsubscribe();
+    if (!hasAdminSessionHint()) return;
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
+    Promise.all([import('firebase/auth'), import('../lib/firebase')])
+      .then(([{ onAuthStateChanged }, { auth }]) => {
+        if (cancelled) return;
+        setCurrentUser(auth.currentUser);
+        unsubscribe = onAuthStateChanged(auth, (u) => {
+          if (cancelled) return;
+          setCurrentUser(u);
+          if (!u) setAdminSessionHint(false);
+        });
+      })
+      .catch(() => {
+        // Ignore auth check failures on public article page
+      });
+
+    return () => {
+      cancelled = true;
+      if (unsubscribe) unsubscribe();
+    };
   }, []);
 
   const isAdmin = isAdminEmail(currentUser?.email);
@@ -183,36 +201,45 @@ export default function BlogPostDetail() {
           }
         }
 
-        const isUserAdmin = isAdminEmail(auth.currentUser?.email || currentUser?.email);
+        const isUserAdmin = isAdminEmail(currentUser?.email);
         const isAdminPreview = typeof window !== 'undefined' && window.location.search.includes('admin=true');
         const staticBlogsReady = hasStaticCacheLoaded('blog');
         const allowDirectFirestoreFallback = !staticBlogsReady || isUserAdmin || isAdminPreview;
 
-        // 2. If not found in the preloaded list, only query Firestore directly if static JSON failed or user is an admin
+        // 2 & 3. If not found in the preloaded list, only lazy-load and query Firestore directly if static JSON failed or user is an admin
         if (!postData && allowDirectFirestoreFallback) {
           try {
-            const q = query(collection(db, 'blog'), where('slug', '==', id));
-            const querySnapshot = await getDocs(q);
-            if (!querySnapshot.empty) {
-              const docSnap = querySnapshot.docs[0];
-              postData = { id: docSnap.id, ...docSnap.data() } as BlogPost;
-            }
-          } catch (e) {
-            hadFirestoreError = true;
-            console.warn('Direct query by slug failed:', e);
-          }
-        }
+            const [{ collection, query, where, getDocs, doc, getDoc }, { db }] = await Promise.all([
+              import('firebase/firestore'),
+              import('../lib/firebase'),
+            ]);
 
-        // 3. Fallback direct document ID fetch from active Firestore (only if static JSON failed or admin)
-        if (!postData && allowDirectFirestoreFallback) {
-          try {
-            const postDoc = await getDoc(doc(db, 'blog', id));
-            if (postDoc.exists()) {
-              postData = { id: postDoc.id, ...postDoc.data() } as BlogPost;
+            try {
+              const q = query(collection(db, 'blog'), where('slug', '==', id));
+              const querySnapshot = await getDocs(q);
+              if (!querySnapshot.empty) {
+                const docSnap = querySnapshot.docs[0];
+                postData = { id: docSnap.id, ...docSnap.data() } as BlogPost;
+              }
+            } catch (e) {
+              hadFirestoreError = true;
+              console.warn('Direct query by slug failed:', e);
+            }
+
+            if (!postData) {
+              try {
+                const postDoc = await getDoc(doc(db, 'blog', id));
+                if (postDoc.exists()) {
+                  postData = { id: postDoc.id, ...postDoc.data() } as BlogPost;
+                }
+              } catch (e) {
+                hadFirestoreError = true;
+                console.warn('Document with ID not found directly, falling back:', e);
+              }
             }
           } catch (e) {
             hadFirestoreError = true;
-            console.warn('Document with ID not found directly, falling back:', e);
+            console.warn('Failed to load Firestore fallback module:', e);
           }
         }
 
@@ -254,10 +281,15 @@ export default function BlogPostDetail() {
               const viewedKey = `viewed_post_${postData.id}`;
               if (!sessionStorage.getItem(viewedKey)) {
                 sessionStorage.setItem(viewedKey, 'true');
-                const postRef = doc(db, 'blog', postData.id);
-                updateDoc(postRef, {
-                  views: increment(1)
-                }).catch(e => console.warn('Could not update views for post:', e));
+                const targetPostId = postData.id;
+                Promise.all([import('firebase/firestore'), import('../lib/firebase')])
+                  .then(([{ doc, updateDoc, increment }, { db }]) => {
+                    const postRef = doc(db, 'blog', targetPostId);
+                    return updateDoc(postRef, {
+                      views: increment(1)
+                    });
+                  })
+                  .catch(e => console.warn('Could not update views for post:', e));
               }
             } catch (fsErr) {
               console.warn('Error initiating view increment:', fsErr);

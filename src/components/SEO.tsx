@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
-import { doc, getDoc } from 'firebase/firestore';
-import { db } from '../lib/firebase';
 import { getSocialThumbnailUrl } from '../lib/utils';
 
 interface SEOProps {
@@ -97,6 +95,10 @@ const SEO: React.FC<SEOProps> = ({
     }
     const fetchSettings = async () => {
       try {
+        const [{ doc, getDoc }, { db }] = await Promise.all([
+          import('firebase/firestore'),
+          import('../lib/firebase'),
+        ]);
         const snap = await getDoc(doc(db, 'settings', 'global'));
         if (snap.exists()) {
           setDynamicSettings(snap.data().seo);

@@ -64,7 +64,7 @@ import {
 } from '../lib/legalGlossary';
 import { auth, db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut, User as FirebaseUser } from 'firebase/auth';
-import { isAdminEmail } from '../constants/auth';
+import { isAdminEmail, setAdminSessionHint } from '../constants/auth';
 import { collection, query, orderBy, limit, deleteDoc, doc, updateDoc, getDocs, addDoc, serverTimestamp, setDoc, getDoc } from 'firebase/firestore';
 import { useFirestoreCollection } from '../hooks/useFirestoreData';
 import BlogForm from '../components/BlogForm';
@@ -2491,6 +2491,7 @@ export default function AdminPortal() {
       setUser(authUser);
       const isUserAdmin = isAdminEmail(authUser?.email);
       setIsAdmin(isUserAdmin);
+      setAdminSessionHint(isUserAdmin);
       setIsLoading(false);
     });
     return () => unsubscribe();
@@ -2517,6 +2518,7 @@ export default function AdminPortal() {
   const handleLogout = async () => {
     try {
       await signOut(auth);
+      setAdminSessionHint(false);
       navigate('/');
     } catch (error) {
       console.error("Logout failed:", error);
