@@ -1515,7 +1515,11 @@ export default function AdminPortal() {
     }
   }, [studioPreviewMode]);
 
-  const studioAllInternalLinkCandidates = useMemo(() => {
+  const buildStudioInternalLinkCandidates = (
+    targetLang: 'tr' | 'en',
+    slugValue: string,
+    titleValue: string
+  ) => {
     const items: {
       id: string;
       label: string;
@@ -1526,7 +1530,7 @@ export default function AdminPortal() {
       kind: 'service' | 'blog';
     }[] = [];
     const currentSlugLower = generateSlug(
-      activeStudioPane.slug.trim() || activeStudioPane.title.trim()
+      slugValue.trim() || titleValue.trim()
     ).toLowerCase();
 
     // 1. All service detail pages
@@ -1536,26 +1540,26 @@ export default function AdminPortal() {
       const svcLabel =
         (typeof svc.title === 'string'
           ? svc.title
-          : getTranslation(svc.title, activeStudioLang)) || enTitle;
+          : getTranslation(svc.title, targetLang)) || enTitle;
       items.push({
         id: `service:${svc.id}`,
         label: svcLabel,
         href: `/service/${svc.id}/`,
-        badge: activeStudioLang === 'tr' ? 'Hizmet' : 'Service',
+        badge: targetLang === 'tr' ? 'Hizmet' : 'Service',
         categoryKey: enTitle.toLowerCase(),
         categoryLabel: svcLabel,
         kind: 'service',
       });
     });
 
-    // 2. All published Firestore blog posts matching activeStudioLang (excluding current slug)
+    // 2. All published Firestore blog posts matching targetLang (excluding current slug)
     firestoreBlog.forEach((post) => {
       if (!isPostPublished(post)) return;
 
       const postLang = ((post as any).language || '').toLowerCase();
       if (postLang) {
-        if (!postLang.startsWith(activeStudioLang)) return;
-      } else if (typeof post.title === 'object' && !post.title?.[activeStudioLang]) {
+        if (!postLang.startsWith(targetLang)) return;
+      } else if (typeof post.title === 'object' && !post.title?.[targetLang]) {
         return;
       }
 
@@ -1567,16 +1571,16 @@ export default function AdminPortal() {
       const label =
         (typeof post.title === 'string'
           ? post.title
-          : post.title?.[activeStudioLang] || getPostTitle(post)) || postSlug;
+          : post.title?.[targetLang] || getPostTitle(post)) || postSlug;
       items.push({
         id: `blog:${post.id || postSlug}`,
         label,
         href: `/blog/${postSlug}/`,
-        badge: activeStudioLang === 'tr' ? 'Makale' : 'Article',
+        badge: targetLang === 'tr' ? 'Makale' : 'Article',
         categoryKey: rawCategory.toLowerCase(),
         categoryLabel: rawCategory
-          ? getCategoryTranslation(rawCategory, activeStudioLang, studioServicesList)
-          : activeStudioLang === 'tr'
+          ? getCategoryTranslation(rawCategory, targetLang, studioServicesList)
+          : targetLang === 'tr'
           ? 'Genel'
           : 'General',
         kind: 'blog',
@@ -1584,13 +1588,23 @@ export default function AdminPortal() {
     });
 
     return items;
-  }, [
-    firestoreBlog,
-    studioServicesList,
-    activeStudioLang,
-    activeStudioPane.slug,
-    activeStudioPane.title,
-  ]);
+  };
+
+  const studioAllInternalLinkCandidates = useMemo(
+    () =>
+      buildStudioInternalLinkCandidates(
+        activeStudioLang,
+        activeStudioPane.slug,
+        activeStudioPane.title
+      ),
+    [
+      firestoreBlog,
+      studioServicesList,
+      activeStudioLang,
+      activeStudioPane.slug,
+      activeStudioPane.title,
+    ]
+  );
 
   const studioInternalLinkSuggestions = useMemo(() => {
     if (activeStudioPane.linkFilterCategory === 'ALL') {
@@ -1622,43 +1636,23 @@ export default function AdminPortal() {
     );
   };
 
-  const handleInsertStudioInternalLinks = () => {
-    const currentHtml = activeStudioPane.htmlContent;
-    const currentSelectedIds = activeStudioPane.selectedLinkIds;
+  const syncInternalLinksIntoHtml = (
+    currentHtml: string,
+    selectedIds: string[],
+    targetLang: 'tr' | 'en',
+    slugValue: string,
+    titleValue: string
+  ): { updatedHtml: string; insertedCount: number; headingText: string } => {
+    const candidates = buildStudioInternalLinkCandidates(targetLang, slugValue, titleValue);
+    const selectedItems = candidates.filter((item) => selectedIds.includes(item.id));
+    const headingText = targetLang === 'en' ? 'Related Guides' : 'İlgili Rehberler';
 
-    if (!currentHtml.trim()) {
-      setStudioFeedback({
-        type: 'error',
-        message: 'İç link eklemek için önce ham metni dönüştürün.',
-      });
-      return;
-    }
-
-    // Resolve selected links against ALL available candidates across all categories
-    const selectedItems = studioAllInternalLinkCandidates.filter((item) =>
-      currentSelectedIds.includes(item.id)
-    );
-
-    // Strip any previously inserted internal links block so repeated clicks never duplicate
+    // Strip any previously inserted internal links block so repeated calls never duplicate
     const existingBlockRe = /\n*<!-- resen-internal-links -->[\s\S]*?<!-- \/resen-internal-links -->\n*/g;
     const baseHtml = currentHtml.replace(existingBlockRe, '\n\n').replace(/\n{3,}/g, '\n\n').trim();
 
     if (selectedItems.length === 0) {
-      if (studioMode === 'bilingual') {
-        updateBilingualPane(studioBilingualTab, (prev) => ({
-          ...prev,
-          htmlContent: baseHtml,
-          formatted: prev.formatted ? { ...prev.formatted, htmlContent: baseHtml } : prev.formatted,
-        }));
-      } else {
-        setStudioHtmlContent(baseHtml);
-        setStudioFormatted((prev) => (prev ? { ...prev, htmlContent: baseHtml } : prev));
-      }
-      setStudioFeedback({
-        type: 'success',
-        message: 'Seçili iç link olmadığı için mevcut iç link bloğu kaldırıldı.',
-      });
-      return;
+      return { updatedHtml: baseHtml, insertedCount: 0, headingText };
     }
 
     const escapeLinkAttrOrText = (str: string) =>
@@ -1668,7 +1662,6 @@ export default function AdminPortal() {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
 
-    const headingText = activeStudioLang === 'en' ? 'Related Guides' : 'İlgili Rehberler';
     const linksBlock = [
       '<!-- resen-internal-links -->',
       `<h2>${headingText}</h2>`,
@@ -1693,6 +1686,47 @@ export default function AdminPortal() {
       updatedHtml = `${baseHtml}\n\n${linksBlock}`;
     }
 
+    return { updatedHtml, insertedCount: selectedItems.length, headingText };
+  };
+
+  const handleInsertStudioInternalLinks = () => {
+    const currentHtml = activeStudioPane.htmlContent;
+    const currentSelectedIds = activeStudioPane.selectedLinkIds;
+
+    if (!currentHtml.trim()) {
+      setStudioFeedback({
+        type: 'error',
+        message: 'İç link eklemek için önce ham metni dönüştürün.',
+      });
+      return;
+    }
+
+    const { updatedHtml, insertedCount, headingText } = syncInternalLinksIntoHtml(
+      currentHtml,
+      currentSelectedIds,
+      activeStudioLang,
+      activeStudioPane.slug,
+      activeStudioPane.title
+    );
+
+    if (insertedCount === 0) {
+      if (studioMode === 'bilingual') {
+        updateBilingualPane(studioBilingualTab, (prev) => ({
+          ...prev,
+          htmlContent: updatedHtml,
+          formatted: prev.formatted ? { ...prev.formatted, htmlContent: updatedHtml } : prev.formatted,
+        }));
+      } else {
+        setStudioHtmlContent(updatedHtml);
+        setStudioFormatted((prev) => (prev ? { ...prev, htmlContent: updatedHtml } : prev));
+      }
+      setStudioFeedback({
+        type: 'success',
+        message: 'Seçili iç link olmadığı için mevcut iç link bloğu kaldırıldı.',
+      });
+      return;
+    }
+
     if (studioMode === 'bilingual') {
       updateBilingualPane(studioBilingualTab, (prev) => ({
         ...prev,
@@ -1707,7 +1741,7 @@ export default function AdminPortal() {
 
     setStudioFeedback({
       type: 'success',
-      message: `${selectedItems.length} iç link "${headingText}" başlığı altında ${
+      message: `${insertedCount} iç link "${headingText}" başlığı altında ${
         studioMode === 'bilingual' ? `${activeStudioLang.toUpperCase()} ` : ''
       }yazıya eklendi.`,
     });
@@ -1963,9 +1997,19 @@ export default function AdminPortal() {
     try {
       const lang = studioLang;
       const trimmedExcerpt = studioExcerpt.trim();
+      const finalHtmlContent =
+        studioSelectedLinkIds.length > 0
+          ? syncInternalLinksIntoHtml(
+              effectiveHtmlContent,
+              studioSelectedLinkIds,
+              lang,
+              studioSlug,
+              trimmedTitle
+            ).updatedHtml
+          : effectiveHtmlContent;
       const finalTitle = { tr: trimmedTitle, en: trimmedTitle, [lang]: trimmedTitle };
       const finalExcerpt = { tr: trimmedExcerpt, en: trimmedExcerpt, [lang]: trimmedExcerpt };
-      const finalContent = { tr: effectiveHtmlContent, en: effectiveHtmlContent, [lang]: effectiveHtmlContent };
+      const finalContent = { tr: finalHtmlContent, en: finalHtmlContent, [lang]: finalHtmlContent };
 
       const dbData = {
         title: finalTitle,
@@ -2117,10 +2161,32 @@ export default function AdminPortal() {
       const trExcerpt = trPane.excerpt.trim();
       const enExcerpt = enPane.excerpt.trim();
 
+      const finalTrHtmlContent =
+        trPane.selectedLinkIds.length > 0
+          ? syncInternalLinksIntoHtml(
+              trPane.htmlContent,
+              trPane.selectedLinkIds,
+              'tr',
+              trPane.slug,
+              trTitle
+            ).updatedHtml
+          : trPane.htmlContent;
+
+      const finalEnHtmlContent =
+        enPane.selectedLinkIds.length > 0
+          ? syncInternalLinksIntoHtml(
+              enPane.htmlContent,
+              enPane.selectedLinkIds,
+              'en',
+              enPane.slug,
+              enTitle
+            ).updatedHtml
+          : enPane.htmlContent;
+
       const trDocData = {
         title: { tr: trTitle, en: trTitle },
         excerpt: { tr: trExcerpt, en: trExcerpt },
-        content: { tr: trPane.htmlContent, en: trPane.htmlContent },
+        content: { tr: finalTrHtmlContent, en: finalTrHtmlContent },
         image: coverUrl,
         category: studioCategory,
         authorId,
@@ -2140,7 +2206,7 @@ export default function AdminPortal() {
       const enDocData = {
         title: { tr: enTitle, en: enTitle },
         excerpt: { tr: enExcerpt, en: enExcerpt },
-        content: { tr: enPane.htmlContent, en: enPane.htmlContent },
+        content: { tr: finalEnHtmlContent, en: finalEnHtmlContent },
         image: coverUrl,
         category: studioCategory,
         authorId,
