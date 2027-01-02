@@ -254,8 +254,29 @@ export default function AdminPortal() {
   const [sitemapLogsLoading, setSitemapLogsLoading] = useState(false);
   const [isExportingBackup, setIsExportingBackup] = useState(false);
   const [backupStatus, setBackupStatus] = useState<string | null>(null);
+  const [backupToast, setBackupToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const backupToastTimerRef = useRef<number | null>(null);
   const [isTriggeringDeploy, setIsTriggeringDeploy] = useState(false);
   const [deployStatus, setDeployStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+
+  const showBackupToast = (type: 'success' | 'error', message: string) => {
+    if (backupToastTimerRef.current) {
+      window.clearTimeout(backupToastTimerRef.current);
+    }
+    setBackupToast({ type, message });
+    backupToastTimerRef.current = window.setTimeout(() => {
+      setBackupToast(null);
+      backupToastTimerRef.current = null;
+    }, 6500);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (backupToastTimerRef.current) {
+        window.clearTimeout(backupToastTimerRef.current);
+      }
+    };
+  }, []);
 
   const triggerCloudflareDeploy = async (): Promise<{ ok: boolean; message: string }> => {
     if (!auth.currentUser) {
@@ -343,54 +364,77 @@ export default function AdminPortal() {
   };
 
   const handleExportFirestoreBackup = async () => {
+    if (!user || !isAdmin) {
+      const msg = 'Hata: Tam yedek indirmek için yetkili yönetici oturumu gereklidir.';
+      setBackupStatus(msg);
+      showBackupToast('error', msg);
+      return;
+    }
+
     setIsExportingBackup(true);
     setBackupStatus(null);
-    const collectionNames = ['blog', 'team', 'services', 'settings', 'contactMessages'] as const;
-    type BackupCollectionName = (typeof collectionNames)[number];
+
+    const backupTargets = [
+      { key: 'blogs', firestoreCollection: 'blog' },
+      { key: 'services', firestoreCollection: 'services' },
+      { key: 'team', firestoreCollection: 'team' },
+      { key: 'contactMessages', firestoreCollection: 'contactMessages' },
+      { key: 'settings', firestoreCollection: 'settings' },
+    ] as const;
+    type BackupKey = (typeof backupTargets)[number]['key'];
 
     try {
       const results = await Promise.allSettled(
-        collectionNames.map((name) => getDocs(collection(db, name)))
+        backupTargets.map((target) => getDocs(collection(db, target.firestoreCollection)))
       );
 
-      const collectionsData: Record<BackupCollectionName, any[]> = {
-        blog: [],
-        team: [],
+      const collectionsData: Record<BackupKey, any[]> = {
+        blogs: [],
         services: [],
-        settings: [],
+        team: [],
         contactMessages: [],
+        settings: [],
       };
-      const counts: Record<BackupCollectionName, number> = {
-        blog: 0,
-        team: 0,
+      const counts: Record<BackupKey, number> = {
+        blogs: 0,
         services: 0,
-        settings: 0,
+        team: 0,
         contactMessages: 0,
+        settings: 0,
       };
-      const failedCollections: string[] = [];
+      const skippedCollections: string[] = [];
+      let quotaExceeded = false;
 
       results.forEach((result, idx) => {
-        const colName = collectionNames[idx];
+        const target = backupTargets[idx];
         if (result.status === 'fulfilled') {
           const docs = result.value.docs.map((docSnap) => ({
             id: docSnap.id,
             ...serializeFirestoreValue(docSnap.data()),
           }));
-          collectionsData[colName] = docs;
-          counts[colName] = docs.length;
+          collectionsData[target.key] = docs;
+          counts[target.key] = docs.length;
         } else {
-          failedCollections.push(colName);
-          console.error(`Failed to read collection "${colName}" for backup:`, result.reason);
+          skippedCollections.push(target.key);
+          const errMsg = String((result.reason as any)?.message || '');
+          if (errMsg.toLowerCase().includes('quota') || errMsg.toLowerCase().includes('resource-exhausted')) {
+            quotaExceeded = true;
+          }
+          console.error(`Failed to read collection "${target.firestoreCollection}" for backup:`, result.reason);
           try {
-            handleFirestoreError(result.reason, OperationType.LIST, colName);
+            handleFirestoreError(result.reason, OperationType.LIST, target.firestoreCollection);
           } catch {
             // Logged without interrupting remaining collection reads
           }
         }
       });
 
-      if (failedCollections.length === collectionNames.length) {
-        setBackupStatus('Hata: Firestore koleksiyonları okunamadı. Yetki veya bağlantıyı kontrol edin.');
+      if (skippedCollections.length === backupTargets.length) {
+        const errText = quotaExceeded
+          ? 'Hata: Firestore günlük okuma kotası dolduğu için yedek alınamadı.'
+          : 'Hata: Firestore koleksiyonları okunamadı. Yetki veya bağlantıyı kontrol edin.';
+        setBackupStatus(errText);
+        showBackupToast('error', errText);
         return;
       }
 
@@ -402,7 +446,7 @@ export default function AdminPortal() {
       };
 
       const fileDate = exportedAt.slice(0, 10);
-      const fileName = `resen-legal-backup-${fileDate}.json`;
+      const fileName = `resenlegal-firestore-backup-${fileDate}.json`;
       const blob = new Blob([JSON.stringify(payload, null, 2)], {
         type: 'application/json;charset=utf-8',
       });
@@ -415,17 +459,21 @@ export default function AdminPortal() {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
-      const summary = `${counts.blog} blog, ${counts.team} ekip, ${counts.services} hizmet, ${counts.settings} ayar, ${counts.contactMessages} mesaj`;
-      if (failedCollections.length > 0) {
-        setBackupStatus(
-          `Kısmi yedek indirildi (${fileName}): ${summary}. Okunamayan koleksiyonlar: ${failedCollections.join(', ')}.`
-        );
+      const summary = `${counts.blogs} blog, ${counts.services} hizmet, ${counts.team} ekip, ${counts.contactMessages} mesaj, ${counts.settings} ayar`;
+      if (skippedCollections.length > 0) {
+        const msg = `Yedek indirildi (${fileName}): ${summary}. Atlanan: ${skippedCollections.join(', ')}.`;
+        setBackupStatus(msg);
+        showBackupToast('success', msg);
       } else {
-        setBackupStatus(`Yedek başarıyla indirildi (${fileName}): ${summary}.`);
+        const msg = `Tam yedek indirildi (${fileName}): ${summary}.`;
+        setBackupStatus(msg);
+        showBackupToast('success', msg);
       }
     } catch (err: any) {
       console.error('Firestore backup export error:', err);
-      setBackupStatus(`Hata: Yedek oluşturulamadı (${err?.message || 'Bilinmeyen hata'}).`);
+      const errText = `Hata: Yedek oluşturulamadı (${err?.message || 'Bilinmeyen hata'}).`;
+      setBackupStatus(errText);
+      showBackupToast('error', errText);
     } finally {
       setIsExportingBackup(false);
     }
@@ -6831,7 +6879,23 @@ export default function AdminPortal() {
             </div>
           </div>
           
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center gap-4 md:gap-6">
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={handleExportFirestoreBackup}
+                  disabled={isExportingBackup}
+                  title="Download Full Backup (.json)"
+                  className="px-4 py-2.5 bg-brand-navy text-white hover:bg-brand-gold transition-colors rounded-sm text-[10px] uppercase tracking-[0.15em] font-black inline-flex items-center gap-2 disabled:opacity-50 shadow-sm cursor-pointer whitespace-nowrap"
+                >
+                  {isExportingBackup ? (
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Download className="w-3.5 h-3.5" />
+                  )}
+                  <span>{isExportingBackup ? 'Yedek Hazırlanıyor...' : 'Tam Yedek İndir (.json)'}</span>
+                </button>
+              )}
               {user && !user.emailVerified && (
                 <div className="flex items-center gap-2 px-3 py-1 bg-red-50 text-red-600 rounded-sm">
                   <AlertCircle className="w-3 h-3" />
@@ -7359,6 +7423,45 @@ export default function AdminPortal() {
           }} 
           initialData={editingBlogPost} 
         />
+
+        {/* Backup Toast Notification */}
+        <AnimatePresence>
+          {backupToast && (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 16 }}
+              role="status"
+              aria-live="polite"
+              className={cn(
+                'fixed bottom-6 right-6 z-50 max-w-md px-5 py-4 rounded-sm shadow-2xl border flex items-start gap-3 text-xs leading-relaxed',
+                backupToast.type === 'error'
+                  ? 'bg-red-50 border-red-200 text-red-800'
+                  : 'bg-brand-navy border-brand-gold/40 text-white'
+              )}
+            >
+              {backupToast.type === 'error' ? (
+                <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+              ) : (
+                <CheckCircle2 className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
+              )}
+              <span className="flex-1">{backupToast.message}</span>
+              <button
+                type="button"
+                onClick={() => setBackupToast(null)}
+                aria-label="Close notification"
+                className={cn(
+                  'p-0.5 transition-colors cursor-pointer shrink-0',
+                  backupToast.type === 'error'
+                    ? 'text-red-500 hover:text-red-700'
+                    : 'text-white/50 hover:text-white'
+                )}
+              >
+                <CloseIcon className="w-3.5 h-3.5" />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </main>
     </div>
   );
