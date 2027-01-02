@@ -82,29 +82,32 @@ export default function Services({ hideHeader = false }: ServicesProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
           {services.map((service, index) => {
             const IconComponent = SERVICE_ICONS[service.icon] || HelpCircle;
+            const serviceTitle = getTranslation(service.title, i18n.language);
+            const isTr = i18n.language?.startsWith('tr');
             return (
               <motion.div
                 key={service.id}
                 /* Animasyon 1 (Yüklenme/Reveal) ve Animasyon 2 (Hover Boyutlama/Yükselme) geçici olarak duraklatıldı */
                 initial={false}
                 className="group p-8 border border-theme-border hover:border-brand-gold hover:shadow-2xl hover:shadow-brand-gold/10 transition-all duration-500 rounded-sm flex flex-col h-full bg-card-bg"
-                aria-label={t('accessibility.serviceCard', { service: getTranslation(service.title, i18n.language) })}
+                aria-label={t('accessibility.serviceCard', { service: serviceTitle })}
               >
                 <div className="w-14 h-14 bg-bg-deep flex items-center justify-center rounded-sm mb-8 group-hover:bg-brand-navy transition-colors duration-500 overflow-hidden shrink-0">
                   <IconComponent className="w-6 h-6 text-brand-navy group-hover:text-brand-offwhite group-hover:scale-110 transition-all duration-500" />
                 </div>
                 <h3 className="text-2xl font-serif text-brand-navy mb-4">
-                  {getTranslation(service.title, i18n.language)}
+                  {serviceTitle}
                 </h3>
                 <p className="text-gray-600 leading-relaxed font-light mb-8">
                   {getTranslation(service.description, i18n.language)}
                 </p>
                 <Link 
                   to={localizedPath(`/service/${service.id}/`, i18n.language)}
-                  aria-label={`Learn more about ${getTranslation(service.title, i18n.language)}`}
                   className="mt-auto text-xs uppercase tracking-widest font-bold text-brand-navy hover:text-brand-gold flex items-center gap-2 group-hover:gap-4 transition-all"
                 >
-                  {t('common.learnMore')} <ArrowRight className="w-3 h-3" />
+                  {t('common.learnMore')}
+                  <span className="sr-only"> {isTr ? `— ${serviceTitle}` : `about ${serviceTitle}`}</span>
+                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
               </motion.div>
             );

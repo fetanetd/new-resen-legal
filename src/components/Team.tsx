@@ -36,8 +36,8 @@ export default function Team() {
           <div className="max-w-2xl">
             <motion.div 
               initial={{ opacity: 0 }}
-              whileInView={{ opacity: 0.6 }}
-              className="text-xs uppercase tracking-[0.4em] font-medium text-brand-gold mb-4"
+              whileInView={{ opacity: 1 }}
+              className="text-xs uppercase tracking-[0.4em] font-medium text-[#8a6f30] mb-4"
             >
               {t('team.subtitle', 'Our Experts')}
             </motion.div>
@@ -73,10 +73,10 @@ export default function Team() {
                   <h3 className="text-3xl font-serif text-brand-navy mb-1">
                     {member.name}
                   </h3>
-                  <div className="text-brand-gold text-xs uppercase tracking-widest font-bold mb-4">
+                  <div className="text-[#8a6f30] text-xs uppercase tracking-widest font-bold mb-4">
                     {getTranslation(member.role, i18n.language)}
                   </div>
-                  <p className="text-gray-500 font-light italic text-sm leading-relaxed mb-6">
+                  <p className="text-gray-600 font-light italic text-sm leading-relaxed mb-6">
                     {member.bio ? (
                       getTranslation(member.bio, i18n.language).substring(0, 100) + '...'
                     ) : (
@@ -98,13 +98,13 @@ export default function Team() {
                     {member.email && (
                       <a
                         href={`mailto:${member.email}`}
-                        className="inline-flex items-start gap-2 text-xs lg:text-sm tracking-normal lg:tracking-wider text-brand-navy/70 hover:text-brand-gold transition-colors duration-300 font-light break-all min-w-0"
+                        className="inline-flex items-start gap-2 text-xs lg:text-sm tracking-normal lg:tracking-wider text-brand-navy/75 hover:text-[#8a6f30] transition-colors duration-300 font-light break-all min-w-0"
                       >
-                        <Mail className="w-3.5 h-3.5 text-brand-gold shrink-0 mt-0.5" />
+                        <Mail className="w-3.5 h-3.5 text-[#8a6f30] shrink-0 mt-0.5" />
                         <span className="break-all">{member.email}</span>
                       </a>
                     )}
-                    <span className="text-[10px] uppercase tracking-tighter opacity-40">Resen Legal & Consultancy</span>
+                    <span className="text-[10px] uppercase tracking-tighter text-brand-navy/75">Resen Legal & Consultancy</span>
                   </div>
                 </div>
               </div>
@@ -150,7 +150,7 @@ export default function Team() {
               </div>
               
               <div className="md:w-2/3 p-8 md:p-12 overflow-y-auto flex-1">
-                <div className="text-brand-gold text-xs uppercase tracking-widest font-bold mb-2">
+                <div className="text-[#8a6f30] text-xs uppercase tracking-widest font-bold mb-2">
                   {getTranslation(selectedMember.role, i18n.language)}
                 </div>
                 <h3 className="text-4xl font-serif text-brand-navy mb-4">
@@ -161,9 +161,9 @@ export default function Team() {
                   <div className="mb-6">
                     <a
                       href={`mailto:${selectedMember.email}`}
-                      className="inline-flex items-center gap-2 text-sm text-brand-navy/80 hover:text-brand-gold transition-colors duration-300 font-light"
+                      className="inline-flex items-center gap-2 text-sm text-brand-navy/80 hover:text-[#8a6f30] transition-colors duration-300 font-light"
                     >
-                      <Mail className="w-4 h-4 text-brand-gold" />
+                      <Mail className="w-4 h-4 text-[#8a6f30]" />
                       {selectedMember.email}
                     </a>
                   </div>
@@ -178,7 +178,7 @@ export default function Team() {
                 </div>
                 
                 <div className="pt-8 border-t border-brand-navy/10 flex items-center gap-4">
-                  <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-navy/40">
+                  <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-navy/75">
                     Resen Legal & Consultancy
                   </span>
                 </div>

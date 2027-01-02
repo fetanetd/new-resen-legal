@@ -67,19 +67,19 @@ export default function BlogCarousel() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="flex items-center gap-3 text-brand-gold"
+              className="flex items-center gap-3 text-[#8a6f30]"
             >
               <div className="w-12 h-[1px] bg-brand-gold" />
               <span className="text-xs uppercase tracking-[0.3em] font-bold">{t('nav.blog')}</span>
             </motion.div>
             <h2 className="text-4xl md:text-5xl font-serif text-brand-navy leading-tight">
-              Latest <span className="text-brand-gold italic">Insights</span>
+              Latest <span className="text-[#8a6f30] italic">Insights</span>
             </h2>
           </div>
 
           <Link 
             to={localizedPath('/blog/', i18n.language)}
-            className="group flex items-center gap-3 text-[10px] uppercase tracking-widest font-bold text-brand-navy/60 hover:text-brand-gold transition-all"
+            className="group flex items-center gap-3 text-[10px] uppercase tracking-widest font-bold text-[#8a6f30] hover:text-brand-navy transition-all"
           >
             Explore All Posts
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -92,14 +92,14 @@ export default function BlogCarousel() {
             <button 
               onClick={prevSlide}
               aria-label="Previous slide"
-              className="p-2 border border-brand-navy/10 hover:border-brand-gold hover:text-brand-gold transition-all text-brand-navy/40 rtl:rotate-180"
+              className="p-2 border border-brand-navy/15 hover:border-brand-gold hover:text-[#8a6f30] transition-all text-brand-navy/75 rtl:rotate-180"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button 
               onClick={nextSlide}
               aria-label="Next slide"
-              className="p-2 border border-brand-navy/10 hover:border-brand-gold hover:text-brand-gold transition-all text-brand-navy/40 rtl:rotate-180"
+              className="p-2 border border-brand-navy/15 hover:border-brand-gold hover:text-[#8a6f30] transition-all text-brand-navy/75 rtl:rotate-180"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -136,8 +136,8 @@ export default function BlogCarousel() {
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-3 text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 mb-6">
-                        <Calendar className="w-3 h-3 text-brand-gold" />
+                      <div className="flex items-center gap-3 text-[10px] uppercase tracking-widest font-bold text-brand-navy/75 mb-6">
+                        <Calendar className="w-3 h-3 text-[#8a6f30]" />
                         {formatDateNumeric(post.date)}
                       </div>
 
@@ -145,7 +145,7 @@ export default function BlogCarousel() {
                         {getTranslation(post.title, i18n.language, post.language)}
                       </h3>
 
-                      <p className="text-sm text-brand-navy/60 font-light leading-relaxed line-clamp-3 overflow-hidden mb-8 text-left rtl:text-right">
+                      <p className="text-sm text-brand-navy/75 font-light leading-relaxed line-clamp-3 overflow-hidden mb-8 text-left rtl:text-right">
                         {getTranslation(post.excerpt, i18n.language, post.language)}
                       </p>
 
@@ -155,8 +155,8 @@ export default function BlogCarousel() {
                           <ArrowRight className="w-3 h-3 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
                         </div>
                         {post.authorId && (
-                          <div className="flex items-center gap-3 text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
-                            <span className="opacity-50">{t('blogSection.by', 'By')}</span>
+                          <div className="flex items-center gap-3 text-[10px] uppercase tracking-widest font-bold text-brand-navy/75">
+                            <span>{t('blogSection.by', 'By')}</span>
                             <div className="flex items-center gap-2">
                               <span className="text-brand-navy border-b border-transparent group-hover:border-brand-gold/30 transition-colors">
                                 {findTeamMember(post.authorId, teamMembers)?.name || 'Team Member'}

@@ -86,7 +86,7 @@ const Footer: React.FC = () => {
           
           {/* Middle Section: Centered Tagline - Highly Compact */}
           <div className="py-6 flex justify-center items-center">
-            <div className="text-[11px] md:text-xs uppercase tracking-[0.55em] font-semibold text-brand-navy/65 text-center leading-relaxed max-w-2xl px-4">
+            <div className="text-[11px] md:text-xs uppercase tracking-[0.55em] font-semibold text-brand-navy/75 text-center leading-relaxed max-w-2xl px-4">
               {t('footer.tagline')}
             </div>
           </div>
@@ -115,7 +115,7 @@ const Footer: React.FC = () => {
             </div>
             
             <div className="flex items-center gap-8">
-              <div className="text-[11px] tracking-[0.15em] text-brand-navy/60 uppercase font-medium">
+              <div className="text-[11px] tracking-[0.15em] text-brand-navy/75 uppercase font-medium">
                 &copy; {new Date().getFullYear()} Resen Legal. {t('footer.rights')}
               </div>
 
@@ -123,13 +123,13 @@ const Footer: React.FC = () => {
                {user && (
                  <div className="border-inline-start border-theme-border/20 ps-8 flex items-center gap-4">
                     {isAdmin && (
-                      <span className="text-[9px] uppercase tracking-widest font-bold bg-brand-gold/10 text-brand-gold px-2 py-0.5 rounded-sm">
+                      <span className="text-[9px] uppercase tracking-widest font-bold bg-brand-gold/10 text-[#8a6f30] px-2 py-0.5 rounded-sm">
                         Admin
                       </span>
                     )}
                     <button 
                       onClick={handleLogout}
-                      className="text-[9px] uppercase tracking-widest font-bold text-gray-400 hover:text-brand-gold transition-colors flex items-center gap-1"
+                      className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/75 hover:text-[#8a6f30] transition-colors flex items-center gap-1"
                       title="Logout"
                     >
                       <LogOut className="w-3 h-3" />

@@ -35,7 +35,7 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <div className="text-xs uppercase tracking-[0.4em] font-medium text-brand-gold mb-6">
+            <div className="text-xs uppercase tracking-[0.4em] font-medium text-[#8a6f30] mb-6">
               {t('about.tagline', 'Excellence in Legal Practice')}
             </div>
             <h2 className="text-4xl md:text-5xl font-serif text-brand-navy mb-8 leading-tight">

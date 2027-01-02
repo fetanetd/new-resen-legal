@@ -104,7 +104,7 @@ export default function CookieConsent() {
             {/* Minimal close button */}
             <button
               onClick={handleDeclineAll}
-              className="absolute top-3.5 right-3.5 text-brand-navy/30 hover:text-brand-gold transition-colors duration-150 p-1"
+              className="absolute top-3.5 right-3.5 text-brand-navy/75 hover:text-brand-gold transition-colors duration-150 p-1"
               aria-label="Decline and close"
             >
               <X className="w-3.5 h-3.5" />
@@ -115,11 +115,11 @@ export default function CookieConsent() {
               <div className="space-y-3.5">
                 <div className="flex items-center gap-2">
                   <div className="p-1 bg-brand-gold/10 border border-brand-gold/25 rounded-sm shrink-0">
-                    <Cookie className="w-3.5 h-3.5 text-brand-gold" />
+                    <Cookie className="w-3.5 h-3.5 text-[#8a6f30]" />
                   </div>
-                  <h4 className="text-xs font-serif font-semibold tracking-wider text-brand-gold uppercase">
+                  <p className="text-xs font-serif font-semibold tracking-wider text-[#8a6f30] uppercase">
                     {content.title}
-                  </h4>
+                  </p>
                 </div>
 
                 <p className="text-[11px] sm:text-xs text-brand-navy/80 leading-relaxed font-light">
@@ -145,7 +145,7 @@ export default function CookieConsent() {
                   <div className="flex justify-center pt-1">
                     <button
                       onClick={() => setView('prefs')}
-                      className="inline-flex items-center gap-1 text-[9px] text-[#BC9C53] hover:text-brand-navy transition-colors uppercase tracking-widest font-semibold hover:underline hover:underline-offset-2"
+                      className="inline-flex items-center gap-1 text-[9px] text-[#8a6f30] hover:text-brand-navy transition-colors uppercase tracking-widest font-semibold hover:underline hover:underline-offset-2"
                     >
                       <Settings className="w-2.5 h-2.5" />
                       {content.manage}
@@ -159,12 +159,12 @@ export default function CookieConsent() {
                 <div className="flex items-center justify-between border-b border-brand-navy/5 pb-2">
                   <button
                     onClick={() => setView('main')}
-                    className="flex items-center gap-1 text-[9px] text-brand-navy/50 hover:text-brand-navy transition-colors uppercase tracking-wider font-semibold"
+                    className="flex items-center gap-1 text-[9px] text-brand-navy/75 hover:text-brand-navy transition-colors uppercase tracking-wider font-semibold"
                   >
                     <ArrowLeft className="w-3 h-3" />
                     {content.back}
                   </button>
-                  <span className="text-[9px] text-brand-gold font-serif uppercase tracking-widest font-black">
+                  <span className="text-[9px] text-[#8a6f30] font-serif uppercase tracking-widest font-black">
                     {content.manage}
                   </span>
                 </div>
@@ -175,10 +175,10 @@ export default function CookieConsent() {
                   {/* Strict Essential Category */}
                   <div className="flex items-start justify-between gap-2.5 bg-brand-navy/5 p-2 rounded-sm">
                     <div className="space-y-0.5">
-                      <h5 className="text-[10px] font-semibold text-[#064E3B] uppercase tracking-wide">
+                      <p className="text-[10px] font-semibold text-[#064E3B] uppercase tracking-wide">
                         {content.categories.necessary.title}
-                      </h5>
-                      <p className="text-[9px] text-brand-navy/65 leading-tight">
+                      </p>
+                      <p className="text-[9px] text-brand-navy/75 leading-tight">
                         {content.categories.necessary.desc}
                       </p>
                     </div>
@@ -190,10 +190,10 @@ export default function CookieConsent() {
                   {/* High Quality Analytics Switch */}
                   <div className="flex items-start justify-between gap-2.5 bg-brand-navy/5 p-2 rounded-sm">
                     <div className="space-y-0.5">
-                      <h5 className="text-[10px] font-semibold text-[#064E3B] uppercase tracking-wide">
+                      <p className="text-[10px] font-semibold text-[#064E3B] uppercase tracking-wide">
                         {content.categories.analytics.title}
-                      </h5>
-                      <p className="text-[9px] text-brand-navy/65 leading-tight">
+                      </p>
+                      <p className="text-[9px] text-brand-navy/75 leading-tight">
                         {content.categories.analytics.desc}
                       </p>
                     </div>
@@ -216,10 +216,10 @@ export default function CookieConsent() {
                   {/* Sophisticated Marketing Switch */}
                   <div className="flex items-start justify-between gap-2.5 bg-brand-navy/5 p-2 rounded-sm">
                     <div className="space-y-0.5">
-                      <h5 className="text-[10px] font-semibold text-[#064E3B] uppercase tracking-wide">
+                      <p className="text-[10px] font-semibold text-[#064E3B] uppercase tracking-wide">
                         {content.categories.marketing.title}
-                      </h5>
-                      <p className="text-[9px] text-brand-navy/65 leading-tight">
+                      </p>
+                      <p className="text-[9px] text-brand-navy/75 leading-tight">
                         {content.categories.marketing.desc}
                       </p>
                     </div>
@@ -244,7 +244,7 @@ export default function CookieConsent() {
                 {/* Save Choices CTA */}
                 <button
                   onClick={handleSaveCustom}
-                  className="w-full flex items-center justify-center gap-1 py-1.5 bg-brand-gold text-white hover:bg-[#BC9C53]/95 hover:shadow-sm font-semibold rounded-sm text-[10px] uppercase tracking-widest transition-all duration-200"
+                  className="w-full flex items-center justify-center gap-1 py-1.5 bg-[#8a6f30] text-white hover:bg-[#775f28] hover:shadow-sm font-semibold rounded-sm text-[10px] uppercase tracking-widest transition-all duration-200"
                 >
                   <Check className="w-3 h-3" />
                   {content.saveSelection}

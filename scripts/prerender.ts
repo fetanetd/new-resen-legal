@@ -1551,8 +1551,8 @@ async function main() {
                       </h3>
                       <p class="text-gray-600 font-light text-sm leading-relaxed mb-6">${sDesc}</p>
                     </div>
-                    <a href="/service/${sId}/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
-                      Explore Practice Area →
+                    <a href="/service/${sId}/" class="text-xs uppercase tracking-widest font-black text-[#8a6f30] hover:text-brand-navy transition-colors">
+                      Explore Practice Area<span class="sr-only"> about ${sTitle}</span> →
                     </a>
                   </div>
                 `;
@@ -1768,8 +1768,8 @@ async function main() {
                       </h3>
                       <p class="text-gray-600 font-light text-sm leading-relaxed mb-6">${sDesc}</p>
                     </div>
-                    <a href="/tr/service/${sId}/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
-                      Detayları İncele →
+                    <a href="/tr/service/${sId}/" class="text-xs uppercase tracking-widest font-black text-[#8a6f30] hover:text-brand-navy transition-colors">
+                      Detayları İncele<span class="sr-only"> — ${sTitle}</span> →
                     </a>
                   </div>
                 `;
@@ -2341,8 +2341,8 @@ async function main() {
                           </ul>
                         ` : ''}
                       </div>
-                      <a href="/service/${sId}/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
-                        Explore Details →
+                      <a href="/service/${sId}/" class="text-xs uppercase tracking-widest font-black text-[#8a6f30] hover:text-brand-navy transition-colors">
+                        Explore Details<span class="sr-only"> about ${sTitle}</span> →
                       </a>
                     </div>
                   `;
@@ -2964,8 +2964,8 @@ async function main() {
                           </ul>
                         ` : ""}
                       </div>
-                      <a href="/tr/service/${sId}/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
-                        Detayları İncele →
+                      <a href="/tr/service/${sId}/" class="text-xs uppercase tracking-widest font-black text-[#8a6f30] hover:text-brand-navy transition-colors">
+                        Detayları İncele<span class="sr-only"> — ${sTitle}</span> →
                       </a>
                     </div>
                   `;

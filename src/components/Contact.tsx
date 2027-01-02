@@ -191,9 +191,9 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
             <div>
               <motion.div
                 initial={{ opacity: 0 }}
-                whileInView={{ opacity: 0.8 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                className="text-xs uppercase tracking-[0.4em] font-medium text-brand-gold mb-6"
+                className="text-xs uppercase tracking-[0.4em] font-medium text-[#8a6f30] mb-6"
               >
                 {t('form.getInTouch')}
               </motion.div>
@@ -205,15 +205,15 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
 
               <div className="space-y-8 mt-10">
                 <div className="flex items-start gap-6">
-                  <div className="w-12 h-12 rounded-sm border border-theme-border flex items-center justify-center text-brand-gold bg-bg-deep shrink-0">
+                  <div className="w-12 h-12 rounded-sm border border-theme-border flex items-center justify-center text-[#8a6f30] bg-bg-deep shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-brand-navy/60 text-xs uppercase tracking-widest mb-1">{t('form.offices')}</div>
+                    <div className="text-brand-navy/75 text-xs uppercase tracking-widest mb-1">{t('form.offices')}</div>
                     <address className="not-italic font-light leading-relaxed">
                       Türkiye
-                      <span className="text-brand-navy/45 mx-1.5">·</span>
-                      <span className="text-brand-navy/60 text-sm">
+                      <span className="text-brand-navy/75 mx-1.5">·</span>
+                      <span className="text-brand-navy/75 text-sm">
                         {isTr
                           ? 'İngiltere ve yurt dışından erişilebilir'
                           : 'Accessible from the UK & abroad'}
@@ -224,13 +224,13 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
 
                 <a
                   href="mailto:info@resenlegal.com"
-                  className="flex items-start gap-6 group hover:text-brand-gold transition-colors duration-300"
+                  className="flex items-start gap-6 group hover:text-[#8a6f30] transition-colors duration-300"
                 >
-                  <div className="w-12 h-12 rounded-sm border border-theme-border flex items-center justify-center text-brand-gold bg-bg-deep group-hover:border-brand-gold/50 group-hover:bg-brand-gold/5 transition-all shrink-0">
+                  <div className="w-12 h-12 rounded-sm border border-theme-border flex items-center justify-center text-[#8a6f30] bg-bg-deep group-hover:border-brand-gold/50 group-hover:bg-brand-gold/5 transition-all shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-brand-navy/60 text-xs uppercase tracking-widest mb-1 group-hover:text-brand-gold/70">
+                    <div className="text-brand-navy/75 text-xs uppercase tracking-widest mb-1 group-hover:text-[#8a6f30]">
                       {t('form.emailCorrespondence')}
                     </div>
                     <div className="font-light border-b border-transparent group-hover:border-brand-gold/30">
@@ -245,20 +245,20 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={handleWhatsAppClick}
-                    className="group flex items-start gap-6 hover:text-brand-gold transition-colors duration-300"
+                    className="group flex items-start gap-6 hover:text-[#8a6f30] transition-colors duration-300"
                   >
-                    <div className="w-12 h-12 rounded-sm border border-theme-border flex items-center justify-center text-brand-gold bg-bg-deep group-hover:border-brand-gold/50 group-hover:bg-brand-gold/5 transition-all shrink-0">
+                    <div className="w-12 h-12 rounded-sm border border-theme-border flex items-center justify-center text-[#8a6f30] bg-bg-deep group-hover:border-brand-gold/50 group-hover:bg-brand-gold/5 transition-all shrink-0">
                       <MessageCircle className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-brand-navy/60 text-xs uppercase tracking-widest mb-1 group-hover:text-brand-gold/70 transition-colors">
+                      <div className="text-brand-navy/75 text-xs uppercase tracking-widest mb-1 group-hover:text-[#8a6f30] transition-colors">
                         WHATSAPP
                       </div>
                       <div className="font-light inline-flex items-center gap-1.5 border-b border-transparent group-hover:border-brand-gold/30 transition-colors">
                         <span>@resenlegal</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-brand-navy/45 group-hover:text-brand-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                        <ArrowUpRight className="w-3.5 h-3.5 text-brand-navy/75 group-hover:text-[#8a6f30] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </div>
-                      <p className="text-xs text-brand-navy/55 mt-1 font-light">
+                      <p className="text-xs text-brand-navy/75 mt-1 font-light">
                         {isTr
                           ? 'İlk değerlendirme ve randevu için doğrudan yazın'
                           : 'Direct message for initial inquiries'}
@@ -270,7 +270,7 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
 
               {standalonePage && (
                 <div className="mt-10 bg-[#faf9f5] border border-brand-navy/10 border-l-[3px] border-l-brand-gold rounded-[4px] p-5 max-w-md">
-                  <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-gold mb-2">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8a6f30] mb-2">
                     {isTr ? 'DANIŞMANLIK BİLGİLENDİRMESİ' : 'CONSULTATION FEE NOTICE'}
                   </div>
                   <p className="text-[13.5px] leading-[1.7] text-[#1B2220] font-light">
@@ -340,7 +340,7 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
                   <div className="space-y-2">
                     <label
                       htmlFor="form-name-input"
-                      className="text-[10px] uppercase tracking-widest font-bold opacity-60 text-brand-navy"
+                      className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/75"
                     >
                       {t('form.name')}
                     </label>
@@ -351,13 +351,13 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
                       placeholder={isTr ? 'Adınız Soyadınız' : 'Jane Doe'}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full border-b border-theme-border py-3 bg-transparent focus:border-brand-gold outline-none transition-all font-light placeholder:text-gray-400"
+                      className="w-full border-b border-theme-border py-3 bg-transparent focus:border-brand-gold outline-none transition-all font-light placeholder:text-gray-500"
                     />
                   </div>
                   <div className="space-y-2">
                     <label
                       htmlFor="form-email-input"
-                      className="text-[10px] uppercase tracking-widest font-bold opacity-60 text-brand-navy"
+                      className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/75"
                     >
                       {t('form.email')}
                     </label>
@@ -368,7 +368,7 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
                       placeholder="jane@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full border-b border-theme-border py-3 bg-transparent focus:border-brand-gold outline-none transition-all font-light placeholder:text-gray-400"
+                      className="w-full border-b border-theme-border py-3 bg-transparent focus:border-brand-gold outline-none transition-all font-light placeholder:text-gray-500"
                     />
                   </div>
                 </div>
@@ -377,7 +377,7 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
                   <div className="space-y-2">
                     <label
                       htmlFor="form-phone-input"
-                      className="text-[10px] uppercase tracking-widest font-bold opacity-60 text-brand-navy"
+                      className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/75"
                     >
                       {isTr ? 'Telefon / WhatsApp (İsteğe Bağlı)' : 'Phone / WhatsApp (Optional)'}
                     </label>
@@ -387,13 +387,13 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
                       placeholder={isTr ? '+90 5XX XXX XX XX' : '+44 7XXX XXXXXX'}
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full border-b border-theme-border py-3 bg-transparent focus:border-brand-gold outline-none transition-all font-light placeholder:text-gray-400"
+                      className="w-full border-b border-theme-border py-3 bg-transparent focus:border-brand-gold outline-none transition-all font-light placeholder:text-gray-500"
                     />
                   </div>
                   <div className="space-y-2">
                     <label
                       htmlFor="form-country-input"
-                      className="text-[10px] uppercase tracking-widest font-bold opacity-60 text-brand-navy"
+                      className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/75"
                     >
                       {isTr ? 'Ülke (İsteğe Bağlı)' : 'Country (Optional)'}
                     </label>
@@ -403,7 +403,7 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
                       placeholder={isTr ? 'Türkiye, Birleşik Krallık...' : 'Turkey, United Kingdom...'}
                       value={formData.country}
                       onChange={(e) => setFormData({ ...formData, country: e.target.value })}
-                      className="w-full border-b border-theme-border py-3 bg-transparent focus:border-brand-gold outline-none transition-all font-light placeholder:text-gray-400"
+                      className="w-full border-b border-theme-border py-3 bg-transparent focus:border-brand-gold outline-none transition-all font-light placeholder:text-gray-500"
                     />
                   </div>
                 </div>
@@ -411,7 +411,7 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
                 <div className="space-y-2">
                   <label
                     htmlFor="contact-department"
-                    className="text-[10px] uppercase tracking-widest font-bold opacity-60 text-brand-navy"
+                    className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/75"
                   >
                     {t('form.legalDepartment')}
                   </label>
@@ -437,7 +437,7 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
                 <div className="space-y-2">
                   <label
                     htmlFor="form-message-input"
-                    className="text-[10px] uppercase tracking-widest font-bold opacity-60 text-brand-navy"
+                    className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/75"
                   >
                     {t('form.message')}
                   </label>
@@ -448,7 +448,7 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
                     placeholder={t('form.messagePlaceholder')}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full border-b border-theme-border py-3 bg-transparent focus:border-brand-gold outline-none transition-all font-light resize-none placeholder:text-gray-400"
+                    className="w-full border-b border-theme-border py-3 bg-transparent focus:border-brand-gold outline-none transition-all font-light resize-none placeholder:text-gray-500"
                   />
                 </div>
 

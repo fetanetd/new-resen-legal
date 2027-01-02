@@ -22,8 +22,8 @@ export default function Hero() {
         >
           <motion.div 
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.6 }}
-            className="text-xs uppercase tracking-[0.4em] font-medium text-brand-gold mb-6"
+            animate={{ opacity: 1 }}
+            className="text-xs uppercase tracking-[0.4em] font-medium text-[#8a6f30] mb-6"
           >
             RESEN LEGAL & CONSULTANCY
           </motion.div>
