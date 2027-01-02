@@ -13,15 +13,15 @@ import BackToTop from './components/BackToTop';
 import { isTrPath, isBlogDetailPath, isAdminPath } from './lib/localeRoutes';
 
 import Home from './pages/Home';
-import AboutPage from './pages/AboutPage';
-import ServicesPage from './pages/ServicesPage';
-import TeamPage from './pages/TeamPage';
-import ServiceDetail from './pages/ServiceDetail';
-import BlogPage from './pages/BlogPage';
-import BlogPostDetail from './pages/BlogPostDetail';
-import ContactPage from './pages/ContactPage';
 
-// Keep AdminPortal and LegalGlossary (2,072 static entries) lazy-loaded so the main bundle stays lean
+// Keep Home eager for immediate / rendering; lazy-load secondary routes so the main entry bundle stays lean
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const TeamPage = lazy(() => import('./pages/TeamPage'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const BlogPage = lazy(() => import('./pages/BlogPage'));
+const BlogPostDetail = lazy(() => import('./pages/BlogPostDetail'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
 const AdminPortal = lazy(() => import('./pages/AdminPortal'));
 const LegalGlossary = lazy(() => import('./pages/LegalGlossary'));
 

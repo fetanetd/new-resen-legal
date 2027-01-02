@@ -2,12 +2,52 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import * as Icons from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  Briefcase,
+  Building2,
+  Compass,
+  FileText,
+  Gavel,
+  Globe,
+  Heart,
+  HelpCircle,
+  Home,
+  Landmark,
+  Navigation,
+  Scale,
+  Shield,
+  ShieldCheck,
+  Users,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { SERVICES as MOCK_SERVICES } from '../constants/mockData';
 import { getTranslation } from '../lib/utils';
 import { useFirestoreCollectionOnce } from '../hooks/useFirestoreData';
 import { Service } from '../types';
 import { localizedPath } from '../lib/localeRoutes';
+
+const SERVICE_ICONS: Record<string, LucideIcon> = {
+  Briefcase,
+  Globe,
+  Home,
+  Navigation,
+  Scale,
+  Heart,
+  ShieldCheck,
+  Gavel,
+  Users,
+  Building2,
+  FileText,
+  Shield,
+  Landmark,
+  Compass,
+  Award,
+  BookOpen,
+  HelpCircle,
+};
 
 interface ServicesProps {
   hideHeader?: boolean;
@@ -41,7 +81,7 @@ export default function Services({ hideHeader = false }: ServicesProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
           {services.map((service, index) => {
-            const IconComponent = (Icons as any)[service.icon] || Icons.HelpCircle;
+            const IconComponent = SERVICE_ICONS[service.icon] || HelpCircle;
             return (
               <motion.div
                 key={service.id}
@@ -64,7 +104,7 @@ export default function Services({ hideHeader = false }: ServicesProps) {
                   aria-label={`Learn more about ${getTranslation(service.title, i18n.language)}`}
                   className="mt-auto text-xs uppercase tracking-widest font-bold text-brand-navy hover:text-brand-gold flex items-center gap-2 group-hover:gap-4 transition-all"
                 >
-                  {t('common.learnMore')} <Icons.ArrowRight className="w-3 h-3" />
+                  {t('common.learnMore')} <ArrowRight className="w-3 h-3" />
                 </Link>
               </motion.div>
             );

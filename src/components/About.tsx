@@ -81,6 +81,8 @@ export default function About() {
               <img 
                 src="https://res.cloudinary.com/dlrsifk2y/image/upload/v1778679830/closeup-of-hand-getting-a-book-2022-12-15-23-41-52-utc_sl01yx.jpg" 
                 alt="Lawyer Working"
+                width={600}
+                height={800}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover object-center grayscale transition-all duration-1000"

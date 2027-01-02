@@ -60,6 +60,8 @@ export default function Team() {
                 <img 
                    src={member.image || null} 
                    alt={member.name}
+                   width={400}
+                   height={500}
                    loading="lazy"
                    decoding="async"
                    referrerPolicy="no-referrer"
@@ -139,6 +141,10 @@ export default function Team() {
                 <img 
                   src={selectedMember.image || null} 
                   alt={selectedMember.name}
+                  width={400}
+                  height={500}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top grayscale transition-all duration-700"
                 />
               </div>
