@@ -30,7 +30,7 @@ export default function Team() {
   }, [firestoreTeam]);
 
   return (
-    <section id="team" className="py-24 bg-brand-offwhite">
+    <section id="team" className="py-16 md:py-24 bg-brand-offwhite">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
           <div className="max-w-2xl">

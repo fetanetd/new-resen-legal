@@ -2,52 +2,12 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  Award,
-  BookOpen,
-  Briefcase,
-  Building2,
-  Compass,
-  FileText,
-  Gavel,
-  Globe,
-  Heart,
-  HelpCircle,
-  Home,
-  Landmark,
-  Navigation,
-  Scale,
-  Shield,
-  ShieldCheck,
-  Users,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SERVICES as MOCK_SERVICES } from '../constants/mockData';
 import { getTranslation } from '../lib/utils';
 import { useFirestoreCollectionOnce } from '../hooks/useFirestoreData';
 import { Service } from '../types';
 import { localizedPath } from '../lib/localeRoutes';
-
-const SERVICE_ICONS: Record<string, LucideIcon> = {
-  Briefcase,
-  Globe,
-  Home,
-  Navigation,
-  Scale,
-  Heart,
-  ShieldCheck,
-  Gavel,
-  Users,
-  Building2,
-  FileText,
-  Shield,
-  Landmark,
-  Compass,
-  Award,
-  BookOpen,
-  HelpCircle,
-};
 
 interface ServicesProps {
   hideHeader?: boolean;
@@ -55,7 +15,7 @@ interface ServicesProps {
 
 export default function Services({ hideHeader = false }: ServicesProps) {
   const { t, i18n } = useTranslation();
-  const { data: firestoreServices, loading } = useFirestoreCollectionOnce<Service>('services');
+  const { data: firestoreServices } = useFirestoreCollectionOnce<Service>('services');
 
   const services = React.useMemo(() => {
     const merged = [...firestoreServices];
@@ -67,11 +27,20 @@ export default function Services({ hideHeader = false }: ServicesProps) {
     return merged.sort((a, b) => (a.order || 0) - (b.order || 0));
   }, [firestoreServices]);
 
+  const isTr = i18n.language?.startsWith('tr');
+
   return (
-    <section id="services" className={hideHeader ? "py-16 md:py-20 bg-bg-deep transition-colors duration-300" : "py-24 bg-bg-deep transition-colors duration-300"}>
+    <section
+      id="services"
+      className={
+        hideHeader
+          ? 'py-14 md:py-20 bg-bg-deep transition-colors duration-300'
+          : 'py-16 md:py-24 bg-bg-deep transition-colors duration-300'
+      }
+    >
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {!hideHeader && (
-          <div className="text-center mb-20">
+          <div className="text-center mb-12 md:mb-16">
             <h2 className="text-4xl md:text-5xl font-serif text-brand-navy mb-4">
               {t('nav.services')}
             </h2>
@@ -79,35 +48,40 @@ export default function Services({ hideHeader = false }: ServicesProps) {
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-          {services.map((service, index) => {
-            const IconComponent = SERVICE_ICONS[service.icon] || HelpCircle;
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {services.map((service) => {
             const serviceTitle = getTranslation(service.title, i18n.language);
-            const isTr = i18n.language?.startsWith('tr');
             return (
               <motion.div
                 key={service.id}
-                /* Animasyon 1 (Yüklenme/Reveal) ve Animasyon 2 (Hover Boyutlama/Yükselme) geçici olarak duraklatıldı */
                 initial={false}
-                className="group p-8 border border-theme-border hover:border-brand-gold hover:shadow-2xl hover:shadow-brand-gold/10 transition-all duration-500 rounded-sm flex flex-col h-full bg-card-bg"
+                className="group p-6 bg-white border border-brand-navy/10 hover:border-[#8a6f30]/50 hover:shadow-xl hover:shadow-brand-navy/5 transition-all duration-300 rounded-sm flex flex-col h-full"
                 aria-label={t('accessibility.serviceCard', { service: serviceTitle })}
               >
-                <div className="w-14 h-14 bg-bg-deep flex items-center justify-center rounded-sm mb-8 group-hover:bg-brand-navy transition-colors duration-500 overflow-hidden shrink-0">
-                  <IconComponent className="w-6 h-6 text-brand-navy group-hover:text-brand-offwhite group-hover:scale-110 transition-all duration-500" />
+                <div className="flex-grow">
+                  <h3 className="text-xl md:text-2xl font-serif font-medium text-brand-navy mb-3 leading-snug group-hover:text-[#8a6f30] transition-colors">
+                    {serviceTitle}
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed font-light">
+                    {getTranslation(service.description, i18n.language)}
+                  </p>
                 </div>
-                <h3 className="text-2xl font-serif text-brand-navy mb-4">
-                  {serviceTitle}
-                </h3>
-                <p className="text-gray-600 leading-relaxed font-light mb-8">
-                  {getTranslation(service.description, i18n.language)}
-                </p>
-                <Link 
+
+                <Link
                   to={localizedPath(`/service/${service.id}/`, i18n.language)}
-                  className="mt-auto text-xs uppercase tracking-widest font-bold text-brand-navy hover:text-brand-gold flex items-center gap-2 group-hover:gap-4 transition-all"
+                  className="mt-6 pt-4 border-t border-brand-navy/10 flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.14em] font-semibold text-brand-navy hover:text-[#8a6f30] transition-colors"
                 >
-                  {t('common.learnMore')}
-                  <span className="sr-only"> {isTr ? `— ${serviceTitle}` : `about ${serviceTitle}`}</span>
-                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                  <span>
+                    {t('common.learnMore')}
+                    <span className="sr-only">
+                      {' '}
+                      {isTr ? `— ${serviceTitle}` : `about ${serviceTitle}`}
+                    </span>
+                  </span>
+                  <ArrowRight
+                    className="w-4 h-4 text-[#8a6f30] shrink-0 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform"
+                    aria-hidden="true"
+                  />
                 </Link>
               </motion.div>
             );

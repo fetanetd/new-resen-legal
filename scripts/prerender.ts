@@ -605,6 +605,13 @@ async function main() {
     };
   });
 
+  if (serializedPublishedPosts.length === 0) {
+    console.error(
+      "FATAL BUILD GUARD: Firestore returned 0 published blog posts and no non-empty public/blogs.json fallback exists. Aborting build to avoid writing an empty dist/blogs.json ([])."
+    );
+    process.exit(1);
+  }
+
   const blogsJsonStr = JSON.stringify(serializedPublishedPosts);
   fs.writeFileSync(path.join(distPath, "blogs.json"), blogsJsonStr, "utf-8");
   if (fetchedBlogsFromFirestore && serializedPublishedPosts.length > 0) {

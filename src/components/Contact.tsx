@@ -181,7 +181,7 @@ export default function Contact({ showWhatsApp = true, standalonePage = false }:
       <section
         id="contact"
         lang={isTr ? 'tr' : 'en'}
-        className={`scroll-mt-24 ${standalonePage ? 'py-16 md:py-20' : 'py-24'} bg-brand-offwhite text-brand-navy relative overflow-hidden transition-colors duration-300`}
+        className={`scroll-mt-24 ${standalonePage ? 'py-16 md:py-20' : 'py-16 md:py-24'} bg-brand-offwhite text-brand-navy relative overflow-hidden transition-colors duration-300`}
       >
         {/* Decorative background circle */}
         <div className="absolute -bottom-24 inset-inline-end-[-6rem] w-96 h-96 border border-brand-navy/5 rounded-full pointer-events-none" />

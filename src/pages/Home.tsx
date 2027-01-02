@@ -232,7 +232,6 @@ export default function Home() {
         <Hero />
         <About />
         <Services />
-        <div className="h-24 bg-bg-deep" />
         <Team />
         <BlogCarousel />
         <Contact showWhatsApp={true} />
