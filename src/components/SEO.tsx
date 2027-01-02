@@ -124,7 +124,9 @@ const SEO: React.FC<SEOProps> = ({
   const defaultKeywords = dynamicSettings?.keywords || 'legal consultancy, immigration lawyer, corporate law Turkey, GDPR compliance, Resen Legal';
   const metaKeywords = keywords ? `${keywords}, ${defaultKeywords}` : defaultKeywords;
 
-  const resolvedLang = lang ? (lang.startsWith('tr') ? 'tr' : 'en') : i18n.language;
+  const resolvedLang = lang
+    ? (lang.startsWith('tr') ? 'tr' : 'en')
+    : (i18n.language?.startsWith('tr') ? 'tr' : 'en');
 
   return (
     <Helmet>
@@ -150,7 +152,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta property="og:image:height" content="256" />
       <meta property="og:image:type" content={socialThumbnailImage.includes('.png') ? 'image/png' : 'image/jpeg'} />
       <meta property="og:image:alt" content={title || siteName} />
-      <meta property="og:locale" content={i18n.language === 'tr' ? 'tr_TR' : 'en_US'} />
+      <meta property="og:locale" content={resolvedLang === 'tr' ? 'tr_TR' : 'en_US'} />
       <meta property="og:site_name" content={siteName} />
 
       {article && publishedTime && (

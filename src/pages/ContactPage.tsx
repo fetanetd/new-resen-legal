@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Calendar, ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
 import { useTranslation } from 'react-i18next';
@@ -6,13 +7,18 @@ import { motion } from 'motion/react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Contact from '../components/Contact';
+import { isTrPath, localizedPath, buildBilingualAlternateLinks } from '../lib/localeRoutes';
 
 // Optional: paste your Cal.com or Google Calendar appointment scheduling URL here to enable direct online booking in 1 line.
 const BOOKING_URL = '';
 
 export default function ContactPage() {
   const { i18n } = useTranslation();
-  const isTr = (i18n.language || 'tr').startsWith('tr');
+  const location = useLocation();
+  const isTrRoute = isTrPath(location.pathname);
+  const routeLang: 'tr' | 'en' = isTrRoute ? 'tr' : 'en';
+  const isTr = isTrRoute || (i18n.language || 'en').startsWith('tr');
+  const canonicalPath = localizedPath('/contact/', routeLang);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -21,9 +27,9 @@ export default function ContactPage() {
   const contactStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: isTr ? 'İletişim | Resen Hukuk & Danışmanlık' : 'Contact Us | Resen Legal & Consultancy',
-    url: 'https://resenlegal.com/contact/',
-    description: isTr
+    name: isTrRoute ? 'İletişim | Resen Hukuk & Danışmanlık' : 'Contact Us | Resen Legal & Consultancy',
+    url: `https://resenlegal.com${canonicalPath}`,
+    description: isTrRoute
       ? 'Türkiye merkezli Resen Hukuk & Danışmanlık ile iletişime geçin. İngiltere ve yurt dışındaki müvekkiller için Türk hukuku danışmanlığı ve temsili.'
       : 'Based in Türkiye, advising and representing UK and overseas clients on Turkish law. Contact Resen Legal & Consultancy for confidential consultation inquiries.',
     isPartOf: {
@@ -34,21 +40,22 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-deep" lang={isTr ? 'tr' : 'en'}>
+    <div className="min-h-screen bg-bg-deep" lang={routeLang}>
       <SEO
-        title={isTr ? 'İletişim' : 'Contact Us'}
+        title={isTrRoute ? 'İletişim' : 'Contact Us'}
         description={
-          isTr
+          isTrRoute
             ? 'Türkiye merkezli Resen Hukuk & Danışmanlık ile iletişime geçin. İngiltere ve yurt dışından erişilebilir Türk hukuku danışmanlığı; kapsam ve ücret randevu öncesinde teyit edilir.'
             : 'Based in Türkiye, advising and representing UK and overseas clients on Turkish law. Contact Resen Legal & Consultancy for consultations on citizenship, immigration, property, inheritance, and corporate matters.'
         }
         keywords={
-          isTr
+          isTrRoute
             ? 'Resen Hukuk iletişim, hukuki danışmanlık randevu, Türkiye avukat, yurt dışı müvekkil Türk hukuku, yabancılar hukuku danışmanlık'
             : 'contact Resen Legal, Turkish lawyer consultation, Turkish law firm Türkiye, Turkish law advice UK clients, book legal consultation Turkey'
         }
-        canonical="/contact/"
-        lang={isTr ? 'tr' : 'en'}
+        canonical={canonicalPath}
+        alternateLinks={buildBilingualAlternateLinks('/contact/')}
+        lang={routeLang}
         structuredData={contactStructuredData}
       />
 

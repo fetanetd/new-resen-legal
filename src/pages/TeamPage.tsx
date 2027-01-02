@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
@@ -6,9 +7,14 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Team from '../components/Team';
 import Contact from '../components/Contact';
+import { isTrPath, localizedPath, buildBilingualAlternateLinks } from '../lib/localeRoutes';
 
 export default function TeamPage() {
   const { t } = useTranslation();
+  const location = useLocation();
+  const isTrRoute = isTrPath(location.pathname);
+  const routeLang: 'tr' | 'en' = isTrRoute ? 'tr' : 'en';
+  const canonicalPath = localizedPath('/team/', routeLang);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -17,9 +23,11 @@ export default function TeamPage() {
   const teamStructuredData = React.useMemo(() => ({
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "name": "Resen Legal Team",
-    "description": "Meet our expert team of legal professionals at Resen Legal & Consultancy.",
-    "url": "https://resenlegal.com/team/",
+    "name": isTrRoute ? "Resen Hukuk Ekibi" : "Resen Legal Team",
+    "description": isTrRoute
+      ? "Resen Hukuk & Danışmanlık'ın uzman avukat ve danışman ekibiyle tanışın."
+      : "Meet our expert team of legal professionals at Resen Legal & Consultancy.",
+    "url": `https://resenlegal.com${canonicalPath}`,
     "mainEntity": {
       "@type": "ItemList",
       "itemListElement": [
@@ -81,15 +89,25 @@ export default function TeamPage() {
         }
       ]
     }
-  }), []);
+  }), [isTrRoute, canonicalPath]);
 
   return (
     <div className="min-h-screen bg-bg-deep">
       <SEO 
-        title={t('nav.team')}
-        description="Meet our expert team of legal professionals at Resen Legal & Consultancy. Excellence, diversity, and commitment to client success."
-        keywords="legal team, expert lawyers, immigration lawyers, corporate law experts Turkey, Resen Legal team"
-        canonical="/team/"
+        title={isTrRoute ? 'Ekibimiz' : 'Team'}
+        description={
+          isTrRoute
+            ? "Resen Hukuk & Danışmanlık'ın uzman avukat ve danışman ekibiyle tanışın. Şirketler hukuku, yabancılar hukuku, gayrimenkul ve miras alanında uluslararası temsil."
+            : "Meet our expert team of legal professionals at Resen Legal & Consultancy. Excellence, diversity, and commitment to client success."
+        }
+        keywords={
+          isTrRoute
+            ? "hukuk ekibi, uzman avukatlar, yabancılar hukuku avukatı, şirketler hukuku avukatı Türkiye, Resen Hukuk ekibi"
+            : "legal team, expert lawyers, immigration lawyers, corporate law experts Turkey, Resen Legal team"
+        }
+        canonical={canonicalPath}
+        alternateLinks={buildBilingualAlternateLinks('/team/')}
+        lang={routeLang}
         structuredData={teamStructuredData}
       />
       

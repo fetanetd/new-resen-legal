@@ -10,6 +10,7 @@ import Team from '../components/Team';
 import BlogCarousel from '../components/BlogCarousel';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
+import { isTrPath, localizedPath, buildBilingualAlternateLinks } from '../lib/localeRoutes';
 
 const SCROLL_KEYS = new Set([
   'ArrowUp',
@@ -22,9 +23,11 @@ const SCROLL_KEYS = new Set([
 ]);
 
 export default function Home() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
+  const isTrRoute = isTrPath(location.pathname);
+  const routeLang: 'tr' | 'en' = isTrRoute ? 'tr' : 'en';
 
   useEffect(() => {
     let activeCleanup: (() => void) | null = null;
@@ -46,7 +49,7 @@ export default function Home() {
       }
 
       if (targetId.trim().toLowerCase() === 'contact') {
-        navigate('/contact/', { replace: true });
+        navigate(localizedPath('/contact/', routeLang), { replace: true });
         return;
       }
 
@@ -199,19 +202,29 @@ export default function Home() {
     ]
   };
 
-  const homeTitle = i18n.language === 'en' 
-    ? 'Resen Legal & Consultancy | We handle the matters that matter.' 
-    : `Resen Legal & Consultancy | ${t('hero.slogan')}`;
+  const homeTitle = isTrRoute
+    ? 'Resen Hukuk & Danışmanlık | Önemli Meseleleri Sizin İçin Çözüyoruz.'
+    : 'Resen Legal & Consultancy | We handle the matters that matter.';
+
+  const homeDescription = isTrRoute
+    ? 'Yabancılar ve vatandaşlık hukuku, gayrimenkul, miras, aile hukuku, şirketler hukuku ve KVKK/GDPR uyumu alanlarında uluslararası ve yerel müvekkiller için uzman Türk hukuku danışmanlığı.'
+    : `${t('hero.subtext')} Explore our specialized legal services in immigration, corporate law, and GDPR compliance.`;
+
+  const homeKeywords = isTrRoute
+    ? 'hukuki danışmanlık, yabancılar hukuku, vatandaşlık hukuku, şirketler hukuku, gayrimenkul hukuku, miras hukuku, KVKK uyumu, Türk hukuku, Resen Hukuk'
+    : 'legal services, immigration law, corporate legal counsel, GDPR compliance, Turkish law, international legal consultancy';
 
   return (
     <div className="min-h-screen">
       <SEO 
         title={homeTitle}
         disableSuffix={true}
-        description={`${t('hero.subtext')} Explore our specialized legal services in immigration, corporate law, and GDPR compliance.`}
-        keywords="legal services, immigration law, corporate legal counsel, GDPR compliance, Turkish law, international legal consultancy"
+        description={homeDescription}
+        keywords={homeKeywords}
         image="https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png"
-        canonical="/"
+        canonical={localizedPath('/', routeLang)}
+        alternateLinks={buildBilingualAlternateLinks('/')}
+        lang={routeLang}
         structuredData={homeStructuredData}
       />
       <Navbar />

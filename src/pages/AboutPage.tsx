@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
 import { useTranslation } from 'react-i18next';
@@ -8,10 +8,14 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import About from '../components/About';
 import Contact from '../components/Contact';
+import { isTrPath, localizedPath, buildBilingualAlternateLinks } from '../lib/localeRoutes';
 
 export default function AboutPage() {
   const { t, i18n } = useTranslation();
-  const isTr = (i18n.language || 'tr').startsWith('tr');
+  const location = useLocation();
+  const isTrRoute = isTrPath(location.pathname);
+  const routeLang: 'tr' | 'en' = isTrRoute ? 'tr' : 'en';
+  const isTr = isTrRoute || (i18n.language || 'en').startsWith('tr');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -20,18 +24,20 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-bg-deep">
       <SEO 
-        title={t('nav.about')}
+        title={isTrRoute ? 'Hakkımızda' : 'About Us'}
         description={
-          isTr
+          isTrRoute
             ? "Türkiye'de ve yurt dışında yaşayan müvekkiller için miras, gayrimenkul, tapu, Mavi Kart ve yabancı boşanma tanıma/tenfiz süreçlerinde Türk hukuku temsili."
             : "Turkish lawyers advising international & UK clients on inheritance, property, Mavi Kart, divorce recognition, and cross-border legal matters in Turkey."
         }
         keywords={
-          isTr
+          isTrRoute
             ? "Türk avukat, miras hukuku, gayrimenkul davaları, tapu işlemleri, Mavi Kart hukuk, yabancı boşanma tanıma tenfiz, Resen Hukuk"
             : "Turkish lawyers, Turkish law UK clients, inheritance law Turkey, property disputes Turkey, Mavi Kart lawyer, UK divorce recognition Turkey, Resen Legal"
         }
-        canonical="/about/"
+        canonical={localizedPath('/about/', routeLang)}
+        alternateLinks={buildBilingualAlternateLinks('/about/')}
+        lang={routeLang}
       />
       
       <Navbar />
@@ -86,7 +92,7 @@ export default function AboutPage() {
                 </h2>
               </div>
               <Link
-                to="/team/"
+                to={localizedPath('/team/', i18n.language)}
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-brand-navy border-b border-brand-gold/70 pb-1 hover:text-brand-gold transition-colors shrink-0 self-start md:self-auto"
               >
                 {isTr ? 'Ekibimizle Tanışın' : 'Meet Our Team'}

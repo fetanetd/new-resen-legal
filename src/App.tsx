@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import './i18n'; // Initialize i18n
 import CookieConsent from './components/CookieConsent';
 import BackToTop from './components/BackToTop';
+import { isTrPath, isBlogDetailPath, isAdminPath } from './lib/localeRoutes';
 
 import Home from './pages/Home';
 import AboutPage from './pages/AboutPage';
@@ -57,13 +58,29 @@ function LanguageSync() {
   const location = useLocation();
 
   useEffect(() => {
-    const isBlogPostDetail = location.pathname.startsWith('/blog/') && location.pathname !== '/blog';
-    if (!isBlogPostDetail) {
-      const currentLang = i18n.language || 'en';
-      const activeLang = currentLang.startsWith('tr') ? 'tr' : 'en';
-      document.documentElement.lang = activeLang;
+    const pathname = location.pathname || '/';
+    if (isBlogDetailPath(pathname)) {
+      // On individual blog posts (/blog/:slug/), the post's own language governs
+      return;
     }
-  }, [i18n.language, location.pathname]);
+
+    if (isTrPath(pathname)) {
+      if (i18n.language !== 'tr') {
+        i18n.changeLanguage('tr');
+      }
+      document.documentElement.lang = 'tr';
+      document.documentElement.dir = 'ltr';
+      return;
+    }
+
+    if (!isAdminPath(pathname)) {
+      if (i18n.language !== 'en') {
+        i18n.changeLanguage('en');
+      }
+      document.documentElement.lang = 'en';
+      document.documentElement.dir = 'ltr';
+    }
+  }, [i18n, location.pathname]);
 
   return null;
 }
@@ -113,6 +130,16 @@ export default function App() {
             <Route path="/blog/:id" element={<BlogPostDetail />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/glossary" element={<LegalGlossary />} />
+
+            {/* Turkish (/tr/) SEO Counterpart Routes */}
+            <Route path="/tr" element={<Home />} />
+            <Route path="/tr/about" element={<AboutPage />} />
+            <Route path="/tr/services" element={<ServicesPage />} />
+            <Route path="/tr/team" element={<TeamPage />} />
+            <Route path="/tr/service/:id" element={<ServiceDetail />} />
+            <Route path="/tr/blog" element={<BlogPage />} />
+            <Route path="/tr/contact" element={<ContactPage />} />
+            <Route path="/tr/glossary" element={<LegalGlossary />} />
           </Routes>
         </Suspense>
         <BackToTop />

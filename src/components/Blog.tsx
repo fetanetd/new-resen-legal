@@ -12,15 +12,19 @@ import { getTranslation, getCategoryTranslation, getPostSlug, findTeamMember, is
 import { useFirestoreCollection } from '../hooks/useFirestoreData';
 import { BlogPost, TeamMember } from '../types';
 import BlogForm from './BlogForm';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useLocation } from 'react-router-dom';
+import { isTrPath } from '../lib/localeRoutes';
 
 type SortOption = 'newest' | 'oldest' | 'category' | 'language';
+type LanguageFilterOption = 'all' | 'tr' | 'en';
 
 const POSTS_PER_PAGE = 9;
 
 export default function Blog() {
   const { t, i18n } = useTranslation();
   const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const isTrRoute = isTrPath(location.pathname);
   const isAdminSession = searchParams.get('admin') === 'true';
   const { data: firestoreBlog, loading: isBlogLoading } = useFirestoreCollection<BlogPost>('blog');
   const { data: firestoreTeam } = useFirestoreCollection<TeamMember>('team');
@@ -30,6 +34,7 @@ export default function Blog() {
   const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<SortOption>('newest');
+  const [languageFilter, setLanguageFilter] = useState<LanguageFilterOption>('all');
   const [currentPage, setCurrentPage] = useState(1);
 
   const teamMembers = useMemo(() => {
@@ -60,7 +65,7 @@ export default function Blog() {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedCategories, sortBy]);
+  }, [selectedCategories, sortBy, languageFilter, location.pathname]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (u) => setUser(u));
@@ -80,10 +85,23 @@ export default function Blog() {
   }, [allPosts]);
 
   const filteredAndSortedPosts = useMemo(() => {
+    const getPostLangCode = (post: BlogPost): 'tr' | 'en' => {
+      const lang = (post.language || '').trim().toLowerCase();
+      return lang === 'tr' || lang === 'turkish' || lang === 'türkçe' || lang === 'turkce' ? 'tr' : 'en';
+    };
+
     return [...allPosts]
       .filter(post => selectedCategories.length === 0 || selectedCategories.includes(post.category))
+      .filter(post => languageFilter === 'all' || getPostLangCode(post) === languageFilter)
       .sort((a, b) => {
-        if (sortBy === 'newest') return new Date(b.date).getTime() - new Date(a.date).getTime();
+        if (sortBy === 'newest') {
+          if (isTrRoute && languageFilter === 'all') {
+            const aIsTr = getPostLangCode(a) === 'tr' ? 0 : 1;
+            const bIsTr = getPostLangCode(b) === 'tr' ? 0 : 1;
+            if (aIsTr !== bIsTr) return aIsTr - bIsTr;
+          }
+          return new Date(b.date).getTime() - new Date(a.date).getTime();
+        }
         if (sortBy === 'oldest') return new Date(a.date).getTime() - new Date(b.date).getTime();
         if (sortBy === 'category') return a.category.localeCompare(b.category);
         if (sortBy === 'language') {
@@ -96,7 +114,7 @@ export default function Blog() {
         }
         return 0;
       });
-  }, [allPosts, selectedCategories, sortBy]);
+  }, [allPosts, selectedCategories, sortBy, languageFilter, isTrRoute]);
 
   const totalPages = Math.ceil(filteredAndSortedPosts.length / POSTS_PER_PAGE);
   const paginatedPosts = useMemo(() => {
@@ -202,7 +220,23 @@ export default function Blog() {
         </div>
 
         {/* Filters and Sorting Controls */}
-        <div className="flex justify-end mb-8 bg-white/30 backdrop-blur-sm p-4 rounded-sm border border-theme-border/50">
+        <div className="flex flex-wrap justify-end items-center gap-6 mb-8 bg-white/30 backdrop-blur-sm p-4 rounded-sm border border-theme-border/50">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-brand-navy opacity-40">
+              <Filter className="w-3 h-3" />
+              {i18n.language?.startsWith('tr') ? 'DİL' : 'LANGUAGE'}
+            </div>
+            <select
+              value={languageFilter}
+              onChange={(e) => setLanguageFilter(e.target.value as LanguageFilterOption)}
+              aria-label={i18n.language?.startsWith('tr') ? 'Makale dili' : 'Article language'}
+              className="bg-transparent border-none text-[10px] uppercase tracking-widest font-bold text-brand-navy focus:ring-0 cursor-pointer hover:text-brand-gold transition-colors"
+            >
+              <option value="all">{i18n.language?.startsWith('tr') ? 'Tümü' : 'All Languages'}</option>
+              <option value="tr">Türkçe</option>
+              <option value="en">English</option>
+            </select>
+          </div>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-brand-navy opacity-40">
               <SortAsc className="w-3 h-3" />

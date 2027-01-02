@@ -7,6 +7,7 @@ import { SERVICES as MOCK_SERVICES } from '../constants/mockData';
 import { getTranslation } from '../lib/utils';
 import { useFirestoreCollectionOnce } from '../hooks/useFirestoreData';
 import { Service } from '../types';
+import { localizedPath } from '../lib/localeRoutes';
 
 interface ServicesProps {
   hideHeader?: boolean;
@@ -59,7 +60,7 @@ export default function Services({ hideHeader = false }: ServicesProps) {
                   {getTranslation(service.description, i18n.language)}
                 </p>
                 <Link 
-                  to={`/service/${service.id}/`}
+                  to={localizedPath(`/service/${service.id}/`, i18n.language)}
                   aria-label={`Learn more about ${getTranslation(service.title, i18n.language)}`}
                   className="mt-auto text-xs uppercase tracking-widest font-bold text-brand-navy hover:text-brand-gold flex items-center gap-2 group-hover:gap-4 transition-all"
                 >

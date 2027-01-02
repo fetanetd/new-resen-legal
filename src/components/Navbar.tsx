@@ -1,9 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, Globe, ChevronDown, MessageSquare, ArrowRight } from 'lucide-react';
 import { cn } from '../lib/utils';
+import {
+  stripTrPrefix,
+  localizedPath,
+  getAlternateRouteForLang,
+  isBlogDetailPath,
+  getActiveBlogLanguageTarget,
+} from '../lib/localeRoutes';
 
 const LANGUAGES = [
   { code: 'en', label: 'English', dir: 'ltr' },
@@ -15,6 +22,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState<string>('');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showContactPrompt, setShowContactPrompt] = useState(false);
@@ -39,11 +47,13 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [location.pathname]);
 
-  const isInnerPage = location.pathname !== '/';
+  const normalizedPath = stripTrPrefix(location.pathname);
+  const isHome = normalizedPath === '/';
+  const isInnerPage = !isHome;
   const useSolidNavbar = isScrolled || isInnerPage || isOpen;
 
   useEffect(() => {
-    const isBlogPage = location.pathname.startsWith('/blog');
+    const isBlogPage = normalizedPath === '/blog/' || isBlogDetailPath(location.pathname);
     
     // We want the scroll tracking to work on all pages
     const handleScrollProgress = () => {
@@ -74,8 +84,8 @@ export default function Navbar() {
   }, [location.pathname, hasBeenDismissed]);
 
   useEffect(() => {
-    if (location.pathname !== '/') {
-      const path = location.pathname;
+    if (!isHome) {
+      const path = normalizedPath;
       if (path.startsWith('/about')) {
         setActiveSection('/about/');
       } else if (path.startsWith('/services') || path.startsWith('/service/')) {
@@ -165,18 +175,35 @@ export default function Navbar() {
   }, [location.pathname]);
 
   const changeLanguage = (lng: string) => {
-    i18n.changeLanguage(lng);
-    document.documentElement.dir = LANGUAGES.find(l => l.code === lng)?.dir || 'ltr';
-    document.documentElement.lang = lng;
+    const targetLang: 'en' | 'tr' = lng.startsWith('tr') ? 'tr' : 'en';
+    document.documentElement.dir = LANGUAGES.find(l => l.code === targetLang)?.dir || 'ltr';
+    document.documentElement.lang = targetLang;
     localStorage.setItem('userLanguageSelected', 'true');
+
+    if (isBlogDetailPath(location.pathname)) {
+      const linkedTarget = getActiveBlogLanguageTarget();
+      i18n.changeLanguage(targetLang);
+      if (linkedTarget && linkedTarget.linkedPostLang === targetLang && linkedTarget.linkedPostSlug) {
+        navigate(`/blog/${linkedTarget.linkedPostSlug}/`);
+      }
+      return;
+    }
+
+    const alternateRoute = getAlternateRouteForLang(location.pathname, targetLang);
+    i18n.changeLanguage(targetLang);
+    if (alternateRoute && alternateRoute !== location.pathname) {
+      navigate(alternateRoute);
+    }
   };
 
+  const activeLangCode = i18n.language?.startsWith('tr') ? 'tr' : 'en';
+
   const navLinks = [
-    { name: t('nav.about'), href: '/about/' },
-    { name: t('nav.services'), href: '/services/' },
-    { name: t('nav.team'), href: '/team/' },
-    { name: t('nav.blog'), href: '/blog/' },
-    { name: t('nav.contact'), href: '/contact/' },
+    { name: t('nav.about'), enHref: '/about/', href: localizedPath('/about/', activeLangCode) },
+    { name: t('nav.services'), enHref: '/services/', href: localizedPath('/services/', activeLangCode) },
+    { name: t('nav.team'), enHref: '/team/', href: localizedPath('/team/', activeLangCode) },
+    { name: t('nav.blog'), enHref: '/blog/', href: localizedPath('/blog/', activeLangCode) },
+    { name: t('nav.contact'), enHref: '/contact/', href: localizedPath('/contact/', activeLangCode) },
   ];
 
   return (
@@ -201,7 +228,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
         <Link 
-          to="/" 
+          to={localizedPath('/', activeLangCode)} 
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="flex items-center gap-2 group"
         >
@@ -214,7 +241,7 @@ export default function Navbar() {
         {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => {
-            const isActive = activeSection === link.href;
+            const isActive = activeSection === link.enHref;
             return link.href.startsWith('/#') ? (
               <a 
                 key={link.name} 
@@ -252,7 +279,7 @@ export default function Navbar() {
           <div className="relative group">
             <button className="flex items-center gap-1 text-xs uppercase tracking-widest font-medium text-brand-navy/80 group-hover:text-brand-gold transition-colors pb-1.5">
               <Globe className="w-3 h-3" />
-              {LANGUAGES.find(l => l.code === i18n.language)?.label}
+              {LANGUAGES.find(l => l.code === activeLangCode)?.label}
               <ChevronDown className="w-3 h-3" />
             </button>
             <div className="absolute inset-inline-end-0 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
@@ -263,7 +290,7 @@ export default function Navbar() {
                     onClick={() => changeLanguage(lang.code)}
                     className={cn(
                       "w-full text-left px-4 py-2 text-xs hover:bg-brand-offwhite transition-colors",
-                      i18n.language === lang.code ? "text-brand-gold font-bold" : "text-brand-navy"
+                      activeLangCode === lang.code ? "text-brand-gold font-bold" : "text-brand-navy"
                     )}
                   >
                     {lang.label}
@@ -295,7 +322,7 @@ export default function Navbar() {
           >
             <div className="flex flex-col p-6 gap-6">
               {navLinks.map((link) => {
-                const isActive = activeSection === link.href;
+                const isActive = activeSection === link.enHref;
                 return link.href.startsWith('/#') ? (
                   <a 
                     key={link.name} 
@@ -340,7 +367,7 @@ export default function Navbar() {
                     }}
                     className={cn(
                       "text-sm",
-                      i18n.language === lang.code ? "text-brand-gold font-bold" : "text-gray-500"
+                      activeLangCode === lang.code ? "text-brand-gold font-bold" : "text-gray-500"
                     )}
                   >
                     {lang.label}
@@ -393,7 +420,7 @@ export default function Navbar() {
 
           {/* CTA Button */}
           <Link
-            to="/contact/"
+            to={localizedPath('/contact/', activeLangCode)}
             onClick={() => {
               setShowContactPrompt(false);
               setHasBeenDismissed(true);

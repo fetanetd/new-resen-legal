@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
@@ -6,10 +7,13 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Services from '../components/Services';
 import Contact from '../components/Contact';
+import { isTrPath, localizedPath, buildBilingualAlternateLinks } from '../lib/localeRoutes';
 
 export default function ServicesPage() {
-  const { t, i18n } = useTranslation();
-  const isTr = (i18n.language || 'tr').startsWith('tr');
+  const { t } = useTranslation();
+  const location = useLocation();
+  const isTrRoute = isTrPath(location.pathname);
+  const routeLang: 'tr' | 'en' = isTrRoute ? 'tr' : 'en';
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -18,18 +22,20 @@ export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-bg-deep">
       <SEO 
-        title={t('nav.services')}
+        title={isTrRoute ? 'Hizmetlerimiz' : 'Services'}
         description={
-          isTr
-            ? "Göçmenlik hukuku, şirketler hukuku, fikri mülkiyet ve KVKK/GDPR uyumu dahil uzman hukuki danışmanlık hizmetlerimizi inceleyin."
+          isTrRoute
+            ? "Göçmenlik hukuku, şirketler hukuku, gayrimenkul, miras, aile hukuku ve KVKK/GDPR uyumu dahil uzman hukuki danışmanlık hizmetlerimizi inceleyin."
             : "Explore our wide range of specialized legal services including immigration law, corporate consultancy, intellectual property, and GDPR compliance."
         }
         keywords={
-          isTr
-            ? "hukuki danışmanlık, göçmenlik hukuku, şirketler hukuku, KVKK uyumu, GDPR uyumu, fikri mülkiyet hukuku Türkiye"
+          isTrRoute
+            ? "hukuki danışmanlık, göçmenlik hukuku, şirketler hukuku, KVKK uyumu, GDPR uyumu, gayrimenkul hukuku Türkiye"
             : "legal services, immigration consultancy, corporate law, GDPR compliance, intellectual property law Turkey"
         }
-        canonical="/services/"
+        canonical={localizedPath('/services/', routeLang)}
+        alternateLinks={buildBilingualAlternateLinks('/services/')}
+        lang={routeLang}
       />
       
       <Navbar />

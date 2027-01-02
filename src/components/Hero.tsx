@@ -2,10 +2,12 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { localizedPath } from '../lib/localeRoutes';
 
 export default function Hero() {
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
 
   return (
     <section className="relative min-h-[90vh] flex items-center pt-24 overflow-hidden">
@@ -47,7 +49,7 @@ export default function Hero() {
                 if (element) {
                   element.scrollIntoView({ behavior: 'smooth' });
                 } else {
-                  window.location.href = '/#contact';
+                  navigate(localizedPath('/contact/', i18n.language));
                 }
               }}
               className="bg-brand-navy text-white px-10 py-5 rounded-sm flex items-center justify-center gap-3 group hover:brightness-110 transition-all cursor-pointer shadow-xl shadow-brand-navy/10 font-medium tracking-wide w-full sm:w-72"
@@ -56,7 +58,7 @@ export default function Hero() {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 ltr:group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5 transition-transform duration-300" />
             </motion.button>
             <Link 
-              to="/services/"
+              to={localizedPath('/services/', i18n.language)}
               className="border border-brand-gold px-10 py-5 rounded-sm text-brand-navy hover:bg-brand-gold/5 transition-all cursor-pointer font-medium tracking-wide w-full sm:w-72 flex items-center justify-center"
             >
               <motion.span

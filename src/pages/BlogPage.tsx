@@ -1,14 +1,18 @@
 import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Blog from '../components/Blog';
 import { motion } from 'motion/react';
+import { isTrPath, localizedPath, buildBilingualAlternateLinks } from '../lib/localeRoutes';
 
 export default function BlogPage() {
-  const { t, i18n } = useTranslation();
-  const isTr = (i18n.language || 'tr').startsWith('tr');
+  const { t } = useTranslation();
+  const location = useLocation();
+  const isTrRoute = isTrPath(location.pathname);
+  const routeLang: 'tr' | 'en' = isTrRoute ? 'tr' : 'en';
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -17,19 +21,21 @@ export default function BlogPage() {
   return (
     <div className="min-h-screen bg-bg-deep">
       <SEO 
-        title={t('nav.blog')}
+        title={isTrRoute ? 'Hukuk Blogu & Yayınlar' : 'Blog'}
         description={
-          isTr
+          isTrRoute
             ? "Resen Hukuk & Danışmanlık uzmanlarından güncel hukuki değerlendirmeler, mevzuat analizleri ve profesyonel makaleler."
             : "Stay updated with the latest legal insights, advisory, and professional commentary from our experts at Resen Legal & Consultancy."
         }
         keywords={
-          isTr
+          isTrRoute
             ? "hukuk blogu, mevzuat güncellemeleri, hukuki değerlendirmeler, göçmenlik hukuku, şirketler hukuku makaleleri, KVKK rehberi"
             : "legal blog, law updates, legal insights, immigration news, corporate law articles, GDPR advice"
         }
-        image="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80"
-        canonical="/blog/"
+        image={isTrRoute ? undefined : "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80"}
+        canonical={localizedPath('/blog/', routeLang)}
+        alternateLinks={buildBilingualAlternateLinks('/blog/')}
+        lang={routeLang}
       />
       <Navbar />
       

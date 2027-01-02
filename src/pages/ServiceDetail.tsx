@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
 import { motion } from 'motion/react';
@@ -11,10 +11,14 @@ import { BlogPost } from '../types';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { PRIORITY_SERVICES_DETAILED_CONTENT } from '../constants/serviceDetailedContent';
+import { isTrPath, localizedPath, buildBilingualAlternateLinks } from '../lib/localeRoutes';
 
 export default function ServiceDetail() {
   const { id } = useParams<{ id: string }>();
   const { t, i18n } = useTranslation();
+  const location = useLocation();
+  const isTrRoute = isTrPath(location.pathname);
+  const routeLang: 'tr' | 'en' = isTrRoute ? 'tr' : 'en';
 
   const { data: firestoreServices } = useFirestoreCollection<any>('services');
   const { data: firestoreBlog } = useFirestoreCollection<BlogPost>('blog');
@@ -39,8 +43,8 @@ export default function ServiceDetail() {
   }, [id]);
 
   const lang = useMemo(() => {
-    return i18n.language === 'tr' ? 'tr' : 'en';
-  }, [i18n.language]);
+    return isTrRoute || i18n.language?.startsWith('tr') ? 'tr' : 'en';
+  }, [isTrRoute, i18n.language]);
 
   const relatedPosts = useMemo(() => {
     if (!service) return [];
@@ -96,24 +100,27 @@ export default function ServiceDetail() {
     );
   }
 
-  const title = getTranslation(service.title, i18n.language);
-  const description = getTranslation(service.description, i18n.language);
+  const title = getTranslation(service.title, lang);
+  const description = getTranslation(service.description, lang);
+  const enServicePath = `/service/${id}/`;
 
   return (
     <div className="min-h-screen bg-bg-deep transition-colors duration-300 font-sans">
       <SEO 
         title={title}
         description={priorityDetail ? priorityDetail.leadSummary[lang].slice(0, 160) : description}
-        keywords={priorityDetail ? `${title}, ${priorityDetail.metaKeywords.join(', ')}` : `${title}, legal services, expert counsel, Resen Legal, ${i18n.language === 'tr' ? 'hukuki danışmanlık' : 'legal consultancy'}`}
+        keywords={priorityDetail ? `${title}, ${priorityDetail.metaKeywords.join(', ')}` : `${title}, legal services, expert counsel, Resen Legal, ${lang === 'tr' ? 'hukuki danışmanlık' : 'legal consultancy'}`}
         image="https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png"
-        canonical={`/service/${id}/`}
+        canonical={localizedPath(enServicePath, routeLang)}
+        alternateLinks={buildBilingualAlternateLinks(enServicePath)}
+        lang={routeLang}
       />
       <Navbar />
       
       <main className="pt-32 pb-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           {/* Breadcrumbs / Back button */}
-          <Link to="/services/" className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-gray-400 hover:text-brand-navy transition-colors mb-12">
+          <Link to={localizedPath('/services/', lang)} className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-gray-400 hover:text-brand-navy transition-colors mb-12">
             <ArrowLeft className="w-4 h-4" />
             {lang === 'tr' ? 'HİZMETLERE DÖN' : 'BACK TO SERVICES'}
           </Link>
@@ -247,7 +254,7 @@ export default function ServiceDetail() {
                             </h3>
                           </div>
                           <Link 
-                            to="/blog/"
+                            to={localizedPath('/blog/', lang)}
                             className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#8a6f30] hover:text-brand-navy transition-colors shrink-0 mt-0.5"
                           >
                             <span>{lang === 'tr' ? 'Tüm Makaleler' : 'All Articles'}</span>
@@ -381,7 +388,7 @@ export default function ServiceDetail() {
                   {t('serviceDetail.consultationSubtext', { service: title })}
                 </p>
                 <Link 
-                  to="/contact/" 
+                  to={localizedPath('/contact/', lang)} 
                   className="w-full bg-brand-gold text-white font-bold uppercase tracking-widest text-xs py-4 px-6 flex items-center justify-center gap-2 hover:bg-brand-gold/90 transition-all rounded-xs shadow-sm hover:shadow-md"
                 >
                   {t('serviceDetail.discussMatter')} <ChevronRight className="w-4 h-4" />
@@ -430,7 +437,7 @@ export default function ServiceDetail() {
                     .map(s => (
                       <li key={s.id}>
                         <Link 
-                          to={`/service/${s.id}/`}
+                          to={localizedPath(`/service/${s.id}/`, lang)}
                           className="text-brand-navy/85 hover:text-[#8a6f30] font-medium transition-colors flex items-center justify-between py-1 border-b border-brand-navy/5"
                         >
                           <span>{getTranslation(s.title, i18n.language)}</span>

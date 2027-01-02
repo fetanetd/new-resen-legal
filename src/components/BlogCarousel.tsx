@@ -7,6 +7,7 @@ import { BlogPost, TeamMember } from '../types';
 import { useFirestoreCollectionOnce } from '../hooks/useFirestoreData';
 import { BLOG_POSTS as MOCK_BLOG, TEAM as MOCK_TEAM } from '../constants/mockData';
 import { getTranslation, getPostSlug, getCategoryTranslation, findTeamMember, isPostPublished, formatDateNumeric } from '../lib/utils';
+import { localizedPath } from '../lib/localeRoutes';
 
 export default function BlogCarousel() {
   const { t, i18n } = useTranslation();
@@ -77,7 +78,7 @@ export default function BlogCarousel() {
           </div>
 
           <Link 
-            to="/blog/"
+            to={localizedPath('/blog/', i18n.language)}
             className="group flex items-center gap-3 text-[10px] uppercase tracking-widest font-bold text-brand-navy/60 hover:text-brand-gold transition-all"
           >
             Explore All Posts

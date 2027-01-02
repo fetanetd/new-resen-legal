@@ -6,6 +6,7 @@ import { auth } from '../lib/firebase';
 import { signOut, onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
 import { isAdminEmail } from '../constants/auth';
 import LegalModal from './LegalModal';
+import { localizedPath } from '../lib/localeRoutes';
 
 const Footer: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -35,7 +36,7 @@ const Footer: React.FC = () => {
           {/* Top Section: Logo & Legal Glossary Link */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-2">
             <Link 
-              to="/" 
+              to={localizedPath('/', i18n.language)} 
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="flex items-center gap-2 group shrink-0"
             >
@@ -45,7 +46,7 @@ const Footer: React.FC = () => {
             </Link>
 
             <Link
-              to="/glossary/"
+              to={localizedPath('/glossary/', i18n.language)}
               className="text-[11px] leading-none uppercase tracking-[0.16em] font-medium text-[#8a6f30] hover:text-brand-navy border border-[#d8ccb2]/80 bg-[#faf7f0] px-2.5 py-1 rounded transition-colors whitespace-nowrap shrink-0"
             >
               {i18n.language?.startsWith('tr') ? 'HUKUK SÖZLÜĞÜ →' : 'LEGAL GLOSSARY →'}

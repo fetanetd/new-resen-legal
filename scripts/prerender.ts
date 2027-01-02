@@ -504,6 +504,90 @@ async function main() {
     </footer>
   `;
 
+  const OFFICIAL_R_OG_IMAGE = "https://res.cloudinary.com/dlrsifk2y/image/upload/c_scale,w_256,h_256/v1797467472/resen-legal-og-square-cream-600x600_udjzoh.png";
+
+  const buildCanonicalAndHreflang = (canonicalUrl: string, enUrl: string, trUrl: string): string => [
+    `<link rel="canonical" href="${canonicalUrl}" />`,
+    `<link rel="alternate" hreflang="en" href="${enUrl}" />`,
+    `<link rel="alternate" hreflang="tr" href="${trUrl}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${enUrl}" />`,
+  ].join("\n    ");
+
+  const injectCanonicalBlock = (htmlStr: string, canonicalBlock: string): string => {
+    if (htmlStr.includes('<link rel="canonical" href="https://resenlegal.com/" />')) {
+      return htmlStr.replace('<link rel="canonical" href="https://resenlegal.com/" />', canonicalBlock);
+    }
+    return htmlStr.replace('</head>', `${canonicalBlock}\n</head>`);
+  };
+
+  const navHtmlTr = `
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md py-4 border-b border-gray-100 shadow-sm transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
+        <a href="/tr/" class="flex items-center gap-3 group shrink-0 no-underline">
+          <img src="https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png" alt="Resen Hukuk Logosu" class="w-8 h-8 md:w-9 md:h-9 object-contain" />
+          <span class="text-xl font-serif font-bold tracking-tight text-brand-navy">
+            RESEN <span class="font-normal text-brand-gold">LEGAL</span>
+          </span>
+        </a>
+        <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest font-medium text-brand-navy/80">
+          <a href="/tr/services/" class="hover:text-brand-gold transition-colors">Hizmetlerimiz</a>
+          <a href="/tr/about/" class="hover:text-brand-gold transition-colors">Hakkımızda</a>
+          <a href="/tr/team/" class="hover:text-brand-gold transition-colors">Ekibimiz</a>
+          <a href="/tr/blog/" class="hover:text-brand-gold transition-colors">Blog</a>
+          <a href="/tr/contact/" class="hover:text-brand-gold transition-colors">İletişim</a>
+        </nav>
+      </div>
+    </header>
+  `;
+
+  const footerHtmlTr = `
+    <footer class="bg-brand-navy text-white pt-20 pb-12 border-t border-brand-gold/20">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div class="space-y-4">
+          <h4 class="font-serif text-2xl text-white">Resen Hukuk & Danışmanlık</h4>
+          <p class="text-sm text-brand-offwhite/60 font-light leading-relaxed">
+            Türkiye merkezli olarak yurt içi ve yurt dışındaki müvekkillere vatandaşlık ve yabancılar hukuku, şirketler hukuku, gayrimenkul, miras ve aile hukuku alanlarında Türk hukuku danışmanlığı ve temsili sunuyoruz.
+          </p>
+        </div>
+        <div>
+          <h5 class="text-xs uppercase tracking-[0.25em] font-bold text-brand-gold mb-4">Çalışma Alanları</h5>
+          <ul class="space-y-2 text-sm text-brand-offwhite/70">
+            ${mergedServices.slice(0, 6).map((s: any) => `
+              <li><a href="/tr/service/${(s.id || '').toString().trim().toLowerCase()}/" class="hover:text-brand-gold transition-colors">${getServerTranslation(s.title, 'tr')}</a></li>
+            `).join('')}
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-xs uppercase tracking-[0.25em] font-bold text-brand-gold mb-4">Hızlı Bağlantılar</h5>
+          <ul class="space-y-2 text-sm text-brand-offwhite/70">
+            <li><a href="/tr/" class="hover:text-brand-gold transition-colors">Ana Sayfa</a></li>
+            <li><a href="/tr/services/" class="hover:text-brand-gold transition-colors">Tüm Hizmetler</a></li>
+            <li><a href="/tr/about/" class="hover:text-brand-gold transition-colors">Hakkımızda</a></li>
+            <li><a href="/tr/team/" class="hover:text-brand-gold transition-colors">Ekibimiz</a></li>
+            <li><a href="/tr/blog/" class="hover:text-brand-gold transition-colors">Hukuk Blogu</a></li>
+            <li><a href="/tr/glossary/" class="hover:text-brand-gold transition-colors">Hukuk Sözlüğü</a></li>
+            <li><a href="/tr/contact/" class="hover:text-brand-gold transition-colors">İletişim</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-xs uppercase tracking-[0.25em] font-bold text-brand-gold mb-4">İletişim</h5>
+          <p class="text-sm text-brand-offwhite/70 mb-1">Türkiye</p>
+          <p class="text-xs text-brand-offwhite/50 mb-2">İngiltere ve yurt dışından erişilebilir</p>
+          <p class="text-sm text-brand-offwhite/70"><a href="mailto:info@resenlegal.com" class="hover:text-brand-gold">info@resenlegal.com</a></p>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-8 border-t border-white/10 text-xs text-brand-offwhite/40 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div>© ${new Date().getFullYear()} Resen Hukuk & Danışmanlık. Tüm hakları saklıdır.</div>
+        <div class="flex gap-6">
+          <a href="/tr/services/" class="hover:text-brand-gold">Hizmetlerimiz</a>
+          <a href="/tr/blog/" class="hover:text-brand-gold">Blog</a>
+          <a href="/tr/glossary/" class="hover:text-brand-gold">Hukuk Sözlüğü</a>
+          <a href="/tr/about/" class="hover:text-brand-gold">Hakkımızda</a>
+        </div>
+      </div>
+    </footer>
+  `;
+
   // Prerender Blog posts
   console.log("Prerendering blog detail pages...");
   const publishedPosts = mergedPosts
@@ -877,12 +961,12 @@ async function main() {
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${serviceCanonical}" />`);
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${serviceImage}" />`);
     
-    // Replace the default canonical tag
-    if (html.includes('<link rel="canonical" href="https://resenlegal.com/" />')) {
-      html = html.replace('<link rel="canonical" href="https://resenlegal.com/" />', `<link rel="canonical" href="${serviceCanonical}" />`);
-    } else {
-      html = html.replace('</head>', `<link rel="canonical" href="${serviceCanonical}" />\n</head>`);
-    }
+    // Replace the default canonical tag with self-referencing canonical + reciprocal hreflang
+    const serviceTrCanonical = `https://resenlegal.com/tr/service/${serviceId}/`;
+    html = injectCanonicalBlock(
+      html,
+      buildCanonicalAndHreflang(serviceCanonical, serviceCanonical, serviceTrCanonical)
+    );
 
     // Inject Service JSON-LD Structured Data
     const serviceStructuredData = {
@@ -1141,6 +1225,258 @@ async function main() {
       fs.mkdirSync(serviceDir, { recursive: true });
     }
     fs.writeFileSync(path.join(serviceDir, "index.html"), html, "utf-8");
+
+    // Prerender Turkish counterpart: dist/tr/service/:id/index.html
+    let trServiceHtml = htmlTemplate;
+    const trServiceTitle = getServerTranslation(service.title, "tr");
+    const trServiceDescription = priorityDetail
+      ? priorityDetail.leadSummary.tr.slice(0, 160)
+      : getServerTranslation(service.description, "tr");
+    const trServiceKeywords = priorityDetail
+      ? `${trServiceTitle}, ${priorityDetail.metaKeywords.join(", ")}, Türk hukuku, Resen Hukuk`
+      : `${trServiceTitle}, hukuki danışmanlık, avukat, Resen Hukuk & Danışmanlık`;
+    const trFullTitle = `${trServiceTitle} | Resen Hukuk & Danışmanlık`;
+
+    trServiceHtml = trServiceHtml.replace('<html lang="en">', '<html lang="tr">');
+    trServiceHtml = trServiceHtml.replace(/<title data-static="true">.*?<\/title>/, `<title>${trFullTitle}</title>`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" name="title" content="[^"]*"\s*\/?>/, `<meta name="title" content="${trFullTitle.replace(/"/g, '&quot;')}" />`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${trServiceDescription.replace(/"/g, '&quot;')}" />`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" name="keywords" content="[^"]*"\s*\/?>/, `<meta name="keywords" content="${trServiceKeywords.replace(/"/g, '&quot;')}" />`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" property="og:type" content="[^"]*"\s*\/?>/, `<meta property="og:type" content="website" />`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" property="og:locale" content="[^"]*"\s*\/?>/, `<meta property="og:locale" content="tr_TR" />`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${trFullTitle.replace(/"/g, '&quot;')}" />`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${trServiceDescription.replace(/"/g, '&quot;')}" />`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${serviceTrCanonical}" />`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${OFFICIAL_R_OG_IMAGE}" />`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" property="og:image:type" content="[^"]*"\s*\/?>/, `<meta property="og:image:type" content="image/png" />`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" (?:property|name)="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${trFullTitle.replace(/"/g, '&quot;')}" />`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" (?:property|name)="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${trServiceDescription.replace(/"/g, '&quot;')}" />`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" (?:property|name)="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${serviceTrCanonical}" />`);
+    trServiceHtml = trServiceHtml.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${OFFICIAL_R_OG_IMAGE}" />`);
+
+    trServiceHtml = injectCanonicalBlock(
+      trServiceHtml,
+      buildCanonicalAndHreflang(serviceTrCanonical, serviceCanonical, serviceTrCanonical)
+    );
+
+    const trServiceStructuredData = {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": trServiceTitle,
+      "description": trServiceDescription,
+      "url": serviceTrCanonical,
+      "inLanguage": "tr",
+      "provider": {
+        "@type": "LegalService",
+        "name": "Resen Hukuk & Danışmanlık",
+        "url": "https://resenlegal.com/tr/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png"
+        },
+        "email": "info@resenlegal.com"
+      }
+    };
+    trServiceHtml = trServiceHtml.replace('</head>', `<script type="application/ld+json">${JSON.stringify(trServiceStructuredData)}</script>\n</head>`);
+
+    const trBulletsList = service.bullets?.tr || [
+      "Hukuki Değerlendirme ve Belge İncelemesi",
+      "Mevzuat Uyumu Danışmanlığı",
+      "Mahkeme ve İdari Süreç Temsili",
+      "Sınır Ötesi Süreç Koordinasyonu"
+    ];
+    const trBulletsHtml = trBulletsList.map((feature: string) => `
+      <div class="flex-1 min-w-[250px] p-4 border border-theme-border rounded-sm bg-white shadow-sm">
+        <span class="font-medium text-brand-navy">✓ ${feature}</span>
+      </div>
+    `).join("");
+
+    const trRelatedPostsHtml = relatedPostsForService.length > 0 ? `
+      <div class="mt-12 pt-8 border-t border-brand-navy/10">
+        <div class="text-xs uppercase tracking-[0.2em] text-brand-gold font-bold mb-2">İlgili Makaleler</div>
+        <h4 class="text-2xl font-serif text-brand-navy mb-6">Hukuki Değerlendirmeler ve Rehberler</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          ${relatedPostsForService.map((p: any) => {
+            const pSlug = getPostSlug(p);
+            const pTitle = getServerTranslation(p.title, "tr", p.language);
+            const pCat = getPrerenderCategory(p.category, "tr");
+            const pExcerpt = getServerTranslation(p.excerpt, "tr", p.language) || "";
+            return `
+              <div class="p-6 bg-white border border-brand-navy/5 rounded-sm shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="text-brand-gold text-[10px] uppercase tracking-wider font-bold mb-2">${pCat}</div>
+                  <h5 class="text-lg font-serif text-brand-navy mb-2">
+                    <a href="/blog/${pSlug}/" class="text-brand-navy hover:text-brand-gold transition-colors">${pTitle}</a>
+                  </h5>
+                  <p class="text-gray-500 font-light text-xs line-clamp-2 mb-4">${pExcerpt}</p>
+                </div>
+                <a href="/blog/${pSlug}/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
+                  Makaleyi Oku →
+                </a>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    ` : "";
+
+    const trOtherServicesHtml = `
+      <div class="p-6 bg-white border border-brand-navy/5 rounded-sm shadow-sm">
+        <div class="text-xs uppercase tracking-[0.2em] text-brand-gold font-bold mb-4">Diğer Uzmanlık Alanlarımız</div>
+        <ul class="space-y-3 text-sm">
+          ${otherServicesList.map((s: any) => {
+            const oId = (s.id || "").toString().trim().toLowerCase();
+            const oTitle = getServerTranslation(s.title, "tr");
+            return `
+              <li>
+                <a href="/tr/service/${oId}/" class="text-brand-navy hover:text-brand-gold font-medium transition-colors flex items-center justify-between">
+                  <span>${oTitle}</span>
+                  <span class="text-brand-gold text-xs">→</span>
+                </a>
+              </li>
+            `;
+          }).join("")}
+        </ul>
+      </div>
+    `;
+
+    const trServiceBody = `
+      <div class="min-h-screen bg-bg-deep font-sans antialiased flex flex-col justify-between" lang="tr">
+        ${navHtmlTr}
+        <main class="pt-32 pb-24 flex-grow">
+          <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <a href="/tr/services/" class="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-gray-400 hover:text-brand-navy transition-colors mb-12">
+              ← Hizmetlere Dön
+            </a>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+              <div class="lg:col-span-2">
+                <div class="text-brand-gold text-xs uppercase tracking-[0.4em] font-medium mb-6">
+                  UZMANLIK ALANI
+                </div>
+                <h1 class="text-5xl md:text-7xl font-serif text-brand-navy mb-8 leading-tight">
+                  ${trServiceTitle}
+                </h1>
+                ${priorityDetail ? `
+                  <div style="margin-bottom: 2.5rem; padding: 2rem; background: #ffffff; border-left: 4px solid #BC9C53; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                    <p style="font-size: 1.15rem; font-family: serif; color: #064E3B; line-height: 1.7; margin: 0; font-style: italic;">
+                      ${priorityDetail.leadSummary.tr}
+                    </p>
+                  </div>
+                ` : `
+                  <p class="text-xl text-gray-700 font-light leading-relaxed mb-8">
+                    ${trServiceDescription}
+                  </p>
+                `}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">
+                  ${trBulletsHtml}
+                </div>
+                ${priorityDetail ? `
+                  <div style="margin-top: 2.5rem; display: flex; flex-direction: column; gap: 2rem;">
+                    ${priorityDetail.sections.tr.map((sec: any) => `
+                      <section style="background: #ffffff; padding: 2.25rem; border: 1px solid rgba(6, 78, 59, 0.08); border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+                        <h2 style="font-size: 1.75rem; font-family: serif; color: #064E3B; margin: 0 0 0.5rem 0; font-weight: bold;">${sec.title}</h2>
+                        ${sec.subtitle ? `<div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: #BC9C53; font-weight: 600; margin-bottom: 1.25rem;">${sec.subtitle}</div>` : ""}
+                        <div style="font-size: 1rem; line-height: 1.8; color: #334155;">
+                          ${sec.paragraphs.map((p: string) => `<p style="margin-bottom: 1rem;">${p}</p>`).join("")}
+                        </div>
+                        ${sec.calloutBox ? `
+                          <div style="margin-top: 1.5rem; padding: 1.25rem; background: #faf9f6; border-left: 3.5px solid #BC9C53; border-radius: 2px;">
+                            <strong style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: #064E3B; margin-bottom: 0.5rem;">${sec.calloutBox.title}</strong>
+                            <p style="font-size: 0.9rem; line-height: 1.6; color: #475569; margin: 0;">${sec.calloutBox.content}</p>
+                          </div>
+                        ` : ""}
+                        ${sec.bulletPoints && sec.bulletPoints.length > 0 ? `
+                          <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                            ${sec.bulletPoints.map((bp: any) => `
+                              <div style="padding: 0.85rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 2px;">
+                                <strong style="color: #064E3B; font-size: 0.875rem;">▪ ${bp.title} ${bp.statuteRef ? `<span style="font-size: 0.75rem; color: #BC9C53; font-family: monospace;">(${bp.statuteRef})</span>` : ""}</strong>
+                                <p style="font-size: 0.825rem; color: #64748b; margin: 0.25rem 0 0 0; line-height: 1.5;">${bp.description}</p>
+                              </div>
+                            `).join("")}
+                          </div>
+                        ` : ""}
+                      </section>
+                    `).join("")}
+
+                    ${priorityDetail.relatedArticles.tr.length > 0 ? `
+                      <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(6, 78, 59, 0.1);">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                          <div>
+                            <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: #BC9C53; font-weight: bold; margin-bottom: 0.25rem;">HUKUKİ REHBERLER & MAKALELER</div>
+                            <h3 style="font-size: 1.5rem; font-family: serif; color: #064E3B; margin: 0;">Bu Alanla İlgili Derinlemesine İncelemelerimiz</h3>
+                          </div>
+                          <a href="/tr/blog/" style="display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: bold; color: #BC9C53; text-decoration: none; margin-top: 0.125rem; white-space: nowrap;">
+                            <span>Tüm Makaleler</span> →
+                          </a>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+                          ${priorityDetail.relatedArticles.tr.map((art: any) => `
+                            <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 2px;">
+                              <span style="display: inline-block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #BC9C53; font-weight: bold; margin-bottom: 0.5rem;">${art.badge}</span>
+                              <h4 style="font-size: 1.1rem; font-family: serif; color: #064E3B; margin: 0 0 0.5rem 0;">
+                                <a href="/blog/${art.slug}/" style="color: #064E3B; text-decoration: none;">${art.title}</a>
+                              </h4>
+                              <p style="font-size: 0.8rem; color: #64748b; line-height: 1.5; margin-bottom: 0.75rem;">${art.description}</p>
+                              <a href="/blog/${art.slug}/" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: bold; color: #BC9C53; text-decoration: none;">Makaleyi İncele →</a>
+                            </div>
+                          `).join("")}
+                        </div>
+                      </div>
+                    ` : ""}
+
+                    ${priorityDetail.faqList.tr.length > 0 ? `
+                      <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(6, 78, 59, 0.1);">
+                        <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: #BC9C53; font-weight: bold; margin-bottom: 0.5rem;">HUKUKİ SSS</div>
+                        <h3 style="font-size: 1.5rem; font-family: serif; color: #064E3B; margin: 0 0 1.5rem 0;">Sıkça Sorulan Hukuki Sorular</h3>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                          ${priorityDetail.faqList.tr.map((faq: any) => `
+                            <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 2px;">
+                              <h4 style="font-size: 0.95rem; font-weight: bold; color: #064E3B; margin: 0 0 0.5rem 0;">${faq.question}</h4>
+                              <p style="font-size: 0.85rem; color: #475569; line-height: 1.6; margin: 0;">${faq.answer}</p>
+                            </div>
+                          `).join("")}
+                        </div>
+                      </div>
+                    ` : ""}
+                  </div>
+                ` : ""}
+
+                <div class="mt-12 bg-white p-8 border border-brand-navy/5 rounded-sm shadow-sm">
+                  <h3 class="text-2xl font-serif text-brand-navy mb-4">Çalışma Metodolojimiz</h3>
+                  <p class="text-gray-600 font-light leading-relaxed">
+                    Resen Hukuk, her dosyada yürürlükteki mevzuatı, yerleşik yargı içtihatlarını ve idari usulleri birlikte değerlendirerek şeffaf ve yapılandırılmış hukuki danışmanlık sunar.
+                  </p>
+                </div>
+
+                ${trRelatedPostsHtml}
+              </div>
+
+              <aside class="space-y-6">
+                <div class="p-8 bg-white border border-brand-navy/10 rounded-sm shadow-sm">
+                  <div class="text-xs uppercase tracking-[0.25em] text-brand-gold font-bold mb-3">Doğrudan Danışmanlık</div>
+                  <h4 class="text-2xl font-serif text-brand-navy mb-4">Hukuki Konunuzu Değerlendirelim</h4>
+                  <p class="text-sm text-gray-600 font-light leading-relaxed mb-6">
+                    ${trServiceTitle} alanındaki dosyanız için uzman ekibimizle doğrudan iletişime geçerek ön değerlendirme randevusu planlayabilirsiniz.
+                  </p>
+                  <a href="/tr/contact/" class="block w-full py-3 bg-brand-navy text-white font-bold text-center text-xs uppercase tracking-widest rounded-sm hover:bg-brand-navy/90 transition-all">
+                    Danışmanlık Talep Et →
+                  </a>
+                </div>
+                ${trOtherServicesHtml}
+              </aside>
+            </div>
+          </div>
+        </main>
+        ${footerHtmlTr}
+      </div>
+    `;
+
+    trServiceHtml = trServiceHtml.replace('<div id="root"></div>', `<div id="root">${trServiceBody}</div>`);
+    const trServiceDir = path.join(distPath, "tr", "service", serviceId);
+    if (!fs.existsSync(trServiceDir)) {
+      fs.mkdirSync(trServiceDir, { recursive: true });
+    }
+    fs.writeFileSync(path.join(trServiceDir, "index.html"), trServiceHtml, "utf-8");
   }
 
   // Prerender homepage fallback skeleton in dist/index.html
@@ -1347,8 +1683,227 @@ async function main() {
       }
     ]
   };
+  homepageHtml = injectCanonicalBlock(
+    homepageHtml,
+    buildCanonicalAndHreflang("https://resenlegal.com/", "https://resenlegal.com/", "https://resenlegal.com/tr/")
+  );
   homepageHtml = homepageHtml.replace('</head>', `<script type="application/ld+json">${JSON.stringify(homepageStructuredData)}</script>\n</head>`);
   fs.writeFileSync(templatePath, homepageHtml, "utf-8");
+
+  // Prerender Turkish homepage: dist/tr/index.html
+  console.log("Prerendering Turkish homepage in dist/tr/index.html...");
+  const trHomeTitle = "Resen Hukuk & Danışmanlık | Önemli Meseleleri Sizin İçin Çözüyoruz.";
+  const trHomeDescription = "Yabancılar ve vatandaşlık hukuku, gayrimenkul, miras, aile hukuku, şirketler hukuku ve KVKK/GDPR uyumu alanlarında uluslararası ve yerel müvekkiller için uzman Türk hukuku danışmanlığı.";
+  const trHomeKeywords = "hukuki danışmanlık, yabancılar hukuku, vatandaşlık hukuku, şirketler hukuku, gayrimenkul hukuku, miras hukuku, KVKK uyumu, Türk hukuku, Resen Hukuk";
+  const trCanonicalHome = "https://resenlegal.com/tr/";
+
+  const trPrioritizedPosts = [...publishedPosts].sort((a, b) => {
+    const aIsTr = (a.language || "").toLowerCase().startsWith("tr") ? 0 : 1;
+    const bIsTr = (b.language || "").toLowerCase().startsWith("tr") ? 0 : 1;
+    if (aIsTr !== bIsTr) return aIsTr - bIsTr;
+    return new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime();
+  });
+
+  const trHomepageSkeleton = `
+    <div class="min-h-screen bg-bg-deep font-sans antialiased flex flex-col justify-between" lang="tr">
+      ${navHtmlTr}
+      <main class="flex-grow">
+        <section class="relative min-h-[85vh] flex items-center pt-28 pb-16 overflow-hidden">
+          <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
+            <div>
+              <div class="text-xs uppercase tracking-[0.4em] font-medium text-brand-gold mb-6">
+                RESEN HUKUK & DANIŞMANLIK
+              </div>
+              <h1 class="text-4xl sm:text-5xl md:text-7xl font-serif leading-[0.95] text-brand-navy mb-8 break-words">
+                Önemli meseleleri sizin için çözüyoruz.
+              </h1>
+              <p class="text-lg md:text-xl text-gray-600 max-w-lg mb-10 leading-relaxed font-light">
+                Türkiye merkezli olarak yurt içi ve yurt dışındaki müvekkillere vatandaşlık ve yabancılar hukuku, gayrimenkul, miras, aile hukuku, şirketler hukuku ve KVKK/GDPR uyumu alanlarında stratejik Türk hukuku danışmanlığı sunuyoruz.
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <a href="/tr/contact/" class="bg-brand-navy text-white px-8 py-4 rounded-sm font-medium tracking-wide shadow-xl shadow-brand-navy/10 hover:bg-brand-navy/90 transition-all text-center">
+                  İLETİŞİME GEÇİN
+                </a>
+                <a href="/tr/services/" class="border border-brand-navy/20 text-brand-navy px-8 py-4 rounded-sm font-medium tracking-wide hover:bg-brand-navy/5 transition-all text-center">
+                  ÇALIŞMA ALANLARIMIZ
+                </a>
+              </div>
+            </div>
+            <div class="relative">
+              <div class="aspect-video md:aspect-[4/5] bg-gray-100 overflow-hidden rounded-sm relative shadow-2xl shadow-brand-navy/20">
+                <img
+                  src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2000&auto=format&fit=crop"
+                  alt="Hukuk Kütüphanesi"
+                  loading="eager"
+                  class="w-full h-full object-cover object-center"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/40 to-transparent"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="py-20 bg-white border-t border-brand-navy/5">
+          <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+              <div>
+                <div class="text-xs uppercase tracking-[0.3em] font-medium text-brand-gold mb-3">Uzmanlık Alanlarımız</div>
+                <h2 class="text-3xl md:text-5xl font-serif text-brand-navy">Hukuki Hizmetlerimiz</h2>
+              </div>
+              <a href="/tr/services/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
+                Tüm Hizmetleri Gör →
+              </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              ${mergedServices.map((s: any) => {
+                const sId = (s.id || "").toString().trim().toLowerCase();
+                const sTitle = getServerTranslation(s.title, "tr");
+                const sDesc = getServerTranslation(s.description, "tr");
+                return `
+                  <div class="p-8 bg-brand-offwhite/50 border border-brand-navy/5 rounded-sm shadow-sm flex flex-col justify-between hover:shadow-lg transition-shadow">
+                    <div>
+                      <div class="text-brand-gold text-[10px] uppercase tracking-[0.2em] font-bold mb-3">Çalışma Alanı</div>
+                      <h3 class="text-2xl font-serif text-brand-navy mb-4">
+                        <a href="/tr/service/${sId}/" class="text-brand-navy hover:text-brand-gold transition-colors">${sTitle}</a>
+                      </h3>
+                      <p class="text-gray-600 font-light text-sm leading-relaxed mb-6">${sDesc}</p>
+                    </div>
+                    <a href="/tr/service/${sId}/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
+                      Detayları İncele →
+                    </a>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </section>
+
+        <section class="py-20 bg-brand-offwhite">
+          <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <div class="text-xs uppercase tracking-[0.3em] font-medium text-brand-gold mb-3">Büromuz</div>
+              <h2 class="text-3xl md:text-5xl font-serif text-brand-navy mb-6">Güven ve Hassasiyetle Yapılandırılmış Hukuki Çözümler</h2>
+              <p class="text-gray-600 font-light text-base leading-relaxed mb-6">
+                Resen Hukuk & Danışmanlık, Türkiye'de ve başta İngiltere olmak üzere yurt dışında yerleşik bireylere, ailelere ve şirketlere Türk hukuku kapsamında kapsamlı dava takibi ve danışmanlık hizmeti sunar.
+              </p>
+              <a href="/tr/about/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
+                Büromuz Hakkında Daha Fazla Bilgi →
+              </a>
+            </div>
+            <div class="space-y-6">
+              <div class="p-6 bg-white border border-brand-navy/5 rounded-sm shadow-sm">
+                <h4 class="font-serif text-xl text-brand-navy mb-2">Liderlik ve Deneyim</h4>
+                <p class="text-sm text-gray-500 font-light leading-relaxed mb-4">
+                  Kurucu avukatımız Av. Fetanet Darıoğlu liderliğindeki ekibimiz, bireysel ve kurumsal müvekkiller için sınır ötesi ve yerel uyuşmazlıklarda uzman temsil sağlar.
+                </p>
+                <a href="/tr/team/" class="text-xs uppercase tracking-widest font-bold text-brand-navy hover:text-brand-gold transition-colors">
+                  Ekibimizle Tanışın →
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="py-20 bg-white">
+          <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+              <div>
+                <div class="text-xs uppercase tracking-[0.3em] font-medium text-brand-gold mb-3">Güncel Yayınlar</div>
+                <h2 class="text-3xl md:text-5xl font-serif text-brand-navy">Son Hukuki Değerlendirmeler</h2>
+              </div>
+              <a href="/tr/blog/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
+                Tüm Yazıları İncele →
+              </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              ${trPrioritizedPosts.slice(0, 3).map((p: any) => {
+                const pSlug = getPostSlug(p);
+                const pTitle = getServerTranslation(p.title, "tr", p.language);
+                const pCat = getPrerenderCategory(p.category, "tr");
+                const pExcerpt = getServerTranslation(p.excerpt, "tr", p.language) || "";
+                return `
+                  <article class="p-6 bg-brand-offwhite/40 border border-brand-navy/5 rounded-sm shadow-sm flex flex-col justify-between">
+                    <div>
+                      <div class="text-brand-gold text-[10px] uppercase tracking-wider font-bold mb-2">${pCat}</div>
+                      <h3 class="text-xl font-serif text-brand-navy mb-3">
+                        <a href="/blog/${pSlug}/" class="text-brand-navy hover:text-brand-gold transition-colors">${pTitle}</a>
+                      </h3>
+                      <p class="text-gray-500 font-light text-xs line-clamp-3 mb-6">${pExcerpt}</p>
+                    </div>
+                    <a href="/blog/${pSlug}/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
+                      Makaleyi Oku →
+                    </a>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </section>
+      </main>
+      ${footerHtmlTr}
+    </div>
+  `;
+
+  let trHomepageHtml = htmlTemplate;
+  trHomepageHtml = trHomepageHtml.replace('<html lang="en">', '<html lang="tr">');
+  trHomepageHtml = trHomepageHtml.replace(/<title data-static="true">.*?<\/title>/, `<title>${trHomeTitle}</title>`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" name="title" content="[^"]*"\s*\/?>/, `<meta name="title" content="${trHomeTitle.replace(/"/g, '&quot;')}" />`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${trHomeDescription.replace(/"/g, '&quot;')}" />`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" name="keywords" content="[^"]*"\s*\/?>/, `<meta name="keywords" content="${trHomeKeywords.replace(/"/g, '&quot;')}" />`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" property="og:type" content="[^"]*"\s*\/?>/, `<meta property="og:type" content="website" />`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" property="og:locale" content="[^"]*"\s*\/?>/, `<meta property="og:locale" content="tr_TR" />`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${trHomeTitle.replace(/"/g, '&quot;')}" />`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${trHomeDescription.replace(/"/g, '&quot;')}" />`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${trCanonicalHome}" />`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${OFFICIAL_R_OG_IMAGE}" />`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" property="og:image:type" content="[^"]*"\s*\/?>/, `<meta property="og:image:type" content="image/png" />`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" (?:property|name)="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${trHomeTitle.replace(/"/g, '&quot;')}" />`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" (?:property|name)="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${trHomeDescription.replace(/"/g, '&quot;')}" />`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" (?:property|name)="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${trCanonicalHome}" />`);
+  trHomepageHtml = trHomepageHtml.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${OFFICIAL_R_OG_IMAGE}" />`);
+  trHomepageHtml = injectCanonicalBlock(
+    trHomepageHtml,
+    buildCanonicalAndHreflang(trCanonicalHome, "https://resenlegal.com/", trCanonicalHome)
+  );
+  const trHomepageStructuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://resenlegal.com/tr/#website",
+        "url": trCanonicalHome,
+        "name": "Resen Hukuk & Danışmanlık",
+        "inLanguage": "tr",
+        "description": trHomeDescription
+      },
+      {
+        "@type": "LegalService",
+        "@id": "https://resenlegal.com/#organization",
+        "name": "Resen Hukuk & Danışmanlık",
+        "url": trCanonicalHome,
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png"
+        },
+        "image": OFFICIAL_R_OG_IMAGE,
+        "description": trHomeDescription,
+        "email": "info@resenlegal.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Istanbul",
+          "addressCountry": "TR"
+        }
+      }
+    ]
+  };
+  trHomepageHtml = trHomepageHtml.replace('</head>', `<script type="application/ld+json">${JSON.stringify(trHomepageStructuredData)}</script>\n</head>`);
+  trHomepageHtml = trHomepageHtml.replace('<div id="root"></div>', `<div id="root">${trHomepageSkeleton}</div>`);
+
+  const trDistDir = path.join(distPath, "tr");
+  if (!fs.existsSync(trDistDir)) {
+    fs.mkdirSync(trDistDir, { recursive: true });
+  }
+  fs.writeFileSync(path.join(trDistDir, "index.html"), trHomepageHtml, "utf-8");
 
   // Prerender 4 static pages
   console.log("Prerendering static pages (/about, /team, /services, /blog, /resen-gate)...");
@@ -1451,8 +2006,14 @@ async function main() {
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${page.canonical}" />`);
     html = html.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${pageSocialThumbnail}" />`);
     
-    // Replace the default canonical tag
-    if (html.includes('<link rel="canonical" href="https://resenlegal.com/" />')) {
+    // Replace the default canonical tag (with reciprocal hreflang for public bilingual static pages)
+    if (page.path !== "resen-gate") {
+      const trPageCanonical = `https://resenlegal.com/tr/${page.path}/`;
+      html = injectCanonicalBlock(
+        html,
+        buildCanonicalAndHreflang(page.canonical, page.canonical, trPageCanonical)
+      );
+    } else if (html.includes('<link rel="canonical" href="https://resenlegal.com/" />')) {
       html = html.replace('<link rel="canonical" href="https://resenlegal.com/" />', `<link rel="canonical" href="${page.canonical}" />`);
     } else {
       html = html.replace('</head>', `<link rel="canonical" href="${page.canonical}" />\n</head>`);
@@ -2130,6 +2691,495 @@ async function main() {
     }
   }
 
+  // Prerender 6 Turkish static pages (/tr/about, /tr/team, /tr/services, /tr/blog, /tr/contact, /tr/glossary)
+  console.log("Prerendering Turkish static pages (/tr/about, /tr/team, /tr/services, /tr/blog, /tr/contact, /tr/glossary)...");
+  const escapeStaticHtml = (str: string) =>
+    (str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const turkishStaticPages = [
+    {
+      path: "about",
+      title: "Hakkımızda | Resen Hukuk & Danışmanlık",
+      description: "Türkiye'de ve yurt dışında yaşayan müvekkiller için miras, gayrimenkul, tapu, Mavi Kart ve yabancı boşanma tanıma/tenfiz süreçlerinde Türk hukuku temsili.",
+      keywords: "Türk avukat, miras hukuku, gayrimenkul davaları, tapu işlemleri, Mavi Kart hukuk, yabancı boşanma tanıma tenfiz, Resen Hukuk",
+      enCanonical: "https://resenlegal.com/about/",
+      canonical: "https://resenlegal.com/tr/about/",
+    },
+    {
+      path: "team",
+      title: "Ekibimiz | Resen Hukuk & Danışmanlık",
+      description: "Resen Hukuk & Danışmanlık'ın uzman avukat ve danışman ekibiyle tanışın. Şirketler hukuku, yabancılar hukuku, gayrimenkul ve miras alanında uluslararası temsil.",
+      keywords: "hukuk ekibi, uzman avukatlar, yabancılar hukuku avukatı, şirketler hukuku avukatı Türkiye, Resen Hukuk ekibi",
+      enCanonical: "https://resenlegal.com/team/",
+      canonical: "https://resenlegal.com/tr/team/",
+    },
+    {
+      path: "services",
+      title: "Hizmetlerimiz | Resen Hukuk & Danışmanlık",
+      description: "Göçmenlik hukuku, şirketler hukuku, gayrimenkul, miras, aile hukuku ve KVKK/GDPR uyumu dahil uzman hukuki danışmanlık hizmetlerimizi inceleyin.",
+      keywords: "hukuki danışmanlık, göçmenlik hukuku, şirketler hukuku, KVKK uyumu, GDPR uyumu, gayrimenkul hukuku Türkiye",
+      enCanonical: "https://resenlegal.com/services/",
+      canonical: "https://resenlegal.com/tr/services/",
+    },
+    {
+      path: "blog",
+      title: "Hukuk Blogu & Yayınlar | Resen Hukuk & Danışmanlık",
+      description: "Resen Hukuk & Danışmanlık uzmanlarından güncel hukuki değerlendirmeler, mevzuat analizleri ve profesyonel makaleler.",
+      keywords: "hukuk blogu, mevzuat güncellemeleri, hukuki değerlendirmeler, göçmenlik hukuku, şirketler hukuku makaleleri, KVKK rehberi",
+      enCanonical: "https://resenlegal.com/blog/",
+      canonical: "https://resenlegal.com/tr/blog/",
+    },
+    {
+      path: "contact",
+      title: "İletişim | Resen Hukuk & Danışmanlık",
+      description: "Türkiye merkezli Resen Hukuk & Danışmanlık ile iletişime geçin. İngiltere ve yurt dışından erişilebilir Türk hukuku danışmanlığı; kapsam ve ücret randevu öncesinde teyit edilir.",
+      keywords: "Resen Hukuk iletişim, hukuki danışmanlık randevu, Türkiye avukat, yurt dışı müvekkil Türk hukuku, yabancılar hukuku danışmanlık",
+      enCanonical: "https://resenlegal.com/contact/",
+      canonical: "https://resenlegal.com/tr/contact/",
+    },
+    {
+      path: "glossary",
+      title: "Türkçe–İngilizce Hukuk Sözlüğü | Resen Hukuk & Danışmanlık",
+      description: `Türk hukuk terminolojisindeki ${glossaryEntries.length.toLocaleString("tr-TR")} terimin İngilizce karşılıklarını anında arayın. Gayrimenkul, vatandaşlık, miras, ticaret ve KVKK hukuku terimleri.`,
+      keywords: "Türkçe İngilizce hukuk sözlüğü, hukuk terimleri sözlüğü, İzale-i Şuyu İngilizce, Tahdit Kodu, Mavi Kart, Veraset İlamı, Tapu İncelemesi, KVKK",
+      enCanonical: "https://resenlegal.com/glossary/",
+      canonical: "https://resenlegal.com/tr/glossary/",
+    },
+  ];
+
+  for (const trPage of turkishStaticPages) {
+    let html = htmlTemplate;
+    html = html.replace('<html lang="en">', '<html lang="tr">');
+    html = html.replace(/<title data-static="true">.*?<\/title>/, `<title>${trPage.title}</title>`);
+    html = html.replace(/<meta data-static="true" name="title" content="[^"]*"\s*\/?>/, `<meta name="title" content="${trPage.title.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${trPage.description.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" name="keywords" content="[^"]*"\s*\/?>/, `<meta name="keywords" content="${trPage.keywords.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" property="og:type" content="[^"]*"\s*\/?>/, `<meta property="og:type" content="website" />`);
+    html = html.replace(/<meta data-static="true" property="og:locale" content="[^"]*"\s*\/?>/, `<meta property="og:locale" content="tr_TR" />`);
+    html = html.replace(/<meta data-static="true" property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${trPage.title.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${trPage.description.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${trPage.canonical}" />`);
+    html = html.replace(/<meta data-static="true" property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${OFFICIAL_R_OG_IMAGE}" />`);
+    html = html.replace(/<meta data-static="true" property="og:image:type" content="[^"]*"\s*\/?>/, `<meta property="og:image:type" content="image/png" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${trPage.title.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${trPage.description.replace(/"/g, '&quot;')}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${trPage.canonical}" />`);
+    html = html.replace(/<meta data-static="true" (?:property|name)="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${OFFICIAL_R_OG_IMAGE}" />`);
+
+    html = injectCanonicalBlock(
+      html,
+      buildCanonicalAndHreflang(trPage.canonical, trPage.enCanonical, trPage.canonical)
+    );
+
+    let trStructuredData: any = null;
+    if (trPage.path === "about") {
+      trStructuredData = {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": trPage.title,
+        "url": trPage.canonical,
+        "inLanguage": "tr",
+        "description": trPage.description,
+        "isPartOf": { "@type": "WebSite", "name": "Resen Hukuk & Danışmanlık", "url": "https://resenlegal.com/tr/" }
+      };
+    } else if (trPage.path === "services") {
+      trStructuredData = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": trPage.title,
+        "url": trPage.canonical,
+        "inLanguage": "tr",
+        "description": trPage.description,
+        "mainEntity": {
+          "@type": "ItemList",
+          "name": "Hukuki Hizmetlerimiz",
+          "itemListElement": mergedServices.map((s: any, idx: number) => ({
+            "@type": "ListItem",
+            "position": idx + 1,
+            "url": `https://resenlegal.com/tr/service/${(s.id || "").toString().trim().toLowerCase()}/`,
+            "name": getServerTranslation(s.title, "tr")
+          }))
+        }
+      };
+    } else if (trPage.path === "team") {
+      trStructuredData = {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": trPage.title,
+        "url": trPage.canonical,
+        "inLanguage": "tr",
+        "description": trPage.description
+      };
+    } else if (trPage.path === "blog") {
+      trStructuredData = {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": trPage.title,
+        "url": trPage.canonical,
+        "inLanguage": "tr",
+        "description": trPage.description,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Resen Hukuk & Danışmanlık",
+          "logo": { "@type": "ImageObject", "url": "https://res.cloudinary.com/dlrsifk2y/image/upload/v1797462150/icon-192_rn4aoe.png" }
+        }
+      };
+    } else if (trPage.path === "contact") {
+      trStructuredData = {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": trPage.title,
+        "url": trPage.canonical,
+        "inLanguage": "tr",
+        "description": trPage.description,
+        "isPartOf": { "@type": "WebSite", "name": "Resen Hukuk & Danışmanlık", "url": "https://resenlegal.com/tr/" }
+      };
+    } else if (trPage.path === "glossary") {
+      const trCoreTerms = [
+        { tr: "İzale-i Şuyu", en: "Dissolution of Joint Ownership (Partition Lawsuit)" },
+        { tr: "Tahdit Kodu", en: "Restriction Code" },
+        { tr: "Mavi Kart", en: "Blue Card (Law No. 5901)" },
+        { tr: "Veraset İlamı", en: "Certificate of Inheritance" },
+        { tr: "Tapu İncelemesi", en: "Title Deed Due Diligence" },
+        { tr: "KVKK", en: "Turkish Personal Data Protection Law (KVKK)" }
+      ];
+      trStructuredData = {
+        "@context": "https://schema.org",
+        "@type": "DefinedTermSet",
+        "name": trPage.title,
+        "description": trPage.description,
+        "url": trPage.canonical,
+        "inLanguage": ["tr", "en"],
+        "publisher": { "@type": "Organization", "name": "Resen Hukuk & Danışmanlık", "url": "https://resenlegal.com/tr/" },
+        "hasDefinedTerm": [...trCoreTerms, ...glossaryEntries.slice(5, 30)].map((item) => ({
+          "@type": "DefinedTerm",
+          "name": item.tr,
+          "alternateName": item.en,
+          "inDefinedTermSet": trPage.canonical
+        }))
+      };
+    }
+
+    if (trStructuredData) {
+      html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(trStructuredData)}</script>\n</head>`);
+    }
+
+    const trHeading = trPage.title.split(" | ")[0];
+    let trBody = "";
+
+    if (trPage.path === "blog") {
+      const trOrderedBlogPosts = [...successfullyGeneratedBlogPosts].sort((a, b) => {
+        const aIsTr = (a.language || "").toLowerCase().startsWith("tr") ? 0 : 1;
+        const bIsTr = (b.language || "").toLowerCase().startsWith("tr") ? 0 : 1;
+        if (aIsTr !== bIsTr) return aIsTr - bIsTr;
+        return new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime();
+      });
+
+      trBody = `
+        <div class="min-h-screen bg-bg-deep font-sans antialiased flex flex-col justify-between" lang="tr">
+          ${navHtmlTr}
+          <main class="pt-24 flex-grow">
+            <div class="relative h-[35vh] min-h-[280px] w-full bg-brand-navy flex items-center justify-center overflow-hidden">
+              <div class="relative z-10 text-center px-6">
+                <div class="text-[10px] uppercase tracking-[0.4em] text-brand-gold mb-4 font-bold">HUKUKİ DEĞERLENDİRMELER VE YAYINLAR</div>
+                <h1 class="text-4xl md:text-6xl font-serif text-white mb-4">${trHeading}</h1>
+                <div class="w-24 h-1 bg-brand-gold mx-auto mb-4"></div>
+                <p class="text-sm md:text-base text-brand-offwhite/80 max-w-2xl mx-auto font-light leading-relaxed">${trPage.description}</p>
+              </div>
+            </div>
+            <section class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+              <div class="flex items-center justify-between mb-10 pb-4 border-b border-brand-navy/10">
+                <div>
+                  <div class="text-[10px] uppercase tracking-[0.25em] text-brand-gold font-bold mb-1">YAYIN ARŞİVİ</div>
+                  <h2 class="text-2xl sm:text-3xl font-serif text-brand-navy font-bold">Tüm Hukuki Makaleler</h2>
+                </div>
+                <div class="text-xs uppercase tracking-wider font-semibold text-gray-500">${trOrderedBlogPosts.length} Yayınlanmış Makale</div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                ${trOrderedBlogPosts.map((p: any) => {
+                  const pSlug = getPostSlug(p);
+                  const pTitle = getServerTranslation(p.title, "tr", p.language);
+                  const pCat = getPrerenderCategory(p.category, "tr");
+                  const pExcerpt = getServerTranslation(p.excerpt, "tr", p.language) || "";
+                  const pDate = p.date || "";
+                  return `
+                    <article class="p-6 bg-white border border-brand-navy/5 rounded-sm shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                          <span class="text-brand-gold text-[10px] uppercase tracking-wider font-bold">${pCat}</span>
+                          <time class="text-gray-400 text-xs">${formatDateNumeric(pDate)}</time>
+                        </div>
+                        <h3 class="text-xl font-serif text-brand-navy mb-3 leading-snug">
+                          <a href="/blog/${pSlug}/" class="text-brand-navy hover:text-brand-gold transition-colors">${pTitle}</a>
+                        </h3>
+                        <p class="text-gray-500 font-light text-xs line-clamp-3 mb-6">${pExcerpt}</p>
+                      </div>
+                      <a href="/blog/${pSlug}/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
+                        Makaleyi Oku →
+                      </a>
+                    </article>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          </main>
+          ${footerHtmlTr}
+        </div>
+      `;
+    } else if (trPage.path === "services") {
+      trBody = `
+        <div class="min-h-screen bg-bg-deep font-sans antialiased flex flex-col justify-between" lang="tr">
+          ${navHtmlTr}
+          <main class="pt-24 flex-grow">
+            <div class="pt-16 pb-12 px-6 lg:px-12 text-center bg-bg-deep border-b border-brand-navy/5">
+              <div class="max-w-4xl mx-auto space-y-4">
+                <div class="text-[10px] uppercase tracking-[0.4em] text-brand-gold font-bold">ÇALIŞMA ALANLARI VE DANIŞMANLIK</div>
+                <h1 class="text-4xl md:text-6xl font-serif text-brand-navy">${trHeading}</h1>
+                <div class="w-16 h-1 bg-brand-gold mx-auto"></div>
+                <p class="text-sm md:text-base text-gray-600 max-w-2xl mx-auto font-light leading-relaxed">${trPage.description}</p>
+              </div>
+            </div>
+            <section class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                ${mergedServices.map((s: any) => {
+                  const sId = (s.id || "").toString().trim().toLowerCase();
+                  const sTitle = getServerTranslation(s.title, "tr");
+                  const sDesc = getServerTranslation(s.description, "tr");
+                  const sBullets = s.bullets?.tr || [];
+                  return `
+                    <div class="p-8 bg-white border border-brand-navy/5 rounded-sm shadow-sm flex flex-col justify-between hover:shadow-lg transition-shadow">
+                      <div>
+                        <div class="text-brand-gold text-[10px] uppercase tracking-[0.2em] font-bold mb-3">Çalışma Alanı</div>
+                        <h2 class="text-2xl font-serif text-brand-navy mb-4">
+                          <a href="/tr/service/${sId}/" class="text-brand-navy hover:text-brand-gold transition-colors">${sTitle}</a>
+                        </h2>
+                        <p class="text-gray-600 font-light text-sm leading-relaxed mb-6">${sDesc}</p>
+                        ${sBullets.length > 0 ? `
+                          <ul class="space-y-2 mb-6 text-xs text-gray-500">
+                            ${sBullets.slice(0, 3).map((b: string) => `<li class="flex items-center gap-2"><span class="text-brand-gold">✓</span> <span>${b}</span></li>`).join("")}
+                          </ul>
+                        ` : ""}
+                      </div>
+                      <a href="/tr/service/${sId}/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">
+                        Detayları İncele →
+                      </a>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+            <section class="py-16 bg-brand-offwhite border-t border-brand-navy/10">
+              <div class="max-w-4xl mx-auto px-6 text-center">
+                <h3 class="text-3xl font-serif text-brand-navy mb-4">Özel Hukuki Danışmanlık mı Arıyorsunuz?</h3>
+                <p class="text-gray-600 font-light leading-relaxed mb-8">
+                  Türkiye'de ve yurt dışından erişilebilir Türk hukuku danışmanlığı için uzman avukatlarımızla gizlilik esaslı ön değerlendirme planlayabilirsiniz.
+                </p>
+                <a href="/tr/contact/" class="inline-block px-8 py-4 bg-brand-navy text-white text-xs uppercase tracking-widest font-bold rounded-sm hover:bg-brand-gold hover:text-brand-navy transition-all">
+                  Danışmanlık Randevusu Talep Et
+                </a>
+              </div>
+            </section>
+          </main>
+          ${footerHtmlTr}
+        </div>
+      `;
+    } else if (trPage.path === "about") {
+      trBody = `
+        <div class="min-h-screen bg-bg-deep font-sans antialiased flex flex-col justify-between" lang="tr">
+          ${navHtmlTr}
+          <main class="pt-24 flex-grow">
+            <div class="pt-16 pb-12 px-6 lg:px-12 text-center bg-bg-deep border-b border-brand-navy/5">
+              <div class="max-w-4xl mx-auto space-y-4">
+                <div class="text-[10px] uppercase tracking-[0.4em] text-brand-gold font-bold">RESEN HUKUK HAKKINDA</div>
+                <h1 class="text-4xl md:text-6xl font-serif text-brand-navy">${trHeading}</h1>
+                <div class="w-16 h-1 bg-brand-gold mx-auto"></div>
+                <p class="text-sm md:text-base text-gray-600 max-w-2xl mx-auto font-light leading-relaxed">${trPage.description}</p>
+              </div>
+            </div>
+            <section class="max-w-5xl mx-auto px-6 lg:px-12 py-16">
+              <div class="space-y-12">
+                <div>
+                  <div class="text-xs uppercase tracking-[0.25em] font-bold text-brand-gold mb-3">TÜRK HUKUKU · YURT DIŞI MÜVEKKİL HİZMETLERİ</div>
+                  <h2 class="text-3xl md:text-4xl font-serif text-brand-navy mb-6">Türkiye'de Yerel Uzmanlık, Yurt Dışından Doğrudan Erişim</h2>
+                  <p class="text-lg text-gray-700 font-light leading-relaxed mb-6">
+                    Resen Hukuk & Danışmanlık, Türk hukuku kapsamındaki tüm dava ve danışmanlık süreçlerinde müvekkillerini temsil eder. Başta İngiltere olmak üzere Birleşik Krallık genelinde ve yurt dışında yerleşik bireylere, ailelere ve şirketlere hizmet veriyoruz.
+                  </p>
+                  <p class="text-gray-600 font-light leading-relaxed">
+                    Veraset ve miras intikali, ortaklığın giderilmesi (izale-i şuyu), tapu ve gayrimenkul uyuşmazlıkları, Mavi Kart hakları ile yabancı boşanma kararlarının Türkiye'de tanınması ve tenfizi süreçlerini baştan sona yürütüyoruz.
+                  </p>
+                </div>
+                <div class="pt-8 border-t border-brand-navy/10 flex flex-wrap items-center justify-between gap-6">
+                  <div class="flex flex-wrap gap-6">
+                    <a href="/tr/services/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">Çalışma Alanlarımız →</a>
+                    <a href="/tr/team/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">Ekibimizle Tanışın →</a>
+                    <a href="/tr/blog/" class="text-xs uppercase tracking-widest font-black text-brand-gold hover:text-brand-navy transition-colors">Hukuk Blogu →</a>
+                  </div>
+                  <a href="/tr/contact/" class="px-6 py-3 bg-brand-navy text-white text-xs uppercase tracking-widest font-bold rounded-sm hover:bg-brand-navy/90 transition-all">İletişime Geçin</a>
+                </div>
+              </div>
+            </section>
+          </main>
+          ${footerHtmlTr}
+        </div>
+      `;
+    } else if (trPage.path === "team") {
+      trBody = `
+        <div class="min-h-screen bg-bg-deep font-sans antialiased flex flex-col justify-between" lang="tr">
+          ${navHtmlTr}
+          <main class="pt-24 flex-grow">
+            <div class="pt-16 pb-12 px-6 lg:px-12 text-center bg-bg-deep border-b border-brand-navy/5">
+              <div class="max-w-4xl mx-auto space-y-4">
+                <div class="text-[10px] uppercase tracking-[0.4em] text-brand-gold font-bold">AVUKATLAR VE DANIŞMANLAR</div>
+                <h1 class="text-4xl md:text-6xl font-serif text-brand-navy">${trHeading}</h1>
+                <div class="w-16 h-1 bg-brand-gold mx-auto"></div>
+                <p class="text-sm md:text-base text-gray-600 max-w-2xl mx-auto font-light leading-relaxed">${trPage.description}</p>
+              </div>
+            </div>
+            <section class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                ${mergedTeam.map((member: any) => {
+                  const memberName = member.name;
+                  const memberRole = getServerTranslation(member.role, "tr");
+                  const memberBio = getServerTranslation(member.bio, "tr");
+                  return `
+                    <div class="p-8 bg-white border border-brand-navy/5 rounded-sm shadow-sm flex flex-col justify-between hover:shadow-lg transition-shadow">
+                      <div>
+                        <div class="aspect-square bg-gray-100 rounded-sm mb-6 overflow-hidden">
+                          <img src="${member.image}" alt="${memberName}" class="w-full h-full object-cover object-top" />
+                        </div>
+                        <div class="text-brand-gold text-[10px] uppercase tracking-wider font-bold mb-1">${memberRole}</div>
+                        <h2 class="text-2xl font-serif text-brand-navy mb-3">${memberName}</h2>
+                        <p class="text-gray-600 font-light text-xs leading-relaxed mb-4">${memberBio}</p>
+                        ${member.email ? `<p class="text-xs text-brand-gold font-medium mb-4"><a href="mailto:${member.email}" class="hover:underline">${member.email}</a></p>` : ""}
+                      </div>
+                      <a href="/tr/contact/" class="text-xs uppercase tracking-widest font-black text-brand-navy hover:text-brand-gold transition-colors">
+                        Danışmanlık Talep Et →
+                      </a>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          </main>
+          ${footerHtmlTr}
+        </div>
+      `;
+    } else if (trPage.path === "contact") {
+      trBody = `
+        <div class="min-h-screen bg-bg-deep font-sans antialiased flex flex-col justify-between" lang="tr">
+          ${navHtmlTr}
+          <main class="pt-20 flex-grow">
+            <section class="bg-brand-navy text-white py-20 px-6 lg:px-12 relative overflow-hidden">
+              <div class="max-w-4xl mx-auto text-center space-y-5">
+                <div class="text-[11px] uppercase tracking-[0.4em] text-brand-gold font-semibold">RESEN HUKUK & DANIŞMANLIK</div>
+                <h1 class="text-4xl md:text-6xl font-serif text-white">${trHeading}</h1>
+                <div class="w-16 h-0.5 bg-brand-gold mx-auto"></div>
+                <p class="text-sm md:text-base text-white/80 max-w-2xl mx-auto font-light leading-relaxed">${trPage.description}</p>
+                <div class="max-w-2xl mx-auto pt-2">
+                  <p class="text-xs md:text-sm text-brand-gold/95 bg-white/5 border border-brand-gold/30 rounded-sm px-5 py-3.5 leading-relaxed">
+                    Hukuki danışmanlık görüşmelerimiz ücretlidir. Görüşme kapsamı ve ücreti randevu öncesinde karşılıklı olarak netleştirilir.
+                  </p>
+                </div>
+              </div>
+            </section>
+            <section class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-white border border-brand-navy/10 rounded-sm">
+                  <div class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-2">Konum</div>
+                  <p class="text-brand-navy font-light">Türkiye</p>
+                  <p class="text-xs text-brand-navy/55 mt-1 font-light">İngiltere ve yurt dışından erişilebilir</p>
+                </div>
+                <div class="p-6 bg-white border border-brand-navy/10 rounded-sm">
+                  <div class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-2">E-posta</div>
+                  <p><a href="mailto:info@resenlegal.com" class="text-brand-navy hover:text-brand-gold">info@resenlegal.com</a></p>
+                </div>
+                <div class="p-6 bg-white border border-brand-navy/10 rounded-sm">
+                  <div class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-2">WhatsApp</div>
+                  <p><a href="https://wa.me/message/MB2KW3YUIOK5M1" target="_blank" rel="noopener noreferrer" class="text-brand-navy hover:text-brand-gold">@resenlegal</a></p>
+                </div>
+              </div>
+            </section>
+          </main>
+          ${footerHtmlTr}
+        </div>
+      `;
+    } else if (trPage.path === "glossary") {
+      const trCoreCards = [
+        { tr: "İzale-i Şuyu", en: "Dissolution of Joint Ownership (Partition Lawsuit)", href: "/tr/service/real-estate-property-law/", label: "Gayrimenkul ve Mülkiyet Hukuku" },
+        { tr: "Tahdit Kodu", en: "Restriction Code", href: "/tr/service/citizenship-immigration-law/", label: "Vatandaşlık ve Yabancılar Hukuku" },
+        { tr: "Mavi Kart", en: "Blue Card (Law No. 5901)", href: "/tr/service/citizenship-immigration-law/", label: "Vatandaşlık ve Yabancılar Hukuku" },
+        { tr: "Veraset İlamı", en: "Certificate of Inheritance", href: "/tr/service/inheritance-private-client/", label: "Miras ve Özel Müvekkil Hukuku" },
+        { tr: "Tapu İncelemesi", en: "Title Deed Due Diligence", href: "/tr/service/real-estate-property-law/", label: "Gayrimenkul ve Mülkiyet Hukuku" },
+        { tr: "KVKK", en: "Turkish Personal Data Protection Law (KVKK)", href: "/tr/service/data-protection-law/", label: "Kişisel Verilerin Korunması (KVKK)" }
+      ];
+      const trPreviewRowsHtml = glossaryEntries
+        .slice(0, 50)
+        .map(
+          (item) => `
+            <tr class="border-b border-gray-200">
+              <td class="py-3 pr-4 font-medium text-[#064e3b]">${escapeStaticHtml(item.tr)}</td>
+              <td class="py-3 text-[#1B2220]">${escapeStaticHtml(item.en)}</td>
+            </tr>`
+        )
+        .join("");
+
+      trBody = `
+        <div class="min-h-screen bg-[#fdfcfb] text-[#1B2220] font-sans antialiased" lang="tr">
+          ${navHtmlTr}
+          <main class="pt-24">
+            <section class="border-b border-[#e8e1d3] bg-[#faf8f4] py-14 px-6 lg:px-12">
+              <div class="max-w-6xl mx-auto">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-[#8a6f30] font-medium mb-3">RESEN HUKUK REFERANS KAYNAĞI</p>
+                <h1 class="text-4xl md:text-5xl font-serif font-medium text-[#064e3b] mb-4">Türkçe–İngilizce Hukuk Sözlüğü</h1>
+                <p class="text-base text-[#1B2220]/85 max-w-2xl leading-relaxed">${escapeStaticHtml(trPage.description)}</p>
+              </div>
+            </section>
+            <section class="max-w-6xl mx-auto px-6 lg:px-12 py-12">
+              <h2 class="text-2xl font-serif font-medium text-[#064e3b] mb-6">Öne Çıkan 6 Hukuki Terim</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+                ${trCoreCards
+                  .map(
+                    (c) => `
+                  <div class="bg-white border border-[#e8e1d3] rounded-sm p-5">
+                    <h3 class="font-serif font-medium text-[#064e3b]">${escapeStaticHtml(c.tr)}</h3>
+                    <p class="text-sm text-[#1B2220]/85 mt-1">${escapeStaticHtml(c.en)}</p>
+                    <a href="${c.href}" class="inline-block mt-3 text-xs font-medium text-[#8a6f30]">${escapeStaticHtml(c.label)}</a>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#e8e1d3]">
+                    <th class="py-3 pr-4 text-xs uppercase tracking-wider text-[#8a6f30]">Türkçe Terim</th>
+                    <th class="py-3 text-xs uppercase tracking-wider text-[#8a6f30]">English Legal Equivalent</th>
+                  </tr>
+                </thead>
+                <tbody>${trPreviewRowsHtml}</tbody>
+              </table>
+              <div class="mt-10 pt-6 border-t border-[#e8e1d3]">
+                <p class="text-sm text-[#1B2220]/80">Yalnızca genel bilgilendirme amaçlıdır. Somut hukuki değerlendirme için <a href="/tr/contact/" class="text-[#064e3b] underline">İletişime Geçin</a>.</p>
+              </div>
+            </section>
+          </main>
+          ${footerHtmlTr}
+        </div>
+      `;
+    }
+
+    html = html.replace('<div id="root"></div>', `<div id="root">${trBody}</div>`);
+    const trPageDir = path.join(distPath, "tr", trPage.path);
+    if (!fs.existsSync(trPageDir)) {
+      fs.mkdirSync(trPageDir, { recursive: true });
+    }
+    fs.writeFileSync(path.join(trPageDir, "index.html"), html, "utf-8");
+  }
+  console.log("Successfully generated all 16 Turkish (/tr/) static & service pages.");
+
   // Generate sitemap.xml
   console.log("Generating sitemap.xml at build-time...");
   const staticUrls = [
@@ -2139,7 +3189,14 @@ async function main() {
     "https://resenlegal.com/team/",
     "https://resenlegal.com/blog/",
     "https://resenlegal.com/glossary/",
-    "https://resenlegal.com/contact/"
+    "https://resenlegal.com/contact/",
+    "https://resenlegal.com/tr/",
+    "https://resenlegal.com/tr/about/",
+    "https://resenlegal.com/tr/services/",
+    "https://resenlegal.com/tr/team/",
+    "https://resenlegal.com/tr/blog/",
+    "https://resenlegal.com/tr/glossary/",
+    "https://resenlegal.com/tr/contact/"
   ];
 
   const serviceUrls = [
@@ -2151,7 +3208,16 @@ async function main() {
     "https://resenlegal.com/service/family-matrimonial-law/",
     "https://resenlegal.com/service/data-protection-law/",
     "https://resenlegal.com/service/human-rights-administrative/",
-    "https://resenlegal.com/service/labor-employment-law/"
+    "https://resenlegal.com/service/labor-employment-law/",
+    "https://resenlegal.com/tr/service/commercial-corporate-law/",
+    "https://resenlegal.com/tr/service/citizenship-immigration-law/",
+    "https://resenlegal.com/tr/service/real-estate-property-law/",
+    "https://resenlegal.com/tr/service/global-mobility-visa/",
+    "https://resenlegal.com/tr/service/inheritance-private-client/",
+    "https://resenlegal.com/tr/service/family-matrimonial-law/",
+    "https://resenlegal.com/tr/service/data-protection-law/",
+    "https://resenlegal.com/tr/service/human-rights-administrative/",
+    "https://resenlegal.com/tr/service/labor-employment-law/"
   ];
 
   const today = "2026-06-16";
@@ -2161,8 +3227,13 @@ async function main() {
 
   // 1. Static URLs (Homepage priority is 1.0, others 0.8)
   staticUrls.forEach((url) => {
-    const priority = url === "https://resenlegal.com/" ? "1.0" : "0.8";
-    const freq = (url === "https://resenlegal.com/" || url === "https://resenlegal.com/blog") ? "weekly" : "monthly";
+    const priority = (url === "https://resenlegal.com/" || url === "https://resenlegal.com/tr/") ? "1.0" : "0.8";
+    const freq = (
+      url === "https://resenlegal.com/" ||
+      url === "https://resenlegal.com/tr/" ||
+      url === "https://resenlegal.com/blog/" ||
+      url === "https://resenlegal.com/tr/blog/"
+    ) ? "weekly" : "monthly";
     xml += `  <url>\n`;
     xml += `    <loc>${url}</loc>\n`;
     xml += `    <lastmod>${today}</lastmod>\n`;
@@ -2257,12 +3328,15 @@ async function main() {
 
   const seenLlmsServiceIds = new Set<string>();
   const llmsServiceLines: string[] = [];
+  const llmsTrServiceLines: string[] = [];
   for (const s of mergedServices) {
     const sId = (s.id || "").toString().trim().toLowerCase();
     if (!sId || seenLlmsServiceIds.has(sId)) continue;
     seenLlmsServiceIds.add(sId);
     const sTitle = cleanMdText(getServerTranslation(s.title, "en")) || sId;
+    const sTitleTr = cleanMdText(getServerTranslation(s.title, "tr")) || sTitle;
     llmsServiceLines.push(`- [${sTitle}](https://resenlegal.com/service/${sId}/)`);
+    llmsTrServiceLines.push(`- [${sTitleTr}](https://resenlegal.com/tr/service/${sId}/)`);
   }
 
   const seenLlmsPostSlugs = new Set<string>();
@@ -2308,6 +3382,18 @@ async function main() {
     "## Legal Services",
     ...llmsServiceLines,
     "",
+    "## Türkçe Ana Sayfalar (Turkish Pages)",
+    "- [Ana Sayfa](https://resenlegal.com/tr/)",
+    "- [Hakkımızda](https://resenlegal.com/tr/about/)",
+    "- [Hizmetlerimiz](https://resenlegal.com/tr/services/)",
+    "- [Ekibimiz](https://resenlegal.com/tr/team/)",
+    "- [Hukuk Blogu](https://resenlegal.com/tr/blog/)",
+    "- [Türkçe–İngilizce Hukuk Sözlüğü](https://resenlegal.com/tr/glossary/)",
+    "- [İletişim](https://resenlegal.com/tr/contact/)",
+    "",
+    "## Türkçe Hukuki Hizmetler (Turkish Legal Services)",
+    ...llmsTrServiceLines,
+    "",
     "## English Legal Guides",
     ...englishGuideLines,
     "",
@@ -2318,7 +3404,7 @@ async function main() {
 
   fs.writeFileSync(path.join(distPath, "llms.txt"), llmsLines.join("\n"), "utf-8");
   console.log(
-    `llms.txt generated successfully in dist/ (${llmsServiceLines.length} services, ${englishGuideLines.length} EN guides, ${turkishGuideLines.length} TR guides).`
+    `llms.txt generated successfully in dist/ (${llmsServiceLines.length} EN services, ${llmsTrServiceLines.length} TR services, ${englishGuideLines.length} EN guides, ${turkishGuideLines.length} TR guides).`
   );
 
   console.log("Prerendering completed successfully!");

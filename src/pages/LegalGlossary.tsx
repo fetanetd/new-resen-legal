@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Search, X, ArrowUpRight, RotateCcw } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
 import rawGlossaryData from '../data/legalGlossary.json';
+import { isTrPath, localizedPath, buildBilingualAlternateLinks } from '../lib/localeRoutes';
 
 interface GlossaryEntry {
   tr: string;
@@ -147,7 +148,12 @@ const VISIBLE_ALPHABET_FILTERS = ALPHABET_FILTERS.filter(
 
 export default function LegalGlossary() {
   const { i18n } = useTranslation();
-  const isTr = (i18n.language || 'en').startsWith('tr');
+  const location = useLocation();
+  const isTrRoute = isTrPath(location.pathname);
+  const routeLang: 'tr' | 'en' = isTrRoute ? 'tr' : 'en';
+  const isTr = isTrRoute || (i18n.language || 'en').startsWith('tr');
+  const canonicalPath = localizedPath('/glossary/', routeLang);
+  const canonicalUrl = `https://resenlegal.com${canonicalPath}`;
 
   const [searchQuery, setSearchQuery] = useState('');
   const [activeLetter, setActiveLetter] = useState<string>('ALL');
@@ -213,26 +219,26 @@ export default function LegalGlossary() {
       name: item.tr,
       alternateName: item.en,
       description: `${item.tr}: ${item.en}`,
-      inDefinedTermSet: 'https://resenlegal.com/glossary/',
+      inDefinedTermSet: canonicalUrl,
     }));
 
     const additionalDefinedTerms = INDEXED_GLOSSARY.slice(5, 30).map((item) => ({
       '@type': 'DefinedTerm',
       name: item.tr,
       alternateName: item.en,
-      inDefinedTermSet: 'https://resenlegal.com/glossary/',
+      inDefinedTermSet: canonicalUrl,
     }));
 
     return {
       '@context': 'https://schema.org',
       '@type': 'DefinedTermSet',
-      name: isTr
+      name: isTrRoute
         ? 'Türkçe–İngilizce Hukuk Sözlüğü | Resen Hukuk & Danışmanlık'
         : 'Turkish–English Legal Glossary | Resen Legal & Consultancy',
-      description: isTr
+      description: isTrRoute
         ? `Türk hukuk terminolojisinde yer alan ${formattedTotal} terimin Türkçe ve İngilizce karşılıklarını içeren hukuk sözlüğü.`
         : `Reference Turkish to English legal glossary featuring ${formattedTotal} official legal terms across Turkish civil, commercial, real estate, inheritance, immigration, and data protection law.`,
-      url: 'https://resenlegal.com/glossary/',
+      url: canonicalUrl,
       inLanguage: ['tr', 'en'],
       publisher: {
         '@type': 'Organization',
@@ -241,25 +247,26 @@ export default function LegalGlossary() {
       },
       hasDefinedTerm: [...coreDefinedTerms, ...additionalDefinedTerms],
     };
-  }, [isTr, formattedTotal]);
+  }, [isTrRoute, formattedTotal, canonicalUrl]);
 
   return (
-    <div className="min-h-screen bg-[#fdfcfb] text-[#1B2220] flex flex-col" lang={isTr ? 'tr' : 'en'}>
+    <div className="min-h-screen bg-[#fdfcfb] text-[#1B2220] flex flex-col" lang={routeLang}>
       <SEO
-        title={isTr ? 'Türkçe–İngilizce Hukuk Sözlüğü' : 'Turkish–English Legal Glossary'}
+        title={isTrRoute ? 'Türkçe–İngilizce Hukuk Sözlüğü' : 'Turkish–English Legal Glossary'}
         description={
-          isTr
+          isTrRoute
             ? `Türk hukuk terminolojisindeki ${formattedTotal} terimin İngilizce karşılıklarını anında arayın. Gayrimenkul, vatandaşlık, miras, ticaret ve KVKK hukuku terimleri.`
             : `Search ${formattedTotal} Turkish to English legal terms covering citizenship, immigration, real estate, inheritance, corporate, and KVKK data protection terminology in Türkiye.`
         }
         keywords={
-          isTr
+          isTrRoute
             ? 'Türkçe İngilizce hukuk sözlüğü, hukuk terimleri sözlüğü, İzale-i Şuyu İngilizce, Tahdit Kodu, Mavi Kart, Veraset İlamı, Tapu İncelemesi, KVKK'
             : 'Turkish English legal glossary, Turkish legal dictionary, İzale-i Şuyu English, Tahdit Kodu meaning, Mavi Kart Law 5901, Veraset İlamı English, Tapu İncelemesi, KVKK'
         }
-        canonical="/glossary/"
+        canonical={canonicalPath}
+        alternateLinks={buildBilingualAlternateLinks('/glossary/')}
         image={OFFICIAL_OG_IMAGE}
-        lang={isTr ? 'tr' : 'en'}
+        lang={routeLang}
         structuredData={glossaryStructuredData}
       />
 
@@ -335,7 +342,7 @@ export default function LegalGlossary() {
 
                 <div className="pt-3 border-t border-[#f0eae0] flex items-center justify-between gap-3 text-[12px]">
                   <Link
-                    to={item.servicePath}
+                    to={localizedPath(item.servicePath, i18n.language)}
                     className="inline-flex items-center gap-1 font-medium text-[#8a6f30] hover:text-[#064e3b] transition-colors min-w-0"
                   >
                     <span className="truncate">
@@ -541,7 +548,7 @@ export default function LegalGlossary() {
             </div>
 
             <Link
-              to="/contact/"
+              to={localizedPath('/contact/', i18n.language)}
               className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#faf7f0] border border-[#d8ccb2] hover:border-[#064e3b] text-[#064e3b] text-[12px] uppercase tracking-[0.16em] font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 self-start md:self-center"
             >
               <span>{isTr ? 'İletişime Geçin' : 'Contact Us'}</span>

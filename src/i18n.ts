@@ -1099,11 +1099,17 @@ const resources = {
   }
 };
 
+const initialPathLang =
+  typeof window !== 'undefined' &&
+  (window.location.pathname === '/tr' || window.location.pathname.startsWith('/tr/'))
+    ? 'tr'
+    : 'en';
+
 i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: 'en',
+    lng: initialPathLang,
     fallbackLng: 'en',
     interpolation: {
       escapeValue: false

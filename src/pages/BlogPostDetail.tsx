@@ -14,6 +14,7 @@ import { getTranslation, getCategoryTranslation, getPostSlug, findTeamMember, is
 import { useFirestoreCollection, hasStaticCacheLoaded } from '../hooks/useFirestoreData';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { localizedPath, setActiveBlogLanguageTarget } from '../lib/localeRoutes';
 
 type PostFetchStatus = 'loading' | 'found' | 'not_found' | 'error';
 
@@ -333,6 +334,27 @@ export default function BlogPostDetail() {
       document.documentElement.lang = activeLang;
     }
   }, [post, i18n.language]);
+
+  useEffect(() => {
+    if (!post) {
+      setActiveBlogLanguageTarget(null);
+      return;
+    }
+    const linkedSlugVal = post.linkedPostSlug?.trim();
+    if (linkedSlugVal) {
+      const isTrP = post.language === 'tr';
+      const linkedLangVal: 'tr' | 'en' = post.linkedPostLang || (isTrP ? 'en' : 'tr');
+      setActiveBlogLanguageTarget({
+        linkedPostSlug: linkedSlugVal,
+        linkedPostLang: linkedLangVal,
+      });
+    } else {
+      setActiveBlogLanguageTarget(null);
+    }
+    return () => {
+      setActiveBlogLanguageTarget(null);
+    };
+  }, [post]);
 
   // Parse custom editorial intro for the target blog post
   const editorialIntro = useMemo(() => {
@@ -775,7 +797,7 @@ export default function BlogPostDetail() {
             }
           </p>
           <Link 
-            to="/blog/"
+            to={localizedPath('/blog/', i18n.language)}
             className="inline-flex items-center gap-2.5 bg-brand-navy text-white px-8 py-4 text-[10px] uppercase tracking-[0.2em] font-black hover:bg-brand-gold hover:text-white transition-all shadow-md hover:shadow-xl rounded-sm"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -1288,7 +1310,7 @@ export default function BlogPostDetail() {
           {/* Back to Blog Button */}
           <div className={`mb-5 sm:mb-8 md:mb-10 blog-back-button${linkedSlug ? ' flex flex-wrap items-center justify-between gap-3 sm:gap-4' : ''}`}>
             <Link 
-              to="/blog/"
+              to={isTurkishPost ? '/tr/blog/' : '/blog/'}
               className="inline-flex items-center gap-2.5 text-[10px] uppercase tracking-[0.2em] font-black text-brand-navy/60 hover:text-brand-gold transition-all py-1.5"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -1684,7 +1706,7 @@ export default function BlogPostDetail() {
                           )}
                         </div>
                         <Link
-                          to="/team/"
+                          to={localizedPath('/team/', postLang)}
                           className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-navy hover:text-brand-gold border-b border-brand-gold/60 pb-0.5 transition-colors shrink-0"
                         >
                           {isTurkishPost ? 'EKİBİMİZİ TANIYIN →' : 'MEET OUR TEAM →'}
@@ -1773,7 +1795,7 @@ export default function BlogPostDetail() {
                 </h3>
               </div>
               <Link 
-                to="/blog/"
+                to={isTurkishPost ? '/tr/blog/' : '/blog/'}
                 className="text-[10px] uppercase font-black text-brand-gold border-b border-brand-gold/25 pb-2 hover:border-brand-gold transition-all inline-block tracking-[0.25em]"
               >
                 {isTurkishPost ? 'Tüm Yazıları Gör' : 'Explore All Posts'}

@@ -610,7 +610,14 @@ async function startServer() {
         "https://resenlegal.com/team/",
         "https://resenlegal.com/blog/",
         "https://resenlegal.com/glossary/",
-        "https://resenlegal.com/contact/"
+        "https://resenlegal.com/contact/",
+        "https://resenlegal.com/tr/",
+        "https://resenlegal.com/tr/about/",
+        "https://resenlegal.com/tr/services/",
+        "https://resenlegal.com/tr/team/",
+        "https://resenlegal.com/tr/blog/",
+        "https://resenlegal.com/tr/glossary/",
+        "https://resenlegal.com/tr/contact/"
       ];
 
       const serviceUrls = [
@@ -622,7 +629,16 @@ async function startServer() {
         "https://resenlegal.com/service/family-matrimonial-law/",
         "https://resenlegal.com/service/data-protection-law/",
         "https://resenlegal.com/service/human-rights-administrative/",
-        "https://resenlegal.com/service/labor-employment-law/"
+        "https://resenlegal.com/service/labor-employment-law/",
+        "https://resenlegal.com/tr/service/commercial-corporate-law/",
+        "https://resenlegal.com/tr/service/citizenship-immigration-law/",
+        "https://resenlegal.com/tr/service/real-estate-property-law/",
+        "https://resenlegal.com/tr/service/global-mobility-visa/",
+        "https://resenlegal.com/tr/service/inheritance-private-client/",
+        "https://resenlegal.com/tr/service/family-matrimonial-law/",
+        "https://resenlegal.com/tr/service/data-protection-law/",
+        "https://resenlegal.com/tr/service/human-rights-administrative/",
+        "https://resenlegal.com/tr/service/labor-employment-law/"
       ];
 
       // Prefer static blogs.json cache to avoid Firestore reads on sitemap requests
@@ -657,8 +673,13 @@ async function startServer() {
 
       // 1. Static URLs (Homepage priority is 1.0, others 0.8)
       staticUrls.forEach((url) => {
-        const priority = url === "https://resenlegal.com/" ? "1.0" : "0.8";
-        const freq = (url === "https://resenlegal.com/" || url === "https://resenlegal.com/blog") ? "weekly" : "monthly";
+        const priority = (url === "https://resenlegal.com/" || url === "https://resenlegal.com/tr/") ? "1.0" : "0.8";
+        const freq = (
+          url === "https://resenlegal.com/" ||
+          url === "https://resenlegal.com/tr/" ||
+          url === "https://resenlegal.com/blog/" ||
+          url === "https://resenlegal.com/tr/blog/"
+        ) ? "weekly" : "monthly";
         xml += `  <url>\n`;
         xml += `    <loc>${url}</loc>\n`;
         xml += `    <lastmod>${today}</lastmod>\n`;
